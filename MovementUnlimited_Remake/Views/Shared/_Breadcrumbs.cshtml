@@ -1,0 +1,29 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var title = ViewData["Title"]?.ToString();
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+        </li>
+
+        @if (controller != "Home")
+        {
+            <li class="breadcrumb-item">
+                <a asp-controller="@controller" asp-action="Index">
+                    @controller
+                </a>
+            </li>
+        }
+
+        @if (!string.IsNullOrEmpty(title))
+        {
+            <li class="breadcrumb-item active" aria-current="page">
+                @title
+            </li>
+        }
+    </ol>
+</nav>

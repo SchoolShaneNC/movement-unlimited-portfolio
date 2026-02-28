@@ -1,0 +1,70 @@
+﻿@model IEnumerable<MovementUnlimited_Remake.Models.Client>
+@* 
+<a class="visually-hidden-focusable" href="#main-content">
+    Skip to main content
+</a> *@
+
+@{
+	ViewData["Title"] = "Client List";
+}
+
+<h1 class="text-center fw-bold">Clients</h1>
+<form asp-action="Index" method="get" class="client-list" id="#main-content">
+	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
+	<div class="row">
+		<div class="form-group col-md-4">
+			<label class="control-label">Search Name:</label>
+			@Html.TextBox("SearchString", null, new { @class = "form-control" })
+		</div>
+		<div class="form-group col-md-4 align-self-end">
+			<input type="submit" name="actionButton" value="Apply" class="btn btn-primary" />
+			<a asp-action="Index" class="btn btn-secondary">Clear</a>
+		</div>
+
+		<div class="col-md d-flex justify-content-md-end mt-3 mt-md-0 ">
+			<a asp-action="Create" class="btn btn-success rounded px-3 py-2 mt-3 text-decoration-none" style="min-width: 200px; max-height: 40px;">
+				<strong>&#x271A; Create New Client</strong>
+			</a>
+		</div>
+	</div>
+	<table class="table table-striped mt-4 rounded overflow-hidden">
+		<thead class="border-2 border-opacity-75">
+			<tr>
+				<th>
+					<a asp-action="Index"
+					   asp-route-sortField="SummaryName"
+					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+						@Html.DisplayNameFor(model => model.SummaryName)
+					</a>
+				</th>
+
+				<th>
+					<a asp-action="Index"
+					   asp-route-sortField="DOB"
+					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+						@Html.DisplayNameFor(model => model.DOB)
+					</a>
+				</th>
+				<th class="col-3 visually-hidden">Actions </th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr class="table-row-focus">
+					<td tabindex="0">@item.SummaryName</td>
+					<td tabindex="0">@item.DOB?.ToString("MMM dd, yyyy")</td>
+					<td class="text-end pe-4">
+						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Client Info">Edit</a>
+						<a class="btn btn-list shadow" asp-controller="ClientSession" asp-action="Index" asp-route-ClientID="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Client Details">Details</a>
+						@*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+	<partial name="_PagingNavBar" />
+</form>

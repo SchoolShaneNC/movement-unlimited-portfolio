@@ -1,0 +1,41 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MovementUnlimited_Remake.Models
+{
+    public class SessionExercise
+    {
+        public int ID { get; set; }
+
+        [Display(Name = "Apparatus")]
+        [Required(ErrorMessage = "Apparatus is required.")]
+        [MaxLength(255, ErrorMessage = "Comments cannot exceed 255 characters.")]
+        [DataType(DataType.MultilineText)]
+        public string Apparatus { get; set; } = "";
+
+        [Display(Name = "Prop")]
+        [Required(ErrorMessage = "Prop is required.")]
+        [MaxLength(255, ErrorMessage = "Prop cannot exceed 255 characters.")]
+        [DataType(DataType.MultilineText)]
+        public string Prop { get; set; } = "";
+
+        [Display(Name = "Spring")]
+        [Required(ErrorMessage = "Spring is required.")]
+        [MaxLength(255, ErrorMessage = "Srping cannot exceed 255 characters.")]
+        [DataType(DataType.MultilineText)]
+        public string Spring { get; set; } = "";
+
+        [Display(Name = "Exercise")]
+        [Required(ErrorMessage = "Exercise is required.")]
+        [MaxLength(255, ErrorMessage = "Exercise cannot exceed 255 characters.")]
+        [DataType(DataType.MultilineText)]
+        public string Exercise { get; set; } = "";
+
+        [Display(Name = "Comments")]
+        [Required(ErrorMessage = "Comments is required.")]
+        [MaxLength(255, ErrorMessage = "Comments cannot exceed 255 characters.")]
+        [DataType(DataType.MultilineText)]
+        public string Comments { get; set; } = "";
+        public int SessionID { get; set; }  
+        public Session? Session { get; set; }
+    }
+}

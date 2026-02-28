@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MovementUnlimited</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MovementUnlimited.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @* skip link *@
+    <a class="skip-link visually-hidden-focusable" href="#main-content">
+        Skip to main content
+    </a>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="Home" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/MU-logo.png" alt="Movement Unlimited Logo" height="55">
+                </a>
+
+                <button id="menuToggle" class="navbar-toggler" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Menu" type="button">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    @functions {
+                        string IsActive(string controller, string action = null)
+                        {
+                            var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                            var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+                            if (action == null)
+                                return currentController == controller ? "active" : "";
+
+                            return currentController == controller && currentAction == action ? "active" : "";
+                        }
+                    }
+                    <ul class="nav nav-pills">
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("Home")"
+                               asp-controller="Home" asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("Client")"
+                               asp-controller="Client" asp-action="Index">
+                                Clients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("Session")"
+                               asp-controller="Session" asp-action="Index">
+                                Sessions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("Staff")"
+                               asp-controller="Staff" asp-action="Index">
+                                Staffs
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("")"
+                               asp-controller="SessionExercise" asp-action="Index">
+                                Exercise
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    @* maincontent *@
+    <div class="container-fluid px-5">
+        <main id="main-content" role="main" class="pb-3">
+            @await Html.PartialAsync("_Breadcrumbs")
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - MovementUnlimited - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggler = document.getElementById('menuToggle');
+
+            new bootstrap.Tooltip(toggler);
+        });
+    </script>
+</body>
+</html>

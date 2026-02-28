@@ -1,0 +1,161 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = MovementUnlimited_Remake
+build_property.RootNamespace = MovementUnlimited_Remake
+build_property.ProjectDir = C:\Users\sephi\OneDrive - NC\W2026 Classes\PROG 1442 - Mobile C#\MovementUnlimited_Remake\MovementUnlimited_Remake\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\sephi\OneDrive - NC\W2026 Classes\PROG 1442 - Mobile C#\MovementUnlimited_Remake\MovementUnlimited_Remake
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/ClientSession/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50U2Vzc2lvblxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/ClientSession/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50U2Vzc2lvblxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/ClientSession/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50U2Vzc2lvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/ClientSession/_ClientDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50U2Vzc2lvblxfQ2xpZW50RGV0YWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Client/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Client/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Client/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Client/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Client/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/SessionExercise/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvbkV4ZXJjaXNlXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/SessionExercise/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvbkV4ZXJjaXNlXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/SessionExercise/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvbkV4ZXJjaXNlXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/SessionExercise/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvbkV4ZXJjaXNlXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/SessionExercise/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvbkV4ZXJjaXNlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Session/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvblxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Session/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvblxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Session/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvblxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Session/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvblxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Session/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2Vzc2lvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Shared/_Breadcrumbs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9CcmVhZGNydW1icy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Shared/_PagingNavbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9QYWdpbmdOYXZiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Staff/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Staff/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Staff/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Staff/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Staff/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/sephi/OneDrive - NC/W2026 Classes/PROG 1442 - Mobile C\#/MovementUnlimited_Remake/MovementUnlimited_Remake/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ewglbr5no6

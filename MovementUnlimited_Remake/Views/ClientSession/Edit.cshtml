@@ -1,0 +1,194 @@
+﻿@model MovementUnlimited_Remake.Models.Session
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Session</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <div class="form-group">
+                <label asp-for="SessionDate" class="control-label"></label>
+                <input asp-for="SessionDate" class="form-control" />
+                <span asp-validation-for="SessionDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SessionStatus" class="control-label"></label>
+                <select asp-for="SessionStatus" class="form-control"></select>
+                <span asp-validation-for="SessionStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SessionTypeID" class="control-label"></label>
+                <select asp-for="SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID"></select>
+                <span asp-validation-for="SessionTypeID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AdminNote" class="control-label"></label>
+                <input asp-for="AdminNote" class="form-control" />
+                <span asp-validation-for="AdminNote" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AdminInitial" class="control-label"></label>
+                <input asp-for="AdminInitial" class="form-control" />
+                <span asp-validation-for="AdminInitial" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsPaid" /> @Html.DisplayNameFor(model => model.IsPaid)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsCancelled" /> @Html.DisplayNameFor(model => model.IsCancelled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="SessionPerWeek" class="control-label"></label>
+                <input asp-for="SessionPerWeek" class="form-control" />
+                <span asp-validation-for="SessionPerWeek" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HasNextAppointment" /> @Html.DisplayNameFor(model => model.HasNextAppointment)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HasCommProgress" /> @Html.DisplayNameFor(model => model.HasCommProgress)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsReferredExternally" /> @Html.DisplayNameFor(model => model.IsReferredExternally)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReferredBy" class="control-label"></label>
+                <input asp-for="ReferredBy" class="form-control" />
+                <span asp-validation-for="ReferredBy" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsReadyToProgress" /> @Html.DisplayNameFor(model => model.IsReadyToProgress)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsCourseCorrectionNeed" /> @Html.DisplayNameFor(model => model.IsCourseCorrectionNeed)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsTeamConsult" /> @Html.DisplayNameFor(model => model.IsTeamConsult)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="OngoingAmountUsed" class="control-label"></label>
+                <input asp-for="OngoingAmountUsed" class="form-control" />
+                <span asp-validation-for="OngoingAmountUsed" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="InsuranceCompany" class="control-label"></label>
+                <input asp-for="InsuranceCompany" class="form-control" />
+                <span asp-validation-for="InsuranceCompany" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CoverageAmountPerYear" class="control-label"></label>
+                <input asp-for="CoverageAmountPerYear" class="form-control" />
+                <span asp-validation-for="CoverageAmountPerYear" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhysioTherapist" class="control-label"></label>
+                <input asp-for="PhysioTherapist" class="form-control" />
+                <span asp-validation-for="PhysioTherapist" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CoverageResets" class="control-label"></label>
+                <input asp-for="CoverageResets" class="form-control" />
+                <span asp-validation-for="CoverageResets" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CoverageShared" class="control-label"></label>
+                <input asp-for="CoverageShared" class="form-control" />
+                <span asp-validation-for="CoverageShared" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CommWithPhysio" class="control-label"></label>
+                <input asp-for="CommWithPhysio" class="form-control" />
+                <span asp-validation-for="CommWithPhysio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SessionSOAPID" class="control-label"></label>
+                <select asp-for="SessionSOAPID" class="form-control" asp-items="ViewBag.SessionSOAPID"></select>
+                <span asp-validation-for="SessionSOAPID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GearBar" class="control-label"></label>
+                <input asp-for="GearBar" class="form-control" />
+                <span asp-validation-for="GearBar" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StopperSetting" class="control-label"></label>
+                <input asp-for="StopperSetting" class="form-control" />
+                <span asp-validation-for="StopperSetting" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HeadRest" class="control-label"></label>
+                <input asp-for="HeadRest" class="form-control" />
+                <span asp-validation-for="HeadRest" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StrapHandle" class="control-label"></label>
+                <input asp-for="StrapHandle" class="form-control" />
+                <span asp-validation-for="StrapHandle" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HasTowel" /> @Html.DisplayNameFor(model => model.HasTowel)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HasPosturePillow" /> @Html.DisplayNameFor(model => model.HasPosturePillow)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HasHeadPad" /> @Html.DisplayNameFor(model => model.HasHeadPad)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HasRubberPads" /> @Html.DisplayNameFor(model => model.HasRubberPads)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientID" class="control-label"></label>
+                <select asp-for="ClientID" class="form-control" asp-items="ViewBag.ClientID"></select>
+                <span asp-validation-for="ClientID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StaffID" class="control-label"></label>
+                <select asp-for="StaffID" class="form-control" asp-items="ViewBag.StaffID"></select>
+                <span asp-validation-for="StaffID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

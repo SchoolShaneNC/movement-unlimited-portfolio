@@ -1,0 +1,48 @@
+﻿@model MovementUnlimited_Remake.Models.Client
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Client</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="form-group mb-3">
+				<label asp-for="FirstName" class="control-label required d-inline-block"
+					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
+				<input asp-for="FirstName" class="form-control" />
+				<span asp-validation-for="FirstName" class="text-danger"></span>
+			</div>
+			<div class="form-group mb-3">
+				<label asp-for="LastName" class="control-label required"
+					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
+				<input asp-for="LastName" class="form-control" />
+				<span asp-validation-for="LastName" class="text-danger"></span>
+			</div>
+			<div class="form-group mb-3">
+				<label asp-for="DOB" class="control-label required"
+					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
+				<input asp-for="DOB" class="form-control" type="date" />
+				<span asp-validation-for="DOB" class="text-danger"></span>
+			</div>
+
+			<div class="d-flex justify-content-between align-items-center mt-4">
+				<a class="btn-back" asp-action="Index">Back to Client List</a>
+
+				<input type="submit" value="Create" class="btn-back ms-auto" />
+
+				</div>
+
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

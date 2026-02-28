@@ -1,0 +1,3 @@
+﻿Add-Migration -Context MovementUnlimitedContext -o Data\MUMigrations Initial
+Add-Migration -Context ApplicationDbContext -OutputDir Data\Migrations Initial
+Update-Database -Context MovementUnlimitedContext	
