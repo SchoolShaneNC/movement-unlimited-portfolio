@@ -43,7 +43,7 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "First Name")]
         [Required(ErrorMessage = "First Name is required.")]
         [StringLength(50, ErrorMessage = "First name cannot be more than 50 characters long.")]
-        public string FirstName { get; set; } = "";
+        public string FirstName { get; set; } = ""; 
 
         [Display(Name = "Last Name")]
         [Required(ErrorMessage = "Last Name is required.")]
