@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MovementUnlimited_Remake")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e748a21d9430ead5f30934898fe152d430df0bbf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a3f2158ca527b0374dec40b2dc69b2bda6ea5c9a")]
 [assembly: System.Reflection.AssemblyProductAttribute("MovementUnlimited_Remake")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MovementUnlimited_Remake")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

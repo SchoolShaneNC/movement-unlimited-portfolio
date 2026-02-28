@@ -6,8 +6,6 @@ namespace MovementUnlimited_Remake.Models
     {
         #region Summary
 
-        public int ID { get; set; }
-
         [Display(Name = "Full Name")]
         public string FormalName
         {
@@ -38,7 +36,7 @@ namespace MovementUnlimited_Remake.Models
         #endregion
 
 
-
+        public int ID { get; set; }
         [Display(Name = "Age")]
         public string AgeSummary => (DOB == null) ? "Unknown" : Age;
 
