@@ -12,13 +12,13 @@ namespace MovementUnlimited_Remake.Models
             get { return FirstName + " " + LastName; }
         }
 
-        [Display(Name = "Summary")]
+        [Display(Name = "Client Name")]
         public string SummaryName
         {
             get { return FirstName + " " + LastName[0] + "."; }
         }
         [Display(Name = "Client Name w/ DOB")]
-        public string NameWithDOB
+        public string NameWithDOB 
         {
             get { return FirstName + " " + LastName[0] + ". (" + DOB + ")"; }
         }
