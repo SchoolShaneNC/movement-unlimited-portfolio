@@ -1,11 +1,12 @@
 ﻿@model MovementUnlimited_Remake.Models.Session
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Delete";
 }
 
-<h1>Details</h1>
+<h1>Delete</h1>
 
+<h3>Are you sure you want to delete this?</h3>
 <div>
     <h4>Session</h4>
     <hr />
@@ -142,32 +143,8 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.CommWithPhysio)
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SessionSOAP.Goals)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.SessionSOAP.Goals)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SessionSOAP.SubjectiveReports)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.SessionSOAP.SubjectiveReports)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SessionSOAP.ObjectiveFindings)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.SessionSOAP.ObjectiveFindings)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SessionSOAP.Plan)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.SessionSOAP.Plan)
-        </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SessionSOAP.GeneralComments)
+            @Html.DisplayNameFor(model => model.SessionSOAP)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.SessionSOAP.GeneralComments)
@@ -224,17 +201,19 @@
             @Html.DisplayNameFor(model => model.Client)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Client.SummaryName)
+            @Html.DisplayFor(model => model.Client.FirstName)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Staff.FormalName)
+            @Html.DisplayNameFor(model => model.Staff)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Staff.FormalName)
+            @Html.DisplayFor(model => model.Staff.FirstName)
         </dd>
     </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
 </div>

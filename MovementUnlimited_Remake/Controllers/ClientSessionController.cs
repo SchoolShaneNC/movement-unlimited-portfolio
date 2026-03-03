@@ -144,7 +144,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 _context.Add(session);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index), new { clientID = session.ClientID });
             }
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
@@ -170,6 +170,7 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
+            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
             return View(session);
         }
 
@@ -203,12 +204,13 @@ namespace MovementUnlimited_Remake.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index), new { clientID = session.ClientID });
             }
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
+            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
             return View(session);
         }
 

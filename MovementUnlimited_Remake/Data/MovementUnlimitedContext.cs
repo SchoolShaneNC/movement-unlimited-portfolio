@@ -101,8 +101,6 @@ namespace MovementUnlimited_Remake.Data
             //    .HasForeignKey<SessionAdmin>(sa => sa.SessionID)
             //    .OnDelete(DeleteBehavior.Cascade);
 
-
-
             //SESSION
             //Session to session exercises
             //modelBuilder.Entity<Session>()
