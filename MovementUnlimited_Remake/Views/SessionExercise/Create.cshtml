@@ -14,7 +14,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="Apparatus" class="control-label"></label>
-                <textarea asp-for="Apparatus" class="form-control"></textarea>
+                <select asp-for="Apparatus" class="form-control" asp-items="ViewBag.Apparatus"></select>
                 <span asp-validation-for="Apparatus" class="text-danger"></span>
             </div>
             <div class="form-group">

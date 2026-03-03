@@ -190,6 +190,31 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Apparatuses",
+                columns: table => new
+                {
+                    ID = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Name = table.Column<string>(type: "TEXT", nullable: false),
+                    SessionExerciseID = table.Column<int>(type: "INTEGER", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Apparatuses", x => x.ID);
+                    table.ForeignKey(
+                        name: "FK_Apparatuses_SessionExercises_SessionExerciseID",
+                        column: x => x.SessionExerciseID,
+                        principalTable: "SessionExercises",
+                        principalColumn: "ID",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Apparatuses_SessionExerciseID",
+                table: "Apparatuses",
+                column: "SessionExerciseID");
+
             migrationBuilder.CreateIndex(
                 name: "IX_Clients_StaffID",
                 table: "Clients",
@@ -229,6 +254,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Apparatuses");
+
             migrationBuilder.DropTable(
                 name: "SessionExercises");
 
