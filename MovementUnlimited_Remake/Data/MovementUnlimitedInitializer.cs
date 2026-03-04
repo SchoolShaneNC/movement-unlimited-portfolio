@@ -59,8 +59,6 @@ namespace MovementUnlimited_Remake.Data
                 #region Seed Required Data
                 try
                 {
-
-
                     if (!context.Departments.Any())
                     {
                         context.Departments.AddRange(
@@ -287,7 +285,6 @@ namespace MovementUnlimited_Remake.Data
                             HasHeadPad = true,
                             HasRubberPads = false
                         };
-
                         context.Sessions.AddRange(session1, session2, session3);
                         context.SaveChanges();
                     }
