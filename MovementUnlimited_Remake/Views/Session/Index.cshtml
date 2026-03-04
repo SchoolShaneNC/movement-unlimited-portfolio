@@ -6,7 +6,7 @@
 
 <h1 class="text-center fw-bold">Sessions</h1>
 
-<form asp-controller="SessionExercise" asp-action="Index" method="get">
+<form asp-action="Index" method="get">
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 	<div class="row">
@@ -50,7 +50,7 @@
 			</div>
 		</div>
 		<div class="col-md d-flex justify-content-md-end mt-3 mt-md-0 ">
-			<a asp-controller="SessionExercise" asp-action="Index" class="btn btn-success rounded px-3 py-2 mt-3 text-decoration-none" style="min-width: 200px; max-height: 40px;">
+			<a asp-action="Create" class="btn btn-success rounded px-3 py-2 mt-3 text-decoration-none" style="min-width: 200px; max-height: 40px;">
 				<strong>&#x271A; Create New Session</strong>
 			</a>
 		</div>

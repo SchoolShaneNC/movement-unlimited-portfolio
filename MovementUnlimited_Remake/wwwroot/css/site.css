@@ -206,12 +206,13 @@ label.required::after {
 
 .btn-list {
     text-decoration: none;
-    border: 1px solid #a2d45e;
+    border: 1.5px solid #a2d45e;
     background-color: #ffffff;
 }
 
     .btn-list:hover {
-        border: 2px solid #000000;
+        background-color: #ffffff;
+        border: 1.5px solid #000000;
     }
 
 .btn-filter,
