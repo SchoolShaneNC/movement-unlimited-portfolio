@@ -1,9 +1,5 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
-@{
-	ViewData["Title"] = "Index";
-}
-
 <h1 class="text-center fw-bold">Sessions</h1>
 
 <form asp-action="Index" method="get">
@@ -21,7 +17,7 @@
 						<div class="row">
 							<div class="form-group col-md-4">
 								<label>Instructor:</label>
-								@Html.DropDownList("StaffID", null, "All Teachers", new { @class = "form-control" })
+								@Html.DropDownList("StaffID", null, "All Teachers", htmlAttributes: new { @class = "form-control" })
 							</div>
 							<div class="form-group col-md-3">
 								<label>From Date:</label>
@@ -37,7 +33,7 @@
 							</div>
 							<div class="form-group col-md-4">
 								<label class="control-label">Search Client Name:</label>
-								@Html.TextBox("SearchString", null, new { @class = "form-control" })
+								@Html.TextBox("SearchString", null, htmlAttributes: new { @class = "form-control" })
 							</div>
 							<div class="form-group col-md-2 align-self-end">
 								<input type="submit" name="actionButton" value="Filter"
@@ -115,4 +111,5 @@
 			}
 		</tbody>
 	</table>
+	<partial name="_PagingNavBar" />
 </form>

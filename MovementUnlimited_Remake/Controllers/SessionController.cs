@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
+using MovementUnlimited_Remake.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -11,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
-    public class SessionController : Controller
+    public class SessionController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
 
@@ -23,7 +25,7 @@ namespace MovementUnlimited_Remake.Controllers
         // GET: Session
         public async Task<IActionResult> Index(string? SearchString, DateTime? startDate, DateTime? endDate,int? ClientID,
             int? StaffID, int? page, int? pageSizeID,
-            string? actionButton, string sortDirection = "asc", string sortField = "Session")
+            string? actionButton, string sortDirection = "asc", string sortField = "Client.FirstName")
         {
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
@@ -38,14 +40,16 @@ namespace MovementUnlimited_Remake.Controllers
 
             var sessions = _context.Sessions
                 .Include(s => s.Client)
-                .Include(s => s.SessionDate)
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
             if (!String.IsNullOrEmpty(SearchString))
             {
-                sessions = sessions.Where(p => p.Client.SummaryName.ToUpper().Contains(SearchString.ToUpper()));
+                string search = SearchString.ToUpper();
+
+                sessions = sessions.Where(p =>
+                    p.Client.FirstName.ToUpper().StartsWith(search));
                 numberFilters++;
             }
             if (StaffID.HasValue)
@@ -91,41 +95,50 @@ namespace MovementUnlimited_Remake.Controllers
                 }
             }
             //Now we know which field and direction to sort by
-            if (sortField == "Client")
+            if (sortField == "Client.SummaryName")
             {
                 if (sortDirection == "asc")
                 {
                     sessions = sessions
-                        .OrderBy(p => p.Client.SummaryName);
+                        .OrderBy(w => w.Client.FirstName)
+                        .ThenBy(w => w.Client.LastName);
                 }
                 else
                 {
                     sessions = sessions
-                        .OrderByDescending(p => p.Client.SummaryName);
+                        .OrderByDescending(p => p.Client.FirstName)
+                        .ThenByDescending(p => p.Client.LastName);
                 }
             }
-            if (sortField == "SessionDate")
+            else
             {
                 if (sortDirection == "asc")
                 {
                     sessions = sessions
-                        .OrderBy(p => p.SessionDate.Date);
+                        .OrderBy(p => p.SessionDate);
                 }
                 else
                 {
                     sessions = sessions
-                        .OrderByDescending(p => p.SessionDate.Date);
+                        .OrderByDescending(p => p.SessionDate);
                 }
             }
             //Set sort for next time
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
-            var movementUnlimitedContext = _context.Sessions
-                .Include(s => s.Staff)
-                .Include(s => s.Client)
-                .Include(s => s.SessionType);
-            return View(await movementUnlimitedContext.ToListAsync());
+            /*            var movementUnlimitedContext = _context.Sessions
+                            .Include(s => s.Staff)
+                            .Include(s => s.Client)
+                            .Include(s => s.SessionType);
+                        return View(await movementUnlimitedContext.ToListAsync());*/
+            //Handle Paging
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
+            var pagedData = await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), page ?? 1, pageSize);
+
+            return View(pagedData);
+
         }
         // GET: Session/Details/5
         public async Task<IActionResult> Details(int? id)
