@@ -25,7 +25,7 @@ namespace MovementUnlimited_Remake.Controllers
             string actionButton, string SearchString, string sortDirection = "desc", string sortField = "FirstName")
         {
 
-            string[] sortOptions = new[] { "FirstName" };
+            string[] sortOptions = new[] { "SummaryName", "DOB" };
 
             /*            var sessions = _context.Sessions
                                 .Include(c=> c.SessionDate)
@@ -64,17 +64,19 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             //Now we know which field and direction to sort by.
-            if (sortField == "FirstName")
+            if (sortField == "SummaryName")
             {
                 if (sortDirection == "asc")
                 {
                     clients = clients
-                        .OrderBy(w => w.FirstName);
+                        .OrderBy(w => w.FirstName)
+                        .ThenBy(w => w.LastName);
                 }
                 else
                 {
                     clients = clients
-                        .OrderByDescending(w => w.FirstName);
+                        .OrderByDescending(w => w.FirstName)
+                        .ThenByDescending(w => w.LastName);
                 }
             }
             if (sortField == "DOB")
@@ -82,12 +84,12 @@ namespace MovementUnlimited_Remake.Controllers
                 if (sortDirection == "asc")
                 {
                     clients = clients
-                        .OrderBy(p => p.DOB.HasValue ? p.DOB.Value.Year : int.MaxValue);
+                        .OrderBy(p => p.DOB);
                 }
                 else
                 {
                     clients = clients
-                        .OrderByDescending(p => p.DOB.HasValue ? p.DOB.Value.Year : int.MinValue);
+                        .OrderByDescending(p => p.DOB);
                 }
             }
 
@@ -97,7 +99,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             //Handle paging
             int pageSize = 5;//Change as required
-            var pagedData = await PaginatedList<Client>.CreateAsync(clients.AsNoTracking(), page ?? 1, pageSize);
+            var pagedData = await PaginatedList<Client>.CreateAsync(clients, page ?? 1, pageSize);
 
             return View(pagedData);
         }
