@@ -5,7 +5,6 @@
 	ViewData["Title"] = ViewData["ControllerFriendlyName"];
 }
 
-<h1>Index</h1>
 <form>
 	<partial name="_SessionForm" model="session" />
 	<fieldset class="field-set-style px-4">
@@ -24,16 +23,13 @@
 							@Html.DisplayNameFor(model => model.Prop)
 						</th>
 						<th>
-							@Html.DisplayNameFor(model => model.Spring)
-						</th>
-						<th>
 							@Html.DisplayNameFor(model => model.Exercise)
 						</th>
 						<th>
-							@Html.DisplayNameFor(model => model.Comments)
+							@Html.DisplayNameFor(model => model.Spring)
 						</th>
 						<th>
-							@Html.DisplayNameFor(model => model.Session)
+							@Html.DisplayNameFor(model => model.Comments)
 						</th>
 						<th></th>
 					</tr>
@@ -46,19 +42,16 @@
 								@Html.DisplayFor(modelItem => item.Apparatus)
 							</td>
 							<td>
+								@Html.DisplayFor(modelItem => item.Exercise)
+							</td>
+							<td>
 								@Html.DisplayFor(modelItem => item.Prop)
 							</td>
 							<td>
 								@Html.DisplayFor(modelItem => item.Spring)
 							</td>
 							<td>
-								@Html.DisplayFor(modelItem => item.Exercise)
-							</td>
-							<td>
 								@Html.DisplayFor(modelItem => item.Comments)
-							</td>
-							<td>
-								@Html.DisplayFor(modelItem => item.Session.ID)
 							</td>
 							<td>
 								<a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |

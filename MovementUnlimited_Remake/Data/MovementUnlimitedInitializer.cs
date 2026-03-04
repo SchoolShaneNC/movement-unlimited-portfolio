@@ -17,7 +17,6 @@ namespace MovementUnlimited_Remake.Data
         public static void Initialize(IServiceProvider serviceProvider,
             bool DeleteDatabase = true, bool UseMigrations = true, bool SeedSampleData = true)
         {
-
             using (var context = new MovementUnlimitedContext(
                 serviceProvider.GetRequiredService<DbContextOptions<MovementUnlimitedContext>>()))
             {
