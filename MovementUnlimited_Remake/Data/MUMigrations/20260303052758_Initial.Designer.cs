@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260228021921_Initial")]
+    [Migration("20260303052758_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -19,6 +19,26 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.12");
+
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Apparatus", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SessionExerciseID")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("SessionExerciseID");
+
+                    b.ToTable("Apparatuses");
+                });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Client", b =>
                 {
@@ -316,6 +336,17 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.ToTable("Staffs");
                 });
 
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Apparatus", b =>
+                {
+                    b.HasOne("MovementUnlimited_Remake.Models.SessionExercise", "SessionExercise")
+                        .WithMany("Apparatuses")
+                        .HasForeignKey("SessionExerciseID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SessionExercise");
+                });
+
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Client", b =>
                 {
                     b.HasOne("MovementUnlimited_Remake.Models.Staff", null)
@@ -393,6 +424,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
                 {
                     b.Navigation("SessionExercises");
+                });
+
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
+                {
+                    b.Navigation("Apparatuses");
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionSOAP", b =>

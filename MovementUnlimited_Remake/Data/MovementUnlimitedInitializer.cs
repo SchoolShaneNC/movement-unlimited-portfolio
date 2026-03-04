@@ -122,10 +122,13 @@ namespace MovementUnlimited_Remake.Data
                 try
                 {
                     string[] sessionTypes = new string[] { "Private", "Physio", "Semi-Private" };
+                    string[] apparatuses = new string[] { "Arm Chair", "Arc Barrel", "BOSU", "Cadillac", "Chair", "Foot Corrector",
+                                                          "Franklin Balls", "Ladder Barrel", "Mat", "PedOPul", "Reformer", "Spine Corrector", 
+                                                          "TRX", "Toe Gizmo"};
 
                     if (!context.SessionTypes.Any())
                     {
-                        //loop through the array of Genre names
+                        //loop through the array of Genre names 
                         foreach (string st in sessionTypes)
                         {
                             SessionType sessionType = new()
@@ -133,6 +136,19 @@ namespace MovementUnlimited_Remake.Data
                                 Name = st
                             };
                             context.SessionTypes.Add(sessionType);
+                        }
+                        context.SaveChanges();
+                    }
+                    if (!context.Apparatuses.Any())
+                    {
+                        //loop through the array of Genre names 
+                        foreach (string a in apparatuses)
+                        {
+                            Apparatus apparatus = new()
+                            {
+                                Name = a
+                            };
+                            context.Apparatuses.Add(apparatus);
                         }
                         context.SaveChanges();
                     }

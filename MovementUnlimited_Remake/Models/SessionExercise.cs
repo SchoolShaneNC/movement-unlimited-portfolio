@@ -37,5 +37,7 @@ namespace MovementUnlimited_Remake.Models
         public string Comments { get; set; } = "";
         public int SessionID { get; set; }  
         public Session? Session { get; set; }
+
+        public ICollection<Apparatus> Apparatuses { get; set; } = new HashSet<Apparatus>();
     }
 }
