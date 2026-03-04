@@ -1,8 +1,11 @@
 ﻿@model MovementUnlimited_Remake.Models.Session
 
+
 @{
-	ViewData["Title"] = "Create";
+	MovementUnlimited_Remake.Models.SessionExercise sessionExercise = (MovementUnlimited_Remake.Models.SessionExercise)ViewBag.SessionExercise;
+	ViewData["Title"] = ViewData["ControllerFriendlyName"];
 }
+
 <form asp-action="Create">
 	<h1 class="text-center fw-bold">Create Session</h1>
 
@@ -311,6 +314,13 @@
 
 		</div>
 	</fieldset>
+
+	<!--EXERCISE TABLE-->
+	<fieldset class="field-set-style px-3">
+		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
+		<partial name="_SessionExerciseTable" model="sessionExercise" />
+	</fieldset>
+
 	<div class="d-flex justify-content-between mt-4">
 		<a asp-action="Index" class="btn-back">Back to Sessions List</a>
 		<input type="submit" value="Create" class="btn-back ms-auto" />
