@@ -1,0 +1,39 @@
+﻿@model MovementUnlimited_Remake.Models.SessionExercise
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+
+<div class="form-group">
+    <label asp-for="Apparatus" class="control-label"></label>
+    <select asp-for="Apparatus" class="form-control" asp-items="ViewBag.Apparatus"></select>
+    <span asp-validation-for="Apparatus" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Prop" class="control-label"></label>
+    <textarea asp-for="Prop" class="form-control"></textarea>
+    <span asp-validation-for="Prop" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Spring" class="control-label"></label>
+    <textarea asp-for="Spring" class="form-control"></textarea>
+    <span asp-validation-for="Spring" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Exercise" class="control-label"></label>
+    <textarea asp-for="Exercise" class="form-control"></textarea>
+    <span asp-validation-for="Exercise" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Comments" class="control-label"></label>
+    <textarea asp-for="Comments" class="form-control"></textarea>
+    <span asp-validation-for="Comments" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="SessionID" class="control-label"></label>
+    <select asp-for="SessionID" class="form-control" asp-items="ViewBag.SessionID"></select>
+</div>
+<div class="form-group">
+    <input type="submit" value="Create" class="btn btn-primary" />
+</div>
