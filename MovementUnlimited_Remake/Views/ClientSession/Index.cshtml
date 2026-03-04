@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
+﻿ @model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
 @{
     MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
@@ -69,4 +69,4 @@
         </tbody>
     </table>
 </form>
-<a asp-controller="Client" asp-action="Index">Back to List</a>
+<a class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>
