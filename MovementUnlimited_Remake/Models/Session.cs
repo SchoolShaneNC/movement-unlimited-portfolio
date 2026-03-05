@@ -91,7 +91,7 @@ namespace MovementUnlimited_Remake.Models
         #endregion
 
         public int SessionSOAPID { get; set; }
-        public SessionSOAP SessionSOAP { get; set; }
+        public SessionSOAP? SessionSOAP { get; set; }
 
         #region Session Settings
         [Display(Name = "Gear Bar")]
@@ -126,9 +126,9 @@ namespace MovementUnlimited_Remake.Models
         public ICollection<SessionExercise>? SessionExercises = new HashSet<SessionExercise>();
 
         public int ClientID { get; set; }
-        public Client Client { get; set; }
+        public Client? Client { get; set; }
         public int StaffID { get; set; }
-        public Staff Staff { get; set; }
+        public Staff? Staff { get; set; }
 
     }
 }
