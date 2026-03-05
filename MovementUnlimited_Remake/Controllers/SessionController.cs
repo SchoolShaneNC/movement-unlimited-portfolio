@@ -163,16 +163,17 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Create
-        public IActionResult Create(int clientID, int sessionTypeID)
+        public IActionResult Create()
         {
-            var session = new Session
+            Session session = new Session
             {
-                SessionDate = DateTime.Today
+                SessionDate = DateTime.Today,
+                SessionSOAP = new SessionSOAP()
             };
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, session.SessionSOAPID);
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
             return View(session);
         }
 
@@ -181,10 +182,11 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session)
+        public async Task<IActionResult> Create([Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,Goals,HealthHistory,GeneralComments,SubjectiveReports,ObjectiveFindings,Plan,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session)
         {
             try
             {
+
                 if (ModelState.IsValid)
                 {
                     _context.Add(session);
@@ -197,10 +199,9 @@ namespace MovementUnlimited_Remake.Controllers
                 Debug.WriteLine(ex.GetBaseException().Message);
                 throw;
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
             return View(session);
         }
 

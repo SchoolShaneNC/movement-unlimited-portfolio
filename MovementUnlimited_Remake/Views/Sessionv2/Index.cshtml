@@ -1,0 +1,227 @@
+﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SessionDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SessionStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SessionType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AdminNote)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AdminInitial)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsPaid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsCancelled)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SessionPerWeek)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HasNextAppointment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HasCommProgress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsReferredExternally)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReferredBy)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsReadyToProgress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsCourseCorrectionNeed)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsTeamConsult)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OngoingAmountUsed)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsuranceCompany)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CoverageAmountPerYear)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhysioTherapist)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CoverageResets)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CoverageShared)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CommWithPhysio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SessionSOAP)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GearBar)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StopperSetting)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HeadRest)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StrapHandle)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HasTowel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HasPosturePillow)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HasHeadPad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HasRubberPads)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Client)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Staff)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SessionDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SessionStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SessionType.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AdminNote)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AdminInitial)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsPaid)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsCancelled)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SessionPerWeek)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HasNextAppointment)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HasCommProgress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsReferredExternally)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReferredBy)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsReadyToProgress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsCourseCorrectionNeed)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsTeamConsult)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OngoingAmountUsed)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsuranceCompany)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CoverageAmountPerYear)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhysioTherapist)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CoverageResets)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CoverageShared)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CommWithPhysio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SessionSOAP.GeneralComments)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GearBar)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StopperSetting)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HeadRest)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StrapHandle)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HasTowel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HasPosturePillow)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HasHeadPad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HasRubberPads)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Client.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Staff.FirstName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

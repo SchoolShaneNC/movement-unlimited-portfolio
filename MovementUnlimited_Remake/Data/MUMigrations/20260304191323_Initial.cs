@@ -207,7 +207,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         column: x => x.SessionExerciseID,
                         principalTable: "SessionExercises",
                         principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(

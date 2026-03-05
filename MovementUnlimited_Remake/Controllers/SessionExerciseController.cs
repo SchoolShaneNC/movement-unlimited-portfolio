@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
@@ -20,9 +21,15 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: SessionExercise
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(Session session)
         {
-            var movementUnlimitedContext = _context.SessionExercises.Include(s => s.Session);
+            
+            var movementUnlimitedContext = _context.SessionExercises.
+                Include(s => s.Session);
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
             return View(await movementUnlimitedContext.ToListAsync());
         }
 
@@ -45,27 +52,38 @@ namespace MovementUnlimited_Remake.Controllers
             return View(sessionExercise);
         }
 
-        // GET: SessionExercise/Create
+
+        // GET: SessionExercise/CreateExercise
         public IActionResult Create()
         {
+
             ViewData["SessionID"] = new SelectList(_context.Sessions, "ID", "ID");
             return View();
         }
 
-        // POST: SessionExercise/Create
+        // POST: SessionExercise/CreateExercise
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,Apparatus,Prop,Spring,Exercise,Comments,SessionID")] SessionExercise sessionExercise)
+        public async Task<IActionResult> Create([Bind("ID,Apparatus,Prop,Spring,Exercise,Comments,SessionID")] SessionExercise sessionExercise, Session session)
         {
-            if (ModelState.IsValid)
+            try
             {
-                _context.Add(sessionExercise);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                if (ModelState.IsValid)
+                {
+                    _context.Add(sessionExercise);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
             }
-            ViewData["SessionID"] = new SelectList(_context.Sessions, "ID", "ID", sessionExercise.SessionID);
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.GetBaseException().Message);
+                throw;
+            }
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
+
             return View(sessionExercise);
         }
 

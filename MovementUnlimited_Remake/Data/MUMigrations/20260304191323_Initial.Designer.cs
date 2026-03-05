@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260304005023_Initial")]
+    [Migration("20260304191323_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -341,7 +341,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.HasOne("MovementUnlimited_Remake.Models.SessionExercise", "SessionExercise")
                         .WithMany("Apparatuses")
                         .HasForeignKey("SessionExerciseID")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("SessionExercise");
@@ -392,7 +392,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
                 {
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
-                        .WithMany("SessionExercises")
+                        .WithMany()
                         .HasForeignKey("SessionID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -419,11 +419,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Department", b =>
                 {
                     b.Navigation("Staffs");
-                });
-
-            modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
-                {
-                    b.Navigation("SessionExercises");
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>

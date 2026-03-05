@@ -3,11 +3,7 @@
 
 @{
 	MovementUnlimited_Remake.Models.SessionExercise sessionExercise = (MovementUnlimited_Remake.Models.SessionExercise)ViewBag.SessionExercise;
-	ViewData["Title"] = "Create Session";
-
-	ViewData["BreadcrumbParentText"] = "Session List";
-	ViewData["BreadcrumbParentController"] = "Session";
-	ViewData["BreadcrumbParentAction"] = "Index";
+	ViewData["Title"] = ViewData["ControllerFriendlyName"];
 }
 
 <form asp-action="Create">
@@ -18,13 +14,13 @@
 		<div class="row">
 			<div class="col-7">
 				<div class="form-group">
-					<label asp-for="Client.NameWithDOB" class="control-label"></label>
+					<label asp-for="ClientID" class="control-label"></label>
 					<select asp-for="ClientID" class="form-control" asp-items="ViewBag.ClientID"></select>
 				</div>
 			</div>
 			<div class="col-5">
 				<div class="form-group">
-					<label asp-for="SessionType.Name" class="control-label"></label>
+					<label asp-for="SessionTypeID" class="control-label"></label>
 					<select asp-for="SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID"></select>
 				</div>
 			</div>
@@ -319,11 +315,11 @@
 		</div>
 	</fieldset>
 
-	<!--EXERCISE TABLE-->
+@* 	<!--EXERCISE TABLE-->
 	<fieldset class="field-set-style px-3">
 		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
 		<partial name="_SessionExerciseTable" model="sessionExercise" />
-	</fieldset>
+	</fieldset> *@
 
 	<div class="d-flex justify-content-between mt-4">
 		<a asp-action="Index" class="btn-back">Back to Sessions List</a>
