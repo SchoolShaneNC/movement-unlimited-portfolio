@@ -83,8 +83,10 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Coverage Shared")]
         public string CoverageShared { get; set; } = "";
 
-        //get clarification on if this is true/false
         [Display(Name = "Communicated With Physio")]
+        public bool HasCommWithPhysio { get; set; } = false;
+
+        [Display(Name = "Communicated With Physio through:")]
         public string CommWithPhysio { get; set; } = "";
         #endregion
 
@@ -118,6 +120,8 @@ namespace MovementUnlimited_Remake.Models
         public bool HasRubberPads { get; set; }
 
         #endregion
+
+        public SessionExercise SessionExercise { get; set; }
 
         public ICollection<SessionExercise>? SessionExercises = new HashSet<SessionExercise>();
 

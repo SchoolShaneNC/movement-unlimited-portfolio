@@ -5,6 +5,7 @@ using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
+using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -176,7 +177,161 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
             return View(session);
         }
+        [HttpPost]
+        public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
+        {
+            string feedBack = string.Empty;
 
+            if (theExcel != null)
+            {
+                string mimeType = theExcel.ContentType;
+                long fileLength = theExcel.Length;
+
+                if (!(mimeType == "" || fileLength == 0)) // File exists
+                {
+                    if (mimeType.Contains("excel") || mimeType.Contains("spreadsheet"))
+                    {
+                        ExcelPackage excel;
+                        using (var memoryStream = new MemoryStream())
+                        {
+                            await theExcel.CopyToAsync(memoryStream);
+                            excel = new ExcelPackage(memoryStream);
+                        }
+
+                        var workSheet = excel.Workbook.Worksheets[0];
+                        var start = workSheet.Dimension.Start;
+                        var end = workSheet.Dimension.End;
+                        int successCount = 0;
+                        int errorCount = 0;
+
+                        // Check header
+                        if (workSheet.Cells[1, 1].Text == "Admin Notes")
+                        {
+                            Session session = new Session();
+                            session.Staff = new Staff();
+                            session.SessionSOAP = new SessionSOAP();
+                            session.SessionExercises = new List<SessionExercise>();
+
+                            try
+                            {
+                                session.AdminNote = workSheet.Cells[1, 2].Text;
+                                session.IsPaid = workSheet.Cells[1, 5].Text.ToLower() == "true";
+                                session.AdminInitial = workSheet.Cells[2, 2].Text;
+
+                                session.HasNextAppointment = workSheet.Cells[4, 1].Text.ToLower() == "true";
+                                session.HasCommProgress = workSheet.Cells[5, 1].Text.ToLower() == "true";
+                                session.IsReferredExternally = workSheet.Cells[6, 1].Text.ToLower() == "true";
+
+                                session.IsReadyToProgress = workSheet.Cells[4, 3].Text.ToLower() == "true";
+                                session.IsCourseCorrectionNeed = workSheet.Cells[5, 3].Text.ToLower() == "true";
+                                session.IsTeamConsult = workSheet.Cells[6, 3].Text.ToLower() == "true";
+
+                                session.ReferredBy = workSheet.Cells[7, 2].Text;
+                                session.HasCommWithPhysio = workSheet.Cells[8, 3].Text.ToLower() == "true";
+                                session.CommWithPhysio = workSheet.Cells[8, 5].Text;
+
+                                session.Staff.FirstName = workSheet.Cells[8, 2].Text;
+                                session.SessionDate = workSheet.Cells[9, 2].GetValue<DateTime>();
+
+                                int sessionPerWeek;
+                                if (int.TryParse(workSheet.Cells[9, 4].Text, out sessionPerWeek))
+                                    session.SessionPerWeek = sessionPerWeek;
+
+                                session.SessionSOAP.Goals = workSheet.Cells[10, 2].Text;
+                                session.SessionSOAP.HealthHistory = workSheet.Cells[12, 2].Text;
+                                session.SessionSOAP.GeneralComments = workSheet.Cells[14, 2].Text;
+                                session.SessionSOAP.SubjectiveReports = workSheet.Cells[16, 2].Text;
+                                session.SessionSOAP.ObjectiveFindings = workSheet.Cells[21, 2].Text;
+                                session.SessionSOAP.Plan = workSheet.Cells[24, 2].Text;
+
+                                int gearBar;
+                                if (int.TryParse(workSheet.Cells[27, 1].Text, out gearBar))
+                                    session.GearBar = gearBar;
+
+                                int stopper;
+                                if (int.TryParse(workSheet.Cells[27, 3].Text, out stopper))
+                                    session.StopperSetting = stopper;
+
+                                session.HeadRest = workSheet.Cells[24, 5].Text;
+                                session.StrapHandle = workSheet.Cells[24, 7].Text;
+
+                                session.HasTowel = workSheet.Cells[28, 1].Text.ToLower() == "true";
+                                session.HasPosturePillow = workSheet.Cells[28, 3].Text.ToLower() == "true";
+                                session.HasHeadPad = workSheet.Cells[28, 5].Text.ToLower() == "true";
+                                session.HasRubberPads = workSheet.Cells[28, 7].Text.ToLower() == "true";
+
+                                // --- Multiple Exercises ---
+                                for (int row = 30; row <= end.Row; row++)
+                                {
+                                    // Skip empty exercise rows
+                                    if (string.IsNullOrWhiteSpace(workSheet.Cells[row, 1].Text))
+                                        continue;
+
+                                    SessionExercise exercise = new SessionExercise
+                                    {
+                                        Apparatus = workSheet.Cells[row, 1].Text,
+                                        Prop = workSheet.Cells[row, 2].Text,
+                                        Exercise = workSheet.Cells[row, 3].Text,
+                                        Spring = workSheet.Cells[row, 4].Text,
+                                        Comments = workSheet.Cells[row, 5].Text
+                                    };
+
+                                    session.SessionExercises.Add(exercise);
+                                }
+
+                                _context.Sessions.Add(session);
+                                _context.SaveChanges();
+                                successCount++;
+                            }
+                            catch (DbUpdateException dex)
+                            {
+                                errorCount++;
+                                if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed"))
+                                    feedBack += "Error: Session record was rejected as a duplicate.<br />";
+                                else
+                                    feedBack += "Error: Session record caused a database error.<br />";
+
+                                if (_context.Entry(session).State != EntityState.Detached)
+                                    _context.Remove(session);
+                            }
+                            catch (Exception ex)
+                            {
+                                errorCount++;
+                                if (ex.GetBaseException().Message.Contains("correct format"))
+                                    feedBack += "Error: Session record was rejected because it was not in the correct format.<br />";
+                                else
+                                    feedBack += "Error: Session record caused an error.<br />";
+                            }
+
+                            feedBack += "Finished Importing " + (successCount + errorCount).ToString() +
+                                        " Records with " + successCount.ToString() + " inserted and " +
+                                        errorCount.ToString() + " rejected";
+                        }
+                        else
+                        {
+                            feedBack = "Error: You may have selected the wrong file to upload.<br /> " +
+                                       "Remember, you must have the heading 'Admin Notes' in the first cell of the first row.";
+                        }
+                    }
+                    else
+                    {
+                        feedBack = "Error: That file is not an Excel spreadsheet.";
+                    }
+                }
+                else
+                {
+                    feedBack = "Error: file appears to be empty";
+                }
+            }
+            else
+            {
+                feedBack = "Error: No file uploaded";
+            }
+
+            TempData["Feedback"] = feedBack + "<br />";
+
+            return RedirectToAction(nameof(Index));
+        }
         // POST: Session/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
