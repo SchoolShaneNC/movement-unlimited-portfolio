@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
@@ -11,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
-    public class ClientController : Controller
+    public class ClientController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
 
@@ -21,7 +23,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Client
-        public async Task<IActionResult> Index(int? page, int? ClientID,
+        public async Task<IActionResult> Index(int? page, int? pageSizeID, int? ClientID, 
             string actionButton, string SearchString, string sortDirection = "desc", string sortField = "FirstName")
         {
 
@@ -97,9 +99,10 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
-            //Handle paging
-            int pageSize = 5;//Change as required
-            var pagedData = await PaginatedList<Client>.CreateAsync(clients, page ?? 1, pageSize);
+            //Handle Paging
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
+            var pagedData = await PaginatedList<Client>.CreateAsync(clients.AsNoTracking(), page ?? 1, pageSize);
 
             return View(pagedData);
         }
