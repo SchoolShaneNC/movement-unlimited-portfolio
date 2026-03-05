@@ -1,29 +1,39 @@
-﻿@{
-    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
-    var action = ViewContext.RouteData.Values["action"]?.ToString();
+﻿
+@{
+    // Explicit breadcrumb parts
+    var parentText = ViewData["BreadcrumbParentText"]?.ToString();
+    var parentController = ViewData["BreadcrumbParentController"]?.ToString();
+    var parentAction = ViewData["BreadcrumbParentAction"]?.ToString() ?? "Index";
+
     var title = ViewData["Title"]?.ToString();
 }
 
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
+
+        <!-- Home -->
         <li class="breadcrumb-item">
             <a asp-controller="Home" asp-action="Index">Home</a>
         </li>
 
-        @if (controller != "Home")
+        <!-- Parent -->
+        @if (!string.IsNullOrEmpty(parentText) &&
+                !string.IsNullOrEmpty(parentController))
         {
             <li class="breadcrumb-item">
-                <a asp-controller="@controller" asp-action="Index">
-                    @controller
+                <a asp-controller="@parentController" asp-action="@parentAction">
+                    @parentText
                 </a>
             </li>
         }
 
+        <!-- Current page -->
         @if (!string.IsNullOrEmpty(title))
         {
             <li class="breadcrumb-item active" aria-current="page">
                 @title
             </li>
         }
+
     </ol>
 </nav>
