@@ -1,7 +1,7 @@
 ﻿@model MovementUnlimited_Remake.Models.SessionExercise
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Create Exercise";
 }
 
 <h1>Create</h1>
@@ -14,7 +14,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="Apparatus" class="control-label"></label>
-                <select asp-for="Apparatus" class="form-control" asp-items="ViewBag.Apparatus"></select>
+                <textarea asp-for="Apparatus" class="form-control"></textarea>
                 <span asp-validation-for="Apparatus" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -42,7 +42,7 @@
                 <select asp-for="SessionID" class ="form-control" asp-items="ViewBag.SessionID"></select>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Create Exercise" class="btn btn-primary" />
             </div>
         </form>
     </div>

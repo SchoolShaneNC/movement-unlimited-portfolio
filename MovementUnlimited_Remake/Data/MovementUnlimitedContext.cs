@@ -62,19 +62,19 @@ namespace MovementUnlimited_Remake.Data
                 .HasForeignKey(s => s.SessionSOAPID)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //session to session exercise
-            modelBuilder.Entity<Session>()
-                .HasMany(s => s.SessionExercises)
-                .WithOne(se => se.Session)
-                .HasForeignKey(se => se.SessionID)
-                .OnDelete(DeleteBehavior.Cascade);
+            ////session to session exercise
+            //modelBuilder.Entity<Session>()
+            //    .HasMany(s => s.SessionExercises)
+            //    .WithOne(se => se.Session)
+            //    .HasForeignKey(se => se.SessionID)
+            //    .OnDelete(DeleteBehavior.Cascade);
 
-            //session exercise to apparatus
-            modelBuilder.Entity<SessionExercise>()
-                .HasMany(s => s.Apparatuses)
-                .WithOne(se => se.SessionExercise)
-                .HasForeignKey(se => se.SessionExerciseID)
-                .OnDelete(DeleteBehavior.Restrict);
+            ////session exercise to apparatus
+            //modelBuilder.Entity<SessionExercise>()
+            //    .HasMany(s => s.Apparatuses)
+            //    .WithOne(se => se.SessionExercise)
+            //    .HasForeignKey(se => se.SessionExerciseID)
+            //    .OnDelete(DeleteBehavior.Restrict);
 
             ////Session to client
             //modelBuilder.Entity<Session>()

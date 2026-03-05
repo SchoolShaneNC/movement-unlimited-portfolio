@@ -2,11 +2,12 @@
 
 @{
 	MovementUnlimited_Remake.Models.Session session = (MovementUnlimited_Remake.Models.Session)ViewBag.Session;
+	MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
 	ViewData["Title"] = ViewData["ControllerFriendlyName"];
 }
 
 <form>
-	<partial name="_SessionForm" model="session" />
+	<partial name="_SessionForm" model="session" view-data="ViewBag.Client" />
 	<fieldset class="field-set-style px-4">
 		<legend class="w-auto fw-bold">Exercise List</legend>
 		<p>
