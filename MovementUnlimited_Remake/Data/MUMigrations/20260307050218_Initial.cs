@@ -124,6 +124,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     PhysioTherapist = table.Column<string>(type: "TEXT", nullable: false),
                     CoverageResets = table.Column<DateTime>(type: "TEXT", nullable: false),
                     CoverageShared = table.Column<string>(type: "TEXT", nullable: false),
+                    HasCommWithPhysio = table.Column<bool>(type: "INTEGER", nullable: false),
                     CommWithPhysio = table.Column<string>(type: "TEXT", nullable: false),
                     SessionSOAPID = table.Column<int>(type: "INTEGER", nullable: false),
                     GearBar = table.Column<int>(type: "INTEGER", nullable: false),
@@ -223,7 +224,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             migrationBuilder.CreateIndex(
                 name: "IX_SessionExercises_SessionID",
                 table: "SessionExercises",
-                column: "SessionID");
+                column: "SessionID",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Sessions_ClientID",

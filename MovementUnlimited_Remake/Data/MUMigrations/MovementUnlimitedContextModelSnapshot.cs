@@ -120,6 +120,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<bool>("HasCommProgress")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("HasCommWithPhysio")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("HasHeadPad")
                         .HasColumnType("INTEGER");
 
@@ -246,7 +249,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("SessionID");
+                    b.HasIndex("SessionID")
+                        .IsUnique();
 
                     b.ToTable("SessionExercises");
                 });
@@ -389,8 +393,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
                 {
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
-                        .WithMany()
-                        .HasForeignKey("SessionID")
+                        .WithOne("SessionExercise")
+                        .HasForeignKey("MovementUnlimited_Remake.Models.SessionExercise", "SessionID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -416,6 +420,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Department", b =>
                 {
                     b.Navigation("Staffs");
+                });
+
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
+                {
+                    b.Navigation("SessionExercise")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>

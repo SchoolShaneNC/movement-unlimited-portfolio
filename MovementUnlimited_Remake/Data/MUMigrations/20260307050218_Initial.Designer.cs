@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260304191323_Initial")]
+    [Migration("20260307050218_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -121,6 +121,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("HasCommProgress")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("HasCommWithPhysio")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("HasHeadPad")
@@ -249,7 +252,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("SessionID");
+                    b.HasIndex("SessionID")
+                        .IsUnique();
 
                     b.ToTable("SessionExercises");
                 });
@@ -392,8 +396,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
                 {
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
-                        .WithMany()
-                        .HasForeignKey("SessionID")
+                        .WithOne("SessionExercise")
+                        .HasForeignKey("MovementUnlimited_Remake.Models.SessionExercise", "SessionID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -419,6 +423,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Department", b =>
                 {
                     b.Navigation("Staffs");
+                });
+
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
+                {
+                    b.Navigation("SessionExercise")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
