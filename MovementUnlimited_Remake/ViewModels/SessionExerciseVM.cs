@@ -8,5 +8,6 @@ namespace MovementUnlimited_Remake.ViewModels
         public SessionSOAP SessionSOAP { get; set; }
         public List<SessionExercise> SessionExercises { get; set; } = new List<SessionExercise>();
 
+
     }
 }

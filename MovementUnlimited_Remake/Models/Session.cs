@@ -16,6 +16,8 @@ namespace MovementUnlimited_Remake.Models
         public SessionStatus SessionStatus { get; set; }
         public int SessionTypeID { get; set; }
         public SessionType? SessionType { get; set; }
+
+        public Template Template { get; set; }
         #region Admin Notes
         [Display(Name = "Admin Notes")]
         [StringLength(500, ErrorMessage = "Note cannot be more than 500 characters long.")]
@@ -87,7 +89,7 @@ namespace MovementUnlimited_Remake.Models
         public bool HasCommWithPhysio { get; set; } = false;
 
         [Display(Name = "Communicated With Physio through:")]
-        public string CommWithPhysio { get; set; } = "";
+        public CommWithPhysio CommWithPhysio { get; set; }
         #endregion
 
         public int SessionSOAPID { get; set; }
@@ -104,7 +106,7 @@ namespace MovementUnlimited_Remake.Models
         public string HeadRest { get; set; } = "";
 
         [Display(Name = "Strap or Handle")]
-        public string StrapHandle { get; set; } = "";
+        public StrapHandle StrapHandle { get; set; }
 
         [Display(Name = "Towel")]
         public bool HasTowel { get; set; }
@@ -128,5 +130,31 @@ namespace MovementUnlimited_Remake.Models
         public int StaffID { get; set; }
         public Staff? Staff { get; set; }
 
+    }
+
+    public enum StrapHandle
+    {
+        Strap,
+        Handle
+    }
+    public enum SessionStatus
+    {
+        Complete,
+        Incomplete,
+        Archived
+    }
+
+    public enum CommWithPhysio
+    {
+        Email,
+        Phone,
+        InPerson
+    }
+
+    public enum Template
+    {
+        Private,
+        Physio,
+        SemiPrivate
     }
 }

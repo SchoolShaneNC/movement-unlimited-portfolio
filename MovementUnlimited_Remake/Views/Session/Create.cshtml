@@ -7,20 +7,32 @@
 
 <form asp-action="Create">
 	<h1 class="text-center fw-bold">Create Session</h1>
-
+	@* 	<div class="form-group">
+		<label asp-for="Session.SessionTypeID" class="control-label"></label>
+		<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID"></select>
+	</div> *@
 	<fieldset class="field-set-style px-4 ">
-		<legend class="w-auto fw-bold mb-0 py-0">Client Info</legend>
+		<legend class="w-auto fw-bold mb-0 py-0">Session Info</legend>
 		<div class="row">
-			<div class="col-7">
+			<div class="col-4">
 				<div class="form-group">
-					<label asp-for="Session.ClientID" class="control-label"></label>
+					<label asp-for="Session.Client.SummaryName" class="control-label"></label>
 					<select asp-for="Session.ClientID" class="form-control" asp-items="ViewBag.ClientID"></select>
 				</div>
 			</div>
-			<div class="col-5">
-				<div class="form-group">
-					<label asp-for="Session.SessionTypeID" class="control-label"></label>
-					<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID"></select>
+			<div class="col-4">
+				<div class="form-group mb-3">
+					<label asp-for="Session.Staff.FormalName" class="control-label"></label>
+					<select asp-for="Session.StaffID" class="form-control" asp-items="ViewBag.StaffID"></select>
+					<span asp-validation-for="Session.Staff.FormalName" class="text-danger"></span>
+				</div>
+			</div>
+
+			<div class="col-4">
+				<div class="form-group mb-3">
+					<label asp-for="Session.SessionDate" class="control-label"></label>
+					<input asp-for="Session.SessionDate" class="form-control" type="date" />
+					<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
@@ -75,35 +87,6 @@
 					</div>
 				</div>
 			</div>
-			<!--SESSION GENERAL INFO-->
-			<div class="accordion-item">
-				<h2 class="accordion-header">
-					<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseChartInfo" aria-expanded="true" aria-controls="collapseChartInfo">
-						Teacher Info
-					</button>
-				</h2>
-				<div id="collapseChartInfo" class="accordion-collapse collapse" data-bs-parent="#accordionChartInfo">
-					<div class="accordion-body">
-						<div class="row">
-							<div class="col">
-								<div class="form-group mb-3">
-									<label asp-for="Session.Staff.FormalName" class="control-label"></label>
-									<select asp-for="Session.StaffID" class="form-control" asp-items="ViewBag.StaffID"></select>
-									<span asp-validation-for="Session.Staff.FormalName" class="text-danger"></span>
-								</div>
-							</div>
-
-							<div class="col">
-								<div class="form-group mb-3">
-									<label asp-for="Session.SessionDate" class="control-label"></label>
-									<input asp-for="Session.SessionDate" class="form-control" type="date" />
-									<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
 		</div>
 	</fieldset>
 
@@ -147,60 +130,60 @@
 			</div>
 		</div>
 	</fieldset>
-	<!--PHYSIO STATUS CHECKLIST-->
-	<fieldset class="field-set-style px-4 ">
-		<legend class="w-auto fw-bold">Physiotherapist Checklist</legend>
-		<div class="row">
-			<div class="col">
-				<div class="form-group mb-3">
-					<label asp-for="Session.OngoingAmountUsed" class="control-label required"></label>
-					<input asp-for="Session.OngoingAmountUsed" class="form-control" />
-					<span asp-validation-for="Session.OngoingAmountUsed" class="text-danger"></span>
+
+	@if (Model?.Session.Template == Template.Physio)
+	{
+		<!--PHYSIO STATUS CHECKLIST-->
+		<fieldset class="field-set-style px-4 ">
+			<legend class="w-auto fw-bold">Physiotherapist Checklist</legend>
+			<div class="row">
+				<div class="col">
+					<div class="form-group mb-3">
+						<label asp-for="Session.OngoingAmountUsed" class="control-label required"></label>
+						<input asp-for="Session.OngoingAmountUsed" class="form-control" />
+						<span asp-validation-for="Session.OngoingAmountUsed" class="text-danger"></span>
+					</div>
+					<div class="form-group mb-3">
+						<label asp-for="Session.InsuranceCompany" class="control-label required"></label>
+						<input asp-for="Session.InsuranceCompany" class="form-control" />
+						<span asp-validation-for="Session.InsuranceCompany" class="text-danger"></span>
+					</div>
 				</div>
-				<div class="form-group mb-3">
-					<label asp-for="Session.InsuranceCompany" class="control-label required"></label>
-					<input asp-for="Session.InsuranceCompany" class="form-control" />
-					<span asp-validation-for="Session.InsuranceCompany" class="text-danger"></span>
+
+				<div class="col">
+					<div class="form-group mb-3">
+						<label asp-for="Session.CoverageAmountPerYear" class="control-label required"></label>
+						<input asp-for="Session.CoverageAmountPerYear" class="form-control" />
+						<span asp-validation-for="Session.CoverageAmountPerYear" class="text-danger"></span>
+					</div>
+					<div class="form-group mb-3">
+						<label asp-for="Session.PhysioTherapist" class="control-label required"></label>
+						<input asp-for="Session.PhysioTherapist" class="form-control" />
+						<span asp-validation-for="Session.PhysioTherapist" class="text-danger"></span>
+					</div>
 				</div>
+			</div>
+			<div class="row">
+				<div class="col">
+					<div class="form-group mb-3">
+						<label asp-for="Session.CoverageShared" class="control-label required"></label>
+						<input asp-for="Session.CoverageShared" class="form-control" />
+						<span asp-validation-for="Session.CoverageShared" class="text-danger"></span>
+					</div>
+				</div>
+				<div class="col">
+					<div class="form-group mb-3">
+						<label asp-for="Session.CommWithPhysio" class="control-label required"></label>
+						<select asp-for="Session.CommWithPhysio" asp-items="ViewBag.CommWithPhysio" class="form-select drop-setting">
+						</select>
+						<span asp-validation-for="Session.CommWithPhysio" class="text-danger"></span>
+					</div>
+				</div>
+
 			</div>
 
-			<div class="col">
-				<div class="form-group mb-3">
-					<label asp-for="Session.CoverageAmountPerYear" class="control-label required"></label>
-					<input asp-for="Session.CoverageAmountPerYear" class="form-control" />
-					<span asp-validation-for="Session.CoverageAmountPerYear" class="text-danger"></span>
-				</div>
-				<div class="form-group mb-3">
-					<label asp-for="Session.PhysioTherapist" class="control-label required"></label>
-					<input asp-for="Session.PhysioTherapist" class="form-control" />
-					<span asp-validation-for="Session.PhysioTherapist" class="text-danger"></span>
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col">
-				<div class="form-group mb-3">
-					<label asp-for="Session.CoverageShared" class="control-label required"></label>
-					<input asp-for="Session.CoverageShared" class="form-control" />
-					<span asp-validation-for="Session.CoverageShared" class="text-danger"></span>
-				</div>
-			</div>
-			<div class="col">
-				<div class="form-group mb-3">
-					<label asp-for="Session.CommWithPhysio" class="control-label required"></label>
-					<select asp-for="Session.CommWithPhysio" class="form-select drop-setting">
-						<option value="" disabled selected hidden>Select an option:</option>
-						<option value="1">Email</option>
-						<option value="2">In Person</option>
-						<option value="3">Phone</option>
-					</select>
-					<span asp-validation-for="Session.CommWithPhysio" class="text-danger"></span>
-				</div>
-			</div>
-
-		</div>
-
-	</fieldset>
+		</fieldset>
+	}
 	<!--Client Notes/SOAP-->
 	<fieldset class="field-set-style">
 		<legend class="w-auto fw-bold">Client Notes</legend>
@@ -301,11 +284,7 @@
 				</div>
 				<div class="form-group mb-3">
 					<label asp-for="Session.StrapHandle" class="control-label required"></label>
-					<select asp-for="Session.StrapHandle" class="form-select drop-setting">
-						<
-						<option value="" disabled selected hidden>Select an option:</option>
-						<option value="Strap">Strap</option>
-						<option value="Handle">Handle</option>
+					<select asp-for="Session.StrapHandle" asp-items="ViewBag.StrapHandle" class="form-select drop-setting">
 					</select>
 					<span asp-validation-for="Session.StrapHandle" class="text-danger"></span>
 				</div>
@@ -317,12 +296,13 @@
 	<!--EXERCISE TABLE-->
 	<fieldset class="field-set-style px-3">
 		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
-		<button type="button" id="addExerciseRow" class="btn btn-secondary mb-3">Add Exercise</button>
+		<div class="  d-flex justify-content-md-end">
+			<button type="button" id="addExerciseRow" class="btn btn-success">Add Exercise</button>
+		</div>
 		<div class="table-responsive">
 			<table class="table">
 				<thead>
 					<tr>
-						<th></th>
 						<th>
 							Apparatus
 						</th>
@@ -355,7 +335,7 @@
 							<td><input asp-for="SessionExercises[i].Spring" class="form-control" /></td>
 							<td><input asp-for="SessionExercises[i].Comments" class="form-control" /></td>
 							<td>
-								<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+								<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
 							</td>
 						</tr>
 					}
@@ -389,7 +369,7 @@
 					<td><input name="SessionExercises[${index}].Spring" class="form-control" /></td>
 					<td><input name="SessionExercises[${index}].Comments" class="form-control" /></td>
 					<td>
-						<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+					<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
 					</td>
 				`;
 

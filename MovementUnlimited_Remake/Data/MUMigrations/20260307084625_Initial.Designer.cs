@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260307051007_Initial")]
+    [Migration("20260307084625_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -103,9 +103,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("ClientID")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("CommWithPhysio")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("CommWithPhysio")
+                        .HasColumnType("INTEGER");
 
                     b.Property<double>("CoverageAmountPerYear")
                         .HasColumnType("REAL");
@@ -199,9 +198,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("StopperSetting")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("StrapHandle")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("StrapHandle")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Template")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
 

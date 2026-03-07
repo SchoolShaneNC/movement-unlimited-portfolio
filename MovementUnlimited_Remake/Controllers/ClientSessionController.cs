@@ -173,6 +173,7 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
             ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
             return View(session);
         }
 

@@ -166,7 +166,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Create
-        public IActionResult Create()
+        public IActionResult Create(Template template)
         {
 
             {
@@ -174,6 +174,7 @@ namespace MovementUnlimited_Remake.Controllers
                 {
                     Session = new Session
                     {
+                        Template = template,
                         SessionDate = DateTime.Today
                     },
                     SessionSOAP = new SessionSOAP(),
@@ -183,7 +184,8 @@ namespace MovementUnlimited_Remake.Controllers
                 ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
                 ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
                 ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
-
+                ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+                ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
                 return View(vm);
             }
         }
@@ -238,7 +240,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                                 session.ReferredBy = workSheet.Cells[7, 2].Text;
                                 session.HasCommWithPhysio = workSheet.Cells[8, 3].Text.ToLower() == "true";
-                                session.CommWithPhysio = workSheet.Cells[8, 5].Text;
+                                //session.CommWithPhysio = workSheet.Cells[8, 5].Text;
 
                                 session.Staff.FirstName = workSheet.Cells[8, 2].Text;
                                 session.SessionDate = workSheet.Cells[9, 2].GetValue<DateTime>();
@@ -263,7 +265,7 @@ namespace MovementUnlimited_Remake.Controllers
                                     session.StopperSetting = stopper;
 
                                 session.HeadRest = workSheet.Cells[24, 5].Text;
-                                session.StrapHandle = workSheet.Cells[24, 7].Text;
+                                //session.StrapHandle = workSheet.Cells[24, 7].Text;
 
                                 session.HasTowel = workSheet.Cells[28, 1].Text.ToLower() == "true";
                                 session.HasPosturePillow = workSheet.Cells[28, 3].Text.ToLower() == "true";
@@ -355,7 +357,6 @@ namespace MovementUnlimited_Remake.Controllers
                 if (ModelState.IsValid)
                 {
                     // Attach SOAP
-                    // Attach SOAP
                     vm.Session.SessionSOAP = vm.SessionSOAP;
 
                     _context.Add(vm.Session);
@@ -394,6 +395,8 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Prop");
             ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Comments");
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
             return View(vm);
         }
 
@@ -417,8 +420,16 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 return NotFound();
             }
+            var vm = new SessionExerciseVM
+            {
+                Session = session,
+                SessionSOAP = session.SessionSOAP,
+                SessionExercises = session.SessionExercises.ToList()
+            };
+
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
@@ -426,7 +437,10 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
-            return View(session);
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+
+            return View(vm);
         }
 
         // POST: Session/Edit/5
@@ -434,45 +448,68 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,Goals,HealthHistory,GeneralComments,SubjectiveReports,ObjectiveFindings,Plan,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session, SessionSOAP sessionSOAP)
+        public async Task<IActionResult> Edit(int id, SessionExerciseVM vm)
         {
-            if (id != session.ID)
+            if (id != vm.Session.ID)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+
+            try
             {
-                try
+                if (ModelState.IsValid)
                 {
-                    session.SessionSOAP = sessionSOAP;
-                    _context.Update(session);
-                    await _context.SaveChangesAsync();
+                    // Update session
+                    _context.Update(vm.Session);
 
+                    // Update SOAP
+                    _context.Update(vm.SessionSOAP);
 
-                    foreach (var exercise in session.SessionExercises)
+                    var existingExercises = _context.SessionExercises
+                        .Where(e => e.SessionID == vm.Session.ID).ToList();
+
+                    // Delete removed exercises
+                    foreach (var ex in existingExercises)
                     {
-                        exercise.SessionID = session.ID; // link exercise to this session
-                        if (exercise.ID == 0) _context.Add(exercise);
-                        else _context.Update(exercise);
+                        if (!vm.SessionExercises.Any(e => e.ID == ex.ID))
+                            _context.SessionExercises.Remove(ex);
                     }
+
+                    // Add or update exercises
+                    foreach (var ex in vm.SessionExercises)
+                    {
+                        ex.SessionID = vm.Session.ID;
+
+                        if (ex.ID == 0)
+                            _context.SessionExercises.Add(ex); // new
+                        else
+                            _context.SessionExercises.Update(ex); // existing
+                    }
+
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+
                 }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!SessionExists(session.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!SessionExists(vm.Session.ID))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }catch (Exception ex)
+            {
+                Debug.WriteLine(ex.GetBaseException().Message);
+                throw;
+            }
+
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
@@ -480,7 +517,7 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
-            return View(session);
+            return View(vm);
         }
 
         // GET: Session/Delete/5
