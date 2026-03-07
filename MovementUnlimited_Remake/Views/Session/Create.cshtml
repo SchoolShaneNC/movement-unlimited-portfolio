@@ -1,8 +1,7 @@
-﻿@model MovementUnlimited_Remake.Models.Session
+﻿@model MovementUnlimited_Remake.ViewModels.SessionExerciseVM
 
 
 @{
-	// MovementUnlimited_Remake.Models.SessionExercise sessionExercise = (MovementUnlimited_Remake.Models.SessionExercise)ViewBag.SessionExercise;
 	ViewData["Title"] = ViewData["ControllerFriendlyName"];
 }
 
@@ -14,14 +13,14 @@
 		<div class="row">
 			<div class="col-7">
 				<div class="form-group">
-					<label asp-for="ClientID" class="control-label"></label>
-					<select asp-for="ClientID" class="form-control" asp-items="ViewBag.ClientID"></select>
+					<label asp-for="Session.ClientID" class="control-label"></label>
+					<select asp-for="Session.ClientID" class="form-control" asp-items="ViewBag.ClientID"></select>
 				</div>
 			</div>
 			<div class="col-5">
 				<div class="form-group">
-					<label asp-for="SessionTypeID" class="control-label"></label>
-					<select asp-for="SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID"></select>
+					<label asp-for="Session.SessionTypeID" class="control-label"></label>
+					<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID"></select>
 				</div>
 			</div>
 		</div>
@@ -42,32 +41,32 @@
 						<div class="row">
 							<div class="col-8 pb-3">
 								<div class="form-group mt-3">
-									<label asp-for="AdminNote" class="control-label"></label>
-									<textarea asp-for="AdminNote" class="form-control" value="Sample admin notes"></textarea>
-									<span asp-validation-for="AdminNote" class="text-danger"></span>
+									<label asp-for="Session.AdminNote" class="control-label"></label>
+									<textarea asp-for="Session.AdminNote" class="form-control" value="Sample admin notes"></textarea>
+									<span asp-validation-for="Session.AdminNote" class="text-danger"></span>
 								</div>
 							</div>
 							<div class="col">
 								<div class="row">
 									<div class="col">
 										<div class="form-group">
-											<label asp-for="AdminInitial" class="control-label"></label>
-											<input asp-for="AdminInitial" class="form-control" value="KP">
-											<span asp-validation-for="AdminInitial" class="text-danger"></span>
+											<label asp-for="Session.AdminInitial" class="control-label"></label>
+											<input asp-for="Session.AdminInitial" class="form-control" value="KP">
+											<span asp-validation-for="Session.AdminInitial" class="text-danger"></span>
 										</div>
 									</div>
 								</div>
 								<div class="row">
 									<div class="col">
 										<div class="form-check mt-4 mb-3">
-											<input class="form-check-input" asp-for="IsPaid" />
-											<label class="form-check-label ms-2" asp-for="IsPaid"></label>
+											<input class="form-check-input" asp-for="Session.IsPaid" />
+											<label class="form-check-label ms-2" asp-for="Session.IsPaid"></label>
 										</div>
 									</div>
 									<div class="col">
 										<div class="form-check mt-4 mb-3">
-											<input class="form-check-input" asp-for="IsCancelled" />
-											<label class="form-check-label ms-2" asp-for="IsCancelled"></label>
+											<input class="form-check-input" asp-for="Session.IsCancelled" />
+											<label class="form-check-label ms-2" asp-for="Session.IsCancelled"></label>
 										</div>
 									</div>
 								</div>
@@ -88,17 +87,17 @@
 						<div class="row">
 							<div class="col">
 								<div class="form-group mb-3">
-									<label asp-for="Staff.FormalName" class="control-label"></label>
-									<select asp-for="StaffID" class="form-control" asp-items="ViewBag.StaffID"></select>
-									<span asp-validation-for="Staff.FormalName" class="text-danger"></span>
+									<label asp-for="Session.Staff.FormalName" class="control-label"></label>
+									<select asp-for="Session.StaffID" class="form-control" asp-items="ViewBag.StaffID"></select>
+									<span asp-validation-for="Session.Staff.FormalName" class="text-danger"></span>
 								</div>
 							</div>
 
 							<div class="col">
 								<div class="form-group mb-3">
-									<label asp-for="SessionDate" class="control-label"></label>
-									<input asp-for="SessionDate" class="form-control" type="date" />
-									<span asp-validation-for="SessionDate" class="text-danger"></span>
+									<label asp-for="Session.SessionDate" class="control-label"></label>
+									<input asp-for="Session.SessionDate" class="form-control" type="date" />
+									<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 								</div>
 							</div>
 						</div>
@@ -115,35 +114,35 @@
 		<div class="row">
 			<div class="col">
 				<div class="form-check mb-3">
-					<input class="form-check-input" asp-for="HasNextAppointment" />
-					<label class="form-check-label ms-2" asp-for="HasNextAppointment"></label>
+					<input class="form-check-input" asp-for="Session.HasNextAppointment" />
+					<label class="form-check-label ms-2" asp-for="Session.HasNextAppointment"></label>
 				</div>
 				<div class="form-check mb-3">
-					<input class="form-check-input" asp-for="HasCommProgress" />
-					<label class="form-check-label ms-2" asp-for="HasCommProgress"></label>
+					<input class="form-check-input" asp-for="Session.HasCommProgress" />
+					<label class="form-check-label ms-2" asp-for="Session.HasCommProgress"></label>
 				</div>
 				<div class="form-check mb-3">
-					<input class="form-check-input" asp-for="IsReadyToProgress" />
-					<label class="form-check-label ms-2" asp-for="IsReadyToProgress"></label>
+					<input class="form-check-input" asp-for="Session.IsReadyToProgress" />
+					<label class="form-check-label ms-2" asp-for="Session.IsReadyToProgress"></label>
 				</div>
 				<div class="form-check mb-3">
-					<input class="form-check-input" asp-for="IsCourseCorrectionNeed" />
-					<label class="form-check-label ms-2" asp-for="IsCourseCorrectionNeed"></label>
+					<input class="form-check-input" asp-for="Session.IsCourseCorrectionNeed" />
+					<label class="form-check-label ms-2" asp-for="Session.IsCourseCorrectionNeed"></label>
 				</div>
 			</div>
 			<div class="col">
 				<div class="form-check mb-3">
-					<input class="form-check-input" asp-for="IsTeamConsult" />
-					<label class="form-check-label ms-2" asp-for="IsTeamConsult"></label>
+					<input class="form-check-input" asp-for="Session.IsTeamConsult" />
+					<label class="form-check-label ms-2" asp-for="Session.IsTeamConsult"></label>
 				</div>
 				<div class="form-check mb-3">
-					<input class="form-check-input" asp-for="IsReferredExternally" />
-					<label class="form-check-label ms-2" asp-for="IsReferredExternally"></label>
+					<input class="form-check-input" asp-for="Session.IsReferredExternally" />
+					<label class="form-check-label ms-2" asp-for="Session.IsReferredExternally"></label>
 				</div>
 				<div class="form-group">
-					<label asp-for="SessionPerWeek" class="control-label"></label>
-					<input asp-for="SessionPerWeek" class="form-control" />
-					<span asp-validation-for="SessionPerWeek" class="text-danger"></span>
+					<label asp-for="Session.SessionPerWeek" class="control-label"></label>
+					<input asp-for="Session.SessionPerWeek" class="form-control" />
+					<span asp-validation-for="Session.SessionPerWeek" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
@@ -154,48 +153,48 @@
 		<div class="row">
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="OngoingAmountUsed" class="control-label required"></label>
-					<input asp-for="OngoingAmountUsed" class="form-control" />
-					<span asp-validation-for="OngoingAmountUsed" class="text-danger"></span>
+					<label asp-for="Session.OngoingAmountUsed" class="control-label required"></label>
+					<input asp-for="Session.OngoingAmountUsed" class="form-control" />
+					<span asp-validation-for="Session.OngoingAmountUsed" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="InsuranceCompany" class="control-label required"></label>
-					<input asp-for="InsuranceCompany" class="form-control" />
-					<span asp-validation-for="InsuranceCompany" class="text-danger"></span>
+					<label asp-for="Session.InsuranceCompany" class="control-label required"></label>
+					<input asp-for="Session.InsuranceCompany" class="form-control" />
+					<span asp-validation-for="Session.InsuranceCompany" class="text-danger"></span>
 				</div>
 			</div>
 
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="CoverageAmountPerYear" class="control-label required"></label>
-					<input asp-for="CoverageAmountPerYear" class="form-control" />
-					<span asp-validation-for="CoverageAmountPerYear" class="text-danger"></span>
+					<label asp-for="Session.CoverageAmountPerYear" class="control-label required"></label>
+					<input asp-for="Session.CoverageAmountPerYear" class="form-control" />
+					<span asp-validation-for="Session.CoverageAmountPerYear" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="PhysioTherapist" class="control-label required"></label>
-					<input asp-for="PhysioTherapist" class="form-control" />
-					<span asp-validation-for="PhysioTherapist" class="text-danger"></span>
+					<label asp-for="Session.PhysioTherapist" class="control-label required"></label>
+					<input asp-for="Session.PhysioTherapist" class="form-control" />
+					<span asp-validation-for="Session.PhysioTherapist" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="CoverageShared" class="control-label required"></label>
-					<input asp-for="CoverageShared" class="form-control" />
-					<span asp-validation-for="CoverageShared" class="text-danger"></span>
+					<label asp-for="Session.CoverageShared" class="control-label required"></label>
+					<input asp-for="Session.CoverageShared" class="form-control" />
+					<span asp-validation-for="Session.CoverageShared" class="text-danger"></span>
 				</div>
 			</div>
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="CommWithPhysio" class="control-label required"></label>
-					<select asp-for="CommWithPhysio" class="form-select drop-setting">
+					<label asp-for="Session.CommWithPhysio" class="control-label required"></label>
+					<select asp-for="Session.CommWithPhysio" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="1">Email</option>
 						<option value="2">In Person</option>
 						<option value="3">Phone</option>
 					</select>
-					<span asp-validation-for="CommWithPhysio" class="text-danger"></span>
+					<span asp-validation-for="Session.CommWithPhysio" class="text-danger"></span>
 				</div>
 			</div>
 
@@ -238,30 +237,30 @@
 		<div class="row mb-4 ">
 			<div class="col px-4">
 				<div class="form-check px-3 mb-3">
-					<input class="form-check-input" asp-for="HasTowel" />
-					<label class="form-check-label ms-2" asp-for="HasTowel"></label>
+					<input class="form-check-input" asp-for="Session.HasTowel" />
+					<label class="form-check-label ms-2" asp-for="Session.HasTowel"></label>
 				</div>
 				<div class="form-check px-3 mb-3">
-					<input class="form-check-input" asp-for="HasPosturePillow" />
-					<label class="form-check-label ms-2" asp-for="HasPosturePillow"></label>
+					<input class="form-check-input" asp-for="Session.HasPosturePillow" />
+					<label class="form-check-label ms-2" asp-for="Session.HasPosturePillow"></label>
 				</div>
 			</div>
 			<div class="col px-4">
 				<div class="form-check px-3 mb-3">
-					<input class="form-check-input" asp-for="HasHeadPad" />
-					<label class="form-check-label ms-2" asp-for="HasHeadPad"></label>
+					<input class="form-check-input" asp-for="Session.HasHeadPad" />
+					<label class="form-check-label ms-2" asp-for="Session.HasHeadPad"></label>
 				</div>
 				<div class="form-check px-3 mb-3">
-					<input class="form-check-input" asp-for="HasRubberPads" />
-					<label class="form-check-label ms-2" asp-for="HasRubberPads"></label>
+					<input class="form-check-input" asp-for="Session.HasRubberPads" />
+					<label class="form-check-label ms-2" asp-for="Session.HasRubberPads"></label>
 				</div>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="GearBar" class="control-label required"></label>
-					<select asp-for="GearBar" class="form-select drop-setting">
+					<label asp-for="Session.GearBar" class="control-label required"></label>
+					<select asp-for="Session.GearBar" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="1">1</option>
 						<option value="2">2</option>
@@ -270,11 +269,11 @@
 						<option value="5">5</option>
 						<option value="6">6</option>
 					</select>
-					<span asp-validation-for="GearBar" class="text-danger"></span>
+					<span asp-validation-for="Session.GearBar" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="StopperSetting" class="control-label required"></label>
-					<select asp-for="StopperSetting" class="form-select drop-setting">
+					<label asp-for="Session.StopperSetting" class="control-label required"></label>
+					<select asp-for="Session.StopperSetting" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="1">1</option>
 						<option value="2">2</option>
@@ -283,13 +282,13 @@
 						<option value="5">5</option>
 						<option value="6">6</option>
 					</select>
-					<span asp-validation-for="StopperSetting" class="text-danger"></span>
+					<span asp-validation-for="Session.StopperSetting" class="text-danger"></span>
 				</div>
 			</div>
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="HeadRest" class="control-label required"></label>
-					<select asp-for="HeadRest" class="form-select drop-setting">
+					<label asp-for="Session.HeadRest" class="control-label required"></label>
+					<select asp-for="Session.HeadRest" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="Down">Down</option>
 						<option value="Middle">Middle</option>
@@ -298,28 +297,72 @@
 						<option value="2 Extra Cushion">2 Extra Cushion</option>
 						<option value="Posture Pillow">Posture Pillow</option>
 					</select>
-					<span asp-validation-for="HeadRest" class="text-danger"></span>
+					<span asp-validation-for="Session.HeadRest" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="StrapHandle" class="control-label required"></label>
-					<select asp-for="StrapHandle" class="form-select drop-setting">
+					<label asp-for="Session.StrapHandle" class="control-label required"></label>
+					<select asp-for="Session.StrapHandle" class="form-select drop-setting">
 						<
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="Strap">Strap</option>
 						<option value="Handle">Handle</option>
 					</select>
-					<span asp-validation-for="StrapHandle" class="text-danger"></span>
+					<span asp-validation-for="Session.StrapHandle" class="text-danger"></span>
 				</div>
 			</div>
 
 		</div>
 	</fieldset>
 
-@* 	<!--EXERCISE TABLE-->
+	<!--EXERCISE TABLE-->
 	<fieldset class="field-set-style px-3">
 		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
-		<partial name="_SessionExerciseTable" model="sessionExercise" />
-	</fieldset> *@
+		<button type="button" id="addExerciseRow" class="btn btn-secondary mb-3">Add Exercise</button>
+		<div class="table-responsive">
+			<table class="table">
+				<thead>
+					<tr>
+						<th></th>
+						<th>
+							Apparatus
+						</th>
+						<th>
+							Prop
+						</th>
+						<th>
+							Exercise
+						</th>
+						<th>
+							Spring
+						</th>
+						<th>
+							Comments
+						</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (int i = 0; i < Model.SessionExercises.Count; i++)
+					{
+						<tr>
+							@if (Model.SessionExercises[i].ID != 0)
+							{
+								<input type="hidden" asp-for="SessionExercises[i].ID" />
+							}
+							<td><input asp-for="SessionExercises[i].Apparatus" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Prop" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Exercise" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Spring" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Comments" class="form-control" /></td>
+							<td>
+								<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</fieldset>
 
 	<div class="d-flex justify-content-between mt-4">
 		<a asp-action="Index" class="btn-back">Back to Sessions List</a>
@@ -330,5 +373,34 @@
 @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+		<script>
+			let index = @(Model.SessionExercises.Count);
+
+			document.getElementById("addExerciseRow").addEventListener("click", () => {
+				const tableBody = document.querySelector("table tbody");
+				const newRow = document.createElement("tr");
+
+				newRow.innerHTML = `
+					<td>
+						<input name="SessionExercises[${index}].Apparatus" class="form-control" />
+					</td>
+					<td><input name="SessionExercises[${index}].Prop" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Exercise" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Spring" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Comments" class="form-control" /></td>
+					<td>
+						<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+					</td>
+				`;
+
+				tableBody.appendChild(newRow);
+				index++;
+			});
+
+			function deleteExerciseRow(btn) {
+				const row = btn.closest("tr");
+				row.remove();
+			}
+		</script>
 	}
 }

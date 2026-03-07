@@ -16,7 +16,7 @@ namespace MovementUnlimited_Remake.Data
         public DbSet<Department> Departments { get; set; }
         public DbSet<SessionSOAP> SessionSOAPs { get; set; }
         public DbSet<Apparatus> Apparatuses { get; set; }
-
+         
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
@@ -62,6 +62,11 @@ namespace MovementUnlimited_Remake.Data
                 .HasForeignKey(s => s.SessionSOAPID)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Session>()
+                .HasMany(s => s.SessionExercises)
+                .WithOne(e => e.Session)
+                .HasForeignKey(e => e.SessionID)
+                .OnDelete(DeleteBehavior.Cascade);
             ////session to session exercise
             //modelBuilder.Entity<Session>()
             //    .HasMany(s => s.SessionExercises)

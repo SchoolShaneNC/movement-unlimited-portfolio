@@ -233,6 +233,39 @@
             @Html.DisplayFor(model => model.Staff.FormalName)
         </dd>
     </dl>
+    <h3>Exercises</h3>
+    @if (Model.SessionExercises != null && Model.SessionExercises.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Apparatus</th>
+                        <th>Prop</th>
+                        <th>Exercise</th>
+                        <th>Spring</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var exercise in Model.SessionExercises)
+                    {
+                        <tr>
+                            <td>@exercise.Apparatus</td>
+                            <td>@exercise.Prop</td>
+                            <td>@exercise.Exercise</td>
+                            <td>@exercise.Spring</td>
+                            <td>@exercise.Comments</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p>No exercises have been added for this session.</p>
+    }
 </div>
 <div class="d-flex justify-content-between align-items-center mt-4">
     <a class="btn-back" asp-action="Index">Back to Sesssion List</a>

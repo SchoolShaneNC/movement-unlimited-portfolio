@@ -393,8 +393,13 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
                 {
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
+<<<<<<< Updated upstream
                         .WithOne("SessionExercise")
                         .HasForeignKey("MovementUnlimited_Remake.Models.SessionExercise", "SessionID")
+=======
+                        .WithMany("SessionExercises")
+                        .HasForeignKey("SessionID")
+>>>>>>> Stashed changes
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -424,8 +429,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
                 {
+<<<<<<< Updated upstream
                     b.Navigation("SessionExercise")
                         .IsRequired();
+=======
+                    b.Navigation("SessionExercises");
+>>>>>>> Stashed changes
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>

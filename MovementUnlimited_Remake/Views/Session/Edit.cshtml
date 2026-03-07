@@ -294,8 +294,89 @@
 
 		</div>
 	</fieldset>
+
+	<fieldset class="field-set-style px-3">
+		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
+		<button type="button" id="addExerciseRow" class="btn btn-secondary mb-3">Add Exercise</button>
+		<div class="table-responsive">
+			<table class="table">
+				<thead>
+					<tr>
+						<th>
+							Apparatus
+						</th>
+						<th>
+							Prop
+						</th>
+						<th>
+							Exercise
+						</th>
+						<th>
+							Spring
+						</th>
+						<th>
+							Comments
+						</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (int i = 0; i < Model.SessionExercises.Count; i++)
+					{
+						<tr>
+							<input type="hidden" asp-for="SessionExercises[i].ID" />
+							<td><input asp-for="SessionExercises[i].Apparatus" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Prop" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Exercise" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Spring" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Comments" class="form-control" /></td>
+							<td>
+								<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</fieldset>
+
 	<div class="d-flex justify-content-between mt-4">
 		<a asp-action="Index" class="btn-back">Back to Session List</a>
 		<input type="submit" value="Save" class="btn-back ms-auto" />
 	</div>
 </form>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+		<script>
+			let index = @(Model.SessionExercises.Count);
+
+			document.getElementById("addExerciseRow").addEventListener("click", () => {
+				const tableBody = document.querySelector("table tbody");
+				const newRow = document.createElement("tr");
+
+				newRow.innerHTML = `
+					<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
+					<td><input name="SessionExercises[${index}].Apparatus" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Prop" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Exercise" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Spring" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Comments" class="form-control" /></td>
+					<td>
+						<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+					</td>
+				`;
+
+				tableBody.appendChild(newRow);
+				index++;
+			});
+
+			function deleteExerciseRow(btn) {
+				const row = btn.closest("tr");
+				row.remove();
+			}
+		</script>
+	}
+}
