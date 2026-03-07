@@ -5,11 +5,8 @@ using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
-<<<<<<< Updated upstream
 using OfficeOpenXml;
-=======
 using MovementUnlimited_Remake.ViewModels;
->>>>>>> Stashed changes
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

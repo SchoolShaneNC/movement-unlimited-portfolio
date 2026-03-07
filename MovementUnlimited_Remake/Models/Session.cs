@@ -121,13 +121,7 @@ namespace MovementUnlimited_Remake.Models
 
         #endregion
 
-<<<<<<< Updated upstream
-        public SessionExercise SessionExercise { get; set; }
-
-        public ICollection<SessionExercise>? SessionExercises = new HashSet<SessionExercise>();
-=======
         public virtual List<SessionExercise> SessionExercises { get; set; } = new List<SessionExercise>();
->>>>>>> Stashed changes
 
         public int ClientID { get; set; }
         public Client? Client { get; set; }

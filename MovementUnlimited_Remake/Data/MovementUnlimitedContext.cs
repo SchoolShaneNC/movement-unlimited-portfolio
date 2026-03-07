@@ -67,60 +67,6 @@ namespace MovementUnlimited_Remake.Data
                 .WithOne(e => e.Session)
                 .HasForeignKey(e => e.SessionID)
                 .OnDelete(DeleteBehavior.Cascade);
-            ////session to session exercise
-            //modelBuilder.Entity<Session>()
-            //    .HasMany(s => s.SessionExercises)
-            //    .WithOne(se => se.Session)
-            //    .HasForeignKey(se => se.SessionID)
-            //    .OnDelete(DeleteBehavior.Cascade);
-
-            ////session exercise to apparatus
-            //modelBuilder.Entity<SessionExercise>()
-            //    .HasMany(s => s.Apparatuses)
-            //    .WithOne(se => se.SessionExercise)
-            //    .HasForeignKey(se => se.SessionExerciseID)
-            //    .OnDelete(DeleteBehavior.Restrict);
-
-            ////Session to client
-            //modelBuilder.Entity<Session>()
-            //    .HasOne(s => s.Client)
-            //    .WithMany(c => c.Sessions)
-            //    .HasForeignKey(s => s.ClientID)
-            //    .OnDelete(DeleteBehavior.Restrict);
-
-            //One to one relationships for session
-            //Session to session physio status
-            //modelBuilder.Entity<Session>()
-            //    .HasOne(s => s.SessionPhysioStatus)
-            //    .WithOne(ps => ps.Session)
-            //    .HasForeignKey<SessionPhysioStatus>(ps => ps.SessionID)
-            //    .OnDelete(DeleteBehavior.Cascade);
-            ////Session to session SOAP
-            //modelBuilder.Entity<Session>()
-            //    .HasOne(s => s.SessionSOAP)
-            //    .WithOne(soap => soap.Session)
-            //    .HasForeignKey<SessionSOAP>(soap => soap.SessionID)
-            //    .OnDelete(DeleteBehavior.Cascade);
-            ////Session to session equip setting
-            //modelBuilder.Entity<Session>()
-            //    .HasOne(s => s.SessionEquipSetting)
-            //    .WithOne(es => es.Session)
-            //    .HasForeignKey<SessionEquipSetting>(es => es.SessionID)
-            //    .OnDelete(DeleteBehavior.Cascade);
-            ////Session to session admin
-            //modelBuilder.Entity<Session>()
-            //    .HasOne(s => s.SessionAdmin)
-            //    .WithOne(sa => sa.Session)
-            //    .HasForeignKey<SessionAdmin>(sa => sa.SessionID)
-            //    .OnDelete(DeleteBehavior.Cascade);
-
-            //SESSION
-            //Session to session exercises
-            //modelBuilder.Entity<Session>()
-            //    .HasMany(s => s.SessionExercises)
-            //    .WithOne(se => se.Session)
-            //    .HasForeignKey(se => se.SessionID)
-            //    .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }
