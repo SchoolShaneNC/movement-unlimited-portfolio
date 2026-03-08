@@ -3,7 +3,11 @@
 @{
 	MovementUnlimited_Remake.Models.Session session = (MovementUnlimited_Remake.Models.Session)ViewBag.Session;
 	MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
-	ViewData["Title"] = ViewData["ControllerFriendlyName"];
+    ViewData["Title"] = "Session Exercise";
+
+    ViewData["BreadcrumbParentText"] = "Session List";
+    ViewData["BreadcrumbParentController"] = "SessionExercise";
+    ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <form>

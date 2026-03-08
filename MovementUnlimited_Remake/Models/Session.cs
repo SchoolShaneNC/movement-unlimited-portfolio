@@ -39,7 +39,6 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Next Appointment Booked")]
         public bool HasNextAppointment { get; set; }
 
-
         [Display(Name = "Communication Progress")]
         public bool HasCommProgress { get; set; }
 
@@ -61,16 +60,17 @@ namespace MovementUnlimited_Remake.Models
 
         #region Physio Session Status
         [Display(Name = "Ongoing Amount Used")]
+        [DataType(DataType.Currency)]
+        [DisplayFormat(DataFormatString = "{0:C}", ApplyFormatInEditMode = false)]
         public double OngoingAmountUsed { get; set; }
-
 
         [Display(Name = "Insurance Company")]
         public string InsuranceCompany { get; set; } = "";
 
-
         [Display(Name = "Amount Per Year")]
+        [DataType(DataType.Currency)]
+        [DisplayFormat(DataFormatString = "{0:C}")]
         public double CoverageAmountPerYear { get; set; }
-
 
         [Display(Name = "Physiotherapist")]
         public string PhysioTherapist { get; set; } = "";
@@ -109,7 +109,6 @@ namespace MovementUnlimited_Remake.Models
 
         [Display(Name = "Posture Pillow")]
         public bool HasPosturePillow { get; set; }
-
 
         [Display(Name = "Head Pad")]
         public bool HasHeadPad { get; set; }

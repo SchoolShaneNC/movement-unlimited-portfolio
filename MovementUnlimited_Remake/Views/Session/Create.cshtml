@@ -3,7 +3,11 @@
 
 @{
 	MovementUnlimited_Remake.Models.SessionExercise sessionExercise = (MovementUnlimited_Remake.Models.SessionExercise)ViewBag.SessionExercise;
-	ViewData["Title"] = ViewData["ControllerFriendlyName"];
+	ViewData["Title"] = "Create Session";
+
+	ViewData["BreadcrumbParentText"] = "Session List";
+	ViewData["BreadcrumbParentController"] = "SessionExercise";
+	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <form asp-action="Create">
@@ -155,7 +159,7 @@
 			<div class="col">
 				<div class="form-group mb-3">
 					<label asp-for="OngoingAmountUsed" class="control-label required"></label>
-					<input asp-for="OngoingAmountUsed" class="form-control" />
+					<input asp-for="OngoingAmountUsed" class="form-control" type="number" />
 					<span asp-validation-for="OngoingAmountUsed" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
@@ -168,7 +172,7 @@
 			<div class="col">
 				<div class="form-group mb-3">
 					<label asp-for="CoverageAmountPerYear" class="control-label required"></label>
-					<input asp-for="CoverageAmountPerYear" class="form-control" />
+					<input asp-for="CoverageAmountPerYear" class="form-control" type="number" />
 					<span asp-validation-for="CoverageAmountPerYear" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
