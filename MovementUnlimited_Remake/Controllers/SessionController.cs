@@ -5,6 +5,8 @@ using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
+using OfficeOpenXml;
+using MovementUnlimited_Remake.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -23,7 +25,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session
-        public async Task<IActionResult> Index(string? SearchString, DateTime? startDate, DateTime? endDate,int? ClientID,
+        public async Task<IActionResult> Index(string? SearchString, DateTime? startDate, DateTime? endDate, int? ClientID,
             int? StaffID, int? page, int? pageSizeID,
             string? actionButton, string sortDirection = "asc", string sortField = "Client.FirstName")
         {
@@ -149,6 +151,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             var session = await _context.Sessions
+                .Include(s => s.SessionExercises)
                 .Include(s => s.Client)
                 .Include(s => s.SessionSOAP)
                 .Include(s => s.SessionType)
@@ -163,36 +166,211 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Create
-        public IActionResult Create()
+        public IActionResult Create(Template template)
         {
-            Session session = new Session
+
             {
-                SessionDate = DateTime.Today,
-                SessionSOAP = new SessionSOAP()
-            };
-
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, session.SessionSOAPID);
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
-            return View(session);
+                var vm = new SessionExerciseVM
+                {
+                    Session = new Session
+                    {
+                        Template = template,
+                        SessionDate = DateTime.Today
+                    },
+                    SessionSOAP = new SessionSOAP(),
+                    SessionExercises = new List<SessionExercise> { new SessionExercise() }
+                };
+                ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+                ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
+                ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+                ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+                ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+                ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+                return View(vm);
+            }
         }
+        [HttpPost]
+        public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
+        {
+            string feedBack = string.Empty;
 
+            if (theExcel != null)
+            {
+                string mimeType = theExcel.ContentType;
+                long fileLength = theExcel.Length;
+
+                if (!(mimeType == "" || fileLength == 0)) // File exists
+                {
+                    if (mimeType.Contains("excel") || mimeType.Contains("spreadsheet"))
+                    {
+                        ExcelPackage excel;
+                        using (var memoryStream = new MemoryStream())
+                        {
+                            await theExcel.CopyToAsync(memoryStream);
+                            excel = new ExcelPackage(memoryStream);
+                        }
+
+                        var workSheet = excel.Workbook.Worksheets[0];
+                        var start = workSheet.Dimension.Start;
+                        var end = workSheet.Dimension.End;
+                        int successCount = 0;
+                        int errorCount = 0;
+
+                        // Check header
+                        if (workSheet.Cells[1, 1].Text == "Admin Notes")
+                        {
+                            Session session = new Session();
+                            session.Staff = new Staff();
+                            session.SessionSOAP = new SessionSOAP();
+                            session.SessionExercises = new List<SessionExercise>();
+
+                            try
+                            {
+                                session.AdminNote = workSheet.Cells[1, 2].Text;
+                                session.IsPaid = workSheet.Cells[1, 5].Text.ToLower() == "true";
+                                session.AdminInitial = workSheet.Cells[2, 2].Text;
+
+                                session.HasNextAppointment = workSheet.Cells[4, 1].Text.ToLower() == "true";
+                                session.HasCommProgress = workSheet.Cells[5, 1].Text.ToLower() == "true";
+                                session.IsReferredExternally = workSheet.Cells[6, 1].Text.ToLower() == "true";
+
+                                session.IsReadyToProgress = workSheet.Cells[4, 3].Text.ToLower() == "true";
+                                session.IsCourseCorrectionNeed = workSheet.Cells[5, 3].Text.ToLower() == "true";
+                                session.IsTeamConsult = workSheet.Cells[6, 3].Text.ToLower() == "true";
+
+                                session.ReferredBy = workSheet.Cells[7, 2].Text;
+                                session.HasCommWithPhysio = workSheet.Cells[8, 3].Text.ToLower() == "true";
+                                //session.CommWithPhysio = workSheet.Cells[8, 5].Text;
+
+                                session.Staff.FirstName = workSheet.Cells[8, 2].Text;
+                                session.SessionDate = workSheet.Cells[9, 2].GetValue<DateTime>();
+
+                                int sessionPerWeek;
+                                if (int.TryParse(workSheet.Cells[9, 4].Text, out sessionPerWeek))
+                                    session.SessionPerWeek = sessionPerWeek;
+
+                                session.SessionSOAP.Goals = workSheet.Cells[10, 2].Text;
+                                session.SessionSOAP.HealthHistory = workSheet.Cells[12, 2].Text;
+                                session.SessionSOAP.GeneralComments = workSheet.Cells[14, 2].Text;
+                                session.SessionSOAP.SubjectiveReports = workSheet.Cells[16, 2].Text;
+                                session.SessionSOAP.ObjectiveFindings = workSheet.Cells[21, 2].Text;
+                                session.SessionSOAP.Plan = workSheet.Cells[24, 2].Text;
+
+                                int gearBar;
+                                if (int.TryParse(workSheet.Cells[27, 1].Text, out gearBar))
+                                    session.GearBar = gearBar;
+
+                                int stopper;
+                                if (int.TryParse(workSheet.Cells[27, 3].Text, out stopper))
+                                    session.StopperSetting = stopper;
+
+                                session.HeadRest = workSheet.Cells[24, 5].Text;
+                                //session.StrapHandle = workSheet.Cells[24, 7].Text;
+
+                                session.HasTowel = workSheet.Cells[28, 1].Text.ToLower() == "true";
+                                session.HasPosturePillow = workSheet.Cells[28, 3].Text.ToLower() == "true";
+                                session.HasHeadPad = workSheet.Cells[28, 5].Text.ToLower() == "true";
+                                session.HasRubberPads = workSheet.Cells[28, 7].Text.ToLower() == "true";
+
+                                // --- Multiple Exercises ---
+                                for (int row = 30; row <= end.Row; row++)
+                                {
+                                    // Skip empty exercise rows
+                                    if (string.IsNullOrWhiteSpace(workSheet.Cells[row, 1].Text))
+                                        continue;
+
+                                    SessionExercise exercise = new SessionExercise
+                                    {
+                                        Apparatus = workSheet.Cells[row, 1].Text,
+                                        Prop = workSheet.Cells[row, 2].Text,
+                                        Exercise = workSheet.Cells[row, 3].Text,
+                                        Spring = workSheet.Cells[row, 4].Text,
+                                        Comments = workSheet.Cells[row, 5].Text
+                                    };
+
+                                    session.SessionExercises.Add(exercise);
+                                }
+
+                                _context.Sessions.Add(session);
+                                _context.SaveChanges();
+                                successCount++;
+                            }
+                            catch (DbUpdateException dex)
+                            {
+                                errorCount++;
+                                if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed"))
+                                    feedBack += "Error: Session record was rejected as a duplicate.<br />";
+                                else
+                                    feedBack += "Error: Session record caused a database error.<br />";
+
+                                if (_context.Entry(session).State != EntityState.Detached)
+                                    _context.Remove(session);
+                            }
+                            catch (Exception ex)
+                            {
+                                errorCount++;
+                                if (ex.GetBaseException().Message.Contains("correct format"))
+                                    feedBack += "Error: Session record was rejected because it was not in the correct format.<br />";
+                                else
+                                    feedBack += "Error: Session record caused an error.<br />";
+                            }
+
+                            feedBack += "Finished Importing " + (successCount + errorCount).ToString() +
+                                        " Records with " + successCount.ToString() + " inserted and " +
+                                        errorCount.ToString() + " rejected";
+                        }
+                        else
+                        {
+                            feedBack = "Error: You may have selected the wrong file to upload.<br /> " +
+                                       "Remember, you must have the heading 'Admin Notes' in the first cell of the first row.";
+                        }
+                    }
+                    else
+                    {
+                        feedBack = "Error: That file is not an Excel spreadsheet.";
+                    }
+                }
+                else
+                {
+                    feedBack = "Error: file appears to be empty";
+                }
+            }
+            else
+            {
+                feedBack = "Error: No file uploaded";
+            }
+
+            TempData["Feedback"] = feedBack + "<br />";
+
+            return RedirectToAction(nameof(Index));
+        }
         // POST: Session/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,Goals,HealthHistory,GeneralComments,SubjectiveReports,ObjectiveFindings,Plan,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session, SessionSOAP sessionSOAP)
+        public async Task<IActionResult> Create(SessionExerciseVM vm)
         {
             try
             {
 
                 if (ModelState.IsValid)
                 {
-                    session.SessionSOAP = sessionSOAP;
-                    _context.Add(session);
+                    // Attach SOAP
+                    vm.Session.SessionSOAP = vm.SessionSOAP;
+
+                    _context.Add(vm.Session);
                     await _context.SaveChangesAsync();
+
+                    // Save exercises
+                    foreach (var ex in vm.SessionExercises.Where(e => !string.IsNullOrWhiteSpace(e.Exercise)))
+                    {
+                        ex.SessionID = vm.Session.ID;
+                        _context.Add(ex);
+                    }
+
+                    await _context.SaveChangesAsync();
+
                     return RedirectToAction(nameof(Index));
                 }
             }
@@ -201,8 +379,8 @@ namespace MovementUnlimited_Remake.Controllers
                 Debug.WriteLine(ex.GetBaseException().Message);
                 throw;
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
@@ -210,9 +388,18 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
-            return View(session);
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Exercise");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Apparatus");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Spring");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Prop");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Comments");
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+            return View(vm);
         }
+
 
         // GET: Session/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -223,6 +410,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             var session = await _context.Sessions
+                .Include(s => s.SessionExercises)
                 .Include(s => s.Client)
                 .Include(s => s.SessionSOAP)
                 .Include(s => s.SessionType)
@@ -232,11 +420,27 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 return NotFound();
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
+            var vm = new SessionExerciseVM
+            {
+                Session = session,
+                SessionSOAP = session.SessionSOAP,
+                SessionExercises = session.SessionExercises.ToList()
+            };
+
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
-            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
-            return View(session);
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+
+            return View(vm);
         }
 
         // POST: Session/Edit/5
@@ -244,39 +448,76 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session)
+        public async Task<IActionResult> Edit(int id, SessionExerciseVM vm)
         {
-            if (id != session.ID)
+            if (id != vm.Session.ID)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+
+            try
             {
-                try
+                if (ModelState.IsValid)
                 {
-                    _context.Update(session);
+                    // Update session
+                    _context.Update(vm.Session);
+
+                    // Update SOAP
+                    _context.Update(vm.SessionSOAP);
+
+                    var existingExercises = _context.SessionExercises
+                        .Where(e => e.SessionID == vm.Session.ID).ToList();
+
+                    // Delete removed exercises
+                    foreach (var ex in existingExercises)
+                    {
+                        if (!vm.SessionExercises.Any(e => e.ID == ex.ID))
+                            _context.SessionExercises.Remove(ex);
+                    }
+
+                    // Add or update exercises
+                    foreach (var ex in vm.SessionExercises)
+                    {
+                        ex.SessionID = vm.Session.ID;
+
+                        if (ex.ID == 0)
+                            _context.SessionExercises.Add(ex); // new
+                        else
+                            _context.SessionExercises.Update(ex); // existing
+                    }
+
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+
                 }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!SessionExists(session.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
-            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
-            return View(session);
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!SessionExists(vm.Session.ID))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }catch (Exception ex)
+            {
+                Debug.WriteLine(ex.GetBaseException().Message);
+                throw;
+            }
+
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
+            return View(vm);
         }
 
         // GET: Session/Delete/5
@@ -315,6 +556,7 @@ namespace MovementUnlimited_Remake.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
 
         private SelectList ClientSelectList(int? id)
         {

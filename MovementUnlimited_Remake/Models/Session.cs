@@ -16,6 +16,8 @@ namespace MovementUnlimited_Remake.Models
         public SessionStatus SessionStatus { get; set; }
         public int SessionTypeID { get; set; }
         public SessionType? SessionType { get; set; }
+
+        public Template Template { get; set; }
         #region Admin Notes
         [Display(Name = "Admin Notes")]
         [StringLength(500, ErrorMessage = "Note cannot be more than 500 characters long.")]
@@ -83,9 +85,11 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Coverage Shared")]
         public string CoverageShared { get; set; } = "";
 
-        //get clarification on if this is true/false
         [Display(Name = "Communicated With Physio")]
-        public string CommWithPhysio { get; set; } = "";
+        public bool HasCommWithPhysio { get; set; } = false;
+
+        [Display(Name = "Communicated With Physio through:")]
+        public CommWithPhysio CommWithPhysio { get; set; }
         #endregion
 
         public int SessionSOAPID { get; set; }
@@ -102,7 +106,7 @@ namespace MovementUnlimited_Remake.Models
         public string HeadRest { get; set; } = "";
 
         [Display(Name = "Strap or Handle")]
-        public string StrapHandle { get; set; } = "";
+        public StrapHandle StrapHandle { get; set; }
 
         [Display(Name = "Towel")]
         public bool HasTowel { get; set; }
@@ -118,12 +122,38 @@ namespace MovementUnlimited_Remake.Models
 
         #endregion
 
-        public ICollection<SessionExercise>? SessionExercises = new HashSet<SessionExercise>();
+        public virtual List<SessionExercise> SessionExercises { get; set; } = new List<SessionExercise>();
 
         public int ClientID { get; set; }
         public Client? Client { get; set; }
         public int StaffID { get; set; }
         public Staff? Staff { get; set; }
 
+    }
+
+    public enum StrapHandle
+    {
+        Strap,
+        Handle
+    }
+    public enum SessionStatus
+    {
+        Complete,
+        Incomplete,
+        Archived
+    }
+
+    public enum CommWithPhysio
+    {
+        Email,
+        Phone,
+        InPerson
+    }
+
+    public enum Template
+    {
+        Private,
+        Physio,
+        SemiPrivate
     }
 }

@@ -134,6 +134,7 @@ namespace MovementUnlimited_Remake.Controllers
             //return View();
         }
 
+
         // POST: ClientSession/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
@@ -172,6 +173,7 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
             ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
             return View(session);
         }
 

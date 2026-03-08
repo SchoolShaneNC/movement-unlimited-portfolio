@@ -190,10 +190,10 @@ namespace MovementUnlimited_Remake.Data
                         var client1 = context.Clients.First();
                         var client2 = context.Clients.Skip(1).First();
 
+                        var sessionType = context.SessionTypes.Skip(1).First();
+
                         var staff1 = context.Staffs.First();
                         var staff2 = context.Staffs.Skip(1).First();
-
-                        var sessionType = context.SessionTypes.First();
 
                         var soap1 = context.SessionSOAPs.First();
                         var soap2 = context.SessionSOAPs.Skip(1).First();
@@ -217,11 +217,19 @@ namespace MovementUnlimited_Remake.Data
                             IsReadyToProgress = true,
                             IsCourseCorrectionNeed = false,
                             IsTeamConsult = false,
+                            OngoingAmountUsed = 500,
+                            InsuranceCompany = "ABC Insurance",
+                            CoverageAmountPerYear = 2000,
+                            PhysioTherapist = "John Doe",
+                            CoverageResets = DateTime.Today.AddMonths(6),
+                            CoverageShared = "No",
+                            HasCommWithPhysio = true,
+                            CommWithPhysio = CommWithPhysio.Email,
                             SessionSOAPID = soap1.ID,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Full",
-                            StrapHandle = "Straps",
+                            StrapHandle = StrapHandle.Strap,
                             HasTowel = true,
                             HasPosturePillow = false,
                             HasHeadPad = true,
@@ -246,11 +254,19 @@ namespace MovementUnlimited_Remake.Data
                             IsReadyToProgress = false,
                             IsCourseCorrectionNeed = true,
                             IsTeamConsult = false,
+                            OngoingAmountUsed = 300,
+                            InsuranceCompany = "XYZ Insurance",
+                            CoverageAmountPerYear = 1500,
+                            PhysioTherapist = "Jane Smith",
+                            CoverageResets = DateTime.Today.AddMonths(12),
+                            CoverageShared = "Yes",
+                            HasCommWithPhysio = true,
+                            CommWithPhysio = CommWithPhysio.Email,
                             SessionSOAPID = soap2.ID,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Full",
-                            StrapHandle = "Straps",
+                            StrapHandle = StrapHandle.Strap,
                             HasTowel = true,
                             HasPosturePillow = false,
                             HasHeadPad = true,
@@ -275,11 +291,19 @@ namespace MovementUnlimited_Remake.Data
                             IsReadyToProgress = true,
                             IsCourseCorrectionNeed = false,
                             IsTeamConsult = true,
+                            OngoingAmountUsed = 700,
+                            InsuranceCompany = "ABC Insurance",
+                            CoverageAmountPerYear = 2000,
+                            PhysioTherapist = "John Doe",
+                            CoverageResets = DateTime.Today.AddMonths(6),
+                            CoverageShared = "No",
+                            HasCommWithPhysio = true,
+                            CommWithPhysio = CommWithPhysio.Phone,
                             SessionSOAPID = soap3.ID,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Full",
-                            StrapHandle = "Straps",
+                            StrapHandle = StrapHandle.Strap,
                             HasTowel = true,
                             HasPosturePillow = false,
                             HasHeadPad = true,

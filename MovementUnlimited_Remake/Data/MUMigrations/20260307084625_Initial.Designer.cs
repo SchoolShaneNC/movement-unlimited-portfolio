@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260304191323_Initial")]
+    [Migration("20260307084625_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -103,9 +103,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("ClientID")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("CommWithPhysio")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("CommWithPhysio")
+                        .HasColumnType("INTEGER");
 
                     b.Property<double>("CoverageAmountPerYear")
                         .HasColumnType("REAL");
@@ -121,6 +120,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("HasCommProgress")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("HasCommWithPhysio")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("HasHeadPad")
@@ -196,9 +198,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("StopperSetting")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("StrapHandle")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("StrapHandle")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Template")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
 
@@ -392,7 +396,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
                 {
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
-                        .WithMany()
+                        .WithMany("SessionExercises")
                         .HasForeignKey("SessionID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -419,6 +423,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Department", b =>
                 {
                     b.Navigation("Staffs");
+                });
+
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
+                {
+                    b.Navigation("SessionExercises");
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
