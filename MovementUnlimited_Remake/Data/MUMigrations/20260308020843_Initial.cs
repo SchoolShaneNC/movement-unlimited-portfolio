@@ -125,7 +125,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     PhysioTherapist = table.Column<string>(type: "TEXT", nullable: false),
                     CoverageResets = table.Column<DateTime>(type: "TEXT", nullable: false),
                     CoverageShared = table.Column<string>(type: "TEXT", nullable: false),
-                    HasCommWithPhysio = table.Column<bool>(type: "INTEGER", nullable: false),
                     CommWithPhysio = table.Column<int>(type: "INTEGER", nullable: false),
                     SessionSOAPID = table.Column<int>(type: "INTEGER", nullable: false),
                     GearBar = table.Column<int>(type: "INTEGER", nullable: false),

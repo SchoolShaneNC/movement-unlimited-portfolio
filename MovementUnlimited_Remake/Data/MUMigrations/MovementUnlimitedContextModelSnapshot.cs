@@ -119,9 +119,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<bool>("HasCommProgress")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool>("HasCommWithPhysio")
-                        .HasColumnType("INTEGER");
-
                     b.Property<bool>("HasHeadPad")
                         .HasColumnType("INTEGER");
 

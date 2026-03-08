@@ -85,8 +85,8 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Coverage Shared")]
         public string CoverageShared { get; set; } = "";
 
-        [Display(Name = "Communicated With Physio")]
-        public bool HasCommWithPhysio { get; set; } = false;
+        //[Display(Name = "Communicated With Physio")]
+        //public bool HasCommWithPhysio { get; set; } = false;
 
         [Display(Name = "Communicated With Physio through:")]
         public CommWithPhysio CommWithPhysio { get; set; }

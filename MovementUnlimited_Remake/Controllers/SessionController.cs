@@ -239,7 +239,7 @@ namespace MovementUnlimited_Remake.Controllers
                                 session.IsTeamConsult = workSheet.Cells[6, 3].Text.ToLower() == "true";
 
                                 session.ReferredBy = workSheet.Cells[7, 2].Text;
-                                session.HasCommWithPhysio = workSheet.Cells[8, 3].Text.ToLower() == "true";
+                                //session.HasCommWithPhysio = workSheet.Cells[8, 3].Text.ToLower() == "true";
                                 //session.CommWithPhysio = workSheet.Cells[8, 5].Text;
 
                                 session.Staff.FirstName = workSheet.Cells[8, 2].Text;
