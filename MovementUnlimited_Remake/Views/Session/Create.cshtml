@@ -1,8 +1,11 @@
 ﻿@model MovementUnlimited_Remake.ViewModels.SessionExerciseVM
 
-
 @{
-	ViewData["Title"] = ViewData["ControllerFriendlyName"];
+	ViewData["Title"] = "Create Session";
+
+	ViewData["BreadcrumbParentText"] = "Session List";
+	ViewData["BreadcrumbParentController"] = "SessionExercise";
+	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <form asp-action="Create">
