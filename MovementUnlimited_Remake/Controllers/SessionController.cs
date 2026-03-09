@@ -173,6 +173,7 @@ namespace MovementUnlimited_Remake.Controllers
         public IActionResult Create(Template template)
         {
             {
+                var now = DateTime.Now;
                 var vm = new SessionExerciseVM
                 {
                     Session = new Session
@@ -207,12 +208,13 @@ namespace MovementUnlimited_Remake.Controllers
                 ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
                 ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
                 ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+
                 return View(vm);
             }
         }
 
 
-        [HttpPost]
+            [HttpPost]
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
         {
             string feedBack = string.Empty;
