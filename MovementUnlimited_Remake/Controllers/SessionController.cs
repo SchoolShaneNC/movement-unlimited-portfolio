@@ -5,7 +5,10 @@ using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
+<<<<<<< Updated upstream
 using OfficeOpenXml;
+=======
+>>>>>>> Stashed changes
 using MovementUnlimited_Remake.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -151,6 +154,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             var session = await _context.Sessions
+                .Include(s => s.SessionExercises)
                 .Include(s => s.Client)
                 .Include(s => s.SessionSOAP)
                 .Include(s => s.SessionType)
@@ -172,26 +176,41 @@ namespace MovementUnlimited_Remake.Controllers
         // GET: Session/Create
         public IActionResult Create()
         {
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
             {
                 var vm = new SessionExerciseVM
                 {
                     Session = new Session
                     {
+<<<<<<< Updated upstream
                         //Template = template,
                         SessionDate = DateTime.Today
                     },
                     SessionSOAP = new SessionSOAP(),
                     SessionExercises = new List<SessionExercise> { new SessionExercise()}
+=======
+                        SessionDate = DateTime.Today
+                    },
+                    SessionSOAP = new SessionSOAP(),
+                    SessionExercises = new List<SessionExercise> { new SessionExercise() }
+>>>>>>> Stashed changes
                 };
                 ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
                 ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
                 ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
                 ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+<<<<<<< Updated upstream
                 ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
                 ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
                 ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
                 ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
                 ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+=======
+
+>>>>>>> Stashed changes
                 return View(vm);
             }
         }
@@ -365,6 +384,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                 if (ModelState.IsValid)
                 {
+<<<<<<< Updated upstream
                     // Create Session
                     _context.Add(vm.Session);
                     await _context.SaveChangesAsync();
@@ -383,7 +403,24 @@ namespace MovementUnlimited_Remake.Controllers
 
                     }
 
+=======
+                    // Attach SOAP
+                    // Attach SOAP
+                    vm.Session.SessionSOAP = vm.SessionSOAP;
+
+                    _context.Add(vm.Session);
+>>>>>>> Stashed changes
                     await _context.SaveChangesAsync();
+
+                    // Save exercises
+                    foreach (var ex in vm.SessionExercises.Where(e => !string.IsNullOrWhiteSpace(e.Exercise)))
+                    {
+                        ex.SessionID = vm.Session.ID;
+                        _context.Add(ex);
+                    }
+
+                    await _context.SaveChangesAsync();
+
                     return RedirectToAction(nameof(Index));
 
                 }
@@ -393,6 +430,7 @@ namespace MovementUnlimited_Remake.Controllers
                 Debug.WriteLine(ex.GetBaseException().Message);
                 throw;
             }
+<<<<<<< Updated upstream
 
             if (ViewBag.PropID == null)
             {
@@ -417,6 +455,24 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 Console.WriteLine($"Exercise: {ex.Exercise}, ApparatusID: {ex.ApparatusID}, PropID: {ex.PropID}");
             }
+=======
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Exercise");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Apparatus");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Spring");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Prop");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID", "Comments");
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+>>>>>>> Stashed changes
             return View(vm);
         }
 
@@ -430,6 +486,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             var session = await _context.Sessions
+                .Include(s => s.SessionExercises)
                 .Include(s => s.Client)
                 .Include(s => s.SessionSOAP)
                 .Include(s => s.SessionType)
@@ -440,6 +497,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 return NotFound();
             }
+<<<<<<< Updated upstream
             var vm = new SessionExerciseVM
             {
                 Session = session,
@@ -450,6 +508,10 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
+=======
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
+>>>>>>> Stashed changes
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
@@ -457,12 +519,16 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
+<<<<<<< Updated upstream
             ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
             ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
             ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
             ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
 
             return View(vm);
+=======
+            return View(session);
+>>>>>>> Stashed changes
         }
 
         // POST: Session/Edit/5
@@ -470,7 +536,11 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+<<<<<<< Updated upstream
         public async Task<IActionResult> Edit(int id, SessionExerciseVM vm)
+=======
+        public async Task<IActionResult> Edit(int id, [Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,Goals,HealthHistory,GeneralComments,SubjectiveReports,ObjectiveFindings,Plan,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session, SessionSOAP sessionSOAP)
+>>>>>>> Stashed changes
         {
             if (id != vm.Session.ID)
             {
@@ -481,6 +551,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 if (ModelState.IsValid)
                 {
+<<<<<<< Updated upstream
                     // Update session
                     _context.Update(vm.Session);
                     await _context.SaveChangesAsync();
@@ -495,6 +566,24 @@ namespace MovementUnlimited_Remake.Controllers
 
                     // Delete removed exercises
                     foreach (var ex in existingExercises)
+=======
+                    session.SessionSOAP = sessionSOAP;
+                    _context.Update(session);
+                    await _context.SaveChangesAsync();
+
+
+                    foreach (var exercise in session.SessionExercises)
+                    {
+                        exercise.SessionID = session.ID; // link exercise to this session
+                        if (exercise.ID == 0) _context.Add(exercise);
+                        else _context.Update(exercise);
+                    }
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!SessionExists(session.ID))
+>>>>>>> Stashed changes
                     {
                         if (!vm.SessionExercises.Any(e => e.ID == ex.ID))
                             _context.SessionExercises.Remove(ex);
@@ -516,6 +605,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                 }
             }
+<<<<<<< Updated upstream
             catch (DbUpdateConcurrencyException)
             {
                 if (!SessionExists(vm.Session.ID))
@@ -536,6 +626,10 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+=======
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
+>>>>>>> Stashed changes
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
@@ -543,11 +637,15 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
             ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
+<<<<<<< Updated upstream
             ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
             ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
             ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
             ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
             return View(vm);
+=======
+            return View(session);
+>>>>>>> Stashed changes
         }
 
         // GET: Session/Delete/5

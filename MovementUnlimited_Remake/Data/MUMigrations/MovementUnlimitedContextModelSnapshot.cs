@@ -445,7 +445,16 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Navigation("Staffs");
                 });
 
+<<<<<<< Updated upstream
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Prop", b =>
+=======
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
+                {
+                    b.Navigation("SessionExercises");
+                });
+
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
+>>>>>>> Stashed changes
                 {
                     b.Navigation("SessionExercises");
                 });

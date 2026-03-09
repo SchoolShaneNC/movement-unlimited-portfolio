@@ -1,5 +1,9 @@
+<<<<<<< Updated upstream
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.ComponentModel.DataAnnotations;
+=======
+﻿using System.ComponentModel.DataAnnotations;
+>>>>>>> Stashed changes
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MovementUnlimited_Remake.Models

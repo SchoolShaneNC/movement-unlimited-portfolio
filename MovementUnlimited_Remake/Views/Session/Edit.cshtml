@@ -305,6 +305,7 @@
 		</div>
 	</fieldset>
 
+<<<<<<< Updated upstream
 	<!--EXERCISE TABLE-->
 	<fieldset class="field-set-style px-3">
 		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
@@ -325,6 +326,11 @@
 				<option value="@p.Value">@p.Text</option>
 			}
 		</select>
+=======
+	<fieldset class="field-set-style px-3">
+		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
+		<button type="button" id="addExerciseRow" class="btn btn-secondary mb-3">Add Exercise</button>
+>>>>>>> Stashed changes
 		<div class="table-responsive">
 			<table class="table">
 				<thead>
@@ -351,16 +357,26 @@
 					@for (int i = 0; i < Model.SessionExercises.Count; i++)
 					{
 						<tr>
+<<<<<<< Updated upstream
 							<td>
 								<input type="hidden" asp-for="SessionExercises[i].ID" />
 								<select asp-items="ViewBag.ApparatusID" asp-for="SessionExercises[i].Apparatus" class="form-control"></select>
 							</td>
 							<td><select asp-items="ViewBag.PropID" asp-for="SessionExercises[i].Prop" class="form-control"></select></td>
+=======
+							<input type="hidden" asp-for="SessionExercises[i].ID" />
+							<td><input asp-for="SessionExercises[i].Apparatus" class="form-control" /></td>
+							<td><input asp-for="SessionExercises[i].Prop" class="form-control" /></td>
+>>>>>>> Stashed changes
 							<td><input asp-for="SessionExercises[i].Exercise" class="form-control" /></td>
 							<td><input asp-for="SessionExercises[i].Spring" class="form-control" /></td>
 							<td><input asp-for="SessionExercises[i].Comments" class="form-control" /></td>
 							<td>
+<<<<<<< Updated upstream
 								<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
+=======
+								<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+>>>>>>> Stashed changes
 							</td>
 						</tr>
 					}
@@ -368,6 +384,10 @@
 			</table>
 		</div>
 	</fieldset>
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 	<div class="d-flex justify-content-between mt-4">
 		<a asp-action="Index" class="btn-back">Back to Sessions List</a>
 		<input type="submit" value="Save" class="btn-back ms-auto" />
@@ -377,6 +397,10 @@
 @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 		<script>
 			let index = @(Model.SessionExercises.Count);
 
@@ -384,6 +408,7 @@
 				const tableBody = document.querySelector("table tbody");
 				const newRow = document.createElement("tr");
 
+<<<<<<< Updated upstream
 				const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
 				const propOptions = document.getElementById("propTemplate").innerHTML;
 
@@ -399,11 +424,21 @@
 							${propOptions}
 						</select>
 					</td>
+=======
+				newRow.innerHTML = `
+					<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
+					<td><input name="SessionExercises[${index}].Apparatus" class="form-control" /></td>
+					<td><input name="SessionExercises[${index}].Prop" class="form-control" /></td>
+>>>>>>> Stashed changes
 					<td><input name="SessionExercises[${index}].Exercise" class="form-control" /></td>
 					<td><input name="SessionExercises[${index}].Spring" class="form-control" /></td>
 					<td><input name="SessionExercises[${index}].Comments" class="form-control" /></td>
 					<td>
+<<<<<<< Updated upstream
 					<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
+=======
+						<button type="button" class="btn btn-danger btn-sm" onclick="deleteExerciseRow(this)">Delete</button>
+>>>>>>> Stashed changes
 					</td>
 				`;
 
@@ -417,4 +452,8 @@
 			}
 		</script>
 	}
+<<<<<<< Updated upstream
 }
+=======
+}
+>>>>>>> Stashed changes
