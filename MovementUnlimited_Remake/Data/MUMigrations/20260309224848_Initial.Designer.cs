@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260309024633_Initial")]
+    [Migration("20260309224848_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -207,7 +207,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("StopperSetting")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("StrapHandle")
+                    b.Property<int?>("StrapHandle")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Template")

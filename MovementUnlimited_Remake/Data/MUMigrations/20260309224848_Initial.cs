@@ -138,7 +138,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     GearBar = table.Column<int>(type: "INTEGER", nullable: false),
                     StopperSetting = table.Column<int>(type: "INTEGER", nullable: false),
                     HeadRest = table.Column<string>(type: "TEXT", nullable: false),
-                    StrapHandle = table.Column<int>(type: "INTEGER", nullable: false),
+                    StrapHandle = table.Column<int>(type: "INTEGER", nullable: true),
                     HasTowel = table.Column<bool>(type: "INTEGER", nullable: false),
                     HasPosturePillow = table.Column<bool>(type: "INTEGER", nullable: false),
                     HasHeadPad = table.Column<bool>(type: "INTEGER", nullable: false),

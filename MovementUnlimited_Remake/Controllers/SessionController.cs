@@ -170,19 +170,34 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Create
-        public IActionResult Create()
+        public IActionResult Create(Template template)
         {
             {
                 var vm = new SessionExerciseVM
                 {
                     Session = new Session
                     {
-                        //Template = template,
+                        SessionStatus = SessionStatus.Complete,
+                        Template = template,
                         SessionDate = DateTime.Today
                     },
                     SessionSOAP = new SessionSOAP(),
                     SessionExercises = new List<SessionExercise> { new SessionExercise() }
                 };
+
+                //logic so when template is selected, it will select the right session type
+                if(template == Template.Physio) 
+                {
+                    vm.Session.SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Physio")?.ID;
+                }else if (template == Template.Private)
+                {
+                    vm.Session.SessionTypeID = (int)(_context.SessionTypes.FirstOrDefault(st => st.Name == "Private")?.ID);
+                }
+                else
+                {
+                    vm.Session.SessionTypeID = 0;
+                }
+
                 ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
                 ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
                 ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
@@ -365,11 +380,11 @@ namespace MovementUnlimited_Remake.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    // Create Session
+
                     _context.Add(vm.Session);
                     await _context.SaveChangesAsync();
 
-                    // Create SOAP (dependent)
+
                     vm.SessionSOAP.SessionID = vm.Session.ID;
                     _context.Add(vm.SessionSOAP);
                     await _context.SaveChangesAsync();
@@ -394,6 +409,7 @@ namespace MovementUnlimited_Remake.Controllers
                 throw;
             }
 
+            //for error checking
             if (ViewBag.PropID == null)
             {
                 throw new Exception("PropID is null");

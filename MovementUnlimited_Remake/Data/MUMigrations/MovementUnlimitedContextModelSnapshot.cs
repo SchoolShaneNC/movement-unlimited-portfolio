@@ -204,7 +204,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("StopperSetting")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("StrapHandle")
+                    b.Property<int?>("StrapHandle")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Template")

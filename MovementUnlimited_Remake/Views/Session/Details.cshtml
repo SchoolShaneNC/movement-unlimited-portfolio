@@ -409,8 +409,8 @@
                     @foreach (var exercise in Model.SessionExercises)
                     {
                         <tr>
-                            <td>@exercise.Apparatus</td>
-                            <td>@exercise.Prop</td>
+                            <td>@exercise.Apparatus.Name</td>
+                            <td>@exercise.Prop.Name</td>
                             <td>@exercise.Exercise</td>
                             <td>@exercise.Spring</td>
                             <td>@exercise.Comments</td>

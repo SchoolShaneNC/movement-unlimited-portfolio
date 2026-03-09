@@ -105,7 +105,7 @@ namespace MovementUnlimited_Remake.Models
         public string HeadRest { get; set; } = "";
 
         [Display(Name = "Strap or Handle")]
-        public StrapHandle StrapHandle { get; set; }
+        public StrapHandle? StrapHandle { get; set; }
 
         [Display(Name = "Towel")]
         public bool HasTowel { get; set; }

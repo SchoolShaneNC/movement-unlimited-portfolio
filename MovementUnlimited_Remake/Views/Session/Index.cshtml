@@ -46,23 +46,20 @@
 			</div>
 		</div>
 		<div class="col-md d-flex justify-content-md-end mt-3 mt-md-0 ">
-			@* 			<button type="button" class="btn btn-success rounded px-3 py-2 mt-3" style="min-width: 200px; max-height: 40px;" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<button type="button" class="btn btn-success rounded px-3 py-2 mt-3" style="min-width: 200px; max-height: 40px;" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 				<strong>&#x271A; Create New Session</strong>
 			</button>
 			<div class="dropdown-menu">
 				<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private">
 					@Template.Private
 				</a>
-				<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.SemiPrivate">
-					@Template.SemiPrivate
-				</a>
 				<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio">
 					@Template.Physio
 				</a>
-			</div> *@
-			<a asp-controller="Session" asp-action="Create" class="btn btn-success rounded px-3 py-2 mt-3 text-decoration-none" style="min-width: 200px; max-height: 40px;">
-				<strong>&#x271A; Create New Session</strong>
-			</a>
+@* 				<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.SemiPrivate">
+					@Template.SemiPrivate
+				</a> *@
+			</div>
 		</div>
 	</div>
 	<table class="table table-striped mt-4 rounded overflow-hidden">
