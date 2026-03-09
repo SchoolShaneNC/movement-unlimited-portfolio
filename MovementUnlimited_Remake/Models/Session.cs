@@ -41,6 +41,7 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Next Appointment Booked")]
         public bool HasNextAppointment { get; set; }
 
+
         [Display(Name = "Communication Progress")]
         public bool HasCommProgress { get; set; }
 
@@ -62,17 +63,16 @@ namespace MovementUnlimited_Remake.Models
 
         #region Physio Session Status
         [Display(Name = "Ongoing Amount Used")]
-        [DataType(DataType.Currency)]
-        [DisplayFormat(DataFormatString = "{0:C}", ApplyFormatInEditMode = false)]
         public double OngoingAmountUsed { get; set; }
+
 
         [Display(Name = "Insurance Company")]
         public string InsuranceCompany { get; set; } = "";
 
+
         [Display(Name = "Amount Per Year")]
-        [DataType(DataType.Currency)]
-        [DisplayFormat(DataFormatString = "{0:C}")]
         public double CoverageAmountPerYear { get; set; }
+
 
         [Display(Name = "Physiotherapist")]
         public string PhysioTherapist { get; set; } = "";
@@ -85,14 +85,13 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Coverage Shared")]
         public string CoverageShared { get; set; } = "";
 
-        //[Display(Name = "Communicated With Physio")]
-        //public bool HasCommWithPhysio { get; set; } = false;
+        [Display(Name = "Communicated With Physio")]
+        public bool HasCommWithPhysio { get; set; } = false;
 
         [Display(Name = "Communicated With Physio through:")]
         public CommWithPhysio CommWithPhysio { get; set; }
         #endregion
 
-        public int SessionSOAPID { get; set; }
         public SessionSOAP? SessionSOAP { get; set; }
 
         #region Session Settings
@@ -114,6 +113,7 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Posture Pillow")]
         public bool HasPosturePillow { get; set; }
 
+
         [Display(Name = "Head Pad")]
         public bool HasHeadPad { get; set; }
 
@@ -121,13 +121,13 @@ namespace MovementUnlimited_Remake.Models
         public bool HasRubberPads { get; set; }
 
         #endregion
-
         public virtual List<SessionExercise> SessionExercises { get; set; } = new List<SessionExercise>();
 
         public int ClientID { get; set; }
         public Client? Client { get; set; }
         public int StaffID { get; set; }
         public Staff? Staff { get; set; }
+
 
     }
 

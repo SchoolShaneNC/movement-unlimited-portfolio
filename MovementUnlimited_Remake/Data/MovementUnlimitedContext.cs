@@ -16,7 +16,8 @@ namespace MovementUnlimited_Remake.Data
         public DbSet<Department> Departments { get; set; }
         public DbSet<SessionSOAP> SessionSOAPs { get; set; }
         public DbSet<Apparatus> Apparatuses { get; set; }
-         
+        public DbSet<Prop> Props { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
@@ -44,7 +45,7 @@ namespace MovementUnlimited_Remake.Data
                  .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Session>()
-                .HasKey(s => s.ID); 
+                .HasKey(s => s.ID);
 
             //CLIENT
             //Client to sessions
@@ -55,18 +56,46 @@ namespace MovementUnlimited_Remake.Data
                  .OnDelete(DeleteBehavior.Restrict);
 
             //SOAP
-            //Session SOAP to session
-            modelBuilder.Entity<SessionSOAP>()
-                .HasMany<Session>(soap => soap.Sessions)
-                .WithOne(s => s.SessionSOAP)
-                .HasForeignKey(s => s.SessionSOAPID)
-                .OnDelete(DeleteBehavior.Restrict);
+            //Session to session SOAP
+            modelBuilder.Entity<Session>()
+                .HasOne(s => s.SessionSOAP)
+                .WithOne(soap => soap.Session)
+                .HasForeignKey<SessionSOAP>(s => s.SessionID)
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Session>()
                 .HasMany(s => s.SessionExercises)
                 .WithOne(e => e.Session)
                 .HasForeignKey(e => e.SessionID)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            //Apparatus to Session Exercise
+            modelBuilder.Entity<Apparatus>()
+                .HasMany(e => e.SessionExercises)
+                .WithOne(a => a.Apparatus)
+                .HasForeignKey(e => e.ApparatusID)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            //Prop to Session Exercise
+            modelBuilder.Entity<Prop>()
+                .HasMany(e => e.SessionExercises)
+                .WithOne(p => p.Prop)
+                .HasForeignKey(e => e.PropID)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            //modelBuilder.Entity<SessionExercise>()
+            //    .HasOne(e => e.Apparatus)
+            //    .WithOne(a => a.SessionExercise)
+            //    .HasForeignKey<Apparatus>(e => e.SessionExerciseID)
+            //    .OnDelete(DeleteBehavior.Restrict);
+
+            //Session Exercise to Apparatus
+            //modelBuilder.Entity<SessionExercise>()
+            //    .HasOne(e => e.Prop)
+            //    .WithOne(p => p.SessionExercise)
+            //    .HasForeignKey<Prop>(e => e.SessionExerciseID)
+            //    .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

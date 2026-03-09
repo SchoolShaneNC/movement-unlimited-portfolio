@@ -12,6 +12,19 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "Apparatuses",
+                columns: table => new
+                {
+                    ID = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Apparatuses", x => x.ID);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Departments",
                 columns: table => new
                 {
@@ -25,21 +38,16 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "SessionSOAPs",
+                name: "Props",
                 columns: table => new
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Goals = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    HealthHistory = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    GeneralComments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    SubjectiveReports = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    ObjectiveFindings = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Plan = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false)
+                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_SessionSOAPs", x => x.ID);
+                    table.PrimaryKey("PK_Props", x => x.ID);
                 });
 
             migrationBuilder.CreateTable(
@@ -125,8 +133,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     PhysioTherapist = table.Column<string>(type: "TEXT", nullable: false),
                     CoverageResets = table.Column<DateTime>(type: "TEXT", nullable: false),
                     CoverageShared = table.Column<string>(type: "TEXT", nullable: false),
+                    HasCommWithPhysio = table.Column<bool>(type: "INTEGER", nullable: false),
                     CommWithPhysio = table.Column<int>(type: "INTEGER", nullable: false),
-                    SessionSOAPID = table.Column<int>(type: "INTEGER", nullable: false),
                     GearBar = table.Column<int>(type: "INTEGER", nullable: false),
                     StopperSetting = table.Column<int>(type: "INTEGER", nullable: false),
                     HeadRest = table.Column<string>(type: "TEXT", nullable: false),
@@ -145,12 +153,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         name: "FK_Sessions_Clients_ClientID",
                         column: x => x.ClientID,
                         principalTable: "Clients",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Sessions_SessionSOAPs_SessionSOAPID",
-                        column: x => x.SessionSOAPID,
-                        principalTable: "SessionSOAPs",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
@@ -173,16 +175,28 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Apparatus = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Prop = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
                     Spring = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
                     Exercise = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
                     Comments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    SessionID = table.Column<int>(type: "INTEGER", nullable: false)
+                    SessionID = table.Column<int>(type: "INTEGER", nullable: false),
+                    ApparatusID = table.Column<int>(type: "INTEGER", nullable: false),
+                    PropID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_SessionExercises", x => x.ID);
+                    table.ForeignKey(
+                        name: "FK_SessionExercises_Apparatuses_ApparatusID",
+                        column: x => x.ApparatusID,
+                        principalTable: "Apparatuses",
+                        principalColumn: "ID",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_SessionExercises_Props_PropID",
+                        column: x => x.PropID,
+                        principalTable: "Props",
+                        principalColumn: "ID",
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_SessionExercises_Sessions_SessionID",
                         column: x => x.SessionID,
@@ -192,34 +206,44 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Apparatuses",
+                name: "SessionSOAPs",
                 columns: table => new
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", nullable: false),
-                    SessionExerciseID = table.Column<int>(type: "INTEGER", nullable: false)
+                    Goals = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    HealthHistory = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    GeneralComments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    SubjectiveReports = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    ObjectiveFindings = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    Plan = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    SessionID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Apparatuses", x => x.ID);
+                    table.PrimaryKey("PK_SessionSOAPs", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_Apparatuses_SessionExercises_SessionExerciseID",
-                        column: x => x.SessionExerciseID,
-                        principalTable: "SessionExercises",
+                        name: "FK_SessionSOAPs_Sessions_SessionID",
+                        column: x => x.SessionID,
+                        principalTable: "Sessions",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Apparatuses_SessionExerciseID",
-                table: "Apparatuses",
-                column: "SessionExerciseID");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Clients_StaffID",
                 table: "Clients",
                 column: "StaffID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SessionExercises_ApparatusID",
+                table: "SessionExercises",
+                column: "ApparatusID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SessionExercises_PropID",
+                table: "SessionExercises",
+                column: "PropID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_SessionExercises_SessionID",
@@ -232,11 +256,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 column: "ClientID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Sessions_SessionSOAPID",
-                table: "Sessions",
-                column: "SessionSOAPID");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Sessions_SessionTypeID",
                 table: "Sessions",
                 column: "SessionTypeID");
@@ -245,6 +264,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 name: "IX_Sessions_StaffID",
                 table: "Sessions",
                 column: "StaffID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SessionSOAPs_SessionID",
+                table: "SessionSOAPs",
+                column: "SessionID",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Staffs_DepartmentID",
@@ -256,19 +281,22 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "SessionExercises");
+
+            migrationBuilder.DropTable(
+                name: "SessionSOAPs");
+
+            migrationBuilder.DropTable(
                 name: "Apparatuses");
 
             migrationBuilder.DropTable(
-                name: "SessionExercises");
+                name: "Props");
 
             migrationBuilder.DropTable(
                 name: "Sessions");
 
             migrationBuilder.DropTable(
                 name: "Clients");
-
-            migrationBuilder.DropTable(
-                name: "SessionSOAPs");
 
             migrationBuilder.DropTable(
                 name: "SessionTypes");

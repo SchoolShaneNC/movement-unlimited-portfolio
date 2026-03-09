@@ -1,33 +1,72 @@
-﻿@model MovementUnlimited_Remake.Models.Client
+﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
+@{
+    MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
+    <partial name="_ClientDetail" model="client" />
+    ViewData["Title"] = ViewData["ControllerFriendlyName"];
+}
 
-<h1>Details</h1>
+<div class="row">
+    <div class="col-md d-flex justify-content-md-start">
 
-<div>
-    <h4>Client</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FirstName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FirstName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.LastName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.LastName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DOB)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DOB)
-        </dd>
-    </dl>
+        <a href="https://www.move2improve.ca">
+            <span class="btn btn-filter rounded px-3 py-2 text-decoration-none">
+                <strong>Medical History</strong>
+            </span>
+        </a>
+    </div>
+    <div class="col-md d-flex justify-content-md-end mt-3 mt-md-0">
+        <a asp-controller="Session"
+           asp-action="Create"
+           asp-route-clientID="@client.ID">
+            <span class="btn btn-success rounded px-3 py-2 text-decoration-none" style="min-width: 200px;">
+                <strong>&#x271A; Create Session</strong>
+            </span>
+        </a>
+    </div>
 </div>
-<div class="d-flex justify-content-between align-items-center mt-4">
-    <a class="btn-back" asp-action="Index">Back to Client List</a>
-    <a asp-action="Edit" asp-route-id="@Model?.ID" class="btn-back ms-auto">Edit </a>
-</div>
+<hr>
+<form asp-action="Index" method="get">
+    <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+    <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
+
+
+    <table class="table table-striped mt-4 rounded overflow-hidden">
+        <thead class="border-2 border-opacity-75">
+            <tr>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="SessionDate"
+                       asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                        @Html.DisplayNameFor(model => model.SessionDate)
+                    </a>
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Staff)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="table-row-focus">
+                    <td>
+                        @Html.DisplayFor(modelItem => item.SessionDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Staff.FormalName)
+                    </td>
+                    <td class="text-end pe-4">
+                        <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@item.ID"
+                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+                        <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@item.ID"
+                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
+                        @*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</form>
+<a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>

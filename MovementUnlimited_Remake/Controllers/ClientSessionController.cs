@@ -149,7 +149,6 @@ namespace MovementUnlimited_Remake.Controllers
                 return RedirectToAction(nameof(Index), new { clientID = session.ClientID });
             }
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
             return View(session);
@@ -169,7 +168,6 @@ namespace MovementUnlimited_Remake.Controllers
                 return NotFound();
             }
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
             ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
@@ -210,7 +208,6 @@ namespace MovementUnlimited_Remake.Controllers
                 return RedirectToAction(nameof(Index), new { clientID = session.ClientID });
             }
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments", session.SessionSOAPID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
             ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));

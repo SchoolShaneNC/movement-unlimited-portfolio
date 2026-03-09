@@ -1,16 +1,9 @@
 ﻿@model MovementUnlimited_Remake.ViewModels.SessionExerciseVM
 
-@{
-<<<<<<< Updated upstream
-	ViewData["Title"] = "Create Session";
 
-	ViewData["BreadcrumbParentText"] = "Session List";
-	ViewData["BreadcrumbParentController"] = "SessionExercise";
-	ViewData["BreadcrumbParentAction"] = "Index";
-=======
+@{
 
 	ViewData["Title"] = ViewData["ControllerFriendlyName"];
->>>>>>> Stashed changes
 }
 
 <form asp-action="Create" method="post">
@@ -379,13 +372,16 @@
 								</select>
 								<span asp-validation-for="SessionExercises[i].Prop" class="text-danger"></span>
 							</td>
-							<td><input asp-for="SessionExercises[i].Exercise" class="form-control" />
+							<td>
+								<input asp-for="SessionExercises[i].Exercise" class="form-control" />
 								<span asp-validation-for="SessionExercises[i].Exercise" class="text-danger"></span>
 							</td>
-							<td><input asp-for="SessionExercises[i].Spring" class="form-control" />
+							<td>
+								<input asp-for="SessionExercises[i].Spring" class="form-control" />
 								<span asp-validation-for="SessionExercises[i].Spring" class="text-danger"></span>
 							</td>
-							<td><input asp-for="SessionExercises[i].Comments" class="form-control" />
+							<td>
+								<input asp-for="SessionExercises[i].Comments" class="form-control" />
 								<span asp-validation-for="SessionExercises[i].Comments" class="text-danger"></span>
 							</td>
 							<td>
