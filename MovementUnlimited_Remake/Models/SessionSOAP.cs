@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace MovementUnlimited_Remake.Models
 {
@@ -43,8 +42,7 @@ namespace MovementUnlimited_Remake.Models
         [DataType(DataType.MultilineText)]
         public string Plan { get; set; } = "";
 
-        public int SessionID { get; set; }
-        public Session? Session { get; set; }
+        public ICollection<Session> Sessions { get; set; } = new HashSet<Session>();
 
     }
 }

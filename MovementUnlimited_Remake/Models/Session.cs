@@ -1,4 +1,4 @@
-﻿ using Microsoft.Identity.Client;
+﻿using Microsoft.Identity.Client;
 using System.ComponentModel.DataAnnotations;
 
 namespace MovementUnlimited_Remake.Models
@@ -92,6 +92,7 @@ namespace MovementUnlimited_Remake.Models
         public CommWithPhysio CommWithPhysio { get; set; }
         #endregion
 
+        public int SessionSOAPID { get; set; }
         public SessionSOAP? SessionSOAP { get; set; }
 
         #region Session Settings
@@ -120,13 +121,13 @@ namespace MovementUnlimited_Remake.Models
         public bool HasRubberPads { get; set; }
 
         #endregion
+
         public virtual List<SessionExercise> SessionExercises { get; set; } = new List<SessionExercise>();
 
         public int ClientID { get; set; }
         public Client? Client { get; set; }
         public int StaffID { get; set; }
         public Staff? Staff { get; set; }
-
 
     }
 

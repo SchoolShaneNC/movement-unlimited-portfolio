@@ -25,10 +25,14 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("SessionExerciseID")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("ID");
+
+                    b.HasIndex("SessionExerciseID");
 
                     b.ToTable("Apparatuses");
                 });
@@ -76,22 +80,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.HasKey("ID");
 
                     b.ToTable("Departments");
-                });
-
-            modelBuilder.Entity("MovementUnlimited_Remake.Models.Prop", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("ID");
-
-                    b.ToTable("Props");
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
@@ -189,6 +177,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("SessionPerWeek")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("SessionSOAPID")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("SessionStatus")
                         .HasColumnType("INTEGER");
 
@@ -211,6 +202,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
                     b.HasIndex("ClientID");
 
+                    b.HasIndex("SessionSOAPID");
+
                     b.HasIndex("SessionTypeID");
 
                     b.HasIndex("StaffID");
@@ -224,8 +217,10 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("ApparatusID")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Apparatus")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Comments")
                         .IsRequired()
@@ -237,8 +232,10 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PropID")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Prop")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("SessionID")
                         .HasColumnType("INTEGER");
@@ -249,10 +246,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("ID");
-
-                    b.HasIndex("ApparatusID");
-
-                    b.HasIndex("PropID");
 
                     b.HasIndex("SessionID");
 
@@ -290,18 +283,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("SessionID")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("SubjectiveReports")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.HasKey("ID");
-
-                    b.HasIndex("SessionID")
-                        .IsUnique();
 
                     b.ToTable("SessionSOAPs");
                 });
@@ -347,6 +334,17 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.ToTable("Staffs");
                 });
 
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Apparatus", b =>
+                {
+                    b.HasOne("MovementUnlimited_Remake.Models.SessionExercise", "SessionExercise")
+                        .WithMany("Apparatuses")
+                        .HasForeignKey("SessionExerciseID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SessionExercise");
+                });
+
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Client", b =>
                 {
                     b.HasOne("MovementUnlimited_Remake.Models.Staff", null)
@@ -359,6 +357,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.HasOne("MovementUnlimited_Remake.Models.Client", "Client")
                         .WithMany("Sessions")
                         .HasForeignKey("ClientID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MovementUnlimited_Remake.Models.SessionSOAP", "SessionSOAP")
+                        .WithMany("Sessions")
+                        .HasForeignKey("SessionSOAPID")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -376,6 +380,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
                     b.Navigation("Client");
 
+                    b.Navigation("SessionSOAP");
+
                     b.Navigation("SessionType");
 
                     b.Navigation("Staff");
@@ -383,36 +389,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
                 {
-                    b.HasOne("MovementUnlimited_Remake.Models.Apparatus", "Apparatus")
-                        .WithMany("SessionExercises")
-                        .HasForeignKey("ApparatusID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("MovementUnlimited_Remake.Models.Prop", "Prop")
-                        .WithMany("SessionExercises")
-                        .HasForeignKey("PropID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
                         .WithMany("SessionExercises")
                         .HasForeignKey("SessionID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Apparatus");
-
-                    b.Navigation("Prop");
-
-                    b.Navigation("Session");
-                });
-
-            modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionSOAP", b =>
-                {
-                    b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
-                        .WithOne("SessionSOAP")
-                        .HasForeignKey("MovementUnlimited_Remake.Models.SessionSOAP", "SessionID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -430,11 +409,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Navigation("Department");
                 });
 
-            modelBuilder.Entity("MovementUnlimited_Remake.Models.Apparatus", b =>
-                {
-                    b.Navigation("SessionExercises");
-                });
-
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Client", b =>
                 {
                     b.Navigation("Sessions");
@@ -445,16 +419,19 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Navigation("Staffs");
                 });
 
-            modelBuilder.Entity("MovementUnlimited_Remake.Models.Prop", b =>
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
                 {
                     b.Navigation("SessionExercises");
                 });
 
-            modelBuilder.Entity("MovementUnlimited_Remake.Models.Session", b =>
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionExercise", b =>
                 {
-                    b.Navigation("SessionExercises");
+                    b.Navigation("Apparatuses");
+                });
 
-                    b.Navigation("SessionSOAP");
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionSOAP", b =>
+                {
+                    b.Navigation("Sessions");
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.SessionType", b =>
