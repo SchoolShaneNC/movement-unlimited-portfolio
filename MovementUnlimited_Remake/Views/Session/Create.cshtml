@@ -36,7 +36,7 @@
 			<div class="col-4">
 				<div class="form-group mb-3">
 					<label asp-for="Session.SessionDate" class="control-label"></label>
-					<input asp-for="Session.SessionDate" class="form-control" type="date" />
+					<input asp-for="Session.SessionDate" class="form-control" type="datetime-local" id="SessionDateInput" />
 					<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 				</div>
 			</div>
@@ -403,6 +403,7 @@
 @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+		}
 		<script>
 			let index = @(Model.SessionExercises.Count);
 

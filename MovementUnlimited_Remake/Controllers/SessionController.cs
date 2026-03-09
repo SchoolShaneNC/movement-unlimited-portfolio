@@ -173,16 +173,18 @@ namespace MovementUnlimited_Remake.Controllers
         public IActionResult Create()
         {
             {
+                var now = DateTime.Now;
                 var vm = new SessionExerciseVM
                 {
                     Session = new Session
                     {
-                        //Template = template,
-                        SessionDate = DateTime.Today
+                        //Set current local date/time without seconds
+                        SessionDate = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, 0)
                     },
                     SessionSOAP = new SessionSOAP(),
                     SessionExercises = new List<SessionExercise> { new SessionExercise() }
                 };
+
                 ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
                 ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
                 ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
@@ -192,12 +194,13 @@ namespace MovementUnlimited_Remake.Controllers
                 ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
                 ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
                 ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+
                 return View(vm);
             }
         }
 
 
-        [HttpPost]
+            [HttpPost]
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
         {
             string feedBack = string.Empty;
