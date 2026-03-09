@@ -120,10 +120,6 @@ namespace MovementUnlimited_Remake.Models
         public bool HasRubberPads { get; set; }
 
         #endregion
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
         public virtual List<SessionExercise> SessionExercises { get; set; } = new List<SessionExercise>();
 
         public int ClientID { get; set; }

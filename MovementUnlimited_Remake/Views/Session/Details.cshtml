@@ -234,11 +234,8 @@
         </dd>
     </dl>
     <h3>Exercises</h3>
-<<<<<<< Updated upstream
 
 
-=======
->>>>>>> Stashed changes
     @if (Model.SessionExercises != null && Model.SessionExercises.Any())
     {
         <div class="table-responsive">
@@ -253,19 +250,11 @@
                     </tr>
                 </thead>
                 <tbody>
-<<<<<<< Updated upstream
                     @foreach (SessionExercise exercise in Model.SessionExercises)
                     {
                         <tr>
                             <td>@exercise.Apparatus?.Name</td>
                             <td>@exercise.Prop?.Name</td>
-=======
-                    @foreach (var exercise in Model.SessionExercises)
-                    {
-                        <tr>
-                            <td>@exercise.Apparatus</td>
-                            <td>@exercise.Prop</td>
->>>>>>> Stashed changes
                             <td>@exercise.Exercise</td>
                             <td>@exercise.Spring</td>
                             <td>@exercise.Comments</td>
@@ -279,10 +268,7 @@
     {
         <p>No exercises have been added for this session.</p>
     }
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
 </div>
 <div class="d-flex justify-content-between align-items-center mt-4">
     <a class="btn-back" asp-action="Index">Back to Sesssion List</a>

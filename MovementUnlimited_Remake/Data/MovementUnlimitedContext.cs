@@ -16,12 +16,8 @@ namespace MovementUnlimited_Remake.Data
         public DbSet<Department> Departments { get; set; }
         public DbSet<SessionSOAP> SessionSOAPs { get; set; }
         public DbSet<Apparatus> Apparatuses { get; set; }
-<<<<<<< Updated upstream
         public DbSet<Prop> Props { get; set; }
 
-=======
-         
->>>>>>> Stashed changes
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
@@ -80,26 +76,12 @@ namespace MovementUnlimited_Remake.Data
                 .HasForeignKey(e => e.ApparatusID)
                 .OnDelete(DeleteBehavior.Restrict);
 
-<<<<<<< Updated upstream
             //Prop to Session Exercise
             modelBuilder.Entity<Prop>()
                 .HasMany(e => e.SessionExercises)
                 .WithOne(p => p.Prop)
                 .HasForeignKey(e => e.PropID)
                 .OnDelete(DeleteBehavior.Restrict);
-=======
-            modelBuilder.Entity<Session>()
-                .HasMany(s => s.SessionExercises)
-                .WithOne(e => e.Session)
-                .HasForeignKey(e => e.SessionID)
-                .OnDelete(DeleteBehavior.Cascade);
-            ////session to session exercise
-            //modelBuilder.Entity<Session>()
-            //    .HasMany(s => s.SessionExercises)
-            //    .WithOne(se => se.Session)
-            //    .HasForeignKey(se => se.SessionID)
-            //    .OnDelete(DeleteBehavior.Cascade);
->>>>>>> Stashed changes
 
             //modelBuilder.Entity<SessionExercise>()
             //    .HasOne(e => e.Apparatus)
