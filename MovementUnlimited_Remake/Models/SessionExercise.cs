@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MovementUnlimited_Remake.Models
@@ -8,18 +9,6 @@ namespace MovementUnlimited_Remake.Models
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int ID { get; set; }
-
-        [Display(Name = "Apparatus")]
-        [Required(ErrorMessage = "Apparatus is required.")]
-        [MaxLength(255, ErrorMessage = "Comments cannot exceed 255 characters.")]
-        [DataType(DataType.MultilineText)]
-        public string Apparatus { get; set; } = "";
-
-        [Display(Name = "Prop")]
-        [Required(ErrorMessage = "Prop is required.")]
-        [MaxLength(255, ErrorMessage = "Prop cannot exceed 255 characters.")]
-        [DataType(DataType.MultilineText)]
-        public string Prop { get; set; } = "";
 
         [Display(Name = "Spring")]
         [Required(ErrorMessage = "Spring is required.")]
@@ -38,9 +27,39 @@ namespace MovementUnlimited_Remake.Models
         [MaxLength(255, ErrorMessage = "Comments cannot exceed 255 characters.")]
         [DataType(DataType.MultilineText)]
         public string Comments { get; set; } = "";
-        public int SessionID { get; set; }  
+        public int SessionID { get; set; }
         public Session? Session { get; set; }
 
-        public ICollection<Apparatus> Apparatuses { get; set; } = new HashSet<Apparatus>();
+        public int ApparatusID { get; set; }
+        public Apparatus? Apparatus { get; set; }
+        public int PropID { get; set; }
+        public Prop? Prop { get; set; }
+
     }
+
+    public class Apparatus
+    {
+        public int ID { get; set; }
+
+        [Display(Name = "Apparatus")]
+        [Required(ErrorMessage = "Apparatus is required.")]
+        [MaxLength(255, ErrorMessage = "Comments cannot exceed 255 characters.")]
+        [DataType(DataType.MultilineText)]
+        public string Name { get; set; } = "";
+        public ICollection<SessionExercise> SessionExercises { get; set; } = new HashSet<SessionExercise>();
+    }
+
+
+    public class Prop
+    {
+        public int ID { get; set; }
+        [Display(Name = "Prop")]
+        [Required(ErrorMessage = "Prop is required.")]
+        [MaxLength(255, ErrorMessage = "Prop cannot exceed 255 characters.")]
+        [DataType(DataType.MultilineText)]
+        public string Name { get; set; } = "";
+        public ICollection<SessionExercise> SessionExercises { get; set; } = new HashSet<SessionExercise>();
+
+    }
+
 }

@@ -15,10 +15,10 @@
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 	<input type="hidden" asp-for="@Model.Session.ID" />
 	<h1 class="text-center fw-bold">Edit Session</h1>
-	@* 	<div class="form-group">
+	<div class="form-group">
 		<label asp-for="Session.SessionTypeID" class="control-label"></label>
 		<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID"></select>
-	</div> *@
+	</div>
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">Session Info</legend>
 		<div class="row">
@@ -35,7 +35,6 @@
 					<span asp-validation-for="Session.Staff.FormalName" class="text-danger"></span>
 				</div>
 			</div>
-
 			<div class="col-4">
 				<div class="form-group mb-3">
 					<label asp-for="Session.SessionDate" class="control-label"></label>
@@ -138,6 +137,9 @@
 			</div>
 		</div>
 	</fieldset>
+
+	@* 	@if (Model?.Session.Template == Template.Physio)
+	{ *@
 	<!--PHYSIO STATUS CHECKLIST-->
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold">Physiotherapist Checklist</legend>
@@ -188,6 +190,7 @@
 		</div>
 
 	</fieldset>
+	@* 	} *@
 	<!--Client Notes/SOAP-->
 	<fieldset class="field-set-style">
 		<legend class="w-auto fw-bold">Client Notes</legend>
@@ -195,6 +198,11 @@
 			<label asp-for="SessionSOAP.Goals" class="control-label required"></label>
 			<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
 			<span asp-validation-for="SessionSOAP.Goals" class="text-danger"></span>
+		</div>
+		<div class="form-group px-3 mb-3">
+			<label asp-for="SessionSOAP.HealthHistory" class="control-label required"></label>
+			<textarea asp-for="SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here"></textarea>
+			<span asp-validation-for="SessionSOAP.HealthHistory" class="text-danger"></span>
 		</div>
 		<div class="form-group px-3 mb-3">
 			<label asp-for="SessionSOAP.SubjectiveReports" class="control-label required"></label>
@@ -303,11 +311,24 @@
 		<div class="  d-flex justify-content-md-end">
 			<button type="button" id="addExerciseRow" class="btn btn-success">Add Exercise</button>
 		</div>
+		<!--For JavaScript-->
+		<select id="apparatusTemplate" class="d-none">
+			@foreach (var a in (SelectList)ViewBag.ApparatusID)
+			{
+				<option value="@a.Value">@a.Text</option>
+			}
+		</select>
+
+		<select id="propTemplate" class="d-none">
+			@foreach (var p in (SelectList)ViewBag.PropID)
+			{
+				<option value="@p.Value">@p.Text</option>
+			}
+		</select>
 		<div class="table-responsive">
 			<table class="table">
 				<thead>
 					<tr>
-						<th></th>
 						<th>
 							Apparatus
 						</th>
@@ -330,12 +351,11 @@
 					@for (int i = 0; i < Model.SessionExercises.Count; i++)
 					{
 						<tr>
-							@if (Model.SessionExercises[i].ID != 0)
-							{
-								<input type="hidden" name="SessionExercises[@i].ID" value="@Model.SessionExercises[i].ID" />
-							}
-							<td><input asp-for="SessionExercises[i].Apparatus" class="form-control" /></td>
-							<td><input asp-for="SessionExercises[i].Prop" class="form-control" /></td>
+							<td>
+								<input type="hidden" asp-for="SessionExercises[i].ID" />
+								<select asp-items="ViewBag.ApparatusID" asp-for="SessionExercises[i].Apparatus" class="form-control"></select>
+							</td>
+							<td><select asp-items="ViewBag.PropID" asp-for="SessionExercises[i].Prop" class="form-control"></select></td>
 							<td><input asp-for="SessionExercises[i].Exercise" class="form-control" /></td>
 							<td><input asp-for="SessionExercises[i].Spring" class="form-control" /></td>
 							<td><input asp-for="SessionExercises[i].Comments" class="form-control" /></td>
@@ -348,7 +368,6 @@
 			</table>
 		</div>
 	</fieldset>
-
 	<div class="d-flex justify-content-between mt-4">
 		<a asp-action="Index" class="btn-back">Back to Sessions List</a>
 		<input type="submit" value="Save" class="btn-back ms-auto" />
@@ -365,16 +384,26 @@
 				const tableBody = document.querySelector("table tbody");
 				const newRow = document.createElement("tr");
 
+				const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
+				const propOptions = document.getElementById("propTemplate").innerHTML;
+
 				newRow.innerHTML = `
 					<td>
-						<input name="SessionExercises[${index}].Apparatus" class="form-control" />
+						<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
+						<select name="SessionExercises[${index}].ApparatusID" class="form-control">
+							${apparatusOptions}
+						</select>
 					</td>
-					<td><input name="SessionExercises[${index}].Prop" class="form-control" /></td>
+					<td>
+						<select name="SessionExercises[${index}].PropID" class="form-control">
+							${propOptions}
+						</select>
+					</td>
 					<td><input name="SessionExercises[${index}].Exercise" class="form-control" /></td>
 					<td><input name="SessionExercises[${index}].Spring" class="form-control" /></td>
 					<td><input name="SessionExercises[${index}].Comments" class="form-control" /></td>
 					<td>
-						<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
+					<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
 					</td>
 				`;
 

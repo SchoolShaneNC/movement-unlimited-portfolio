@@ -102,7 +102,7 @@ namespace MovementUnlimited_Remake.Data
                             new Client { FirstName = "Joseph", LastName = "Lewis", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-41)) },
                             new Client { FirstName = "Nicole", LastName = "Robinson", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-41)) },
                             new Client { FirstName = "Charles", LastName = "Walker", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-31)) },
-                            new Client { FirstName = "Brittany", LastName = "Perez", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-19))},
+                            new Client { FirstName = "Brittany", LastName = "Perez", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-19)) },
                             new Client { FirstName = "Daniel", LastName = "Hall", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-18)) },
                             new Client { FirstName = "Lauren", LastName = "Young", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-32)) }
                          );
@@ -120,13 +120,15 @@ namespace MovementUnlimited_Remake.Data
                 try
                 {
                     string[] sessionTypes = new string[] { "Private", "Physio", "Semi-Private" };
-                    //string[] apparatuses = new string[] { "Arm Chair", "Arc Barrel", "BOSU", "Cadillac", "Chair", "Foot Corrector",
-                    //                                      "Franklin Balls", "Ladder Barrel", "Mat", "PedOPul", "Reformer", "Spine Corrector", 
-                    //                                      "TRX", "Toe Gizmo"};
+                    string[] apparatuses = new string[] { "Arm Chair", "Arc Barrel", "BOSU", "Cadillac", "Chair", "Foot Corrector",
+                                                          "Franklin Balls", "Ladder Barrel", "Mat", "PedOPul", "Reformer", "Spine Corrector",
+                                                          "TRX", "Toe Gizmo"};
+                    string[] props = new string[] { "Circle", "Foam Roller", "Jumpboard", "Mini Band", "Mini Stability Ball", "Push Through Bar", "Sling", "Sitfit / Wobbly Cushion",
+                                                            "Spine Supporter", "Stability Ball", "Theraband", "Trapeze", "Wedge", "Yoga Block", "Towel", "Smart Spine Ball", "Short Box", "Long Box" };
 
                     if (!context.SessionTypes.Any())
                     {
-                        //loop through the array of Genre names 
+                        //loop through the array of SessionType names 
                         foreach (string st in sessionTypes)
                         {
                             SessionType sessionType = new()
@@ -137,54 +139,33 @@ namespace MovementUnlimited_Remake.Data
                         }
                         context.SaveChanges();
                     }
-                    //if (!context.Apparatuses.Any())
-                    //{
-                    //    //loop through the array of Genre names 
-                    //    foreach (string a in apparatuses)
-                    //    {
-                    //        Apparatus apparatus = new()
-                    //        {
-                    //            Name = a
-                    //        };
-                    //        context.Apparatuses.Add(apparatus);
-                    //    }
-                    //    context.SaveChanges();
-                    //}
-                    if (!context.SessionSOAPs.Any())
+                    if (!context.Apparatuses.Any())
                     {
-                        var soap1 = new SessionSOAP
+                        //loop through the array of Apparatus names 
+                        foreach (string a in apparatuses)
                         {
-                            Goals = "Improve core strength and balance",
-                            HealthHistory = "Lower back pain for 6 months.",
-                            GeneralComments = "Motivated client.",
-                            SubjectiveReports = "Pain worse after sitting.",
-                            ObjectiveFindings = "Limited lumbar mobility.",
-                            Plan = "Core strengthening + balance work."
-                        };
-
-                        var soap2 = new SessionSOAP
-                        {
-                            Goals = "Increase shoulder mobility",
-                            HealthHistory = "Previous rotator cuff strain.",
-                            GeneralComments = "Good compliance.",
-                            SubjectiveReports = "Mild discomfort overhead.",
-                            ObjectiveFindings = "Restricted abduction.",
-                            Plan = "Gradual resistance progression."
-                        };
-
-                        var soap3 = new SessionSOAP
-                        {
-                            Goals = "Improve hip flexibility",
-                            HealthHistory = "Tight hip flexors from long sitting.",
-                            GeneralComments = "Athletic individual.",
-                            SubjectiveReports = "Feels stiff in mornings.",
-                            ObjectiveFindings = "Reduced hip extension.",
-                            Plan = "Stretching + posterior chain strengthening."
-                        };
-
-                        context.SessionSOAPs.AddRange(soap1, soap2, soap3);
+                            Apparatus apparatus = new()
+                            {
+                                Name = a
+                            };
+                            context.Apparatuses.Add(apparatus);
+                        }
                         context.SaveChanges();
                     }
+                    if (!context.Props.Any())
+                    {
+                        //loop through the array of Prop names 
+                        foreach (string p in props)
+                        {
+                            Prop prop = new()
+                            {
+                                Name = p
+                            };
+                            context.Props.Add(prop);
+                        }
+                        context.SaveChanges();
+                    }
+
                     if (!context.Sessions.Any())
                     {
                         var client1 = context.Clients.First();
@@ -195,11 +176,8 @@ namespace MovementUnlimited_Remake.Data
                         var staff1 = context.Staffs.First();
                         var staff2 = context.Staffs.Skip(1).First();
 
-                        var soap1 = context.SessionSOAPs.First();
-                        var soap2 = context.SessionSOAPs.Skip(1).First();
-                        var soap3 = context.SessionSOAPs.Skip(2).First();
-
-                        var session1 = new Session
+                        context.Sessions.AddRange(
+                        new Session
                         {
                             SessionDate = DateTime.Today,
                             SessionStatus = SessionStatus.Complete,
@@ -225,7 +203,6 @@ namespace MovementUnlimited_Remake.Data
                             CoverageShared = "No",
                             //HasCommWithPhysio = true,
                             CommWithPhysio = CommWithPhysio.Email,
-                            SessionSOAPID = soap1.ID,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Full",
@@ -233,10 +210,9 @@ namespace MovementUnlimited_Remake.Data
                             HasTowel = true,
                             HasPosturePillow = false,
                             HasHeadPad = true,
-                            HasRubberPads = false
-                        };
-
-                        var session2 = new Session
+                            HasRubberPads = false,
+                        },
+                        new Session
                         {
                             SessionDate = DateTime.Today.AddDays(-3),
                             SessionStatus = SessionStatus.Complete,
@@ -262,7 +238,6 @@ namespace MovementUnlimited_Remake.Data
                             CoverageShared = "Yes",
                             //HasCommWithPhysio = true,
                             CommWithPhysio = CommWithPhysio.Email,
-                            SessionSOAPID = soap2.ID,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Full",
@@ -271,9 +246,8 @@ namespace MovementUnlimited_Remake.Data
                             HasPosturePillow = false,
                             HasHeadPad = true,
                             HasRubberPads = false
-                        };
-
-                        var session3 = new Session
+                        },
+                        new Session
                         {
                             SessionDate = DateTime.Today.AddDays(-7),
                             SessionStatus = SessionStatus.Complete,
@@ -299,7 +273,6 @@ namespace MovementUnlimited_Remake.Data
                             CoverageShared = "No",
                             ////HasCommWithPhysio = true,
                             CommWithPhysio = CommWithPhysio.Phone,
-                            SessionSOAPID = soap3.ID,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Full",
@@ -308,10 +281,98 @@ namespace MovementUnlimited_Remake.Data
                             HasPosturePillow = false,
                             HasHeadPad = true,
                             HasRubberPads = false
-                        };
-                        context.Sessions.AddRange(session1, session2, session3);
+                        }
+                        );
                         context.SaveChanges();
                     }
+
+
+                    var session1 = context.Sessions.First();
+                    var session2 = context.Sessions.Skip(1).First();
+                    var session3 = context.Sessions.Skip(2).First();
+
+                    if (!context.SessionSOAPs.Any())
+                    {
+
+                        var soap1 = new SessionSOAP
+                        {
+                            Goals = "Improve core strength and balance",
+                            HealthHistory = "Lower back pain for 6 months.",
+                            GeneralComments = "Motivated client.",
+                            SubjectiveReports = "Pain worse after sitting.",
+                            ObjectiveFindings = "Limited lumbar mobility.",
+                            Plan = "Core strengthening + balance work.",
+                            SessionID = session1.ID
+                        };
+
+                        var soap2 = new SessionSOAP
+                        {
+                            Goals = "Increase shoulder mobility",
+                            HealthHistory = "Previous rotator cuff strain.",
+                            GeneralComments = "Good compliance.",
+                            SubjectiveReports = "Mild discomfort overhead.",
+                            ObjectiveFindings = "Restricted abduction.",
+                            Plan = "Gradual resistance progression.",
+                            SessionID = session2.ID
+                        };
+
+                        var soap3 = new SessionSOAP
+                        {
+                            Goals = "Improve hip flexibility",
+                            HealthHistory = "Tight hip flexors from long sitting.",
+                            GeneralComments = "Athletic individual.",
+                            SubjectiveReports = "Feels stiff in mornings.",
+                            ObjectiveFindings = "Reduced hip extension.",
+                            Plan = "Stretching + posterior chain strengthening.",
+                            SessionID = session3.ID
+                        };
+                        context.SessionSOAPs.AddRange(soap1, soap2, soap3);
+                        context.SaveChanges();
+                    }
+                    var apparatus1 = context.Apparatuses.First();
+                    var apparatus2 = context.Apparatuses.Skip(1).First();
+                    var apparatus3 = context.Apparatuses.Skip(2).First();
+
+                    var prop1 = context.Props.First();
+                    var prop2 = context.Props.Skip(1).First();
+                    var prop3 = context.Props.Skip(2).First();
+
+                    if (!context.SessionExercises.Any())
+                    {
+                        var exercise1 = new SessionExercise
+                        {
+                            ApparatusID = apparatus1.ID,
+                            PropID = prop1.ID,
+                            Spring = "Spring1",
+                            Exercise = "Exercise1",
+                            Comments = "Focus on form.",
+                            SessionID = session1.ID
+                        };
+
+                        var exercise2 = new SessionExercise
+                        {
+                            ApparatusID = apparatus2.ID,
+                            PropID = prop2.ID,
+                            Spring = "Spring1",
+                            Exercise = "Exercise1",
+                            Comments = "Focus on form.",
+                            SessionID = session2.ID
+                        };
+
+                        var exercise3 = new SessionExercise
+                        {
+                            ApparatusID = apparatus3.ID,
+                            PropID = prop3.ID,
+                            Spring = "Spring1",
+                            Exercise = "Exercise1",
+                            Comments = "Focus on form.",
+                            SessionID = session3.ID
+                        };
+
+                        context.SessionExercises.AddRange(exercise1, exercise2, exercise3);
+                        context.SaveChanges();
+                    }
+
                 }
                 catch (Exception ex)
                 {
