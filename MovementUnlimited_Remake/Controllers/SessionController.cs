@@ -5,8 +5,9 @@ using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
-using OfficeOpenXml;
 using MovementUnlimited_Remake.ViewModels;
+using OfficeOpenXml;
+using Rotativa.AspNetCore;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -187,10 +188,11 @@ namespace MovementUnlimited_Remake.Controllers
                 };
 
                 //logic so when template is selected, it will select the right session type
-                if(template == Template.Physio) 
+                if (template == Template.Physio)
                 {
                     vm.Session.SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Physio")?.ID;
-                }else if (template == Template.Private)
+                }
+                else if (template == Template.Private)
                 {
                     vm.Session.SessionTypeID = (int)(_context.SessionTypes.FirstOrDefault(st => st.Name == "Private")?.ID);
                 }
@@ -299,7 +301,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                                 // --- Multiple Exercises ---
                                 //for (int row = 30; row <= end.Row; row++)
-                                //{ 
+                                //{
                                 //    // Skip empty exercise rows
                                 //    if (string.IsNullOrWhiteSpace(workSheet.Cells[row, 1].Text))
                                 //        continue;
@@ -524,7 +526,7 @@ namespace MovementUnlimited_Remake.Controllers
                         ex.SessionID = vm.Session.ID;
 
                         if (ex.ID == 0)
-                            _context.SessionExercises.Add(ex); 
+                            _context.SessionExercises.Add(ex);
                         else
                             _context.SessionExercises.Update(ex);
                     }
@@ -630,5 +632,24 @@ namespace MovementUnlimited_Remake.Controllers
             return _context.Sessions.Any(e => e.ID == id);
         }
 
+        public async Task<IActionResult> ExportPDF(int id)
+        {
+            var session = await _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionSOAP)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Apparatus)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Prop)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (session == null)
+            {
+                return NotFound();
+            }
+
+            return View(session);
+        }
     }
 }

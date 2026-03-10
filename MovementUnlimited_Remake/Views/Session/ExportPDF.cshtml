@@ -1,0 +1,423 @@
+﻿@model MovementUnlimited_Remake.Models.Session
+
+@{
+    Layout = null;
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Session</h4>
+    <hr />
+    <fieldset class="field-set-style px-4 ">
+        <legend class="w-auto fw-bold mb-0 py-0">Session Info</legend>
+        <div class="row">
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.Client)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.Client.SummaryName)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.Staff.FormalName)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.Staff.FormalName)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionDate)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionDate)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionStatus)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionStatus)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionType)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionType.Name)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="field-set-style px-4 ">
+        <legend class="w-auto fw-bold mb-0 py-0">Admin Section</legend>
+        <div class="row">
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.AdminNote)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.AdminNote)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.AdminInitial)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.AdminInitial)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.IsPaid)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.IsPaid)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.IsCancelled)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.IsCancelled)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="field-set-style px-4 ">
+        <legend class="w-auto fw-bold mb-0 py-0">Session Checklist</legend>
+        <div class="row">
+            <div class="col-md-4">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.HasNextAppointment)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.HasNextAppointment)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.HasCommProgress)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.HasCommProgress)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.IsReadyToProgress)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.IsReadyToProgress)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="col-md-4">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.IsCourseCorrectionNeed)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.IsCourseCorrectionNeed)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.IsTeamConsult)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.IsTeamConsult)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.IsReferredExternally)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.IsReferredExternally)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="col-md-4">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.ReferredBy)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.ReferredBy)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.SessionPerWeek)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.SessionPerWeek)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="field-set-style px-4 ">
+        <legend class="w-auto fw-bold mb-0 py-0">Physiotherapy Section</legend>
+        <div class="row">
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-5">
+                            @Html.DisplayNameFor(model => model.OngoingAmountUsed)
+                        </dt>
+                        <dd class="col-sm-5">
+                            @Html.DisplayFor(model => model.OngoingAmountUsed)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-5">
+                            @Html.DisplayNameFor(model => model.InsuranceCompany)
+                        </dt>
+                        <dd class="col-sm-5">
+                            @Html.DisplayFor(model => model.InsuranceCompany)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-5">
+                            @Html.DisplayNameFor(model => model.CoverageAmountPerYear)
+                        </dt>
+                        <dd class="col-sm-5">
+                            @Html.DisplayFor(model => model.CoverageAmountPerYear)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-5">
+                            @Html.DisplayNameFor(model => model.PhysioTherapist)
+                        </dt>
+                        <dd class="col-sm-5">
+                            @Html.DisplayFor(model => model.PhysioTherapist)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-5">
+                            @Html.DisplayNameFor(model => model.CoverageResets)
+                        </dt>
+                        <dd class="col-sm-5">
+                            @Html.DisplayFor(model => model.CoverageResets)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-5">
+                            @Html.DisplayNameFor(model => model.CoverageShared)
+                        </dt>
+                        <dd class="col-sm-5">
+                            @Html.DisplayFor(model => model.CoverageShared)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-5">
+                            @Html.DisplayNameFor(model => model.CommWithPhysio)
+                        </dt>
+                        <dd class="col-sm-5">
+                            @Html.DisplayFor(model => model.CommWithPhysio)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="field-set-style px-4 ">
+        <legend class="w-auto fw-bold mb-0 py-0">Client Notes</legend>
+        <div class="row">
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionSOAP.Goals)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionSOAP.Goals)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionSOAP.SubjectiveReports)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionSOAP.SubjectiveReports)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionSOAP.ObjectiveFindings)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionSOAP.ObjectiveFindings)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionSOAP.Plan)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionSOAP.Plan)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-4">
+                            @Html.DisplayNameFor(model => model.SessionSOAP.GeneralComments)
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.SessionSOAP.GeneralComments)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="field-set-style px-4 ">
+        <legend class="w-auto fw-bold mb-0 py-0">Equipment Settings</legend>
+        <div class="row">
+            <div class="col-md-4">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.HasTowel)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.HasTowel)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.HasPosturePillow)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.HasPosturePillow)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.HasHeadPad)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.HasHeadPad)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.HasRubberPads)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.HasRubberPads)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="col-md-4">
+                <dl>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.GearBar)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.GearBar)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.StopperSetting)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.StopperSetting)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.HeadRest)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.HeadRest)
+                        </dd>
+                    </div>
+                    <div class="row">
+                        <dt class="col-sm-8">
+                            @Html.DisplayNameFor(model => model.StrapHandle)
+                        </dt>
+                        <dd class="col-sm-4">
+                            @Html.DisplayFor(model => model.StrapHandle)
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </fieldset>
+    <h3>Exercises</h3>
+    @if (Model.SessionExercises != null && Model.SessionExercises.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Apparatus</th>
+                        <th>Prop</th>
+                        <th>Exercise</th>
+                        <th>Spring</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var exercise in Model.SessionExercises)
+                    {
+                        <tr>
+                            <td>@exercise.Apparatus.Name</td>
+                            <td>@exercise.Prop.Name</td>
+                            <td>@exercise.Exercise</td>
+                            <td>@exercise.Spring</td>
+                            <td>@exercise.Comments</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p>No exercises have been added for this session.</p>
+    }
+</div>
