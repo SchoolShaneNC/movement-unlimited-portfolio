@@ -214,7 +214,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
 
-            [HttpPost]
+        [HttpPost]
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
         {
             string feedBack = string.Empty;
@@ -524,9 +524,9 @@ namespace MovementUnlimited_Remake.Controllers
                         ex.SessionID = vm.Session.ID;
 
                         if (ex.ID == 0)
-                            _context.SessionExercises.Add(ex); // new
+                            _context.SessionExercises.Add(ex); 
                         else
-                            _context.SessionExercises.Update(ex); // existing
+                            _context.SessionExercises.Update(ex);
                     }
 
                     await _context.SaveChangesAsync();
