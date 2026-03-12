@@ -1,4 +1,4 @@
-﻿ @model IEnumerable<MovementUnlimited_Remake.Models.Session>
+﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
 @{
     MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
@@ -10,24 +10,33 @@
     ViewData["BreadcrumbParentAction"] = "Index";
 }
 
-<div class="row">
-    <div class="col-md d-flex justify-content-md-start">
+<div class="row align-items-center">
+    <div class="col-md d-flex gap-2">
+        <form asp-action="InsertFromExcel" asp-controller="Session" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+            <input type="hidden" name="clientID" value="@client.ID" />
+            <div class="input-group">
+                <input type="file" class="form-control" name="theExcel" required style="width:auto;">
+                <button type="submit" class="btn btn-primary">Import Excel</button>
+            </div>
+        </form>
+    </div>
 
-        @*     <a href="https://www.move2improve.ca">
-            <span class="btn btn-filter rounded px-3 py-2 text-decoration-none">
-            <strong>Medical History</strong>
-        </span>
-    </a> *@
-    </div>
-    <div class="col-md d-flex justify-content-md-end mt-3 mt-md-0">
-        <a asp-controller="Session"
-           asp-action="Create"
-           asp-route-clientID="@client.ID">
-            <span class="btn btn-success rounded px-3 py-2 text-decoration-none" style="min-width: 200px;">
-                <strong>&#x271A; Create Session</strong>
-            </span>
-        </a>
-    </div>
+		<div class="col-md d-flex justify-content-md-end mt-3 mt-md-0 ">
+			<button type="button" class="btn btn-success rounded px-3 py-2 mt-3" style="min-width: 200px; max-height: 40px;" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+				<strong>&#x271A; Create New Session</strong>
+			</button>
+			<div class="dropdown-menu">
+            <a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private" asp-route-clientID="@client.ID">
+					@Template.Private
+				</a>
+            <a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio" asp-route-clientID="@client.ID">
+					@Template.Physio
+				</a>
+				@* 				<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.SemiPrivate">
+					@Template.SemiPrivate
+				</a> *@
+			</div>
+		</div>
 </div>
 <hr>
 <form asp-action="Index" method="get">
@@ -74,3 +83,44 @@
     </table>
 </form>
 <a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById("excelUpload").addEventListener("change", function () {
+            const files = this.files;
+            const fileNameDisplay = document.getElementById("fileName");
+
+            if (files.length === 1) {
+                fileNameDisplay.textContent = files[0].name;
+            } else if (files.length > 1) {
+                fileNameDisplay.textContent = files.length + " files selected";
+            } else {
+                fileNameDisplay.textContent = "";
+            }
+        });
+        document.getElementById("uploadExcelBtn").addEventListener("click", () => {
+            const fileInput = document.getElementById("excelUpload");
+            if (fileInput.files.length === 0) {
+                alert("Please select an Excel file first!");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("theExcel", fileInput.files[0]);
+
+            fetch("/Session/InsertFromExcel", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => {
+                if (response.redirected) {
+                    window.location.href = response.url;
+                }
+            })
+            .catch(err => console.error(err));
+        });
+    </script>
+}

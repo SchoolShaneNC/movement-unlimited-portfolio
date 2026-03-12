@@ -7,6 +7,9 @@ namespace MovementUnlimited_Remake.Models
     {
         public int ID { get; set; }
 
+
+        [DataType(DataType.Date)]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         [Required(ErrorMessage = "Date created is required.")]
         [Display(Name = "Date Created")]
         public DateTime SessionDate { get; set; }

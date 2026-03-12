@@ -17,9 +17,7 @@ html {
     min-height: 100%;
 }
 
-body {
-    margin-bottom: 60px;
-}
+
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
     color: var(--bs-secondary-color);
@@ -245,34 +243,33 @@ table tbody tr {
     border-radius: 0.5rem;
 }
 
-
-/*.shadow {
-    overflow: hidden;
-    position: relative;
-    transform: translate3d(0, 0, 0)
+.control-label {
+    margin-bottom: 0.5rem;
 }
 
-.shadow:before {
-    content: "";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    height: auto;
-    pointer-events: none;
-    background-image: radial-gradient(circle, #000 10%, transparent 10.01%);
-    background-repeat: no-repeat;
-    background-position: 50%;
-    transform: scale(10, 10);
-    opacity: 0;
-    transition: transform .5s, opacity 1.5s
+.checkbox {
+    margin-bottom: 2rem;
 }
 
-.shadow:active:before {
-    transform: scale(0, 0);
-    opacity: .1;
-    transition: 0s;
-}*/
+.info-icon,
+.info-icon-admin {
+    width: 1.2rem;
+}
+
+.info-icon-admin {
+    margin-left: 5px;
+}
+
+    .info-icon:hover,
+    .info-icon-admin:hover {
+    }
+
+.modal-header {
+    background-color: #624b78;
+    color: #ffffff;
+    padding: 8px 12px 8px 12px;
+}
+
+.modal-description {
+    text-align: left;
+}

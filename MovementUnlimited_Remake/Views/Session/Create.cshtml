@@ -2,12 +2,17 @@
 
 
 @{
+	ViewData["Title"] = "Create Session";
 
-	ViewData["Title"] = ViewData["ControllerFriendlyName"];
+	ViewData["BreadcrumbParentText"] = "Session List";
+	ViewData["BreadcrumbParentController"] = "Session";
+	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <form asp-action="Create" method="post">
-	<h1 class="text-center fw-bold">Create Session</h1>
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+	<h1 class="fw-bold">Create Session</h1>
 	<div class="form-group">
 		<label asp-for="Session.SessionTypeID" class="control-label" hidden></label>
 		<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID" hidden></select>
@@ -17,7 +22,10 @@
 		<select asp-for="Session.SessionStatus" class="form-control" asp-items="ViewBag.SessionStatus" hidden></select>
 	</div>
 	<fieldset class="field-set-style px-4 ">
-		<legend class="w-auto fw-bold mb-0 py-0">Session Info</legend>
+		<legend class="w-auto fw-bold mb-0 py-0">
+			Session Info
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
+		</legend>
 		<div class="row">
 			<div class="col-4">
 				<div class="form-group">
@@ -25,6 +33,7 @@
 					<select asp-for="Session.ClientID" class="form-control" asp-items="ViewBag.ClientID">
 						<option value="" disabled selected hidden>Select a Client:</option>
 					</select>
+					<span asp-validation-for="Session.Client.SummaryName" class="text-danger"></span>
 				</div>
 			</div>
 			<div class="col-4">
@@ -40,15 +49,11 @@
 			<div class="col-4">
 				<div class="form-group mb-3">
 					<label asp-for="Session.SessionDate" class="control-label"></label>
-					<input asp-for="Session.SessionDate" class="form-control" type="datetime-local" id="SessionDateInput" />
+					<input asp-for="Session.SessionDate" class="form-control"/>
 					<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
-	</fieldset>
-	<hr />
-	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
-	<fieldset>
 		<!--ADMIN SECTION-->
 		<div class="accordion mb-3" id="accordionExample">
 			<div class="accordion-item">
@@ -57,13 +62,13 @@
 						Admin Section
 					</button>
 				</h2>
-				<div id="collapseAdmin" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+				<div id="collapseAdmin" class="accordion-collapse" data-bs-parent="#accordionExample">
 					<div class="accordion-body">
 						<div class="row">
 							<div class="col-8 pb-3">
 								<div class="form-group mt-3">
 									<label asp-for="Session.AdminNote" class="control-label"></label>
-									<textarea asp-for="Session.AdminNote" class="form-control"></textarea>
+									<textarea asp-for="Session.AdminNote" class="form-control" value="Sample notes"></textarea>
 									<span asp-validation-for="Session.AdminNote" class="text-danger"></span>
 								</div>
 							</div>
@@ -72,7 +77,7 @@
 									<div class="col">
 										<div class="form-group">
 											<label asp-for="Session.AdminInitial" class="control-label"></label>
-											<input asp-for="Session.AdminInitial" class="form-control">
+											<input asp-for="Session.AdminInitial" class="form-control" value="LL">
 											<span asp-validation-for="Session.AdminInitial" class="text-danger"></span>
 										</div>
 									</div>
@@ -98,10 +103,15 @@
 			</div>
 		</div>
 	</fieldset>
+	<hr />
+
 
 	<!--SESSION CHECKLIST-->
 	<fieldset class="field-set-style px-4 ">
-		<legend class="w-auto fw-bold mb-0 py-0">Session Checklist </legend>
+		<legend class="w-auto fw-bold mb-0 py-0">
+			Session Checklist
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains all the checklist needed for each client session.">
+		</legend>
 		<small class="required">Check all that apply:</small>
 		<div class="row">
 			<div class="col">
@@ -149,7 +159,10 @@
 	{
 		<!--PHYSIO STATUS CHECKLIST-->
 		<fieldset class="field-set-style px-4 ">
-			<legend class="w-auto fw-bold">Physiotherapist Checklist</legend>
+			<legend class="w-auto fw-bold">
+				Physiotherapist Checklist
+				<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the checklist used in a physiotheraphy session.">
+			</legend>
 			<div class="row">
 				<div class="col">
 					<div class="form-group mb-3">
@@ -200,41 +213,53 @@
 	}
 	<!--Client Notes/SOAP-->
 	<fieldset class="field-set-style">
-		<legend class="w-auto fw-bold">Client Notes</legend>
+		<legend class="w-auto fw-bold">
+			Client Notes
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
+		</legend>
 		<div class="form-group px-3 mb-3">
-			<label asp-for="SessionSOAP.Goals" class="control-label required"></label>
+			<label asp-for="SessionSOAP.Goals" class="control-label required d-inline-block"
+				   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 			<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
 			<span asp-validation-for="SessionSOAP.Goals" class="text-danger"></span>
 		</div>
 		<div class="form-group px-3 mb-3">
-			<label asp-for="SessionSOAP.HealthHistory" class="control-label required"></label>
+			<label asp-for="SessionSOAP.HealthHistory" class="control-label required d-inline-block"
+				   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 			<textarea asp-for="SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here"></textarea>
 			<span asp-validation-for="SessionSOAP.HealthHistory" class="text-danger"></span>
 		</div>
 		<div class="form-group px-3 mb-3">
-			<label asp-for="SessionSOAP.SubjectiveReports" class="control-label required"></label>
+			<label asp-for="SessionSOAP.SubjectiveReports" class="control-label required d-inline-block"
+				   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 			<textarea asp-for="SessionSOAP.SubjectiveReports" class="form-control" placeholder="Enter text here"></textarea>
 			<span asp-validation-for="SessionSOAP.SubjectiveReports" class="text-danger"></span>
 		</div>
 		<div class="form-group px-3 mb-3">
-			<label asp-for="SessionSOAP.GeneralComments" class="control-label required"></label>
+			<label asp-for="SessionSOAP.GeneralComments" class="control-label required d-inline-block"
+				   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 			<textarea asp-for="SessionSOAP.GeneralComments" class="form-control" placeholder="Enter text here"></textarea>
 			<span asp-validation-for="SessionSOAP.GeneralComments" class="text-danger"></span>
 		</div>
 		<div class="form-group px-3 mb-3">
-			<label asp-for="SessionSOAP.ObjectiveFindings" class="control-label required"></label>
+			<label asp-for="SessionSOAP.ObjectiveFindings" class="control-label required d-inline-block"
+				   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 			<textarea asp-for="SessionSOAP.ObjectiveFindings" class="form-control" placeholder="Enter text here"></textarea>
 			<span asp-validation-for="SessionSOAP.ObjectiveFindings" class="text-danger"></span>
 		</div>
 		<div class="form-group px-3 mb-3">
-			<label asp-for="SessionSOAP.Plan" class="control-label required"></label>
+			<label asp-for="SessionSOAP.Plan" class="control-label required d-inline-block"
+				   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 			<textarea asp-for="SessionSOAP.Plan" class="form-control" placeholder="Enter text here"></textarea>
 			<span asp-validation-for="SessionSOAP.Plan" class="text-danger"></span>
 		</div>
 	</fieldset>
 	<!--EQUIPMENT SETTINGS-->
 	<fieldset class="field-set-style px-3">
-		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
+		<legend class="w-auto fw-bold mb-0 py-0">
+			Equipment Settings
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains all details about the equipments to be used in every session.">
+		</legend>
 		<small class="required">Check all that apply:</small>
 		<div class="row mb-4 ">
 			<div class="col px-4">
@@ -261,7 +286,8 @@
 		<div class="row">
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="Session.GearBar" class="control-label required"></label>
+					<label asp-for="Session.GearBar" class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 					<select asp-for="Session.GearBar" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="1">1</option>
@@ -274,7 +300,8 @@
 					<span asp-validation-for="Session.GearBar" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="Session.StopperSetting" class="control-label required"></label>
+					<label asp-for="Session.StopperSetting" class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 					<select asp-for="Session.StopperSetting" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="1">1</option>
@@ -289,7 +316,8 @@
 			</div>
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="Session.HeadRest" class="control-label required"></label>
+					<label asp-for="Session.HeadRest" class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 					<select asp-for="Session.HeadRest" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="Down">Down</option>
@@ -302,7 +330,8 @@
 					<span asp-validation-for="Session.HeadRest" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="Session.StrapHandle" class="control-label required"></label>
+					<label asp-for="Session.StrapHandle" class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 					<select asp-for="Session.StrapHandle" asp-items="ViewBag.StrapHandle" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 					</select>
@@ -315,26 +344,24 @@
 
 	<!--EXERCISE TABLE-->
 	<fieldset class="field-set-style px-3">
-		<legend class="w-auto fw-bold mb-0 py-0">Equipment Settings </legend>
+		<legend class="w-auto fw-bold mb-0 py-0">Exercise List</legend>
 		<div class="d-flex justify-content-md-end">
 			<button type="button" id="addExerciseRow" class="btn btn-success">Add Exercise</button>
 		</div>
 		<select id="apparatusTemplate" class="d-none" hidden>
-			<option value="" disabled selected hidden>Select Apparatus</option>
 			@if (ViewBag.ApparatusID != null)
 			{
 				@foreach (var item in ViewBag.ApparatusID)
 				{
+					<option value="" disabled selected hidden>Select an option:</option>
 					<option value="@item.Value">@item.Text</option>
 				}
 			}
 		</select>
 		<select id="propTemplate" class="d-none" hidden>
-			<option value="" disabled selected hidden>Select Prop</option>
-			@if (ViewBag.PropID != null)
-			{
 				@foreach (var item in ViewBag.PropID)
 				{
+				<option value="" disabled selected hidden>Select an option:</option>
 					<option value="@item.Value">@item.Text</option>
 				}
 			}
@@ -370,17 +397,18 @@
 								<select asp-for="SessionExercises[i].ApparatusID"
 										asp-items="ViewBag.ApparatusID"
 										class="form-select">
-									<option value="" disabled selected hidden>Select Apparatus</option>
-								</select>
-								<span asp-validation-for="SessionExercises[i].ApparatusID" class="text-danger"></span>
+									<option value="" disabled selected hidden>Select an option:</option>
+
+									</select>
+								<span asp-validation-for="SessionExercises[i].Apparatus.Name" class="text-danger"></span>
 							</td>
 							<td>
 								<select asp-for="SessionExercises[i].PropID"
 										asp-items="ViewBag.PropID"
 										class="form-select">
-									<option value="" disabled selected hidden>Select Prop</option>
-								</select>
-								<span asp-validation-for="SessionExercises[i].PropID" class="text-danger"></span>
+									<option value="" disabled selected hidden>Select an option:</option>
+									</select>
+								<span asp-validation-for="SessionExercises[i].Prop.Name" class="text-danger"></span>
 							</td>
 							<td>
 								<textarea asp-for="SessionExercises[i].Exercise" class="form-control"></textarea>
@@ -411,8 +439,6 @@
 				type="button"
 				class="btn-back ms-auto">
 			Create
-			@* 					data-bs-toggle="modal"
-						data-bs-target="#confirmCreateModal" *@
 		</button>
 		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
 			<div class="modal-dialog">
@@ -441,11 +467,30 @@
 	</div>
 </form>
 
+<!--Icon Modal-->
+<div class="modal fade" id="iconModal" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Section Info</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+			<div class="modal-body text-start">
+				<p id="modal-description"></p>
+			</div>
+		</div>
+	</div>
+
+</div>
+
 @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
 	<script>
+
+	// For adding new exercise rows
 		let index = @(Model.SessionExercises.Count);
 
 
@@ -479,11 +524,13 @@
 			index++;
 		});
 
+	//For removing those exercise rows
 		function deleteExerciseRow(btn) {
 			const row = btn.closest("tr");
 			row.remove();
 		}
 
+	//For creating form confirmation
 					document.getElementById('createBtn').addEventListener('click', function () {
 			const form = this.closest('form')
 
@@ -493,6 +540,18 @@
 				);
 				modal.show();
 			}
+		});
+
+	//on-help page modal
+		document.querySelectorAll('.info-icon').forEach(icon => {
+			icon.addEventListener('click', function () {
+				const description = this.getAttribute('data-description') || 'No additional information available.';
+
+				document.getElementById("modal-description").innerText = description;
+
+				const modal = new bootstrap.Modal(document.getElementById('iconModal'));
+				modal.show();
+			});
 		});
 	</script>
 }

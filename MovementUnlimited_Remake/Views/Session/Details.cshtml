@@ -8,10 +8,10 @@
 	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
-<h1>Details</h1>
+
 
 <div>
-	<h4>Session</h4>
+	<h1>Session Details</h1>	
 	<hr />
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">Session Info</legend>
@@ -238,7 +238,7 @@
 							@Html.DisplayNameFor(model => model.CoverageResets)
 						</dt>
 						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.CoverageResets)
+							@Model.CoverageResets.ToString("MMMM dd, yyyy")
 						</dd>
 					</div>
 					<div class="row">
@@ -391,42 +391,46 @@
 			</div>
 		</div>
 	</fieldset>
-	<h3>Exercises</h3>
-	@if (Model.SessionExercises != null && Model.SessionExercises.Any())
-	{
-		<div class="table-responsive">
-			<table class="table table-bordered table-striped">
-				<thead>
-					<tr>
-						<th>Apparatus</th>
-						<th>Prop</th>
-						<th>Exercise</th>
-						<th>Spring</th>
-						<th>Comments</th>
-					</tr>
-				</thead>
-				<tbody>
-					@foreach (var exercise in Model.SessionExercises)
-					{
+	<fieldset class="field-set-style px-4 ">
+		<legend class="w-auto fw-bold mb-0 py-0">Exercises</legend>
+		@if (Model.SessionExercises != null && Model.SessionExercises.Any())
+		{
+			<div class="table-responsive">
+				<table class="table table-bordered table-striped">
+					<thead>
 						<tr>
-							<td>@exercise.Apparatus.Name</td>
-							<td>@exercise.Prop.Name</td>
-							<td>@exercise.Exercise</td>
-							<td>@exercise.Spring</td>
-							<td>@exercise.Comments</td>
+							<th>Apparatus</th>
+							<th>Prop</th>
+							<th>Exercise</th>
+							<th>Spring</th>
+							<th>Comments</th>
 						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
-	}
-	else
-	{
-		<p>No exercises have been added for this session.</p>
-	}
+					</thead>
+					<tbody>
+						@foreach (var exercise in Model.SessionExercises)
+						{
+							<tr>
+								<td>@exercise.Apparatus.Name</td>
+								<td>@exercise.Prop.Name</td>
+								<td>@exercise.Exercise</td>
+								<td>@exercise.Spring</td>
+								<td>@exercise.Comments</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+		else
+		{
+			<p>No exercises have been added for this session.</p>
+		}
+	</fieldset>
 </div>
 <div class="d-flex justify-content-between align-items-center mt-4">
 	<a class="btn-back" asp-action="Index">Back to Sesssion List</a>
-@* 	<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Info</a>   
- *@	<a class="btn-back ms-auto" asp-action="ExportPDF" asp-route-id="@Model?.ID">PDF View</a>
+	<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>   
+	<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID" class="btn-back ms-auto">
+		Export PDF
+	</a>
 </div>

@@ -3,7 +3,12 @@
 @{
     MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
     <partial name="_ClientDetail" model="client" />
-    ViewData["Title"] = ViewData["ControllerFriendlyName"];
+    ViewData["Title"] = "Client Details";
+
+    ViewData["BreadcrumbParentText"] = "Client List";
+    ViewData["BreadcrumbParentController"] = "Client";
+    ViewData["BreadcrumbParentAction"] = "Index";
+
 }
 
 <div class="row">

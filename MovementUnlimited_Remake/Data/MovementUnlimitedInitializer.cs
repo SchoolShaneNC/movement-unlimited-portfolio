@@ -171,7 +171,7 @@ namespace MovementUnlimited_Remake.Data
                         var client1 = context.Clients.First();
                         var client2 = context.Clients.Skip(1).First();
 
-                        var sessionType = context.SessionTypes.Skip(1).First();
+                        var physioSession = context.SessionTypes.Skip(1).First();
 
                         var staff1 = context.Staffs.First();
                         var staff2 = context.Staffs.Skip(1).First();
@@ -181,8 +181,8 @@ namespace MovementUnlimited_Remake.Data
                         {
                             SessionDate = DateTime.Today,
                             SessionStatus = SessionStatus.Complete,
-                            SessionTypeID = sessionType.ID,
-                            AdminNote = "Hello",
+                            SessionTypeID = physioSession.ID,
+                            AdminNote = "Out of town",
                             AdminInitial = "KP",
                             IsPaid = true,
                             IsCancelled = false,
@@ -216,13 +216,13 @@ namespace MovementUnlimited_Remake.Data
                         {
                             SessionDate = DateTime.Today.AddDays(-3),
                             SessionStatus = SessionStatus.Complete,
-                            SessionTypeID = sessionType.ID,
-                            AdminNote = "Hello",
-                            AdminInitial = "KP",
+                            SessionTypeID = physioSession.ID,
+                            AdminNote = "Just got out of surgery",
+                            AdminInitial = "ML",
                             IsPaid = true,
                             IsCancelled = false,
                             ClientID = client2.ID,
-                            StaffID = staff2.ID,
+                            StaffID = staff1.ID,
                             SessionPerWeek = 1,
                             HasNextAppointment = false,
                             HasCommProgress = false,
@@ -240,7 +240,7 @@ namespace MovementUnlimited_Remake.Data
                             CommWithPhysio = CommWithPhysio.Email,
                             GearBar = 2,
                             StopperSetting = 3,
-                            HeadRest = "Full",
+                            HeadRest = "Middle",
                             StrapHandle = StrapHandle.Strap,
                             HasTowel = true,
                             HasPosturePillow = false,
@@ -251,7 +251,7 @@ namespace MovementUnlimited_Remake.Data
                         {
                             SessionDate = DateTime.Today.AddDays(-7),
                             SessionStatus = SessionStatus.Complete,
-                            SessionTypeID = sessionType.ID,
+                            SessionTypeID = physioSession.ID,
                             AdminNote = "Hello",
                             AdminInitial = "KP",
                             IsPaid = true,
@@ -275,7 +275,7 @@ namespace MovementUnlimited_Remake.Data
                             CommWithPhysio = CommWithPhysio.Phone,
                             GearBar = 2,
                             StopperSetting = 3,
-                            HeadRest = "Full",
+                            HeadRest = "Posture Pillow",
                             StrapHandle = StrapHandle.Strap,
                             HasTowel = true,
                             HasPosturePillow = false,
@@ -339,37 +339,96 @@ namespace MovementUnlimited_Remake.Data
 
                     if (!context.SessionExercises.Any())
                     {
-                        var exercise1 = new SessionExercise
+                        var exercises = new[]
+                        {
+                       new SessionExercise
                         {
                             ApparatusID = apparatus1.ID,
                             PropID = prop1.ID,
-                            Spring = "Spring1",
-                            Exercise = "Exercise1",
-                            Comments = "Focus on form.",
+                            Spring = "1 3/4 spr (red, blue & white)",
+                            Exercise = "ftwk #1-6",
+                            Comments = "better at strighten legs fully but still needs reminders.",
                             SessionID = session1.ID
-                        };
-
-                        var exercise2 = new SessionExercise
+                        },
+                            new SessionExercise
                         {
                             ApparatusID = apparatus2.ID,
                             PropID = prop2.ID,
-                            Spring = "Spring1",
-                            Exercise = "Exercise1",
-                            Comments = "Focus on form.",
-                            SessionID = session2.ID
-                        };
-
-                        var exercise3 = new SessionExercise
+                            Spring = "2 1/2 spr (2 red 1 blue)",
+                            Exercise = "single leg #1",
+                            Comments = "better core connection; less doming of abdominal wall",
+                            SessionID = session1.ID
+                        },new SessionExercise
                         {
                             ApparatusID = apparatus3.ID,
                             PropID = prop3.ID,
-                            Spring = "Spring1",
-                            Exercise = "Exercise1",
+                            Spring = "1 1/4 spr (red & white)",
+                            Exercise = "ft in straps - b&s, l&l, leg circles",
+                            Comments = "Focus on form.",
+                            SessionID = session1.ID
+                        }, new SessionExercise
+                        {
+                            ApparatusID = apparatus1.ID,
+                            PropID = prop1.ID,
+                            Spring = "1 3/4 spr (red, blue & white)",
+                            Exercise = "ftwk #1-6",
+                            Comments = "better at strighten legs fully but still needs reminders.",
+                            SessionID = session2.ID
+                        }, new SessionExercise
+                        {
+                            ApparatusID = apparatus2.ID,
+                            PropID = prop2.ID,
+                            Spring = "2 1/2 spr (2 red 1 blue)",
+                            Exercise = "single leg #1",
+                            Comments = "better core connection; less doming of abdominal wall",
+                            SessionID = session2.ID
+                        }, new SessionExercise
+                        {
+                            ApparatusID = apparatus3.ID,
+                            PropID = prop3.ID,
+                            Spring = "1 1/4 spr (red & white)",
+                            Exercise = "ft in straps - b&s, l&l, leg circles",
+                            Comments = "Focus on form.",
+                            SessionID = session2.ID
+                        }, new SessionExercise
+                        {
+                            ApparatusID = apparatus1.ID,
+                            PropID = prop1.ID,
+                            Spring = "1 3/4 spr (red, blue & white)",
+                            Exercise = "ftwk #1-6",
+                            Comments = "better at strighten legs fully but still needs reminders.",
+                            SessionID = session3.ID
+                        }, new SessionExercise
+                        {
+                            ApparatusID = apparatus2.ID,
+                            PropID = prop2.ID,
+                            Spring = "2 1/2 spr (2 red 1 blue)",
+                            Exercise = "single leg #1",
+                            Comments = "better core connection; less doming of abdominal wall",
+                            SessionID = session3.ID
+                        },new SessionExercise
+                        {
+                            ApparatusID = apparatus3.ID,
+                            PropID = prop3.ID,
+                            Spring = "1 1/4 spr (red & white)",
+                            Exercise = "ft in straps - b&s, l&l, leg circles",
                             Comments = "Focus on form.",
                             SessionID = session3.ID
-                        };
+                        }
+                    };
 
-                        context.SessionExercises.AddRange(exercise1, exercise2, exercise3);
+                        foreach (var ex in exercises)
+                        {
+                            context.SessionExercises.Add(new SessionExercise
+                            {
+                                ApparatusID = ex.ApparatusID,
+                                PropID = ex.PropID,
+                                Spring = ex.Spring,
+                                Exercise = ex.Exercise,
+                                Comments = ex.Comments,
+                                SessionID = ex.SessionID
+                            });
+                        }
                         context.SaveChanges();
                     }
 

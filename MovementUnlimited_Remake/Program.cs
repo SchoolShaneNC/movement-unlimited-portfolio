@@ -1,6 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.Data;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,4 +52,6 @@ using (var scope = app.Services.CreateScope())
             UseMigrations: true, SeedSampleData: true);
 }
 
-    app.Run();
+QuestPDF.Settings.License = LicenseType.Community;
+
+app.Run();
