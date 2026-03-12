@@ -4,8 +4,10 @@ using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
+using MovementUnlimited_Remake.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -90,6 +92,11 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.SessionSOAP)
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
+                .Include(s => s.SessionExercises)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Apparatus)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Prop)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (session == null)
             {
@@ -100,59 +107,118 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: ClientSession/Create
-        public async Task<IActionResult> Create(int clientID, int sessionTypeID)
+        public async Task<IActionResult>Create(Template template, Session session, int clientID)
         {
-            var client = await _context.Clients
-                .FirstOrDefaultAsync(c => c.ID == clientID);
-
-            if (client == null)
-                return NotFound();
-
-            var sessionType = await _context.SessionTypes
-                .FirstOrDefaultAsync(st => st.ID == sessionTypeID);
-
-            if (sessionType == null)
-                return NotFound();
-
-            var session = new Session
             {
-                ClientID = client.ID,
-                SessionTypeID = sessionType.ID
-            };
-
-            ViewBag.Client = client;
-            ViewBag.Client = sessionType;
+                var client = await _context.Clients
+                    .FirstOrDefaultAsync(c => c.ID == clientID);
 
 
-            return View(session);
+                var now = DateTime.Now;
+                var vm = new SessionExerciseVM
+                {
+                    Session = new Session
+                    {
+                        ClientID = client.ID,
+                        SessionStatus = SessionStatus.Complete,
+                        Template = template,
+                        SessionDate = DateTime.Today
+                    },
+                    SessionSOAP = new SessionSOAP(),
+                    SessionExercises = new List<SessionExercise> { new SessionExercise() }
+                };
 
+                //logic so when template is selected, it will select the right session type
+                if (template == Template.Physio)
+                {
+                    vm.Session.SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Physio")?.ID;
+                }
+                else if (template == Template.Private)
+                {
+                    vm.Session.SessionTypeID = (int)(_context.SessionTypes.FirstOrDefault(st => st.Name == "Private")?.ID);
+                }
+                else
+                {
+                    vm.Session.SessionTypeID = 0;
+                }
 
-            //ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName");
-            //ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments");
-            //ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
-            //ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName");
-            //return View();
+                ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+                ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
+                ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+                ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+                ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+                ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
+                ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
+                ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+                ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+
+                return View(vm);
+            }
         }
 
 
         // POST: ClientSession/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session)
+        public async Task<IActionResult> Create(SessionExerciseVM vm)
         {
-            if (ModelState.IsValid)
+
+            try
             {
-                _context.Add(session);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index), new { clientID = session.ClientID });
+
+                if (ModelState.IsValid)
+                {
+
+                    _context.Add(vm.Session);
+                    await _context.SaveChangesAsync();
+
+
+                    vm.SessionSOAP.SessionID = vm.Session.ID;
+                    _context.Add(vm.SessionSOAP);
+                    await _context.SaveChangesAsync();
+
+
+                    // Save exercises
+                    foreach (var ex in vm.SessionExercises.Where(e => !string.IsNullOrWhiteSpace(e.Exercise)))
+                    {
+                        ex.SessionID = vm.Session.ID;
+                        _context.Add(ex);
+
+                    }
+
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+
+                }
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
-            return View(session);
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.GetBaseException().Message);
+                throw;
+            }
+
+
+
+            foreach (var error in ModelState)
+            {
+                Console.WriteLine($"{error.Key}: {string.Join(", ", error.Value.Errors.Select(e => e.ErrorMessage))}");
+            }
+
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID");
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
+            ViewData["SessionExerciseID"] = new SelectList(_context.SessionExercises, "ID");
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+
+            return View(vm);
         }
+
 
         // GET: ClientSession/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -162,56 +228,87 @@ namespace MovementUnlimited_Remake.Controllers
                 return NotFound();
             }
 
-            var session = await _context.Sessions.FindAsync(id);
+            var session = await _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionSOAP)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Include(s => s.SessionExercises)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(m => m.ID == id);
             if (session == null)
             {
                 return NotFound();
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
+            var vm = new SessionExerciseVM
+            {
+                Session = session,
+                SessionSOAP = session.SessionSOAP,
+                SessionExercises = session.SessionExercises.ToList()
+            };
+
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
-            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Goals");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "HealthHistory");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "GeneralComments");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "SubjectiveReports");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "ObjectiveFindings");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID", "Plan");
+            ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
+            ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
             ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
-            return View(session);
+
+            return View(vm);
         }
 
         // POST: ClientSession/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,SessionDate,SessionStatus,SessionTypeID,AdminNote,AdminInitial,IsPaid,IsCancelled,SessionPerWeek,HasNextAppointment,HasCommProgress,IsReferredExternally,ReferredBy,IsReadyToProgress,IsCourseCorrectionNeed,IsTeamConsult,OngoingAmountUsed,InsuranceCompany,CoverageAmountPerYear,PhysioTherapist,CoverageResets,CoverageShared,CommWithPhysio,SessionSOAPID,GearBar,StopperSetting,HeadRest,StrapHandle,HasTowel,HasPosturePillow,HasHeadPad,HasRubberPads,ClientID,StaffID")] Session session)
+        public async Task<IActionResult> Edit(int id, SessionExerciseVM vm)
         {
-            if (id != session.ID)
-            {
+            if (id != vm.Session.ID)
                 return NotFound();
+
+            if (!ModelState.IsValid)
+                return View(vm);
+
+            //Load existing exercises
+            var existingExercises = await _context.SessionExercises
+                .Where(e => e.SessionID == vm.Session.ID)
+                .AsNoTracking()
+                .ToListAsync();
+
+            //Update Session
+            _context.Entry(vm.Session).State = EntityState.Modified;
+
+            //Update SOAP
+            vm.SessionSOAP.SessionID = vm.Session.ID;
+            _context.Entry(vm.SessionSOAP).State = EntityState.Modified;
+
+            //Delete removed exercises
+            foreach (var ex in existingExercises)
+            {
+                if (!vm.SessionExercises.Any(e => e.ID == ex.ID))
+                    _context.SessionExercises.Remove(ex);
             }
 
-            if (ModelState.IsValid)
+            // 5. Add or update exercises
+            foreach (var ex in vm.SessionExercises)
             {
-                try
-                {
-                    _context.Update(session);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!SessionExists(session.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index), new { clientID = session.ClientID });
+                ex.SessionID = vm.Session.ID;
+
+                _context.Entry(ex).State = ex.ID == 0
+                    ? EntityState.Added
+                    : EntityState.Modified;
             }
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "FirstName", session.ClientID);
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FirstName", session.StaffID);
-            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
-            return View(session);
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+
         }
 
         // GET: ClientSession/Delete/5

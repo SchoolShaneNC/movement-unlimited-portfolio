@@ -7,6 +7,7 @@ using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
 using MovementUnlimited_Remake.ViewModels;
 using OfficeOpenXml;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Numeric;
 using OfficeOpenXml.Style;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -654,6 +655,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
                 .Include(s => s.SessionExercises)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (session == null)
             {
@@ -692,76 +694,46 @@ namespace MovementUnlimited_Remake.Controllers
         public async Task<IActionResult> Edit(int id, SessionExerciseVM vm)
         {
             if (id != vm.Session.ID)
-            {
                 return NotFound();
-            }
 
-            try
+            if (!ModelState.IsValid)
+                return View(vm);
+
+            //Load existing exercises
+            var existingExercises = await _context.SessionExercises
+                .Where(e => e.SessionID == vm.Session.ID)
+                .AsNoTracking()
+                .ToListAsync();
+
+            //Update Session
+            _context.Entry(vm.Session).State = EntityState.Modified;
+
+            //Update SOAP
+            vm.SessionSOAP.SessionID = vm.Session.ID;
+            _context.Entry(vm.SessionSOAP).State = EntityState.Modified;
+
+            //Delete removed exercises
+            foreach (var ex in existingExercises)
             {
-                if (ModelState.IsValid)
-                {
-                    // Update session
-                    _context.Update(vm.Session);
-                    await _context.SaveChangesAsync();
-
-                    // Update SOAP
-                    vm.SessionSOAP.SessionID = vm.Session.ID;
-                    _context.Update(vm.SessionSOAP);
-                    await _context.SaveChangesAsync();
-
-                    var existingExercises = _context.SessionExercises
-                        .Where(e => e.SessionID == vm.Session.ID).ToList();
-
-                    // Delete removed exercises
-                    foreach (var ex in existingExercises)
-                    {
-                        if (!vm.SessionExercises.Any(e => e.ID == ex.ID))
-                            _context.SessionExercises.Remove(ex);
-                    }
-
-                    // Add or update exercises
-                    foreach (var ex in vm.SessionExercises)
-                    {
-                        ex.SessionID = vm.Session.ID;
-
-                        if (ex.ID == 0)
-                            _context.SessionExercises.Add(ex);
-                        else
-                            _context.SessionExercises.Update(ex);
-                    }
-
-                    await _context.SaveChangesAsync();
-                    return RedirectToAction(nameof(Index));
-
-                }
+                if (!vm.SessionExercises.Any(e => e.ID == ex.ID))
+                    _context.SessionExercises.Remove(ex);
             }
-            catch (DbUpdateConcurrencyException)
+
+            // 5. Add or update exercises
+            foreach (var ex in vm.SessionExercises)
             {
-                if (!SessionExists(vm.Session.ID))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.GetBaseException().Message);
-                throw;
+                ex.SessionID = vm.Session.ID;
+
+                _context.Entry(ex).State = ex.ID == 0
+                    ? EntityState.Added
+                    : EntityState.Modified;
             }
 
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs, "ID");
-            ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
-            ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
-            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
-            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
-            return View(vm);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+
         }
+
 
         // GET: Session/Delete/5
         public async Task<IActionResult> Delete(int? id)
