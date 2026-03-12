@@ -163,7 +163,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(SessionExerciseVM vm)
+        public async Task<IActionResult> Create(SessionExerciseVM vm, int clientID)
         {
 
             try
@@ -190,7 +190,7 @@ namespace MovementUnlimited_Remake.Controllers
                     }
 
                     await _context.SaveChangesAsync();
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction("Index", "ClientSession", new {clientId = clientID});
 
                 }
             }
@@ -268,7 +268,7 @@ namespace MovementUnlimited_Remake.Controllers
         // POST: ClientSession/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        public async Task<IActionResult> Edit(int id, SessionExerciseVM vm)
+        public async Task<IActionResult> Edit(int id, SessionExerciseVM vm, int clientID)
         {
             if (id != vm.Session.ID)
                 return NotFound();
@@ -307,7 +307,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index", "ClientSession", new { clientId = clientID });
 
         }
 

@@ -457,7 +457,10 @@
 							Cancel
 						</button>
 
-						<button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
+						<button id="confirmCreateBtn"
+								type="submit"
+								class="btn btn-primary"
+								asp-route-clientID="@Model.Session.ClientID">
 							Yes, Create
 						</button>
 					</div>
@@ -552,6 +555,12 @@
 				const modal = new bootstrap.Modal(document.getElementById('iconModal'));
 				modal.show();
 			});
+		});
+
+	// passing id to controller so it will navigate to client profile
+			document.getElementById("confirmCreateBtn").addEventListener("click", function () {
+			const clientId = "@Model.Session.ClientID";
+			window.location.href = `/ClientSession/Create?clientID=${clientId}`;
 		});
 	</script>
 }

@@ -1,126 +1,138 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
 @{
-    MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
-    <partial name="_ClientDetail" model="client" />
-    ViewData["Title"] = "Session Details";
+	MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
+	<partial name="_ClientDetail" model="client" />
+	ViewData["Title"] = "Session Details";
 
-    ViewData["BreadcrumbParentText"] = "Client List";
-    ViewData["BreadcrumbParentController"] = "Client";
-    ViewData["BreadcrumbParentAction"] = "Index";
+	ViewData["BreadcrumbParentText"] = "Client List";
+	ViewData["BreadcrumbParentController"] = "Client";
+	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <div class="row align-items-center">
-    <div class="col-md d-flex gap-2">
-        <form asp-action="InsertFromExcel" asp-controller="Session" method="post" enctype="multipart/form-data" class="d-flex gap-2">
-            <input type="hidden" name="clientID" value="@client.ID" />
-            <div class="input-group">
-                <input type="file" class="form-control" name="theExcel" required style="width:auto;">
-                <button type="submit" class="btn btn-primary">Import Excel</button>
-            </div>
-        </form>
-    </div>
+	<div class="col-md d-flex gap-2">
+		<form asp-action="InsertFromExcel" asp-controller="Session" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+			<input type="hidden" name="clientID" value="@client.ID" />
+			<div class="input-group">
+				<input type="file" class="form-control" name="theExcel" required style="width:auto;">
+				<button type="submit" class="btn btn-primary">Import Excel</button>
+			</div>
+		</form>
+	</div>
 
-		<div class="col-md d-flex justify-content-md-end mt-3 mt-md-0 ">
-			<button type="button" class="btn btn-success rounded px-3 py-2 mt-3" style="min-width: 200px; max-height: 40px;" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-				<strong>&#x271A; Create New Session</strong>
-			</button>
-			<div class="dropdown-menu">
-            <a class="dropdown-item" asp-action="Create" asp-route-template="@Template.Private" asp-route-clientID="@client.ID">
-					@Template.Private
-				</a>
-            <a class="dropdown-item" asp-action="Create" asp-route-template="@Template.Physio" asp-route-clientID="@client.ID">
-					@Template.Physio
-				</a>
-				@* 				<a class="dropdown-item" asp-action="Create" asp-route-template="@Template.SemiPrivate">
+	<div class="col-md d-flex justify-content-md-end mt-3 mt-md-0 ">
+		<button type="button" class="btn btn-success rounded px-3 py-2 mt-3" style="min-width: 200px; max-height: 40px;" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+			<strong>&#x271A; Create New Session</strong>
+		</button>
+		<div class="dropdown-menu">
+			<a class="dropdown-item" asp-action="Create" asp-route-template="@Template.Private" asp-route-clientID="@client.ID">
+				@Template.Private
+			</a>
+			<a class="dropdown-item" asp-action="Create" asp-route-template="@Template.Physio" asp-route-clientID="@client.ID">
+				@Template.Physio
+			</a>
+			@* 				<a class="dropdown-item" asp-action="Create" asp-route-template="@Template.SemiPrivate">
 					@Template.SemiPrivate
 				</a> *@
-			</div>
 		</div>
+	</div>
 </div>
 <hr>
 <form asp-action="Index" method="get">
-    <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
-    <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
+	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 
 
-    <table class="table table-striped mt-4 rounded overflow-hidden">
-        <thead class="border-2 border-opacity-75">
-            <tr>
-                <th>
-                    <a asp-action="Index"
-                       asp-route-sortField="SessionDate"
-                       asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                        @Html.DisplayNameFor(model => model.SessionDate)
-                    </a>
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Staff)
-                </th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr class="table-row-focus">
-                    <td>
-                        @Html.DisplayFor(modelItem => item.SessionDate)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Staff.FormalName)
-                    </td>
-                    <td class="text-end pe-4">
-                        <a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
-                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
-                        <a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
-                        @*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+	<table class="table table-striped mt-4 rounded overflow-hidden">
+		<thead class="border-2 border-opacity-75">
+			<tr>
+				<th>
+					<a asp-action="Index"
+					   asp-route-sortField="SessionDate"
+					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+						@Html.DisplayNameFor(model => model.SessionDate)
+					</a>
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Staff)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.SessionType.Name)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.SessionStatus)
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr class="table-row-focus">
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionDate)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Staff.FormalName)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionType.Name)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionStatus)
+					</td>
+					<td class="text-end pe-4">
+						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
+						@*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
 </form>
 <a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-    <script>
-        document.getElementById("excelUpload").addEventListener("change", function () {
-            const files = this.files;
-            const fileNameDisplay = document.getElementById("fileName");
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+	<script>
+		document.getElementById("excelUpload").addEventListener("change", function () {
+			const files = this.files;
+			const fileNameDisplay = document.getElementById("fileName");
 
-            if (files.length === 1) {
-                fileNameDisplay.textContent = files[0].name;
-            } else if (files.length > 1) {
-                fileNameDisplay.textContent = files.length + " files selected";
-            } else {
-                fileNameDisplay.textContent = "";
-            }
-        });
-        document.getElementById("uploadExcelBtn").addEventListener("click", () => {
-            const fileInput = document.getElementById("excelUpload");
-            if (fileInput.files.length === 0) {
-                alert("Please select an Excel file first!");
-                return;
-            }
+			if (files.length === 1) {
+				fileNameDisplay.textContent = files[0].name;
+			} else if (files.length > 1) {
+				fileNameDisplay.textContent = files.length + " files selected";
+			} else {
+				fileNameDisplay.textContent = "";
+			}
+		});
+		document.getElementById("uploadExcelBtn").addEventListener("click", () => {
+			const fileInput = document.getElementById("excelUpload");
+			if (fileInput.files.length === 0) {
+				alert("Please select an Excel file first!");
+				return;
+			}
 
-            const formData = new FormData();
-            formData.append("theExcel", fileInput.files[0]);
+			const formData = new FormData();
+			formData.append("theExcel", fileInput.files[0]);
 
-            fetch("/Session/InsertFromExcel", {
-                method: "POST",
-                body: formData
-            })
-            .then(response => {
-                if (response.redirected) {
-                    window.location.href = response.url;
-                }
-            })
-            .catch(err => console.error(err));
-        });
-    </script>
+			fetch("/Session/InsertFromExcel", {
+				method: "POST",
+				body: formData
+			})
+			.then(response => {
+				if (response.redirected) {
+					window.location.href = response.url;
+				}
+			})
+			.catch(err => console.error(err));
+		});
+	</script>
 }

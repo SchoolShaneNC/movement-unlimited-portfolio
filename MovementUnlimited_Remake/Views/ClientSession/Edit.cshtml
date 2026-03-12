@@ -453,8 +453,11 @@
 							Cancel
 						</button>
 
-						<button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
-							Yes, Create
+						<button id="confirmCreateBtn"
+								type="submit"
+								class="btn btn-primary"
+								asp-route-clientID="@Model.Session.ClientID">
+							Yes, Edit Session
 						</button>
 					</div>
 				</div>
