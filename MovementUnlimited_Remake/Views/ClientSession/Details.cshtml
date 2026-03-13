@@ -10,7 +10,7 @@
 
 
 
-<div>
+<div class="details">
 	<h1>Session Details</h1>	
 	<hr />
 	<fieldset class="field-set-style px-4 ">
@@ -428,11 +428,11 @@
 			<p>No exercises have been added for this session.</p>
 		}
 	</fieldset>
-</div>
-<div class="d-flex justify-content-between align-items-center mt-4">
-	<a class="btn-back" asp-action="Index" asp-route-clientID="@Model.ClientID">Back to Client Profile</a>
-	<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>   
-	<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID" class="btn-back ms-auto">
-		Export PDF
-	</a>
+	<div class="d-flex justify-content-between align-items-center mt-4">
+		<a class="btn-back" asp-action="Index" asp-route-clientID="@Model.ClientID">Back to Client Profile</a>
+		<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>
+		<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID" class="btn-back ms-auto">
+			Export PDF
+		</a>
+	</div>
 </div>

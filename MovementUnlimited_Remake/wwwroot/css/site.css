@@ -17,9 +17,8 @@ html {
     min-height: 100%;
 }
 
-
-body {
-    margin-bottom: 60px;
+form, .details {
+    margin-bottom: 10px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -268,9 +267,9 @@ table tbody tr {
     margin-left: 5px;
 }
 
-    .info-icon:hover,
-    .info-icon-admin:hover {
-    }
+.info-icon:hover,
+.info-icon-admin:hover {
+}
 
 .modal-header {
     background-color: #624b78;
