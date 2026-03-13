@@ -247,6 +247,7 @@ namespace MovementUnlimited_Remake.Controllers
                 SessionExercises = session.SessionExercises.ToList()
             };
 
+
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name", session.SessionTypeID);
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName", session.StaffID);
@@ -264,10 +265,11 @@ namespace MovementUnlimited_Remake.Controllers
 
             return View(vm);
         }
-
         // POST: ClientSession/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, SessionExerciseVM vm, int clientID)
         {
             if (id != vm.Session.ID)

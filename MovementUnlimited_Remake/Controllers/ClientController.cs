@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OfficeOpenXml;
+using MovementUnlimited_Remake.ViewModels;
 
 namespace MovementUnlimited_Remake.Controllers
 {
@@ -149,7 +150,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Client/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(int? id, SessionExerciseVM vm)
         {
             if (id == null)
             {
@@ -161,6 +162,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 return NotFound();
             }
+
             return View(client);
         }
 
