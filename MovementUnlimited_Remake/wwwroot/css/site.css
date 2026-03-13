@@ -246,6 +246,11 @@ table tbody tr {
     border-radius: 0.5rem;
 }
 
+.tooltip-inner {
+    max-width: 400px;
+    white-space: normal;
+}
+
 .control-label {
     margin-bottom: 0.5rem;
 }

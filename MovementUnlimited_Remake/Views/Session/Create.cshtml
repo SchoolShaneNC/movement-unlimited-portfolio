@@ -24,7 +24,8 @@
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">
 			Session Info
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
 		</legend>
 		<div class="row">
 			<div class="col-4">
@@ -49,7 +50,7 @@
 			<div class="col-4">
 				<div class="form-group mb-3">
 					<label asp-for="Session.SessionDate" class="control-label"></label>
-					<input asp-for="Session.SessionDate" class="form-control"/>
+					<input asp-for="Session.SessionDate" class="form-control" />
 					<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 				</div>
 			</div>
@@ -103,14 +104,12 @@
 			</div>
 		</div>
 	</fieldset>
-	<hr />
-
-
 	<!--SESSION CHECKLIST-->
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">
 			Session Checklist
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains all the checklist needed for each client session.">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains all the checklist needed for each client session.">
 		</legend>
 		<small class="required">Check all that apply:</small>
 		<div class="row">
@@ -161,7 +160,8 @@
 		<fieldset class="field-set-style px-4 ">
 			<legend class="w-auto fw-bold">
 				Physiotherapist Checklist
-				<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the checklist used in a physiotheraphy session.">
+				<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+					 title="This section contains the checklist used in a physiotheraphy session.">
 			</legend>
 			<div class="row">
 				<div class="col">
@@ -215,7 +215,8 @@
 	<fieldset class="field-set-style">
 		<legend class="w-auto fw-bold">
 			Client Notes
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
 		</legend>
 		<div class="form-group px-3 mb-3">
 			<label asp-for="SessionSOAP.Goals" class="control-label required d-inline-block"
@@ -258,7 +259,8 @@
 	<fieldset class="field-set-style px-3">
 		<legend class="w-auto fw-bold mb-0 py-0">
 			Equipment Settings
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains all details about the equipments to be used in every session.">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains all details about the equipments to be used in every session." />
 		</legend>
 		<small class="required">Check all that apply:</small>
 		<div class="row mb-4 ">
@@ -286,8 +288,7 @@
 		<div class="row">
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="Session.GearBar" class="control-label required d-inline-block"
-						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
+					<label asp-for="Session.GearBar" class="control-label d-inline-block"></label>
 					<select asp-for="Session.GearBar" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
 						<option value="1">1</option>
@@ -300,7 +301,7 @@
 					<span asp-validation-for="Session.GearBar" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="Session.StopperSetting" class="control-label required d-inline-block"
+					<label asp-for="Session.StopperSetting" class="control-label d-inline-block"
 						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 					<select asp-for="Session.StopperSetting" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
@@ -316,7 +317,7 @@
 			</div>
 			<div class="col">
 				<div class="form-group mb-3">
-					<label asp-for="Session.HeadRest" class="control-label required d-inline-block"
+					<label asp-for="Session.HeadRest" class="control-label d-inline-block"
 						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 					<select asp-for="Session.HeadRest" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
@@ -330,7 +331,7 @@
 					<span asp-validation-for="Session.HeadRest" class="text-danger"></span>
 				</div>
 				<div class="form-group mb-3">
-					<label asp-for="Session.StrapHandle" class="control-label required d-inline-block"
+					<label asp-for="Session.StrapHandle" class="control-label d-inline-block"
 						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 					<select asp-for="Session.StrapHandle" asp-items="ViewBag.StrapHandle" class="form-select drop-setting">
 						<option value="" disabled selected hidden>Select an option:</option>
@@ -344,7 +345,11 @@
 
 	<!--EXERCISE TABLE-->
 	<fieldset class="field-set-style px-3">
-		<legend class="w-auto fw-bold mb-0 py-0">Exercise List</legend>
+		<legend class="w-auto fw-bold mb-0 py-0">
+			Exercise List
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="" />
+		</legend>
 		<div class="d-flex justify-content-md-end">
 			<button type="button" id="addExerciseRow" class="btn btn-success">Add Exercise</button>
 		</div>
@@ -359,11 +364,11 @@
 			}
 		</select>
 		<select id="propTemplate" class="d-none" hidden>
-				@foreach (var item in ViewBag.PropID)
-				{
+			@foreach (var item in ViewBag.PropID)
+			{
 				<option value="" disabled selected hidden>Select an option:</option>
-					<option value="@item.Value">@item.Text</option>
-				}
+				<option value="@item.Value">@item.Text</option>
+			}
 			}
 		</select>
 		<div class="table-responsive">
@@ -398,7 +403,7 @@
 										asp-items="ViewBag.ApparatusID"
 										class="form-select">
 									<option value="" disabled selected hidden>Select an option:</option>
-									</select>
+								</select>
 								<span asp-validation-for="SessionExercises[i].Apparatus.Name" class="text-danger"></span>
 							</td>
 							<td>
@@ -406,7 +411,7 @@
 										asp-items="ViewBag.PropID"
 										class="form-select">
 									<option value="" disabled selected hidden>Select an option:</option>
-									</select>
+								</select>
 								<span asp-validation-for="SessionExercises[i].Prop.Name" class="text-danger"></span>
 							</td>
 							<td>
@@ -489,68 +494,68 @@
 	}
 	<script>
 
-	// For adding new exercise rows
-		let index = @(Model.SessionExercises.Count);
+		// For adding new exercise rows
+			let index = @(Model.SessionExercises.Count);
 
 
-		document.getElementById("addExerciseRow").addEventListener("click", () => {
-			const tableBody = document.querySelector("table tbody");
-			const newRow = document.createElement("tr");
+			document.getElementById("addExerciseRow").addEventListener("click", () => {
+				const tableBody = document.querySelector("table tbody");
+				const newRow = document.createElement("tr");
 
-			const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
-			const propOptions = document.getElementById("propTemplate").innerHTML;
+				const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
+				const propOptions = document.getElementById("propTemplate").innerHTML;
 
-						newRow.innerHTML = `
-			<td>
-				<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
-				<select name="SessionExercises[${index}].ApparatusID" class="form-select">
-					${apparatusOptions}
-				</select>
-			</td>
-			<td>
-				<select name="SessionExercises[${index}].PropID" class="form-select">
-					${propOptions}
-				</select>
-			</td>
-			<td><textarea name="SessionExercises[${index}].Exercise" class="form-control" ></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Spring" class="form-control" ></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Comments" class="form-control" ></textarea></td>
-			<td>
-				<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
-			</td>
-		`;
-			tableBody.appendChild(newRow);
-			index++;
-		});
-
-	//For removing those exercise rows
-		function deleteExerciseRow(btn) {
-			const row = btn.closest("tr");
-			row.remove();
-		}
-
-	//For creating form confirmation
-					document.getElementById('createBtn').addEventListener('click', function () {
-			const form = this.closest('form')
-
-			if ($(form).valid()) {
-				const modal = new bootstrap.Modal(
-					document.getElementById('confirmCreateModal')
-				);
-				modal.show();
-			}
-		});
-
-	//on-help page modal
-		document.querySelectorAll('.info-icon').forEach(icon => {
-			icon.addEventListener('click', function () {
-				const description = this.getAttribute('data-description') || 'No additional information available.';
-
-				document.getElementById("modal-description").innerText = description;
-
-				const modal = new bootstrap.Modal(document.getElementById('iconModal'));
-				modal.show();
+							newRow.innerHTML = `
+				<td>
+					<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
+					<select name="SessionExercises[${index}].ApparatusID" class="form-select">
+						${apparatusOptions}
+					</select>
+				</td>
+				<td>
+					<select name="SessionExercises[${index}].PropID" class="form-select">
+						${propOptions}
+					</select>
+				</td>
+				<td><textarea name="SessionExercises[${index}].Exercise" class="form-control" ></textarea></td>
+				<td><textarea name="SessionExercises[${index}].Spring" class="form-control" ></textarea></td>
+				<td><textarea name="SessionExercises[${index}].Comments" class="form-control" ></textarea></td>
+				<td>
+					<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
+				</td>
+			`;
+				tableBody.appendChild(newRow);
+				index++;
 			});
-		});
+
+		//For removing those exercise rows
+			function deleteExerciseRow(btn) {
+				const row = btn.closest("tr");
+				row.remove();
+			}
+
+		//For creating form confirmation
+						document.getElementById('createBtn').addEventListener('click', function () {
+				const form = this.closest('form')
+
+				if ($(form).valid()) {
+					const modal = new bootstrap.Modal(
+						document.getElementById('confirmCreateModal')
+					);
+					modal.show();
+				}
+			});
+
+		//on-help page modal
+			document.querySelectorAll('.info-icon').forEach(icon => {
+				icon.addEventListener('click', function () {
+					const description = this.getAttribute('data-description') || 'No additional information available.';
+
+					document.getElementById("modal-description").innerText = description;
+
+					const modal = new bootstrap.Modal(document.getElementById('iconModal'));
+					modal.show();
+				});
+			});
 	</script>
 }
