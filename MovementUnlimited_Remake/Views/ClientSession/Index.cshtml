@@ -12,7 +12,7 @@
 
 <div class="row align-items-center">
 	<div class="col-md d-flex gap-2">
-		<form asp-action="InsertFromExcel" asp-controller="Session" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+		<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data" class="d-flex gap-2">
 			<input type="hidden" name="clientID" value="@client.ID" />
 			<div class="input-group">
 				<input type="file" class="form-control" name="theExcel" required style="width:auto;">

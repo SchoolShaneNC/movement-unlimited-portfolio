@@ -25,8 +25,8 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Client
-        public async Task<IActionResult> Index(int? page, int? pageSizeID, int? ClientID, 
-            string actionButton, string SearchString, string sortDirection = "desc", string sortField = "FirstName")
+        public async Task<IActionResult> Index(int? page, int? pageSizeID, int? ClientID,
+            string actionButton, string SearchString, DateOnly? filterDOB, string sortDirection = "desc", string sortField = "FirstName")
         {
 
             string[] sortOptions = new[] { "SummaryName", "DOB" };
@@ -39,6 +39,9 @@ namespace MovementUnlimited_Remake.Controllers
                                 .Where(c => c.ClientID == ClientID.GetValueOrDefault())
                                 .AsNoTracking();
             */
+            //Count the number of filters applied - start by assuming no filters
+            ViewData["Filtering"] = "btn-outline-secondary";
+            int numberFilters = 0;
 
             var clients = _context.Clients
                  .Include(c => c.Sessions)
@@ -48,10 +51,28 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 string search = SearchString.ToUpper();
 
-                clients = clients.Where(p =>
-                    p.FirstName.ToUpper().StartsWith(search));
+                clients = clients.Where(c =>
+                    c.FirstName.ToUpper().StartsWith(search)
+                    || c.LastName.ToUpper().StartsWith(search));
+                numberFilters++;
             }
+            if (filterDOB.HasValue)
+            {
+                clients = clients.Where(c => c.DOB == filterDOB.Value);
+                numberFilters++;
+            }
+            //Give feedback about the state of the filters
+            if (numberFilters != 0)
+            {
+                //Toggle the Open/Closed state of the collapse depending on if we are filtering
+                ViewData["Filtering"] = " btn-danger";
+                //Show how many filters have been applied
+                ViewData["numberFilters"] = "(" + numberFilters.ToString()
+                    + " Filter" + (numberFilters > 1 ? "s" : "") + " Applied)";
+                //Keep the Bootstrap collapse open
+                @ViewData["ShowFilter"] = " show";
 
+            }
             //Before we sort, see if we have called for a change of filtering or sorting
             if (!String.IsNullOrEmpty(actionButton)) //Form Submitted so lets sort!
             {
@@ -108,7 +129,6 @@ namespace MovementUnlimited_Remake.Controllers
 
             return View(pagedData);
         }
-
         // GET: Client/Details/5
         public async Task<IActionResult> Details(int? id)
         {

@@ -52,6 +52,7 @@
 				</div>
 			</div>
 		</div>
+
 		<div class="col-md d-flex justify-content-md-end gap-3 mt-3">
 
 			<!-- Download Button -->
@@ -81,65 +82,66 @@
 				</div>
 			</div>
 		</div>
-		<table class="table table-striped mt-4 rounded overflow-hidden">
-			<thead class="border-2 border-opacity-75">
-				<tr>
-					<th>
-						<a asp-action="Index"
-						   asp-route-sortField="SessionDate"
-						   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-							@Html.DisplayNameFor(model => model.SessionDate)
-						</a>
-					</th>
-					<th>
-						<a asp-action="Index"
-						   asp-route-sortField="Client.SummaryName"
-						   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-							@Html.DisplayNameFor(model => model.Client)
-						</a>
-					</th>
-					<th>
-						@Html.DisplayNameFor(model => model.SessionType.Name)
-					</th>
-					<th>
-						@Html.DisplayNameFor(model => model.Staff)
-					</th>
-					<th>
-						@Html.DisplayNameFor(model => model.SessionStatus)
-					</th>
-					<th></th>
-				</tr>
-			</thead>
-			<tbody>
+	</div>
+	<table class="table table-striped mt-4 rounded overflow-hidden">
+		<thead class="border-2 border-opacity-75">
+			<tr>
+				<th>
+					<a asp-action="Index"
+					   asp-route-sortField="SessionDate"
+					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+						@Html.DisplayNameFor(model => model.SessionDate)
+					</a>
+				</th>
+				<th>
+					<a asp-action="Index"
+					   asp-route-sortField="Client.SummaryName"
+					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+						@Html.DisplayNameFor(model => model.Client)
+					</a>
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.SessionType.Name)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Staff)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.SessionStatus)
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
 
-				@foreach (var item in Model)
-				{
-					<tr class="table-row-focus">
-						<td>
-							@Html.DisplayFor(modelItem => item.SessionDate)
-						</td>
-						<td>
-							@Html.DisplayFor(modelItem => item.Client.SummaryName)
-						</td>
-						<td>
-							@Html.DisplayFor(modelItem => item.SessionType.Name)
-						</td>
-						<td>
-							@Html.DisplayFor(modelItem => item.Staff.FormalName)
-						</td>
-						<td>
-							@Html.DisplayFor(modelItem => item.SessionStatus)
-						</td>
-						<td class="text-end pe-4">
-							<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
-							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
-							<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
-							@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+			@foreach (var item in Model)
+			{
+				<tr class="table-row-focus">
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionDate)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Client.SummaryName)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionType.Name)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Staff.FormalName)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionStatus)
+					</td>
+					<td class="text-end pe-4">
+						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
+						@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
  *@					</td>
-					</tr>
-				}
-			</tbody>
-		</table>
-		<partial name="_PagingNavBar" />
+				</tr>
+			}
+		</tbody>
+	</table>
+	<partial name="_PagingNavBar" />
 </form>

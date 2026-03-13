@@ -4,13 +4,20 @@ using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
+using MovementUnlimited_Remake.Utilities;
 using MovementUnlimited_Remake.ViewModels;
+using OfficeOpenXml;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Numeric;
+using OfficeOpenXml.Style;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+using Rotativa.AspNetCore;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
-
 namespace MovementUnlimited_Remake.Controllers
 {
     public class ClientSessionController : ElephantController
@@ -73,6 +80,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             var session = await _context.Sessions
                 .Include(s => s.Staff)
+                .Include(s => s.SessionType)
                 .Where(s => s.ClientID == clientID)
                 .ToListAsync();
 
@@ -353,6 +361,363 @@ namespace MovementUnlimited_Remake.Controllers
         private bool SessionExists(int id)
         {
             return _context.Sessions.Any(e => e.ID == id);
+        }
+
+        //Insert to database from Excel file
+        [HttpPost]
+        public async Task<IActionResult> InsertFromExcel(IFormFile theExcel, int clientID)
+        {
+            string feedBack = string.Empty;
+            if (theExcel == null || theExcel.Length == 0)
+            {
+                // No file uploaded — just return a friendly message
+                feedBack = "No file uploaded. Nothing to import.";
+                TempData["Feedback"] = feedBack;
+                return RedirectToAction(nameof(Index), new { clientID });
+            }
+
+            if (theExcel != null)
+            {
+                string mimeType = theExcel.ContentType;
+                long fileLength = theExcel.Length;
+
+                if (!(mimeType == "" || fileLength == 0)) //File exists
+                {
+                    if (mimeType.Contains("excel") || mimeType.Contains("spreadsheet"))
+                    {
+                        ExcelPackage excel;
+                        using (var memoryStream = new MemoryStream())
+                        {
+                            await theExcel.CopyToAsync(memoryStream);
+                            excel = new ExcelPackage(memoryStream);
+                        }
+
+                        var workSheet = excel.Workbook.Worksheets[0];
+                        var start = workSheet.Dimension.Start;
+                        var end = workSheet.Dimension.End;
+                        int successCount = 0;
+                        int errorCount = 0;
+
+                        //Check header
+                        if (workSheet.Cells[1, 1].Text.Trim().ToLower() == "admin notes")
+                        {
+                            Session session = new Session();
+                            session.ClientID = clientID;
+                            session.SessionTypeID = 1;
+                            session.SessionSOAP = new SessionSOAP();
+                            session.SessionExercises = new List<SessionExercise>();
+                            string fullName = workSheet.Cells[8, 2].Text.Trim();
+                            var names = fullName.Split(' ');
+                            string firstName = names[0];
+                            string lastName = names.Length > 1 ? names[1] : "";
+
+                            var staff = _context.Staffs
+                                .FirstOrDefault(s => fullName.Contains(s.FirstName) && fullName.Contains(s.LastName));
+
+                            if (staff == null)
+                                throw new Exception("Staff not found in database.");
+
+                            session.StaffID = staff.ID;
+
+                            try
+                            {
+                                session.AdminNote = workSheet.Cells[1, 2].Text;
+                                session.IsPaid = workSheet.Cells[1, 5].Text.ToLower() == "true";
+                                session.AdminInitial = workSheet.Cells[2, 2].Text;
+
+                                session.HasNextAppointment = workSheet.Cells[4, 1].Text.ToLower() == "true";
+                                session.HasCommProgress = workSheet.Cells[5, 1].Text.ToLower() == "true";
+                                session.IsReferredExternally = workSheet.Cells[6, 1].Text.ToLower() == "true";
+
+                                session.IsReadyToProgress = workSheet.Cells[4, 3].Text.ToLower() == "true";
+                                session.IsCourseCorrectionNeed = workSheet.Cells[5, 3].Text.ToLower() == "true";
+                                session.IsTeamConsult = workSheet.Cells[6, 3].Text.ToLower() == "true";
+
+                                session.ReferredBy = workSheet.Cells[7, 2].Text;
+                                session.HasCommWithPhysio = workSheet.Cells[8, 3].Text.ToLower() == "true";
+                                string commText = workSheet.Cells[8, 5].Text;
+
+                                if (Enum.TryParse(commText, true, out CommWithPhysio comm))
+                                {
+                                    session.CommWithPhysio = comm;
+                                }
+
+                                //session.Staff.FirstName = workSheet.Cells[8, 2].Text;
+                                session.SessionDate = workSheet.Cells[9, 2].GetValue<DateTime>();
+
+                                int sessionPerWeek;
+                                if (int.TryParse(workSheet.Cells[9, 4].Text, out sessionPerWeek))
+                                    session.SessionPerWeek = sessionPerWeek;
+
+                                session.SessionSOAP.Goals = workSheet.Cells[10, 2].Text;
+                                session.SessionSOAP.HealthHistory = workSheet.Cells[12, 2].Text;
+                                session.SessionSOAP.GeneralComments = workSheet.Cells[14, 2].Text;
+                                session.SessionSOAP.SubjectiveReports = workSheet.Cells[16, 2].Text;
+                                session.SessionSOAP.ObjectiveFindings = workSheet.Cells[21, 2].Text;
+                                session.SessionSOAP.Plan = workSheet.Cells[24, 2].Text;
+
+                                int gearBar;
+                                if (int.TryParse(workSheet.Cells[27, 1].Text, out gearBar))
+                                    session.GearBar = gearBar;
+
+                                int stopper;
+                                if (int.TryParse(workSheet.Cells[27, 3].Text, out stopper))
+                                    session.StopperSetting = stopper;
+
+                                session.HeadRest = workSheet.Cells[24, 5].Text;
+                                string strapText = workSheet.Cells[24, 7].Text;
+
+                                if (Enum.TryParse(strapText, true, out StrapHandle strap))
+                                {
+                                    session.StrapHandle = strap;
+                                }
+
+                                session.HasTowel = workSheet.Cells[28, 1].Text.ToLower() == "true";
+                                session.HasPosturePillow = workSheet.Cells[28, 3].Text.ToLower() == "true";
+                                session.HasHeadPad = workSheet.Cells[28, 5].Text.ToLower() == "true";
+                                session.HasRubberPads = workSheet.Cells[28, 7].Text.ToLower() == "true";
+
+                                //Multiple Exercises
+                                for (int row = 30; row <= end.Row; row++)
+                                {
+                                    //Skip empty exercise rows
+                                    if (string.IsNullOrWhiteSpace(workSheet.Cells[row, 1].Text))
+                                        continue;
+
+                                    string apparatusName = workSheet.Cells[row, 1].Text;
+                                    string propName = workSheet.Cells[row, 2].Text;
+                                    string exerciseName = workSheet.Cells[row, 3].Text;
+                                    string spring = workSheet.Cells[row, 4].Text;
+                                    string comments = workSheet.Cells[row, 5].Text;
+
+                                    var apparatus = _context.Apparatuses.FirstOrDefault(a => a.Name == apparatusName);
+                                    if (apparatus == null)
+                                    {
+                                        apparatus = new Apparatus { Name = apparatusName };
+                                        _context.Apparatuses.Add(apparatus);
+                                        _context.SaveChanges();
+                                    }
+
+                                    var prop = _context.Props.FirstOrDefault(p => p.Name == propName);
+                                    if (prop == null)
+                                    {
+                                        prop = new Prop { Name = propName };
+                                        _context.Props.Add(prop);
+                                        _context.SaveChanges();
+                                    }
+
+                                    //Create the SessionExercise
+                                    SessionExercise exercise = new SessionExercise
+                                    {
+                                        ApparatusID = apparatus.ID,
+                                        PropID = prop.ID,
+                                        Exercise = exerciseName,
+                                        Spring = spring,
+                                        Comments = comments
+                                    };
+
+                                    session.SessionExercises.Add(exercise);
+                                }
+
+                                _context.Sessions.Add(session);
+                                _context.SaveChanges();
+                                successCount++;
+                            }
+                            catch (DbUpdateException dex)
+                            {
+                                errorCount++;
+                                if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed"))
+                                    feedBack += "Error: Session record was rejected as a duplicate.<br />";
+                                else
+                                    feedBack += "Error: Session record caused a database error.<br />";
+
+                                if (_context.Entry(session).State != EntityState.Detached)
+                                    _context.Remove(session);
+                            }
+                            catch (Exception ex)
+                            {
+                                errorCount++;
+                                if (ex.GetBaseException().Message.Contains("correct format"))
+                                    feedBack += "Error: Session record was rejected because it was not in the correct format.<br />";
+                                else
+                                    feedBack += "Error: Session record caused an error.<br />";
+                            }
+                            feedBack += "Finished Importing " + (successCount + errorCount).ToString() +
+                                        " Records with " + successCount.ToString() + " inserted and " +
+                                        errorCount.ToString() + " rejected";
+                        }
+                        else
+                        {
+                            feedBack = "Error: You may have selected the wrong file to upload.<br /> " +
+                                       "Remember, you must have the heading 'Admin Notes' in the first cell of the first row.";
+                        }
+                    }
+                    else
+                    {
+                        feedBack = "Error: That file is not an Excel spreadsheet.";
+                    }
+                }
+                else
+                {
+                    feedBack = "Error: file appears to be empty";
+                }
+            }
+            else
+            {
+                feedBack = "Error: No file uploaded";
+            }
+
+            TempData["Feedback"] = feedBack + "<br />";
+
+            return RedirectToAction(nameof(Index), new { clientID });
+        }
+
+        public IActionResult ExportSessionPDF(int sessionId)
+        {
+            var session = _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionSOAP)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Apparatus)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Prop)
+                .FirstOrDefault(s => s.ID == sessionId);
+
+
+            if (session == null) return NotFound("Session not found.");
+
+            byte[] pdf = Document.Create(container =>
+            {
+                container.Page(page =>
+                {
+                    page.Margin(25);
+
+                    page.Header().AlignCenter().Text("Session Report").FontSize(20).Bold();
+
+                    page.Content().PaddingVertical(10).Column(column =>
+                    {
+                        column.Item().Table(table =>
+                        {
+                            table.ColumnsDefinition(columns =>
+                            {
+                                columns.RelativeColumn(2);
+                                columns.RelativeColumn(3);
+                            });
+
+                            table.Header(header =>
+                            {
+                                header.Cell().Background("#624b78").Padding(4).Text("Name").FontColor("#FFFFFF").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Description").FontColor("#FFFFFF").Bold();
+                            });
+
+                            table.Cell().BorderBottom(1).Padding(5).Text("Client Name");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.Client.SummaryName);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Formal Name");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.Staff.FormalName);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Session Date");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionDate.ToString("MMMM dd, yyyy"));
+                            table.Cell().BorderBottom(1).Padding(5).Text("Session Status");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionStatus);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Session Type");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionType.Name);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Admin Note");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.AdminNote);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Admin Initial");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.AdminInitial);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Is Paid");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsPaid);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Is Cancelled");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsCancelled);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Session Per Week");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionPerWeek);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Has Next Appointment");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasNextAppointment);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Has Comm Progress");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasCommProgress);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Is Referred Externally");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsReferredExternally);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Referred By");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.ReferredBy);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Is Ready To Progress");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsReadyToProgress);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Is Course Correction Need");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsCourseCorrectionNeed);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Is Team Consult");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsTeamConsult);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Ongoing Amount Used");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.OngoingAmountUsed);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Insurance Company");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.InsuranceCompany);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Coverage Amount Per Year");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.CoverageAmountPerYear);
+                            table.Cell().BorderBottom(1).Padding(5).Text("PhysioTherapist");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.PhysioTherapist);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Coverage Resets");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.CoverageResets);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Coverage Shared");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.CoverageShared);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Had Communication With Physio?");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasCommWithPhysio);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Communication with Physio by:");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.CommWithPhysio);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Goals");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionSOAP.Goals);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Health History");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionSOAP.HealthHistory);
+                            table.Cell().BorderBottom(1).Padding(5).Text("General Comments");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionSOAP.GeneralComments);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Subjective Reports");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionSOAP.SubjectiveReports);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Objective Findings");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionSOAP.ObjectiveFindings);
+                            table.Cell().BorderBottom(1).Padding(5).Text("Plan");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionSOAP.Plan);
+                            table.Cell().BorderBottom(1).Padding(5).Text("General Comments");
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.SessionSOAP.GeneralComments);
+
+                        });
+                        column.Item().PaddingVertical(15);
+
+                        // -------- SECOND TABLE (Exercises) --------
+                        column.Item().Table(table =>
+                        {
+                            table.ColumnsDefinition(columns =>
+                            {
+                                columns.RelativeColumn();
+                                columns.RelativeColumn();
+                                columns.RelativeColumn();
+                                columns.RelativeColumn();
+                                columns.RelativeColumn();
+                            });
+
+                            table.Header(header =>
+                            {
+                                header.Cell().Background("#624b78").Padding(4).Text("Exercise").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Apparatus").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Prop").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Spring").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Comments").Bold();
+                            });
+
+                            foreach (var ex in session.SessionExercises)
+                            {
+                                table.Cell().Padding(4).Text(ex.Exercise);
+                                table.Cell().Padding(4).Text(ex.Apparatus?.Name ?? "");
+                                table.Cell().Padding(4).Text(ex.Prop?.Name ?? "");
+                                table.Cell().Padding(4).Text(ex.Spring);
+                                table.Cell().Padding(4).Text(ex.Comments);
+                            }
+                        });
+                    });
+
+                    page.Footer().AlignRight().Text("Created: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm")).FontSize(10);
+                });
+
+            }).GeneratePdf();
+
+            return File(pdf, "application/pdf", "Session.pdf");
         }
     }
 }
