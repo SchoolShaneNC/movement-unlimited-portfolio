@@ -149,6 +149,7 @@ namespace MovementUnlimited_Remake.Controllers
             return View(pagedData);
 
         }
+
         // GET: Session/Details/5
         public async Task<IActionResult> Details(int? id)
         {
@@ -191,7 +192,8 @@ namespace MovementUnlimited_Remake.Controllers
                         SessionDate = DateTime.Today
                     },
                     SessionSOAP = new SessionSOAP(),
-                    SessionExercises = new List<SessionExercise> { new SessionExercise() }
+                    SessionExercises = new List<SessionExercise> { new SessionExercise()
+                    }
                 };
 
                 //logic so when template is selected, it will select the right session type
@@ -220,152 +222,6 @@ namespace MovementUnlimited_Remake.Controllers
 
                 return View(vm);
             }
-        }
-
-        //Download to Excel file
-        public IActionResult DownloadSessions()
-        {
-            //Get the Sesions
-            var appts = from a in _context.Sessions
-                        .Include(a => a.SessionType)
-                        .Include(a => a.Staff)
-                        .Include(p => p.Client)
-                        orderby a.SessionDate descending
-                        select new
-                        {
-                            Date = a.SessionDate.ToShortDateString(),
-                            status = a.SessionStatus,
-                            Client = a.Client.SummaryName,
-                            Staff = a.Staff.FormalName,
-                        };
-            //How many rows?
-            int numRows = appts.Count();
-
-            if (numRows > 0) //We have data
-            {
-                //Create a new spreadsheet from scratch.
-                using (ExcelPackage excel = new ExcelPackage())
-                {
-
-                    //Note: you can also pull a spreadsheet out of the database if you
-                    //have saved it in the normal way we do, as a Byte Array in a Model
-                    //such as the UploadedFile class.
-                    //
-                    // Suppose...
-                    //
-                    // var theSpreadsheet = _context.UploadedFiles.Include(f => f.FileContent).Where(f => f.ID == id).SingleOrDefault();
-                    //
-                    //    //Pass the Byte[] FileContent to a MemoryStream
-                    //
-                    // using (MemoryStream memStream = new MemoryStream(theSpreadsheet.FileContent.Content))
-                    // {
-                    //     ExcelPackage package = new ExcelPackage(memStream);
-                    // }
-
-                    var workSheet = excel.Workbook.Worksheets.Add("Appointments");
-
-                    //Note: Cells[row, column]
-                    workSheet.Cells[3, 1].LoadFromCollection(appts, true);
-
-                    //Style first column for dates
-                    workSheet.Column(1).Style.Numberformat.Format = "yyyy-mm-dd";
-
-                    /*//Style fee column for currency
-                    workSheet.Column(4).Style.Numberformat.Format = "###,##0.00";*/
-
-                    //Note: You can define a BLOCK of cells: Cells[startRow, startColumn, endRow, endColumn]
-                    //Make Date and Patient Bold
-                    workSheet.Cells[4, 1, numRows + 3, 2].Style.Font.Bold = true;
-
-                    workSheet.Cells[numRows + 4, 3].Value = "Total Staff:";
-                    workSheet.Cells[numRows + 4, 3].Style.Font.Bold = true;
-                    //Count the number of staff
-                    using (ExcelRange totalStaffCell = workSheet.Cells[numRows + 4, 4])
-                    {
-                        totalStaffCell.Formula = "COUNTA(" + workSheet.Cells[4, 4].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
-                        totalStaffCell.Style.Font.Bold = true;
-                        totalStaffCell.Style.Numberformat.Format = "0"; // plain number
-                    }
-                    //Note: these are fine if you are only 'doing' one thing to the range of cells.
-                    //Otherwise you should USE a range object for efficiency
-                    /*using (ExcelRange totalfees = workSheet.Cells[numRows + 4, 4])//
-                    {
-                        totalfees.Formula = "Sum(" + workSheet.Cells[4, 4].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
-                        totalfees.Style.Font.Bold = true;
-                        totalfees.Style.Numberformat.Format = "$###,##0.00";
-                    }*/
-
-                    //Set Style and backgound colour of headings
-                    using (ExcelRange headings = workSheet.Cells[3, 1, 3, 7])
-                    {
-                        headings.Style.Font.Bold = true;
-                        var fill = headings.Style.Fill;
-                        fill.PatternType = ExcelFillStyle.Solid;
-                        fill.BackgroundColor.SetColor(System.Drawing.ColorTranslator.FromHtml("#624b78"));
-                    }
-
-                    ////Boy those notes are BIG!
-                    ////Lets put them in comments instead.
-                    //for (int i = 4; i < numRows + 4; i++)
-                    //{
-                    //    using (ExcelRange Rng = workSheet.Cells[i, 7])
-                    //    {
-                    //        string[] commentWords = Rng.Value.ToString().Split(' ');
-                    //        Rng.Value = commentWords[0] + "...";
-                    //        //This LINQ adds a newline every 7 words
-                    //        string comment = string.Join(Environment.NewLine, commentWords
-                    //            .Select((word, index) => new { word, index })
-                    //            .GroupBy(x => x.index / 7)
-                    //            .Select(grp => string.Join(" ", grp.Select(x => x.word))));
-                    //        ExcelComment cmd = Rng.AddComment(comment, "Apt. Notes");
-                    //        cmd.AutoFit = true;
-                    //    }
-                    //}
-
-                    //Autofit columns
-                    workSheet.Cells.AutoFitColumns();
-                    //Note: You can manually set width of columns as well
-                    //workSheet.Column(7).Width = 12;
-
-                    //Add a title and timestamp at the top of the report
-                    workSheet.Cells[1, 1].Value = "Appointment Report";
-                    using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 7])
-                    {
-                        Rng.Merge = true; //Merge columns start and end range
-                        Rng.Style.Font.Bold = true; //Font should be bold
-                        Rng.Style.Font.Size = 18;
-                        Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    }
-                    //Since the time zone where the server is running can be different, adjust to 
-                    //Local for us.
-                    DateTime utcDate = DateTime.UtcNow;
-                    TimeZoneInfo esTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
-                    DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, esTimeZone);
-                    using (ExcelRange Rng = workSheet.Cells[2, 7])
-                    {
-                        Rng.Value = "Created: " + localDate.ToShortTimeString() + " on " +
-                            localDate.ToShortDateString();
-                        Rng.Style.Font.Bold = true; //Font should be bold
-                        Rng.Style.Font.Size = 12;
-                        Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
-                    }
-
-                    //Ok, time to download the Excel
-
-                    try
-                    {
-                        Byte[] theData = excel.GetAsByteArray();
-                        string filename = "Appointments.xlsx";
-                        string mimeType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-                        return File(theData, mimeType, filename);
-                    }
-                    catch (Exception)
-                    {
-                        return BadRequest("Could not build and download the file.");
-                    }
-                }
-            }
-            return NotFound("No data.");
         }
 
 
@@ -431,6 +287,53 @@ namespace MovementUnlimited_Remake.Controllers
             return View(vm);
         }
 
+        //GET: Session/CreateSemiPrivate
+        public IActionResult CreateSemiPrivate(Template template)
+        {
+            var vm = new SemiPrivateVM
+            {
+                Sessions = new List<SessionExerciseVM>
+                {
+                new SessionExerciseVM
+                    {
+                        Session = new Session
+                        {
+                            SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
+                            SessionStatus = SessionStatus.Complete,
+                            SessionDate = DateTime.Today
+                        },
+                        SessionSOAP = new SessionSOAP(),
+                        SessionExercises = new List<SessionExercise> { new SessionExercise()}
+                    },
+                new SessionExerciseVM
+                    {
+                        Session = new Session
+                        {
+                            SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
+                            SessionStatus = SessionStatus.Complete,
+                            SessionDate = DateTime.Today
+                        },
+                        SessionSOAP = new SessionSOAP(),
+                        SessionExercises = new List<SessionExercise> { new SessionExercise()}
+                    }
+                }
+
+
+            };
+
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+            ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
+            ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
+            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+
+
+            return View(vm);
+        }
 
         // GET: Session/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -734,5 +637,152 @@ namespace MovementUnlimited_Remake.Controllers
 
             return File(pdf, "application/pdf", "Session.pdf");
         }
+
+        //Download to Excel file
+        public IActionResult DownloadSessions()
+        {
+            //Get the Sesions
+            var appts = from a in _context.Sessions
+                        .Include(a => a.SessionType)
+                        .Include(a => a.Staff)
+                        .Include(p => p.Client)
+                        orderby a.SessionDate descending
+                        select new
+                        {
+                            Date = a.SessionDate.ToShortDateString(),
+                            status = a.SessionStatus,
+                            Client = a.Client.SummaryName,
+                            Staff = a.Staff.FormalName,
+                        };
+            //How many rows?
+            int numRows = appts.Count();
+
+            if (numRows > 0) //We have data
+            {
+                //Create a new spreadsheet from scratch.
+                using (ExcelPackage excel = new ExcelPackage())
+                {
+
+                    //Note: you can also pull a spreadsheet out of the database if you
+                    //have saved it in the normal way we do, as a Byte Array in a Model
+                    //such as the UploadedFile class.
+                    //
+                    // Suppose...
+                    //
+                    // var theSpreadsheet = _context.UploadedFiles.Include(f => f.FileContent).Where(f => f.ID == id).SingleOrDefault();
+                    //
+                    //    //Pass the Byte[] FileContent to a MemoryStream
+                    //
+                    // using (MemoryStream memStream = new MemoryStream(theSpreadsheet.FileContent.Content))
+                    // {
+                    //     ExcelPackage package = new ExcelPackage(memStream);
+                    // }
+
+                    var workSheet = excel.Workbook.Worksheets.Add("Appointments");
+
+                    //Note: Cells[row, column]
+                    workSheet.Cells[3, 1].LoadFromCollection(appts, true);
+
+                    //Style first column for dates
+                    workSheet.Column(1).Style.Numberformat.Format = "yyyy-mm-dd";
+
+                    /*//Style fee column for currency
+                    workSheet.Column(4).Style.Numberformat.Format = "###,##0.00";*/
+
+                    //Note: You can define a BLOCK of cells: Cells[startRow, startColumn, endRow, endColumn]
+                    //Make Date and Patient Bold
+                    workSheet.Cells[4, 1, numRows + 3, 2].Style.Font.Bold = true;
+
+                    workSheet.Cells[numRows + 4, 3].Value = "Total Staff:";
+                    workSheet.Cells[numRows + 4, 3].Style.Font.Bold = true;
+                    //Count the number of staff
+                    using (ExcelRange totalStaffCell = workSheet.Cells[numRows + 4, 4])
+                    {
+                        totalStaffCell.Formula = "COUNTA(" + workSheet.Cells[4, 4].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
+                        totalStaffCell.Style.Font.Bold = true;
+                        totalStaffCell.Style.Numberformat.Format = "0"; // plain number
+                    }
+                    //Note: these are fine if you are only 'doing' one thing to the range of cells.
+                    //Otherwise you should USE a range object for efficiency
+                    /*using (ExcelRange totalfees = workSheet.Cells[numRows + 4, 4])//
+                    {
+                        totalfees.Formula = "Sum(" + workSheet.Cells[4, 4].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
+                        totalfees.Style.Font.Bold = true;
+                        totalfees.Style.Numberformat.Format = "$###,##0.00";
+                    }*/
+
+                    //Set Style and backgound colour of headings
+                    using (ExcelRange headings = workSheet.Cells[3, 1, 3, 7])
+                    {
+                        headings.Style.Font.Bold = true;
+                        var fill = headings.Style.Fill;
+                        fill.PatternType = ExcelFillStyle.Solid;
+                        fill.BackgroundColor.SetColor(System.Drawing.ColorTranslator.FromHtml("#624b78"));
+                    }
+
+                    ////Boy those notes are BIG!
+                    ////Lets put them in comments instead.
+                    //for (int i = 4; i < numRows + 4; i++)
+                    //{
+                    //    using (ExcelRange Rng = workSheet.Cells[i, 7])
+                    //    {
+                    //        string[] commentWords = Rng.Value.ToString().Split(' ');
+                    //        Rng.Value = commentWords[0] + "...";
+                    //        //This LINQ adds a newline every 7 words
+                    //        string comment = string.Join(Environment.NewLine, commentWords
+                    //            .Select((word, index) => new { word, index })
+                    //            .GroupBy(x => x.index / 7)
+                    //            .Select(grp => string.Join(" ", grp.Select(x => x.word))));
+                    //        ExcelComment cmd = Rng.AddComment(comment, "Apt. Notes");
+                    //        cmd.AutoFit = true;
+                    //    }
+                    //}
+
+                    //Autofit columns
+                    workSheet.Cells.AutoFitColumns();
+                    //Note: You can manually set width of columns as well
+                    //workSheet.Column(7).Width = 12;
+
+                    //Add a title and timestamp at the top of the report
+                    workSheet.Cells[1, 1].Value = "Appointment Report";
+                    using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 7])
+                    {
+                        Rng.Merge = true; //Merge columns start and end range
+                        Rng.Style.Font.Bold = true; //Font should be bold
+                        Rng.Style.Font.Size = 18;
+                        Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    }
+                    //Since the time zone where the server is running can be different, adjust to 
+                    //Local for us.
+                    DateTime utcDate = DateTime.UtcNow;
+                    TimeZoneInfo esTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+                    DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, esTimeZone);
+                    using (ExcelRange Rng = workSheet.Cells[2, 7])
+                    {
+                        Rng.Value = "Created: " + localDate.ToShortTimeString() + " on " +
+                            localDate.ToShortDateString();
+                        Rng.Style.Font.Bold = true; //Font should be bold
+                        Rng.Style.Font.Size = 12;
+                        Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                    }
+
+                    //Ok, time to download the Excel
+
+                    try
+                    {
+                        Byte[] theData = excel.GetAsByteArray();
+                        string filename = "Appointments.xlsx";
+                        string mimeType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+                        return File(theData, mimeType, filename);
+                    }
+                    catch (Exception)
+                    {
+                        return BadRequest("Could not build and download the file.");
+                    }
+                }
+            }
+            return NotFound("No data.");
+        }
+
     }
 }

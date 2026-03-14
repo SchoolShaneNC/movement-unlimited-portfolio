@@ -1,0 +1,93 @@
+﻿@model MovementUnlimited_Remake.ViewModels.SemiPrivateVM
+
+@{
+	ViewData["Title"] = "Create Session";
+
+	ViewData["BreadcrumbParentText"] = "Session List";
+	ViewData["BreadcrumbParentController"] = "Session";
+	ViewData["BreadcrumbParentAction"] = "Index";
+}
+
+<form asp-action="CreateSemiPrivate" method="post">
+
+    <!-- TAB HEADERS -->
+    <ul class="nav nav-tabs" id="sessionTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab" aria-controls="home" aria-selected="true" style="background-color:#624B78">
+                Client 1
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab" aria-controls="profile" aria-selected="false" style="background-color:#A2D45E">
+                Client 2
+            </button>
+        </li>
+    </ul>
+
+    <!-- TAB CONTENT -->
+    <div class="tab-content mt-3" id="tabContent">
+        <div class="tab-pane fade show active" id="client1" role="tabpanel" aria-labelledby="Client1">
+            @Html.Partial("_SessionForm", Model.Sessions[0], new ViewDataDictionary(ViewData) { { "SessionIndex", 0 } })
+        </div>
+        <div class="tab-pane fade" id="client2" role="tabpanel" aria-labelledby="Client2">
+            @Html.Partial("_SessionForm", Model.Sessions[1], new ViewDataDictionary(ViewData) { { "SessionIndex", 1 } })
+        </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save Both Sessions</button>
+</form>
+
+
+@section Scripts {
+    <script>
+        // Add exercise row for both sessions
+        document.addEventListener("click", function (e) {
+            if (e.target.matches("[id^='addExerciseRow_']")) {
+
+                const sessionIndex = e.target.id.split("_")[1];
+                const tableBody = document.querySelector(`#exerciseTable_${sessionIndex} tbody`);
+
+                const apparatusOptions = document.getElementById(`apparatusTemplate_${sessionIndex}`).innerHTML;
+                const propOptions = document.getElementById(`propTemplate_${sessionIndex}`).innerHTML;
+
+                // Track index per session
+                if (!window.exerciseIndex) window.exerciseIndex = {};
+                if (!window.exerciseIndex[sessionIndex]) {
+                    window.exerciseIndex[sessionIndex] = parseInt(e.target.dataset.count) || 0;
+                }
+
+                const index = window.exerciseIndex[sessionIndex];
+
+                const newRow = document.createElement("tr");
+                newRow.innerHTML = `
+                    <td>
+                        <input type="hidden" name="Sessions[${sessionIndex}].SessionExercises[${index}].ID" value="0" />
+                        <select name="Sessions[${sessionIndex}].SessionExercises[${index}].ApparatusID" class="form-select">
+                            ${apparatusOptions}
+                        </select>
+                    </td>
+                    <td>
+                        <select name="Sessions[${sessionIndex}].SessionExercises[${index}].PropID" class="form-select">
+                            ${propOptions}
+                        </select>
+                    </td>
+                    <td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Exercise" class="form-control"></textarea></td>
+                    <td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Spring" class="form-control"></textarea></td>
+                    <td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Comments" class="form-control"></textarea></td>
+                    <td><button type="button" class="btn btn-danger btn-md btn-delete-exercise">Delete</button></td>
+                `;
+
+                tableBody.appendChild(newRow);
+                window.exerciseIndex[sessionIndex]++;
+            }
+        });
+
+        // Delete row handler (works for both sessions)
+        document.addEventListener("click", function (e) {
+            if (e.target.closest(".btn-delete-exercise")) {
+                e.target.closest("tr").remove();
+            }
+        });
+    </script>
+}
