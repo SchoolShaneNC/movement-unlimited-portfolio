@@ -1,9 +1,13 @@
-﻿
-@{
-    // Explicit breadcrumb parts
+﻿@{
+    var grandParentText = ViewData["BreadcrumbGrandParentText"]?.ToString();
+    var grandParentController = ViewData["BreadcrumbGrandParentController"]?.ToString();
+    var grandParentAction = ViewData["BreadcrumbGrandParentAction"]?.ToString() ?? "Index";
+    var grandParentRouteId = ViewData["BreadcrumbGrandParentRouteID"];
+
     var parentText = ViewData["BreadcrumbParentText"]?.ToString();
     var parentController = ViewData["BreadcrumbParentController"]?.ToString();
     var parentAction = ViewData["BreadcrumbParentAction"]?.ToString() ?? "Index";
+    var parentRouteId = ViewData["BreadcrumbParentRouteID"];
 
     var title = ViewData["Title"]?.ToString();
 }
@@ -16,12 +20,23 @@
             <a asp-controller="Home" asp-action="Index">Home</a>
         </li>
 
-        <!-- Parent -->
-        @if (!string.IsNullOrEmpty(parentText) &&
-                !string.IsNullOrEmpty(parentController))
+        <!-- Grandparent -->
+        @if (!string.IsNullOrEmpty(grandParentText) && !string.IsNullOrEmpty(grandParentController))
         {
             <li class="breadcrumb-item">
-                <a asp-controller="@parentController" asp-action="@parentAction">
+                <a asp-controller="@grandParentController" asp-action="@grandParentAction">
+                    @grandParentText
+                </a>
+            </li>
+        }
+
+        <!-- Parent -->
+        @if (!string.IsNullOrEmpty(parentText) && !string.IsNullOrEmpty(parentController))
+        {
+            <li class="breadcrumb-item">
+                <a asp-controller="@parentController"
+                   asp-action="@parentAction"
+                   asp-route-ClientID="@parentRouteId">
                     @parentText
                 </a>
             </li>

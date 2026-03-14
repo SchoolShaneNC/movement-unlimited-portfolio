@@ -563,7 +563,6 @@ namespace MovementUnlimited_Remake.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
         private SelectList ClientSelectList(int? id)
         {
             var dQuery = from d in _context.Clients
@@ -587,7 +586,6 @@ namespace MovementUnlimited_Remake.Controllers
         {
             return _context.Sessions.Any(e => e.ID == id);
         }
-
 
         public IActionResult ExportSessionPDF(int sessionId)
         {

@@ -466,22 +466,6 @@
 	</div>
 </form>
 
-<!--Icon Modal-->
-<div class="modal fade" id="iconModal" tabindex="-1">
-	<div class="modal-dialog modal-dialog-centered">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title">Section Info</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-			</div>
-
-			<div class="modal-body text-start">
-				<p id="modal-description"></p>
-			</div>
-		</div>
-	</div>
-
-</div>
 
 @section Scripts {
 	@{
@@ -537,15 +521,5 @@
 			}
 		});
 
-		document.querySelectorAll('.info-icon').forEach(icon => {
-			icon.addEventListener('click', function () {
-				const description = this.getAttribute('data-description') || 'No additional information available.';
-
-				document.getElementById("modal-description").innerText = description;
-
-				const modal = new bootstrap.Modal(document.getElementById('iconModal'));
-				modal.show();
-			});
-		});
 	</script>
 }

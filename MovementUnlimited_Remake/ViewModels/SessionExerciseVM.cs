@@ -11,5 +11,7 @@ namespace MovementUnlimited_Remake.ViewModels
         public int ApparatusID { get; set; }
         public int PropID { get; set; }
 
+        public int ClientID { get; set; }
+
     }
 }

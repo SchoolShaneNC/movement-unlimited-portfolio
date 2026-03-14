@@ -4,8 +4,13 @@
 	ViewData["Title"] = "Session Details";
 
 	ViewData["BreadcrumbParentText"] = "Client Profile";
-	ViewData["BreadcrumbParentController"] = "Client List";
+	ViewData["BreadcrumbParentController"] = "ClientSession";
 	ViewData["BreadcrumbParentAction"] = "Index";
+	ViewData["BreadcrumbParentRouteID"] = Model.ClientID;
+
+	ViewData["BreadcrumbGrandParentText"] = "Client List";
+	ViewData["BreadcrumbGrandParentController"] = "Client";
+	ViewData["BreadcrumbGrandParentAction"] = "Index";
 }
 
 
