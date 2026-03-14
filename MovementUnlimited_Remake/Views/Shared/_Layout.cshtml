@@ -42,7 +42,7 @@
                     }
                     <ul class="nav nav-pills">
                         <li class="nav-item">
-                            <a class="nav-link @IsActive("Home")"
+                            <a class="nav-link @IsActive("Index", "Home")"
                                asp-controller="Home" asp-action="Index">
                                 Home
                             </a>
@@ -54,7 +54,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @IsActive("Session")"
+                            <a class="nav-link @IsActive(null , "Session")"
                                asp-controller="Session" asp-action="Index">
                                 Sessions
                             </a>
