@@ -11,7 +11,13 @@
 
 
 <div class="details">
-	<h1>Session Details</h1>
+	<div class="d-flex justify-content-between align-items-center mt-4">
+		<h1>Session Details</h1>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+		<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID" class="btn-back ms-auto">
+			<i class="bi bi-download text-white" style="background:transparent;"></i> Export to PDF
+		</a>
+	</div>
 	<hr />
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">Session Info</legend>
@@ -429,8 +435,5 @@
 	<div class="d-flex justify-content-between align-items-center mt-4">
 		<a class="btn-back" asp-action="Index">Back to Sesssion List</a>
 		<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>
-		<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID" class="btn-back ms-auto">
-			Export PDF
-		</a>
 	</div>
 </div>
