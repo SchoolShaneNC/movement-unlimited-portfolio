@@ -198,75 +198,78 @@
 			</div>
 		</div>
 	</fieldset>
-	<fieldset class="field-set-style px-4 ">
-		<legend class="w-auto fw-bold mb-0 py-0">Physiotherapy Section</legend>
-		<div class="row">
-			<div class="col-md-6">
-				<dl>
-					<div class="row">
-						<dt class="col-sm-5">
-							@Html.DisplayNameFor(model => model.OngoingAmountUsed)
-						</dt>
-						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.OngoingAmountUsed)
-						</dd>
-					</div>
-					<div class="row">
-						<dt class="col-sm-5">
-							@Html.DisplayNameFor(model => model.InsuranceCompany)
-						</dt>
-						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.InsuranceCompany)
-						</dd>
-					</div>
-					<div class="row">
-						<dt class="col-sm-5">
-							@Html.DisplayNameFor(model => model.CoverageAmountPerYear)
-						</dt>
-						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.CoverageAmountPerYear)
-						</dd>
-					</div>
-					<div class="row">
-						<dt class="col-sm-5">
-							@Html.DisplayNameFor(model => model.PhysioTherapist)
-						</dt>
-						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.PhysioTherapist)
-						</dd>
-					</div>
-				</dl>
+	@if (Model.SessionTypeID == 2)
+	{
+		<fieldset class="field-set-style px-4 ">
+			<legend class="w-auto fw-bold mb-0 py-0">Physiotherapy Section</legend>
+			<div class="row">
+				<div class="col-md-6">
+					<dl>
+						<div class="row">
+							<dt class="col-sm-5">
+								@Html.DisplayNameFor(model => model.OngoingAmountUsed)
+							</dt>
+							<dd class="col-sm-5">
+								@Html.DisplayFor(model => model.OngoingAmountUsed)
+							</dd>
+						</div>
+						<div class="row">
+							<dt class="col-sm-5">
+								@Html.DisplayNameFor(model => model.InsuranceCompany)
+							</dt>
+							<dd class="col-sm-5">
+								@Html.DisplayFor(model => model.InsuranceCompany)
+							</dd>
+						</div>
+						<div class="row">
+							<dt class="col-sm-5">
+								@Html.DisplayNameFor(model => model.CoverageAmountPerYear)
+							</dt>
+							<dd class="col-sm-5">
+								@Html.DisplayFor(model => model.CoverageAmountPerYear)
+							</dd>
+						</div>
+						<div class="row">
+							<dt class="col-sm-5">
+								@Html.DisplayNameFor(model => model.PhysioTherapist)
+							</dt>
+							<dd class="col-sm-5">
+								@Html.DisplayFor(model => model.PhysioTherapist)
+							</dd>
+						</div>
+					</dl>
+				</div>
+				<div class="col-md-6">
+					<dl>
+						<div class="row">
+							<dt class="col-sm-5">
+								@Html.DisplayNameFor(model => model.CoverageResets)
+							</dt>
+							<dd class="col-sm-5">
+								@Model.CoverageResets.ToString("MMMM dd, yyyy")
+							</dd>
+						</div>
+						<div class="row">
+							<dt class="col-sm-5">
+								@Html.DisplayNameFor(model => model.CoverageShared)
+							</dt>
+							<dd class="col-sm-5">
+								@Html.DisplayFor(model => model.CoverageShared)
+							</dd>
+						</div>
+						<div class="row">
+							<dt class="col-sm-5">
+								@Html.DisplayNameFor(model => model.CommWithPhysio)
+							</dt>
+							<dd class="col-sm-5">
+								@Html.DisplayFor(model => model.CommWithPhysio)
+							</dd>
+						</div>
+					</dl>
+				</div>
 			</div>
-			<div class="col-md-6">
-				<dl>
-					<div class="row">
-						<dt class="col-sm-5">
-							@Html.DisplayNameFor(model => model.CoverageResets)
-						</dt>
-						<dd class="col-sm-5">
-							@Model.CoverageResets.ToString("MMMM dd, yyyy")
-						</dd>
-					</div>
-					<div class="row">
-						<dt class="col-sm-5">
-							@Html.DisplayNameFor(model => model.CoverageShared)
-						</dt>
-						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.CoverageShared)
-						</dd>
-					</div>
-					<div class="row">
-						<dt class="col-sm-5">
-							@Html.DisplayNameFor(model => model.CommWithPhysio)
-						</dt>
-						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.CommWithPhysio)
-						</dd>
-					</div>
-				</dl>
-			</div>
-		</div>
-	</fieldset>
+		</fieldset>
+	}
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">Client Notes</legend>
 		<div class="row">

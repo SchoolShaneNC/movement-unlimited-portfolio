@@ -85,26 +85,36 @@ namespace MovementUnlimited_Remake.Data
                     if (!context.Clients.Any())
                     {
                         context.Clients.AddRange(
-                            new Client { FirstName = "Todd", LastName = "Smith", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-40)) },
-                            new Client { FirstName = "Linda", LastName = "Johnson", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-20)) },
-                            new Client { FirstName = "Michael", LastName = "Brown", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-42)) },
-                            new Client { FirstName = "Sarah", LastName = "Davis", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-31)) },
-                            new Client { FirstName = "James", LastName = "Wilson", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-40)) },
-                            new Client { FirstName = "Emily", LastName = "Taylor", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-32)) },
-                            new Client { FirstName = "Robert", LastName = "Anderson", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-31)) },
-                            new Client { FirstName = "Jessica", LastName = "Thomas", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-41)) },
-                            new Client { FirstName = "William", LastName = "Moore", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-52)) },
-                            new Client { FirstName = "Ashley", LastName = "Martin", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-20)) },
-                            new Client { FirstName = "David", LastName = "Jackson", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-20)) },
-                            new Client { FirstName = "Amanda", LastName = "White", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-24)) },
-                            new Client { FirstName = "Richard", LastName = "Harris", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-41)) },
-                            new Client { FirstName = "Megan", LastName = "Clark", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-45)) },
-                            new Client { FirstName = "Joseph", LastName = "Lewis", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-41)) },
-                            new Client { FirstName = "Nicole", LastName = "Robinson", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-41)) },
-                            new Client { FirstName = "Charles", LastName = "Walker", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-31)) },
-                            new Client { FirstName = "Brittany", LastName = "Perez", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-19)) },
-                            new Client { FirstName = "Daniel", LastName = "Hall", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-18)) },
-                            new Client { FirstName = "Lauren", LastName = "Young", DOB = DateOnly.FromDateTime(DateTime.Today.AddYears(-32)) }
+                            new Client { FirstName = "Emma", LastName = "Johnson", DOB = new DateOnly(1990, 5, 12) },
+                            new Client { FirstName = "Liam", LastName = "Brown", DOB = new DateOnly(1987, 9, 3) },
+                            new Client { FirstName = "Olivia", LastName = "Davis", DOB = new DateOnly(1995, 1, 22) },
+                            new Client { FirstName = "Noah", LastName = "Wilson", DOB = new DateOnly(1982, 11, 14) },
+                            new Client { FirstName = "Ava", LastName = "Taylor", DOB = new DateOnly(1993, 7, 30) },
+                            new Client { FirstName = "Elijah", LastName = "Anderson", DOB = new DateOnly(1988, 2, 8) },
+                            new Client { FirstName = "Sophia", LastName = "Thomas", DOB = new DateOnly(1996, 6, 19) },
+                            new Client { FirstName = "James", LastName = "Moore", DOB = new DateOnly(1981, 12, 2) },
+                            new Client { FirstName = "Isabella", LastName = "Martin", DOB = new DateOnly(1994, 8, 17) },
+                            new Client { FirstName = "Benjamin", LastName = "Jackson", DOB = new DateOnly(1986, 4, 25) },
+                            new Client { FirstName = "Mia", LastName = "White", DOB = new DateOnly(1991, 10, 6) },
+                            new Client { FirstName = "Lucas", LastName = "Harris", DOB = new DateOnly(1983, 3, 15) },
+                            new Client { FirstName = "Charlotte", LastName = "Clark", DOB = new DateOnly(1997, 9, 28) },
+                            new Client { FirstName = "Henry", LastName = "Lewis", DOB = new DateOnly(1989, 1, 9) },
+                            new Client { FirstName = "Amelia", LastName = "Walker", DOB = new DateOnly(1992, 5, 4) },
+                            new Client { FirstName = "Alexander", LastName = "Hall", DOB = new DateOnly(1984, 7, 21) },
+                            new Client { FirstName = "Harper", LastName = "Allen", DOB = new DateOnly(1998, 2, 11) },
+                            new Client { FirstName = "Daniel", LastName = "Young", DOB = new DateOnly(1980, 6, 13) },
+                            new Client { FirstName = "Evelyn", LastName = "Hernandez", DOB = new DateOnly(1993, 11, 7) },
+                            new Client { FirstName = "Matthew", LastName = "King", DOB = new DateOnly(1985, 4, 18) },
+                            new Client { FirstName = "Abigail", LastName = "Wright", DOB = new DateOnly(1996, 12, 24) },
+                            new Client { FirstName = "Joseph", LastName = "Lopez", DOB = new DateOnly(1987, 8, 1) },
+                            new Client { FirstName = "Emily", LastName = "Hill", DOB = new DateOnly(1994, 3, 27) },
+                            new Client { FirstName = "Samuel", LastName = "Scott", DOB = new DateOnly(1982, 9, 10) },
+                            new Client { FirstName = "Ella", LastName = "Green", DOB = new DateOnly(1997, 6, 5) },
+                            new Client { FirstName = "David", LastName = "Adams", DOB = new DateOnly(1981, 10, 16) },
+                            new Client { FirstName = "Scarlett", LastName = "Baker", DOB = new DateOnly(1995, 1, 3) },
+                            new Client { FirstName = "Andrew", LastName = "Gonzalez", DOB = new DateOnly(1986, 7, 29) },
+                            new Client { FirstName = "Grace", LastName = "Nelson", DOB = new DateOnly(1992, 4, 20) },
+                            new Client { FirstName = "Joshua", LastName = "Carter", DOB = new DateOnly(1983, 12, 8) }
                          );
                         context.SaveChanges();
                     }
@@ -170,11 +180,17 @@ namespace MovementUnlimited_Remake.Data
                     {
                         var client1 = context.Clients.First();
                         var client2 = context.Clients.Skip(1).First();
+                        var client3 = context.Clients.Skip(2).First();
+                        var client4 = context.Clients.Skip(3).First();
 
+
+                        var privateSession = context.SessionTypes.First();
                         var physioSession = context.SessionTypes.Skip(1).First();
+                        var semiPrivateSession = context.SessionTypes.Skip(2).First();
 
                         var staff1 = context.Staffs.First();
                         var staff2 = context.Staffs.Skip(1).First();
+                        var staff3 = context.Staffs.Skip(2).First();
 
                         context.Sessions.AddRange(
                         new Session
@@ -216,7 +232,7 @@ namespace MovementUnlimited_Remake.Data
                         {
                             SessionDate = DateTime.Today.AddDays(-3),
                             SessionStatus = SessionStatus.Complete,
-                            SessionTypeID = physioSession.ID,
+                            SessionTypeID = privateSession.ID,
                             AdminNote = "Just got out of surgery",
                             AdminInitial = "ML",
                             IsPaid = true,
@@ -230,14 +246,6 @@ namespace MovementUnlimited_Remake.Data
                             IsReadyToProgress = false,
                             IsCourseCorrectionNeed = true,
                             IsTeamConsult = false,
-                            OngoingAmountUsed = 300,
-                            InsuranceCompany = "XYZ Insurance",
-                            CoverageAmountPerYear = 1500,
-                            PhysioTherapist = "Jane Smith",
-                            CoverageResets = DateTime.Today.AddMonths(12),
-                            CoverageShared = "Yes",
-                            HasCommWithPhysio = true,
-                            CommWithPhysio = CommWithPhysio.Email,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Middle",
@@ -251,12 +259,12 @@ namespace MovementUnlimited_Remake.Data
                         {
                             SessionDate = DateTime.Today.AddDays(-7),
                             SessionStatus = SessionStatus.Complete,
-                            SessionTypeID = physioSession.ID,
-                            AdminNote = "Hello",
+                            SessionTypeID = semiPrivateSession.ID,
+                            AdminNote = "Out of town",
                             AdminInitial = "KP",
                             IsPaid = true,
                             IsCancelled = false,
-                            ClientID = client1.ID,
+                            ClientID = client3.ID,
                             StaffID = staff2.ID,
                             SessionPerWeek = 3,
                             HasNextAppointment = true,
@@ -265,17 +273,36 @@ namespace MovementUnlimited_Remake.Data
                             IsReadyToProgress = true,
                             IsCourseCorrectionNeed = false,
                             IsTeamConsult = true,
-                            OngoingAmountUsed = 700,
-                            InsuranceCompany = "ABC Insurance",
-                            CoverageAmountPerYear = 2000,
-                            PhysioTherapist = "John Doe",
-                            CoverageResets = DateTime.Today.AddMonths(6),
-                            CoverageShared = "No",
-                            HasCommWithPhysio = true,
-                            CommWithPhysio = CommWithPhysio.Phone,
                             GearBar = 2,
                             StopperSetting = 3,
                             HeadRest = "Posture Pillow",
+                            StrapHandle = StrapHandle.Strap,
+                            HasTowel = true,
+                            HasPosturePillow = false,
+                            HasHeadPad = true,
+                            HasRubberPads = false
+                        },
+                        new Session
+                        {
+                            SessionDate = DateTime.Today.AddDays(-3),
+                            SessionStatus = SessionStatus.Complete,
+                            SessionTypeID = semiPrivateSession.ID,
+                            AdminNote = "Just got out of surgery",
+                            AdminInitial = "ML",
+                            IsPaid = true,
+                            IsCancelled = false,
+                            ClientID = client4.ID,
+                            StaffID = staff1.ID,
+                            SessionPerWeek = 1,
+                            HasNextAppointment = false,
+                            HasCommProgress = false,
+                            IsReferredExternally = true,
+                            IsReadyToProgress = false,
+                            IsCourseCorrectionNeed = true,
+                            IsTeamConsult = false,
+                            GearBar = 2,
+                            StopperSetting = 3,
+                            HeadRest = "Middle",
                             StrapHandle = StrapHandle.Strap,
                             HasTowel = true,
                             HasPosturePillow = false,
@@ -290,6 +317,9 @@ namespace MovementUnlimited_Remake.Data
                     var session1 = context.Sessions.First();
                     var session2 = context.Sessions.Skip(1).First();
                     var session3 = context.Sessions.Skip(2).First();
+                    var session4 = context.Sessions.Skip(3).First();
+
+
 
                     if (!context.SessionSOAPs.Any())
                     {
@@ -326,7 +356,18 @@ namespace MovementUnlimited_Remake.Data
                             Plan = "Stretching + posterior chain strengthening.",
                             SessionID = session3.ID
                         };
-                        context.SessionSOAPs.AddRange(soap1, soap2, soap3);
+
+                        var soap4 = new SessionSOAP
+                        {
+                            Goals = "Improve hip flexibility",
+                            HealthHistory = "Tight hip flexors from long sitting.",
+                            GeneralComments = "Athletic individual.",
+                            SubjectiveReports = "Feels stiff in mornings.",
+                            ObjectiveFindings = "Reduced hip extension.",
+                            Plan = "Stretching + posterior chain strengthening.",
+                            SessionID = session4.ID
+                        };
+                        context.SessionSOAPs.AddRange(soap1, soap2, soap3, soap4);
                         context.SaveChanges();
                     }
                     var apparatus1 = context.Apparatuses.First();
@@ -414,6 +455,23 @@ namespace MovementUnlimited_Remake.Data
                             Exercise = "ft in straps - b&s, l&l, leg circles",
                             Comments = "Focus on form.",
                             SessionID = session3.ID
+                        },
+                            new SessionExercise
+                        {
+                            ApparatusID = apparatus2.ID,
+                            PropID = prop2.ID,
+                            Spring = "2 1/2 spr (2 red 1 blue)",
+                            Exercise = "single leg #1",
+                            Comments = "better core connection; less doming of abdominal wall",
+                            SessionID = session4.ID
+                        },new SessionExercise
+                        {
+                            ApparatusID = apparatus3.ID,
+                            PropID = prop3.ID,
+                            Spring = "1 1/4 spr (red & white)",
+                            Exercise = "ft in straps - b&s, l&l, leg circles",
+                            Comments = "Focus on form.",
+                            SessionID = session4.ID
                         }
                     };
 
