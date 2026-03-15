@@ -14,7 +14,8 @@
 	<div class="col-md d-flex gap-2">
 		<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data" class="d-flex gap-2">
 			<input type="hidden" name="clientID" value="@client.ID" />
-			<div class="input-group">
+			<div class="input-group" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="Add excel files to import client data.">
 				<input type="file" class="form-control" name="theExcel" required style="width:auto;">
 				<button type="submit" class="btn btn-primary">Import Excel</button>
 			</div>
