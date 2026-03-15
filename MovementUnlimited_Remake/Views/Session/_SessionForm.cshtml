@@ -4,7 +4,6 @@
 	int sessionIndex = (int)ViewBag.SessionIndex;
 }
 
-<h1 class="fw-bold">Create Session</h1>
 <div class="form-group">
 	<label asp-for="Sessions[@sessionIndex].Session.SessionTypeID" class="control-label" hidden></label>
 	<select asp-for="Sessions[@sessionIndex].Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID" hidden></select>
@@ -154,40 +153,40 @@
 			 title="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
 	</legend>
 	<div class="form-group px-3 mb-3">
-		<label asp-for="SessionSOAP.Goals" class="control-label required d-inline-block"
+		<label asp-for="Sessions[@sessionIndex].SessionSOAP.Goals" class="control-label required d-inline-block"
 			   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-		<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
-		<span asp-validation-for="SessionSOAP.Goals" class="text-danger"></span>
+		<textarea asp-for="Sessions[@sessionIndex].SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
+		<span asp-validation-for="Sessions[@sessionIndex].SessionSOAP.Goals" class="text-danger"></span>
 	</div>
 	<div class="form-group px-3 mb-3">
-		<label asp-for="SessionSOAP.HealthHistory" class="control-label required d-inline-block"
+		<label asp-for="Sessions[@sessionIndex].SessionSOAP.HealthHistory" class="control-label required d-inline-block"
 			   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-		<textarea asp-for="SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here"></textarea>
-		<span asp-validation-for="SessionSOAP.HealthHistory" class="text-danger"></span>
+		<textarea asp-for="Sessions[@sessionIndex].SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here"></textarea>
+		<span asp-validation-for="Sessions[@sessionIndex].SessionSOAP.HealthHistory" class="text-danger"></span>
 	</div>
 	<div class="form-group px-3 mb-3">
-		<label asp-for="SessionSOAP.SubjectiveReports" class="control-label required d-inline-block"
+		<label asp-for="Sessions[@sessionIndex].SessionSOAP.SubjectiveReports" class="control-label required d-inline-block"
 			   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-		<textarea asp-for="SessionSOAP.SubjectiveReports" class="form-control" placeholder="Enter text here"></textarea>
-		<span asp-validation-for="SessionSOAP.SubjectiveReports" class="text-danger"></span>
+		<textarea asp-for="Sessions[@sessionIndex].SessionSOAP.SubjectiveReports" class="form-control" placeholder="Enter text here"></textarea>
+		<span asp-validation-for="Sessions[@sessionIndex].SessionSOAP.SubjectiveReports" class="text-danger"></span>
 	</div>
 	<div class="form-group px-3 mb-3">
-		<label asp-for="SessionSOAP.GeneralComments" class="control-label required d-inline-block"
+		<label asp-for="Sessions[@sessionIndex].SessionSOAP.GeneralComments" class="control-label required d-inline-block"
 			   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-		<textarea asp-for="SessionSOAP.GeneralComments" class="form-control" placeholder="Enter text here"></textarea>
-		<span asp-validation-for="SessionSOAP.GeneralComments" class="text-danger"></span>
+		<textarea asp-for="Sessions[@sessionIndex].SessionSOAP.GeneralComments" class="form-control" placeholder="Enter text here"></textarea>
+		<span asp-validation-for="Sessions[@sessionIndex].SessionSOAP.GeneralComments" class="text-danger"></span>
 	</div>
 	<div class="form-group px-3 mb-3">
-		<label asp-for="SessionSOAP.ObjectiveFindings" class="control-label required d-inline-block"
+		<label asp-for="Sessions[@sessionIndex].SessionSOAP.ObjectiveFindings" class="control-label required d-inline-block"
 			   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-		<textarea asp-for="SessionSOAP.ObjectiveFindings" class="form-control" placeholder="Enter text here"></textarea>
-		<span asp-validation-for="SessionSOAP.ObjectiveFindings" class="text-danger"></span>
+		<textarea asp-for="Sessions[@sessionIndex].SessionSOAP.ObjectiveFindings" class="form-control" placeholder="Enter text here"></textarea>
+		<span asp-validation-for="Sessions[@sessionIndex].SessionSOAP.ObjectiveFindings" class="text-danger"></span>
 	</div>
 	<div class="form-group px-3 mb-3">
-		<label asp-for="SessionSOAP.Plan" class="control-label required d-inline-block"
+		<label asp-for="Sessions[@sessionIndex].SessionSOAP.Plan" class="control-label required d-inline-block"
 			   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-		<textarea asp-for="SessionSOAP.Plan" class="form-control" placeholder="Enter text here"></textarea>
-		<span asp-validation-for="SessionSOAP.Plan" class="text-danger"></span>
+		<textarea asp-for="Sessions[@sessionIndex].SessionSOAP.Plan" class="form-control" placeholder="Enter text here"></textarea>
+		<span asp-validation-for="Sessions[@sessionIndex].SessionSOAP.Plan" class="text-danger"></span>
 	</div>
 </fieldset>
 <!--EQUIPMENT SETTINGS-->
@@ -322,7 +321,7 @@
             </thead>
 
             <tbody>
-				@for (int i = 0; i < Model.SessionExercises.Count; i++)
+				@for (int i = 0; i < Model.Sessions[@sessionIndex].SessionExercises.Count; i++)
                 {
                     <tr>
                         <td>
