@@ -488,8 +488,9 @@ namespace MovementUnlimited_Remake.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-
         }
+
+
 
 
         // GET: Session/Delete/5
