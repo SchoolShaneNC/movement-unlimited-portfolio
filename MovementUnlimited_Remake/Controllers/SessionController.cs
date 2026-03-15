@@ -303,7 +303,7 @@ namespace MovementUnlimited_Remake.Controllers
                             SessionDate = DateTime.Today
                         },
                         SessionSOAP = new SessionSOAP(),
-                        SessionExercises = new List<SessionExercise> { new SessionExercise()}
+                        SessionExercises = new List<SessionExercise> { new SessionExercise() }
                     },
                 new SessionExerciseVM
                     {
@@ -314,11 +314,9 @@ namespace MovementUnlimited_Remake.Controllers
                             SessionDate = DateTime.Today
                         },
                         SessionSOAP = new SessionSOAP(),
-                        SessionExercises = new List<SessionExercise> { new SessionExercise()}
+                        SessionExercises = new List<SessionExercise> { new SessionExercise() }
                     }
                 }
-
-
             };
 
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
@@ -334,6 +332,71 @@ namespace MovementUnlimited_Remake.Controllers
 
             return View(vm);
         }
+
+        //POST: Session/CreateSemiPrivate
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateSemiPrivate(SemiPrivateVM vm)
+        {
+            try
+            {
+                // Ensure Sessions list exists
+                if (vm.Sessions == null || vm.Sessions.Count != 2)
+                {
+                    ModelState.AddModelError("", "Both sessions must be provided.");
+                }
+
+                if (!ModelState.IsValid)
+                {
+                    // Repopulate dropdowns
+                    ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
+                    ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
+                    ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+                    ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+                    ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+                    ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
+                    ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
+                    ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
+                    ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+
+                    return View(vm);
+                }
+
+                // 🔥 Save BOTH sessions (Client 1 + Client 2)
+                foreach (var sessionVM in vm.Sessions)
+                {
+                    // 1. Save Session
+                    _context.Sessions.Add(sessionVM.Session);
+                    await _context.SaveChangesAsync();
+
+                    // 2. Save SOAP
+                    sessionVM.SessionSOAP.SessionID = sessionVM.Session.ID;
+                    _context.SessionSOAPs.Add(sessionVM.SessionSOAP);
+                    await _context.SaveChangesAsync();
+
+                    // 3. Save Exercises
+                    foreach (var ex in sessionVM.SessionExercises)
+                    {
+                        // Save even if some fields are empty — because you said "do not skip"
+                        ex.SessionID = sessionVM.Session.ID;
+                        _context.SessionExercises.Add(ex);
+                    }
+
+                    await _context.SaveChangesAsync();
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.GetBaseException().Message);
+                throw;
+            }
+        }
+
 
         // GET: Session/Edit/5
         public async Task<IActionResult> Edit(int? id)

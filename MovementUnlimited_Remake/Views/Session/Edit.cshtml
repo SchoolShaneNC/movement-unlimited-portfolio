@@ -25,7 +25,8 @@
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">
 			Session Info
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
 		</legend>
 		<div class="row">
 			<div class="col-4">
@@ -111,7 +112,8 @@
 	<fieldset class="field-set-style px-4 ">
 		<legend class="w-auto fw-bold mb-0 py-0">
 			Session Checklist
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains all the checklist needed for each client session.">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains all the checklist needed for each client session.">
 		</legend>
 		<small class="required">Check all that apply:</small>
 		<div class="row">
@@ -162,7 +164,8 @@
 		<fieldset class="field-set-style px-4 ">
 			<legend class="w-auto fw-bold">
 				Physiotherapist Checklist
-				<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the checklist used in a physiotheraphy session.">
+				<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+					 title="This section contains the checklist used in a physiotheraphy session.">
 			</legend>
 			<div class="row">
 				<div class="col">
@@ -216,7 +219,8 @@
 	<fieldset class="field-set-style">
 		<legend class="w-auto fw-bold">
 			Client Notes
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
 		</legend>
 		<input asp-for="SessionSOAP.ID" type="hidden" />
 		<div class="form-group px-3 mb-3">
@@ -260,7 +264,8 @@
 	<fieldset class="field-set-style px-3">
 		<legend class="w-auto fw-bold mb-0 py-0">
 			Equipment Settings
-			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-description="This section contains all details about the equipments to be used in every session.">
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section contains all details about the equipments to be used in every session." />
 		</legend>
 		<small class="required">Check all that apply:</small>
 		<div class="row mb-4 ">
@@ -346,7 +351,11 @@
 
 	<!--EXERCISE TABLE-->
 	<fieldset class="field-set-style px-3">
-		<legend class="w-auto fw-bold mb-0 py-0">Exercise List</legend>
+		<legend class="w-auto fw-bold mb-0 py-0">
+			Exercise List
+			<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+				 title="This section includes a separate table for adding, editing, viewing, and deleting session exercises." />
+		</legend>
 		<div class="d-flex justify-content-md-end">
 			<button type="button" id="addExerciseRow" class="btn btn-success">Add Exercise</button>
 		</div>

@@ -2,7 +2,7 @@
 
 namespace MovementUnlimited_Remake.Models
 {
-    public class Client
+    public class Client : IValidatableObject
     {
         #region Summary
 
@@ -58,6 +58,7 @@ namespace MovementUnlimited_Remake.Models
         public ICollection<Session> Sessions { get; set; } = new HashSet<Session>();
 
 
+
         #region Validation
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
@@ -65,6 +66,10 @@ namespace MovementUnlimited_Remake.Models
             if (DOB.GetValueOrDefault() > DateOnly.FromDateTime(DateTime.Today))
             {
                 yield return new ValidationResult("Date of Birth cannot be in the future.", ["DOB"]);
+            }
+            if (DOB.GetValueOrDefault() < DateOnly.FromDateTime(DateTime.Today.AddYears(-98)) || DOB.GetValueOrDefault() > DateOnly.FromDateTime(DateTime.Today.AddYears(-8)))
+            {
+                yield return new ValidationResult("Age must be between 8-99 years old.", ["DOB"]);
             }
         }
         #endregion
