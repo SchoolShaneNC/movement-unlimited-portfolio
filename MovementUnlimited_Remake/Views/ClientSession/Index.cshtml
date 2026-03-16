@@ -95,8 +95,12 @@
 	</table>
 	<!--success toast  messager-->
 	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
-		<div id="successToast" class="toast align-items-center border-0" role="alert"
-			 style="background-color: rgba(40, 167, 69, 0.5); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+		<div id="successToast"
+			 class="toast align-items-center border-0"
+			 role="alert"
+			 aria-live="assertive"
+			 aria-atomic="true"
+			 style="background-color:#d1e7dd; color:#0f5132; border:1px solid #badbcc; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
 			<div style="display: flex; align-items: center;">
 				<div class="toast-body" id="toastMessage" style="font-weight:500;">
 				</div>
@@ -128,7 +132,6 @@
 		document.getElementById("uploadExcelBtn").addEventListener("click", () => {
 			const fileInput = document.getElementById("excelUpload");
 			if (fileInput.files.length === 0) {
-				alert("Please select an Excel file first!");
 				return;
 			}
 
@@ -150,7 +153,7 @@
 		var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
 		var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
 		if (message || feedback) {
-			document.getElementById("toastMessage").innerHTML = (message || "") + "<br/>" + (feedback || "");
+			document.getElementById("toastMessage").innerHTML = (feedback || "");
 			const toastEl = document.getElementById("successToast");
 			const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
 			toast.show();

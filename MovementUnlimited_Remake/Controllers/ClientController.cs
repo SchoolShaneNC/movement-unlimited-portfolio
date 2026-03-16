@@ -207,7 +207,7 @@ namespace MovementUnlimited_Remake.Controllers
                 {
                     _context.Update(client);
                     await _context.SaveChangesAsync();
-                    TempData["SuccessMessage"] = "Client updated successfully.";
+                    //TempData["SuccessMessage"] = "Client updated successfully.";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
