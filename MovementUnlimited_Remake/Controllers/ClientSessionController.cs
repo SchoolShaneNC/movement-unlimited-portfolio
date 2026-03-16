@@ -571,7 +571,6 @@ namespace MovementUnlimited_Remake.Controllers
 
             return RedirectToAction(nameof(Index), new { clientID });
         }
-
         public IActionResult ExportSessionPDF(int sessionId)
         {
             var session = _context.Sessions
@@ -627,25 +626,25 @@ namespace MovementUnlimited_Remake.Controllers
                             table.Cell().BorderBottom(1).Padding(5).Text("Admin Initial");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.AdminInitial);
                             table.Cell().BorderBottom(1).Padding(5).Text("Is Paid");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsPaid);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsPaid ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Is Cancelled");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsCancelled);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsCancelled ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Session Per Week");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.SessionPerWeek);
                             table.Cell().BorderBottom(1).Padding(5).Text("Has Next Appointment");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasNextAppointment);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasNextAppointment ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Has Comm Progress");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasCommProgress);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasCommProgress ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Is Referred Externally");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsReferredExternally);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsReferredExternally ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Referred By");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.ReferredBy);
                             table.Cell().BorderBottom(1).Padding(5).Text("Is Ready To Progress");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsReadyToProgress);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsReadyToProgress ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Is Course Correction Need");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsCourseCorrectionNeed);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsCourseCorrectionNeed ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Is Team Consult");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsTeamConsult);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.IsTeamConsult ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Ongoing Amount Used");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.OngoingAmountUsed);
                             table.Cell().BorderBottom(1).Padding(5).Text("Insurance Company");
@@ -659,7 +658,7 @@ namespace MovementUnlimited_Remake.Controllers
                             table.Cell().BorderBottom(1).Padding(5).Text("Coverage Shared");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.CoverageShared);
                             table.Cell().BorderBottom(1).Padding(5).Text("Had Communication With Physio?");
-                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasCommWithPhysio);
+                            table.Cell().BorderBottom(1).Padding(5).Text(session.HasCommWithPhysio ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Communication with Physio by:");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.CommWithPhysio);
                             table.Cell().BorderBottom(1).Padding(5).Text("Goals");
@@ -694,11 +693,11 @@ namespace MovementUnlimited_Remake.Controllers
 
                             table.Header(header =>
                             {
-                                header.Cell().Background("#624b78").Padding(4).Text("Exercise").Bold();
-                                header.Cell().Background("#624b78").Padding(4).Text("Apparatus").Bold();
-                                header.Cell().Background("#624b78").Padding(4).Text("Prop").Bold();
-                                header.Cell().Background("#624b78").Padding(4).Text("Spring").Bold();
-                                header.Cell().Background("#624b78").Padding(4).Text("Comments").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Exercise").FontColor("#FFFFFF").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Apparatus").FontColor("#FFFFFF").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Prop").FontColor("#FFFFFF").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Spring").FontColor("#FFFFFF").Bold();
+                                header.Cell().Background("#624b78").Padding(4).Text("Comments").FontColor("#FFFFFF").Bold();
                             });
 
                             foreach (var ex in session.SessionExercises)
@@ -712,12 +711,23 @@ namespace MovementUnlimited_Remake.Controllers
                         });
                     });
 
-                    page.Footer().AlignRight().Text("Created: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm")).FontSize(10);
+
+                    page.Footer().Row(row =>
+                    {
+                        row.RelativeItem().Text($"Created: {DateTime.Now:yyyy-MM-dd HH:mm}").FontSize(10).FontColor("#808080");
+                        row.RelativeItem().AlignRight().Text(text =>
+                        {
+                            text.Span("Page ").FontSize(10).FontColor("#808080");
+                            text.CurrentPageNumber().FontSize(10).FontColor("#808080");
+                            text.Span(" of ").FontSize(10).FontColor("#808080");
+                            text.TotalPages().FontSize(10).FontColor("#808080");
+                        });
+                    });
                 });
 
             }).GeneratePdf();
 
-            return File(pdf, "application/pdf", "Session.pdf");
+            return File(pdf, "application/pdf", $"Session_{session.Client.SummaryName}_{session.SessionDate:yyyyMMdd}.pdf");
         }
     }
 }
