@@ -280,3 +280,8 @@ table tbody tr {
 .modal-description {
     text-align: left;
 }
+
+.spring-style,
+.apparatus-style{
+    background-color: #624b78;
+}
