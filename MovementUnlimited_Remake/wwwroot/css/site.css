@@ -285,3 +285,14 @@ table tbody tr {
 .apparatus-style{
     background-color: #624b78;
 }
+
+/*disable buttons*/
+#createBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#submitBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

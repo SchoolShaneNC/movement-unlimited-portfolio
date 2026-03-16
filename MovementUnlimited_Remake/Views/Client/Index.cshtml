@@ -5,6 +5,14 @@
 </a> *@
 
 @{
+	@if (TempData["SuccessMessage"] != null)
+	{
+		<div class="alert alert-success alert-dismissible fade show">
+			@TempData["SuccessMessage"]
+			<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+		</div>
+	}
+
 	ViewData["Title"] = "Client List";
 
 }
@@ -100,7 +108,7 @@
 	</table>
 	<partial name="_PagingNavBar" />
 	<!-- Success toast -->
-	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
+@* 	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
 		<div id="successToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true"
 			 style="background-color: rgba(40, 167, 69, 0.5); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
 			<div style="display: flex; align-items: center;">
@@ -110,7 +118,7 @@
 				<button type="button" class="btn-close btn-close-dark me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
 			</div>
 		</div>
-	</div>
+	</div> *@
 </form>
 @section Scripts {
 	<script>
