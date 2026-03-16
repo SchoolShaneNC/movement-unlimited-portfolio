@@ -146,25 +146,34 @@
 	<partial name="_PagingNavBar" />
 	<!--success toast  messager-->
 	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
-		<div id="successToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: rgba(40, 167, 69, 0.5); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+		<div id="successToast" class="toast align-items-center border-0" role="alert"
+			 style="background-color: rgba(40, 167, 69, 0.5); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
 			<div style="display: flex; align-items: center;">
-				<div class="toast-body" style="font-weight:500;">
-					&#10003; Session created successfully!
+				<div class="toast-body" id="toastMessage" style="font-weight:500;">
+					&#10003; Action completed successfully!
 				</div>
-				<button type="button" class="btn-close btn-close-dark me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+				<button type="button" class="btn-close btn-close-dark me-2 m-auto"
+						data-bs-dismiss="toast"></button>
 			</div>
 		</div>
 	</div>
 </form>
 @section Scripts {
 	<script>
-		document.addEventListener("DOMContentLoaded", function() {
-			if (sessionStorage.getItem('sessionCreated') === 'true') {
-				sessionStorage.removeItem('sessionCreated');
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const message = sessionStorage.getItem('toastMessage');
+
+			if (message) {
+
+				document.getElementById("toastMessage").innerHTML = "&#10003; " + message;
 
 				const toastEl = document.getElementById('successToast');
 				const toast = new bootstrap.Toast(toastEl);
+
 				toast.show();
+
+				sessionStorage.removeItem('toastMessage');
 			}
 		});
 	</script>

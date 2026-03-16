@@ -885,17 +885,18 @@
 				if (exerciseList) {
 					exerciseList.innerHTML = "";
 					document.querySelectorAll("tbody tr").forEach(row => {
-						const apparatus = row.querySelector("select[name*='ApparatusID']")?.selectedOptions[0]?.text;
-						const prop = row.querySelector("select[name*='PropID']")?.selectedOptions[0]?.text;
-						const exercise = row.querySelector("textarea[name*='Exercise']")?.value;
-						const spring = row.querySelector("textarea[name*='Spring']")?.value;
-						const comments = row.querySelector("textarea[name*='Comments']")?.value;
-						if (exercise) {
-							const li = document.createElement("li");
-							li.textContent = `${apparatus} - ${prop} - ${exercise} - ${spring} - ${comments}`;
-							exerciseList.appendChild(li);
-						}
-					});
+					const apparatus = row.querySelector("select[name*='ApparatusID']")?.selectedOptions[0]?.text || "";
+					const prop = row.querySelector("select[name*='PropID']")?.selectedOptions[0]?.text || "";
+					const exercise = row.querySelector("textarea[name*='Exercise']")?.value || "";
+					const spring = row.querySelector("textarea[name*='Spring']")?.value || "";
+					const comments = row.querySelector("textarea[name*='Comments']")?.value || "";
+
+					if (exercise) {
+						const li = document.createElement("li");
+						li.textContent = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comments}`;
+						exerciseList.appendChild(li);
+					}
+				});
 				}
 
 				// Show modal
@@ -910,10 +911,8 @@
 			const modal = new bootstrap.Modal(document.getElementById("confirmCreateModal"));
 			modal.show();
 		}
-
 		function sessionCreatedSuccess() {
-			sessionStorage.setItem('sessionCreated', 'true');
-
+			sessionStorage.setItem('toastMessage', 'Session created successfully!');
 			window.location.href = '@Url.Action("Index", "Session")';
 		}
 	</script>

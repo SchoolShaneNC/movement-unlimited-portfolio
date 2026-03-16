@@ -16,8 +16,8 @@
 			<input type="hidden" name="clientID" value="@client.ID" />
 			<div class="input-group" data-bs-toggle="tooltip" data-bs-placement="right"
 				 title="Add excel files to import client data.">
-				<input type="file" class="form-control" name="theExcel" required style="width:auto;">
-				<button type="submit" class="btn btn-primary">Import Excel</button>
+				<input type="file" id="excelUpload" class="form-control" name="theExcel" style="width:auto;">
+				<button type="submit" id="uploadExcelBtn" class="btn btn-primary">Import Excel</button>
 			</div>
 		</form>
 	</div>
@@ -93,6 +93,18 @@
 			}
 		</tbody>
 	</table>
+	<!--success toast  messager-->
+	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
+		<div id="successToast" class="toast align-items-center border-0" role="alert"
+			 style="background-color: rgba(40, 167, 69, 0.5); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+			<div style="display: flex; align-items: center;">
+				<div class="toast-body" id="toastMessage" style="font-weight:500;">
+				</div>
+				<button type="button" class="btn-close btn-close-dark me-2 m-auto"
+						data-bs-dismiss="toast"></button>
+			</div>
+		</div>
+	</div>
 </form>
 <a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>
 
@@ -133,6 +145,16 @@
 				}
 			})
 			.catch(err => console.error(err));
+		});
+		document.addEventListener("DOMContentLoaded", function () {
+		var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
+		var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
+		if (message || feedback) {
+			document.getElementById("toastMessage").innerHTML = (message || "") + "<br/>" + (feedback || "");
+			const toastEl = document.getElementById("successToast");
+			const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+			toast.show();
+		}
 		});
 	</script>
 }

@@ -198,6 +198,7 @@ namespace MovementUnlimited_Remake.Controllers
                     }
 
                     await _context.SaveChangesAsync();
+                    TempData["ToastMessage"] = "&#10003; Session created successfully!";
                     return RedirectToAction("Index", "ClientSession", new {clientId = clientID});
 
                 }
@@ -317,6 +318,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["ToastMessage"] = "&#10003; Session updated successfully!";
             return RedirectToAction("Index", "ClientSession", new { clientId = clientID });
 
         }
@@ -568,7 +570,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             TempData["Feedback"] = feedBack + "<br />";
-
+            TempData["ToastMessage"] = "&#10003; Excel File uploaded successfully!";
             return RedirectToAction(nameof(Index), new { clientID });
         }
         public IActionResult ExportSessionPDF(int sessionId)
