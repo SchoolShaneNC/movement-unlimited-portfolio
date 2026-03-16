@@ -296,3 +296,8 @@ table tbody tr {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.accordion-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
