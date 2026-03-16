@@ -544,9 +544,8 @@ namespace MovementUnlimited_Remake.Controllers
                                 else
                                     feedBack += "Error: Session record caused an error.<br />";
                             }
-                            feedBack += "Finished Importing " + (successCount + errorCount).ToString() +
-                                        " Records with " + successCount.ToString() + " inserted and " +
-                                        errorCount.ToString() + " rejected";
+                            feedBack += "&#10003; Successfully imported " + (successCount).ToString() +
+                                        " record.";
                         }
                         else
                         {

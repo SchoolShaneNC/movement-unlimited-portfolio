@@ -128,7 +128,6 @@
 		document.getElementById("uploadExcelBtn").addEventListener("click", () => {
 			const fileInput = document.getElementById("excelUpload");
 			if (fileInput.files.length === 0) {
-				alert("Please select an Excel file first!");
 				return;
 			}
 
@@ -150,7 +149,7 @@
 		var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
 		var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
 		if (message || feedback) {
-			document.getElementById("toastMessage").innerHTML = (message || "") + "<br/>" + (feedback || "");
+			document.getElementById("toastMessage").innerHTML = (feedback || "");
 			const toastEl = document.getElementById("successToast");
 			const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
 			toast.show();
