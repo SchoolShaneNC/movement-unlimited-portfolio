@@ -164,6 +164,8 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 _context.Add(client);
                 await _context.SaveChangesAsync();
+                TempData["ClientCreated"] = true;
+
                 return RedirectToAction(nameof(Index));
             }
             return View(client);
@@ -216,6 +218,7 @@ namespace MovementUnlimited_Remake.Controllers
                         throw;
                     }
                 }
+                TempData["ClientUpdated"] = true;
                 return RedirectToAction(nameof(Index));
             }
             return View(client);
