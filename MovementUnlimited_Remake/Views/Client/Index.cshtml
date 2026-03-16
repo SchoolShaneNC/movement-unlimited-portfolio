@@ -99,4 +99,37 @@
 		</tbody>
 	</table>
 	<partial name="_PagingNavBar" />
+	<!-- Success toast -->
+	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
+		<div id="successToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true"
+			 style="background-color: rgba(40, 167, 69, 0.5); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+			<div style="display: flex; align-items: center;">
+				<div class="toast-body" style="font-weight:500;">
+					&#10003; Client created successfully!
+				</div>
+				<button type="button" class="btn-close btn-close-dark me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+		</div>
+	</div>
 </form>
+@section Scripts {
+	<script>
+		@if (TempData["ClientCreated"] != null || TempData["ClientUpdated"] != null)
+		{
+				<text>
+				window.addEventListener('DOMContentLoaded', () => {
+					const toastEl = document.getElementById('successToast');
+					const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+
+					if ('@TempData["ClientCreated"]' === 'True') {
+						toastEl.querySelector('.toast-body').innerHTML = '&#10003; Client created successfully!';
+					} else if ('@TempData["ClientUpdated"]' === 'True') {
+						toastEl.querySelector('.toast-body').innerHTML = '&#10003; Client updated successfully!';
+					}
+
+					toast.show();
+				});
+				</text>
+		}
+	</script>
+}
