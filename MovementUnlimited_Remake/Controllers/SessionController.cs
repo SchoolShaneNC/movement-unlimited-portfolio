@@ -365,22 +365,17 @@ namespace MovementUnlimited_Remake.Controllers
                     return View(vm);
                 }
 
-                // 🔥 Save BOTH sessions (Client 1 + Client 2)
                 foreach (var sessionVM in vm.Sessions)
                 {
-                    // 1. Save Session
                     _context.Sessions.Add(sessionVM.Session);
                     await _context.SaveChangesAsync();
 
-                    // 2. Save SOAP
                     sessionVM.SessionSOAP.SessionID = sessionVM.Session.ID;
                     _context.SessionSOAPs.Add(sessionVM.SessionSOAP);
                     await _context.SaveChangesAsync();
 
-                    // 3. Save Exercises
                     foreach (var ex in sessionVM.SessionExercises)
                     {
-                        // Save even if some fields are empty — because you said "do not skip"
                         ex.SessionID = sessionVM.Session.ID;
                         _context.SessionExercises.Add(ex);
                     }
@@ -456,20 +451,16 @@ namespace MovementUnlimited_Remake.Controllers
             if (!ModelState.IsValid)
                 return View(vm);
 
-            //Load existing exercises
             var existingExercises = await _context.SessionExercises
                 .Where(e => e.SessionID == vm.Session.ID)
                 .AsNoTracking()
                 .ToListAsync();
 
-            //Update Session
             _context.Entry(vm.Session).State = EntityState.Modified;
 
-            //Update SOAP
             vm.SessionSOAP.SessionID = vm.Session.ID;
             _context.Entry(vm.SessionSOAP).State = EntityState.Modified;
 
-            //Delete removed exercises
             foreach (var ex in existingExercises)
             {
                 if (!vm.SessionExercises.Any(e => e.ID == ex.ID))
@@ -488,9 +479,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-
         }
-
 
         // GET: Session/Delete/5
         public async Task<IActionResult> Delete(int? id)

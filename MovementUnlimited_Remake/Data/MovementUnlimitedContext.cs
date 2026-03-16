@@ -83,19 +83,6 @@ namespace MovementUnlimited_Remake.Data
                 .HasForeignKey(e => e.PropID)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //modelBuilder.Entity<SessionExercise>()
-            //    .HasOne(e => e.Apparatus)
-            //    .WithOne(a => a.SessionExercise)
-            //    .HasForeignKey<Apparatus>(e => e.SessionExerciseID)
-            //    .OnDelete(DeleteBehavior.Restrict);
-
-            //Session Exercise to Apparatus
-            //modelBuilder.Entity<SessionExercise>()
-            //    .HasOne(e => e.Prop)
-            //    .WithOne(p => p.SessionExercise)
-            //    .HasForeignKey<Prop>(e => e.SessionExerciseID)
-            //    .OnDelete(DeleteBehavior.Restrict);
-
         }
     }
 }

@@ -83,7 +83,6 @@ namespace MovementUnlimited_Remake.Models
         //get clarification on if this is date it resets
         [Display(Name = "Coverage Resets")]
         public DateTime CoverageResets { get; set; }
-
         //get clarification
         [Display(Name = "Coverage Shared")]
         public string CoverageShared { get; set; } = "";
