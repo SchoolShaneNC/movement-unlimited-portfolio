@@ -9,7 +9,7 @@
 	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
-<form asp-action="Edit" method="post">
+<form asp-action="Edit" method="post" onsubmit="sessionEditedSuccess()">
 	<input type="hidden" asp-for="@Model.Session.ID" />
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
@@ -521,10 +521,10 @@
 	<div class="d-flex justify-content-between align-items-center mt-4">
 		<a class="btn-back" asp-action="Index">Back to Session List</a>
 
-		<button id="createBtn"
+		<button id="editBtn"
 				type="button"
 				class="btn-back ms-auto">
-			Edit Session
+			Save Changes
 			@* 					data-bs-toggle="modal"
 						data-bs-target="#confirmCreateModal" *@
 		</button>
@@ -546,7 +546,252 @@
 						</button>
 
 						<button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
-							Yes, Edit
+							Yes, Save Changes
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade" id="confirmEditModal" tabindex="-1">
+		<div class="modal-dialog modal-lg modal-dialog-scrollable">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title">Confirm Session Edit</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body">
+
+					<div class="accordion" id="summaryAccordion">
+
+						<!--Session Info Collapsible-->
+						<div class="accordion-item">
+							<h2 class="accordion-header">
+								<button class="accordion-button" type="button"
+										data-bs-toggle="collapse"
+										data-bs-target="#summarySessionInfo">
+
+									Session Info
+								</button>
+							</h2>
+
+							<div id="summarySessionInfo"
+								 class="accordion-collapse collapse show"
+								 data-bs-parent="#summaryAccordion">
+
+								<div class="accordion-body">
+
+									<p><strong>Client:</strong> <span id="summaryClient"></span></p>
+									<p><strong>Staff:</strong> <span id="summaryStaff"></span></p>
+									<p><strong>Date:</strong> <span id="summaryDate"></span></p>
+									<p><strong>Session Type:</strong> <span id="summarySessionType"></span></p>
+
+								</div>
+							</div>
+						</div>
+
+						<!--Admin Section Collapasible-->
+						<div class="accordion-item">
+							<h2 class="accordion-header">
+								<button class="accordion-button collapsed"
+										type="button"
+										data-bs-toggle="collapse"
+										data-bs-target="#summaryAdmin">
+
+									Admin
+								</button>
+							</h2>
+
+							<div id="summaryAdmin"
+								 class="accordion-collapse collapse"
+								 data-bs-parent="#summaryAccordion">
+
+								<div class="accordion-body">
+									<p><strong>Admin Note:</strong> <span id="summaryAdminNote"></span></p>
+									<p><strong>Initial:</strong> <span id="summaryInitial"></span></p>
+									<p><strong>Paid:</strong> <span id="summaryPaid"></span></p>
+									<p><strong>Cancelled:</strong> <span id="summaryCancelled"></span></p>
+
+								</div>
+							</div>
+						</div>
+
+						<!--Session Checklist Collapsible-->
+						<div class="accordion-item">
+							<h2 class="accordion-header">
+								<button class="accordion-button collapsed"
+										type="button"
+										data-bs-toggle="collapse"
+										data-bs-target="#summarySessionCheckList">
+
+									Session Checklist
+								</button>
+							</h2>
+
+							<div id="summarySessionCheckList"
+								 class="accordion-collapse collapse"
+								 data-bs-parent="#summaryAccordion">
+
+								<div class="accordion-body">
+
+									<p><strong>Next Appointment Booked:</strong> <span id="summaryAppt"></span></p>
+									<p><strong>Communication Progress:</strong> <span id="summaryCommProg"></span></p>
+									<p><strong>Ready To Progress:</strong> <span id="summaryReadyToProg"></span></p>
+									<p><strong>Course Correction Needed:</strong> <span id="summaryCourseCorrection"></span></p>
+									<p><strong>Team Consult:</strong> <span id="summaryTeamConsult"></span></p>
+									<p><strong>Referred Externally:</strong> <span id="summaryReferredExt"></span></p>
+									<p><strong>Referred By:</strong> <span id="summaryReferredBy"></span></p>
+									<p><strong>Session Per Week:</strong> <span id="summarySessionPerWeek"></span></p>
+
+								</div>
+							</div>
+						</div>
+
+						@if (Model?.Session.Template == Template.Physio)
+						{
+							<div class="accordion-item">
+								<h2 class="accordion-header">
+									<button class="accordion-button collapsed"
+											type="button"
+											data-bs-toggle="collapse"
+											data-bs-target="#summaryPhysio">
+
+										Physio Information
+									</button>
+								</h2>
+
+								<div id="summaryPhysio"
+									 class="accordion-collapse collapse"
+									 data-bs-parent="#summaryAccordion">
+
+									<div class="accordion-body">
+
+										<p>
+											<strong>Insurance Company:</strong>
+											<span id="summaryInsurance"></span>
+										</p>
+
+										<p>
+											<strong>Coverage Per Year:</strong>
+											<span id="summaryCoverage"></span>
+										</p>
+
+										<p>
+											<strong>Amount Used:</strong>
+											<span id="summaryAmountUsed"></span>
+										</p>
+
+										<p>
+											<strong>Physio Therapist:</strong>
+											<span id="summaryTherapist"></span>
+										</p>
+
+										<p>
+											<strong>Communication with Physio:</strong>
+											<span id="summaryCommPhysio"></span>
+										</p>
+
+									</div>
+								</div>
+							</div>
+						}
+
+						<!--Client Notes Collapsible-->
+						<div class="accordion-item">
+							<h2 class="accordion-header">
+								<button class="accordion-button collapsed"
+										type="button"
+										data-bs-toggle="collapse"
+										data-bs-target="#summaryClientNotes">
+
+									Client Notes
+								</button>
+							</h2>
+
+							<div id="summaryClientNotes"
+								 class="accordion-collapse collapse"
+								 data-bs-parent="#summaryAccordion">
+
+								<div class="accordion-body">
+
+									<p><strong>Goals:</strong> <span id="summaryGoals"></span></p>
+									<p><strong>Medical History:</strong> <span id="summaryMedicalHistory"></span></p>
+									<p><strong>Subjective Reports:</strong> <span id="summarySubjectiveReports"></span></p>
+									<p><strong>General Comments:</strong> <span id="summaryGeneralComments"></span></p>
+									<p><strong>Objective Findings:</strong> <span id="summaryObjFindings"></span></p>
+									<p><strong>Plan:</strong> <span id="summaryPlan"></span></p>
+
+								</div>
+							</div>
+						</div>
+
+
+						<!--Equipment Settings Collapsible-->
+						<div class="accordion-item">
+							<h2 class="accordion-header">
+								<button class="accordion-button collapsed"
+										type="button"
+										data-bs-toggle="collapse"
+										data-bs-target="#summaryEquipmentSettings">
+
+									Equipment Settings
+								</button>
+							</h2>
+
+							<div id="summaryEquipmentSettings"
+								 class="accordion-collapse collapse"
+								 data-bs-parent="#summaryAccordion">
+
+								<div class="accordion-body">
+
+									<p><strong>Towel:</strong> <span id="summaryTowel"></span></p>
+									<p><strong>Posture Pillow:</strong> <span id="summaryPosturePillow"></span></p>
+									<p><strong>Head Pad:</strong> <span id="summaryHeadPad"></span></p>
+									<p><strong>Rubber Pads:</strong> <span id="summaryRubberPads"></span></p>
+									<p><strong>Gear Bar:</strong> <span id="summaryGearBar"></span></p>
+									<p><strong>Stopper Setting:</strong> <span id="summaryStopperSetting"></span></p>
+									<p><strong>Head Rest:</strong> <span id="summaryHeadRest"></span></p>
+									<p><strong>Strap or Handle:</strong> <span id="summaryStrapHandle"></span></p>
+
+								</div>
+							</div>
+						</div>
+
+						<!--Exercises Section Collapsible-->
+						<div class="accordion-item">
+							<h2 class="accordion-header">
+								<button class="accordion-button collapsed"
+										type="button"
+										data-bs-toggle="collapse"
+										data-bs-target="#summaryExercisesSection">
+
+									Exercises
+								</button>
+							</h2>
+
+							<div id="summaryExercisesSection"
+								 class="accordion-collapse collapse"
+								 data-bs-parent="#summaryAccordion">
+
+								<div class="accordion-body">
+
+									<ul id="summaryExercises"></ul>
+
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+							Edit
+						</button>
+
+						<button type="submit" class="btn btn-primary">
+							Yes, Save Changes
 						</button>
 					</div>
 				</div>
@@ -560,7 +805,7 @@
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
-	<script>
+@* 	<script>
 		let index = @(Model.SessionExercises.Count);
 
 
@@ -610,5 +855,210 @@
 			}
 		});
 
+	</script> *@
+	<script>
+		let index = @(Model.SessionExercises.Count);
+
+
+		document.getElementById("addExerciseRow").addEventListener("click", () => {
+			const tableBody = document.querySelector("table tbody");
+			const newRow = document.createElement("tr");
+
+			const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
+			const propOptions = document.getElementById("propTemplate").innerHTML;
+
+						newRow.innerHTML = `
+			<td>
+				<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
+				<select name="SessionExercises[${index}].ApparatusID" class="form-select">
+					${apparatusOptions}
+				</select>
+			</td>
+			<td>
+				<select name="SessionExercises[${index}].PropID" class="form-select">
+					${propOptions}
+				</select>
+			</td>
+			<td><textarea name="SessionExercises[${index}].Exercise" class="form-control" ></textarea></td>
+			<td><textarea name="SessionExercises[${index}].Spring" class="form-control" ></textarea></td>
+			<td><textarea name="SessionExercises[${index}].Comments" class="form-control" ></textarea></td>
+			<td>
+				<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
+			</td>
+		`;
+			tableBody.appendChild(newRow);
+			index++;
+		});
+
+		function deleteExerciseRow(btn) {
+			const row = btn.closest("tr");
+			row.remove();
+			reindexRows();
+		}
+
+		function reindexRows() {
+			const rows = document.querySelectorAll("tbody tr");
+			rows.forEach((row, i) => {
+				row.querySelectorAll("input, textarea, select").forEach(el => {
+					el.name = el.name.replace(/\[\d+\]/, `[${i}]`);
+				});
+			});
+			index = rows.length;
+		}
+		// 			document.getElementById('createBtn').addEventListener('click', function () {
+		// 	const form = this.closest('form')
+
+		// 	if ($(form).valid()) {
+		// 		const modal = new bootstrap.Modal(
+		// 			document.getElementById('confirmCreateModal')
+		// 		);
+		// 		modal.show();
+		// 	}
+		// });
+
+		//For creating form confirmation
+		document.getElementById('editBtn').addEventListener('click', function () {
+
+			const form = this.closest('form');
+
+			if ($(form).valid()) {
+
+			// SESSION INFO
+			const clientSelect = document.querySelector("[name='Session.ClientID']");
+			document.getElementById("summaryClient").innerText =
+				clientSelect?.selectedOptions?.[0]?.text || "";
+
+			const staffSelect = document.querySelector("[name='Session.StaffID']");
+			document.getElementById("summaryStaff").innerText =
+				staffSelect?.selectedOptions?.[0]?.text || "";
+
+			document.getElementById("summaryDate").innerText =
+				document.querySelector("[name='Session.SessionDate']")?.value || "";
+
+			const sessionTypeSelect = document.querySelector("[name='Session.SessionTypeID']");
+			document.getElementById("summarySessionType").innerText =
+			sessionTypeSelect?.selectedOptions?.[0]?.text || "";
+
+
+				// ADMIN
+				document.getElementById("summaryAdminNote").innerText =
+					document.querySelector("[name='Session.AdminNote']").value;
+				document.getElementById("summaryInitial").innerText =
+					document.querySelector("[name='Session.AdminInitial']").value;
+
+				document.getElementById("summaryPaid").innerText =
+					document.querySelector("[name='Session.IsPaid']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryCancelled").innerText =
+					document.querySelector("[name='Session.IsCancelled']").checked ? "Yes" : "No";
+
+
+				// SESSION CHECKLIST
+				document.getElementById("summaryAppt").innerText =
+					document.querySelector("[name='Session.HasNextAppointment']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryCommProg").innerText =
+					document.querySelector("[name='Session.HasCommProgress']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryReadyToProg").innerText =
+					document.querySelector("[name='Session.IsReadyToProgress']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryCourseCorrection").innerText =
+					document.querySelector("[name='Session.IsCourseCorrectionNeed']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryTeamConsult").innerText =
+					document.querySelector("[name='Session.IsTeamConsult']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryReferredExt").innerText =
+					document.querySelector("[name='Session.IsReferredExternally']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryReferredBy").innerText =
+					document.querySelector("[name='Session.ReferredBy']").value;
+
+				document.getElementById("summarySessionPerWeek").innerText =
+					document.querySelector("[name='Session.SessionPerWeek']").value;
+
+				// CLIENT NOTES
+				document.getElementById("summaryGoals").innerText =
+					document.querySelector("[name='SessionSOAP.Goals']").value;
+
+				document.getElementById("summaryMedicalHistory").innerText =
+					document.querySelector("[name='SessionSOAP.HealthHistory']").value;
+
+				document.getElementById("summarySubjectiveReports").innerText =
+					document.querySelector("[name='SessionSOAP.SubjectiveReports']").value;
+
+				document.getElementById("summaryGeneralComments").innerText =
+					document.querySelector("[name='SessionSOAP.GeneralComments']").value;
+
+				document.getElementById("summaryObjFindings").innerText =
+					document.querySelector("[name='SessionSOAP.ObjectiveFindings']").value;
+
+				document.getElementById("summaryPlan").innerText =
+					document.querySelector("[name='SessionSOAP.Plan']").value;
+
+
+				// EQUIPMENT SETTINGS
+				document.getElementById("summaryTowel").innerText =
+					document.querySelector("[name='Session.HasTowel']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryPosturePillow").innerText =
+					document.querySelector("[name='Session.HasPosturePillow']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryHeadPad").innerText =
+					document.querySelector("[name='Session.HasHeadPad']").checked ? "Yes" : "No";
+
+				document.getElementById("summaryRubberPads").innerText =
+					document.querySelector("[name='Session.HasRubberPads']").checked ? "Yes" : "No";
+
+				const gearBar = document.querySelector("[name='Session.GearBar']");
+				document.getElementById("summaryGearBar").innerText =
+					gearBar.selectedIndex >= 0 ? gearBar.selectedOptions[0].text : "";
+
+				const stopper = document.querySelector("[name='Session.StopperSetting']");
+				document.getElementById("summaryStopperSetting").innerText =
+					stopper.selectedIndex >= 0 ? stopper.selectedOptions[0].text : "";
+
+				const headRest = document.querySelector("[name='Session.HeadRest']");
+				document.getElementById("summaryHeadRest").innerText =
+					headRest.selectedIndex >= 0 ? headRest.selectedOptions[0].text : "";
+
+				const strapHandle = document.querySelector("[name='Session.StrapHandle']");
+				document.getElementById("summaryStrapHandle").innerText =
+					strapHandle.selectedIndex >= 0 ? strapHandle.selectedOptions[0].text : "";
+
+				// EXERCISES
+				const exerciseList = document.getElementById("summaryExercises");
+				exerciseList.innerHTML = "";
+
+				document.querySelectorAll("tbody tr").forEach(row => {
+					const apparatus = row.querySelector("select[name*='ApparatusID']")?.selectedOptions[0]?.text || "";
+					const prop = row.querySelector("select[name*='PropID']")?.selectedOptions[0]?.text || "";
+					const exercise = row.querySelector("textarea[name*='Exercise']")?.value || "";
+					const spring = row.querySelector("textarea[name*='Spring']")?.value || "";
+					const comments = row.querySelector("textarea[name*='Comments']")?.value || "";
+
+					if (exercise) {
+						const li = document.createElement("li");
+						li.textContent = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comments}`;
+						exerciseList.appendChild(li);
+					}
+				});
+
+
+			const modal = new bootstrap.Modal(
+				document.getElementById('confirmEditModal')
+			);
+
+			modal.show();
+		}
+
+		});
+		function sessionEditedSuccess() {
+			sessionStorage.setItem('toastMessage', 'Session updated successfully!');
+			window.location.href = '@Url.Action("Index", "Session")';
+		}
+
 	</script>
+
 }

@@ -122,6 +122,7 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
+
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
@@ -206,6 +207,7 @@ namespace MovementUnlimited_Remake.Controllers
                 {
                     _context.Update(client);
                     await _context.SaveChangesAsync();
+                    TempData["SuccessMessage"] = "Client updated successfully.";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
