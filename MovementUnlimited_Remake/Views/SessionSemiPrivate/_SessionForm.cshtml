@@ -27,7 +27,7 @@
 				<select asp-for="Sessions[@sessionIndex].Session.ClientID" class="form-control" asp-items="ViewBag.ClientID">
 					<option value="" disabled selected hidden>Select a Client:</option>
 				</select>
-				<span asp-validation-for="Sessions[@sessionIndex].Session.Client.SummaryName" class="text-danger"></span>
+				<span asp-validation-for="Sessions[@sessionIndex].Session.ClientID" class="text-danger"></span>
 			</div>
 		</div>
 		<div class="col-4">

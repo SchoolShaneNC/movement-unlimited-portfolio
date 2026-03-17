@@ -1,0 +1,357 @@
+﻿@model MovementUnlimited_Remake.ViewModels.SemiPrivateVM
+
+@{
+	int sessionIndex = (int)ViewBag.SessionIndex;
+}
+
+<input type="hidden" asp-for="Sessions[@sessionIndex].Session.ID" />
+
+<div class="form-group">
+	<label asp-for="Sessions[@sessionIndex].Session.SessionTypeID" class="control-label" hidden></label>
+	<select asp-for="Sessions[@sessionIndex].Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID" hidden></select>
+</div>
+<div class="form-group">
+	<label asp-for="Sessions[@sessionIndex].Session.SessionStatus" class="control-label" hidden></label>
+	<select asp-for="Sessions[@sessionIndex].Session.SessionStatus" class="form-control" asp-items="ViewBag.SessionStatus" hidden></select>
+</div>
+<hr />
+<div class="accordion mb-3" id="accordionSession">
+	<!--ACCORDION SESSION INFO-->
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+			<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSession" aria-expanded="false" aria-controls="collapseSession">
+				<span class="accordion-title d-flex align-items-center">
+					Session Info
+					<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
+						 title="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
+				</span>
+			</button>
+		</h2>
+		<div id="collapseSession" class="accordion-collapse show">
+			<div class="accordion-body">
+				<div class="row">
+					<div class="col-4">
+						<div class="form-group">
+							<label asp-for="Sessions[@sessionIndex].Session.Client.SummaryName" class="control-label"></label>
+							<select asp-for="Sessions[@sessionIndex].Session.ClientID" class="form-control" asp-items="ViewBag.ClientID">
+								<option value="" disabled selected hidden>Select a Client:</option>
+							</select>
+							<span asp-validation-for="Sessions[@sessionIndex].Session.ClientID" class="text-danger"></span>
+						</div>
+					</div>
+					<div class="col-4">
+						<div class="form-group mb-3">
+							<label asp-for="Sessions[@sessionIndex].Session.Staff.FormalName" class="control-label"></label>
+							<select asp-for="Sessions[@sessionIndex].Session.StaffID" class="form-control" asp-items="ViewBag.StaffID">
+								<option value="" disabled selected hidden>Select a Staff:</option>
+							</select>
+							<span asp-validation-for="Sessions[@sessionIndex].Session.Staff.FormalName" class="text-danger"></span>
+						</div>
+					</div>
+
+					<div class="col-4">
+						<div class="form-group mb-3">
+							<label asp-for="Sessions[@sessionIndex].Session.SessionDate" class="control-label"></label>
+							<input asp-for="Sessions[@sessionIndex].Session.SessionDate" class="form-control" />
+							<span asp-validation-for="Sessions[@sessionIndex].Session.SessionDate" class="text-danger"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--ACCORDION ADMIN SECTION-->
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+			<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdmin" aria-expanded="false" aria-controls="collapseAdmin">
+				<span class="accordion-title d-flex align-items-center">
+					Admin Section
+					<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
+						 title="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
+				</span>
+			</button>
+		</h2>
+		<div id="collapseAdmin" class="accordion-collapse show">
+			<div class="accordion-body">
+				<div class="row">
+					<div class="col-8 pb-3">
+						<div class="form-group mt-3">
+							<label asp-for="Sessions[@sessionIndex].Session.AdminNote" class="control-label"></label>
+							<textarea asp-for="Sessions[@sessionIndex].Session.AdminNote" class="form-control" value="Sample notes"></textarea>
+							<span asp-validation-for="Sessions[@sessionIndex].Session.AdminNote" class="text-danger"></span>
+						</div>
+					</div>
+					<div class="col">
+						<div class="row">
+							<div class="col">
+								<div class="form-group">
+									<label asp-for="Sessions[@sessionIndex].Session.AdminInitial" class="control-label"></label>
+									<input asp-for="Sessions[@sessionIndex].Session.AdminInitial" class="form-control" value="LL">
+									<span asp-validation-for="Sessions[@sessionIndex].Session.AdminInitial" class="text-danger"></span>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col">
+								<div class="form-check mt-4 mb-3">
+									<input class="form-check-input" asp-for="Sessions[@sessionIndex].Session.IsPaid" />
+									<label class="form-check-label ms-2" asp-for="Sessions[@sessionIndex].Session.IsPaid"></label>
+								</div>
+							</div>
+							<div class="col">
+								<div class="form-check mt-4 mb-3">
+									<input class="form-check-input" asp-for="Sessions[@sessionIndex].Session.IsCancelled" />
+									<label class="form-check-label ms-2" asp-for="Sessions[@sessionIndex].Session.IsCancelled"></label>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--ACCORDION SESSION CHECKLIST-->
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+			<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSessionCheck" aria-expanded="false" aria-controls="collapseSessionCheck">
+				<span class="accordion-title d-flex align-items-center">
+					Session Checklist
+					<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
+						 title="This section contains all the checklist needed for each client session.">
+				</span>
+			</button>
+		</h2>
+		<div id="collapseSessionCheck" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<small class="required mb-2">Check all that apply:</small>
+				<div class="row">
+					<div class="col">
+						<div class="form-check mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Has Next Appointment</label>
+						</div>
+						<div class="form-check mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2"> Has Communication Progress</label>
+						</div>
+						<div class="form-check mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Is Ready to Progress</label>
+						</div>
+						<div class="form-check mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Is Course Correction Needed</label>
+						</div>
+					</div>
+					<div class="col">
+						<div class="form-check mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Need Team Consulting</label>
+						</div>
+						<div class="form-check mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Is Referred Externally</label>
+						</div>
+						<div class="form-group">
+							<label class="control-label">Referred By:</label>
+							<input class="form-control" readonly />
+						</div>
+						<div class="form-group">
+							<label a class="control-label">Sessions Per Week:</label>
+							<input class="form-control" readonly />
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--ACCORDION SOAP/CLIENT NOTES CHECKLIST-->
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+			<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClientNotes" aria-expanded="false" aria-controls="collapseClientNotes">
+				<span class="accordion-title d-flex align-items-center">
+					Client Notes
+					<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
+						 title="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
+				</span>
+			</button>
+		</h2>
+		<div id="collapseClientNotes" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<div class="form-group px-3 mb-3">
+					<label class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Goals</label>
+					<textarea class="form-control" placeholder="Enter text here" readonly></textarea>
+				</div>
+				<div class="form-group px-3 mb-3">
+					<label class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Health History</label>
+					<textarea class="form-control" placeholder="Enter text here" readonly></textarea>
+				</div>
+				<div class="form-group px-3 mb-3">
+					<label class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Subjective Reports</label>
+					<textarea class="form-control" placeholder="Enter text here" readonly></textarea>
+				</div>
+				<div class="form-group px-3 mb-3">
+					<label class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">General Comments</label>
+					<textarea class="form-control" placeholder="Enter text here" readonly></textarea>
+				</div>
+				<div class="form-group px-3 mb-3">
+					<label class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Objective Findings</label>
+					<textarea class="form-control" placeholder="Enter text here" readonly></textarea>
+					<span class="text-danger"></span>
+				</div>
+				<div class="form-group px-3 mb-3">
+					<label class="control-label required d-inline-block"
+						   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Plan</label>
+					<textarea class="form-control" placeholder="Enter text here" readonly></textarea>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--ACCORDION EQUIPMENT SETTINGS-->
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+			<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEquipSetting" aria-expanded="false" aria-controls="collapseEquipSetting">
+				<span class="accordion-title d-flex align-items-center">
+					Equipment Settings
+					<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2 mt-1" data-bs-toggle="tooltip" data-bs-placement="right"
+						 title="This section contains all details about the equipments to be used in every session." />
+				</span>
+			</button>
+		</h2>
+		<div id="collapseEquipSetting" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<small class="required mb-2">Check all that apply:</small>
+				<div class="row mb-4 ">
+					<div class="col px-4">
+						<div class="form-check px-3 mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Has Towel</label>
+						</div>
+						<div class="form-check px-3 mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Posture Pillow</label>
+						</div>
+					</div>
+					<div class="col px-4">
+						<div class="form-check px-3 mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Head Pad</label>
+						</div>
+						<div class="form-check px-3 mb-3">
+							<input class="form-check-input" readonly />
+							<label class="form-check-label ms-2">Rubber Pads</label>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col">
+						<div class="form-group mb-3">
+							<label class="control-label d-inline-block">Gear Bar</label>
+							<select class="form-select drop-setting" readonly>
+								<option disabled selected hidden>Select an option:</option>
+							</select>
+						</div>
+						<div class="form-group mb-3">
+							<label class="control-label d-inline-block"
+								   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Stopper Setting</label>
+							<select class="form-select drop-setting" readonly>
+								<option value="" disabled selected hidden>Select an option:</option>
+							</select>
+						</div>
+					</div>
+					<div class="col">
+						<div class="form-group mb-3">
+							<label class="control-label d-inline-block"
+								   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Head Rest</label>
+							<select class="form-select drop-setting" readonly>
+								<option value="" disabled selected hidden>Select an option:</option>
+							</select>
+						</div>
+						<div class="form-group mb-3">
+							<label class="control-label d-inline-block"
+								   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required">Strap or Handle</label>
+							<select class="form-select drop-setting" readonly>
+								<option value="" disabled selected hidden>Select an option:</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--EXERCISE TABLE-->
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+			<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExerciseTable" aria-expanded="false" aria-controls="collapseExerciseTable">
+				<span class="accordion-title d-flex align-items-center">
+					Exercise List
+					<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
+						 title="This section includes a separate table for adding, editing, viewing, and deleting session exercises." />
+				</span>
+			</button>
+		</h2>
+		<div id="collapseExerciseTable" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<div class="d-flex justify-content-md-end">
+					<button type="button" id="addExerciseRow" class="btn btn-success">Add Exercise</button>
+				</div>
+				<div class="table-responsive">
+					<table class="table">
+						<thead>
+							<tr>
+								<th>
+									Apparatus
+								</th>
+								<th>
+									Prop
+								</th>
+								<th>
+									Exercise
+								</th>
+								<th>
+									Spring
+								</th>
+								<th>
+									Comments
+								</th>
+								<th></th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>
+									<select class="form-select">
+										<option value="" disabled selected hidden>Select an option:</option>
+									</select>
+								</td>
+								<td>
+									<select class="form-select">
+										<option value="" disabled selected hidden>Select an option:</option>
+									</select>
+								</td>
+								<td>
+									<textarea class="form-control" readonly></textarea>
+								</td>
+								<td>
+									<textarea class="form-control" readonly></textarea>
+								</td>
+								<td>
+									<textarea class="form-control" readonly></textarea>
+								</td>
+								<td>
+									<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
