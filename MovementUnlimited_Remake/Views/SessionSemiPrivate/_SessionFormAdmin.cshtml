@@ -33,7 +33,7 @@
 					<div class="col-4">
 						<div class="form-group">
 							<label asp-for="Sessions[@sessionIndex].Session.Client.SummaryName" class="control-label"></label>
-							<select asp-for="Sessions[@sessionIndex].Session.ClientID" class="form-control" asp-items="ViewBag.ClientID">
+							<select asp-for="Sessions[@sessionIndex].Session.ClientID" class="form-control select2" asp-items="ViewBag.ClientID">
 								<option value="" disabled selected hidden>Select a Client:</option>
 							</select>
 							<span asp-validation-for="Sessions[@sessionIndex].Session.ClientID" class="text-danger"></span>
@@ -42,10 +42,10 @@
 					<div class="col-4">
 						<div class="form-group mb-3">
 							<label asp-for="Sessions[@sessionIndex].Session.Staff.FormalName" class="control-label"></label>
-							<select asp-for="Sessions[@sessionIndex].Session.StaffID" class="form-control" asp-items="ViewBag.StaffID">
+							<select asp-for="Sessions[@sessionIndex].Session.StaffID" class="form-control select2" asp-items="ViewBag.StaffID">
 								<option value="" disabled selected hidden>Select a Staff:</option>
 							</select>
-							<span asp-validation-for="Sessions[@sessionIndex].Session.Staff.FormalName" class="text-danger"></span>
+							<span asp-validation-for="Sessions[@sessionIndex].Session.StaffID" class="text-danger"></span>
 						</div>
 					</div>
 
@@ -86,7 +86,7 @@
 							<div class="col">
 								<div class="form-group">
 									<label asp-for="Sessions[@sessionIndex].Session.AdminInitial" class="control-label"></label>
-									<input asp-for="Sessions[@sessionIndex].Session.AdminInitial" class="form-control" value="LL">
+									<input asp-for="Sessions[@sessionIndex].Session.AdminInitial" class="form-control">
 									<span asp-validation-for="Sessions[@sessionIndex].Session.AdminInitial" class="text-danger"></span>
 								</div>
 							</div>

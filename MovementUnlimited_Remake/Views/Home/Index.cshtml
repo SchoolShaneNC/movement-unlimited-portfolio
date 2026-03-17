@@ -1,8 +1,81 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model MovementUnlimited_Remake.ViewModels.RecentSessionVM
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Prototype 2 - MU 1</h1>
-    <h2 class="display-5">Palmer Tech Solutions</h2>
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">Dashboard</h1>
+
+    <!-- Action Buttons -->
+    <div class="dashboard-actions">
+@* 
+        <a asp-controller="Session" asp-action="Create" class="dashboard-card">
+            <img src="~/images/SessionCreate.png" alt="New Session">
+            <h2>New Session</h2>
+            <p>Create a new session</p>
+        </a> *@
+
+        <a asp-controller="Client" asp-action="Create" class="dashboard-card">
+            <img src="~/images/ClientCreate.png" alt="New Client">
+            <h2>New Client</h2>
+            <p>Add a new client</p>
+        </a>
+
+    </div>
+
+    <!-- Recent Sessions -->
+    <div class="recent-section">
+
+        <h2>Recent Sessions</h2>
+
+        <table class="table table-striped mt-4 rounded overflow-hidden">
+            <thead class="border-2 border-opacity-75">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionDate)</th>
+                    <th>@Html.DisplayNameFor(model => model.RecentSessions.First().Client)</th>
+                    <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionType)</th>
+                    <th>@Html.DisplayNameFor(model => model.RecentSessions.First().Staff)</th>
+                    <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionStatus)</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var session in Model.RecentSessions)
+                {
+                    <tr class="table-row-focus">
+                        <td>
+                            @Html.DisplayFor(modelItem => session.SessionDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => session.Client.SummaryName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => session.SessionType.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => session.Staff.FormalName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => session.SessionStatus)
+                        </td>
+                        <td class="text-end pe-4">
+                        @if (session.SessionStatus != SessionStatus.Archived)
+                        {
+                            <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+                        }
+                            <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
+                            @* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+ *@					</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
+
 </div>

@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Semi‑Private Sessions";
+
 }
 
 <h1 class="text-center fw-bold">Semi-Private Sessions</h1>
@@ -32,7 +33,7 @@
             var s2 = group.Sessions[1];
 
             <tr>
-                <td>@s1.Session.SessionDate.ToShortDateString()</td>
+                <td>@s1.Session.SessionDate.ToString("yyyy-MM-dd")</td>
                 <td>@s1.Session.Client.SummaryName</td>
                 <td>@s2.Session.Client.SummaryName</td>
                 <td>@s1.Session.Staff.FormalName</td>

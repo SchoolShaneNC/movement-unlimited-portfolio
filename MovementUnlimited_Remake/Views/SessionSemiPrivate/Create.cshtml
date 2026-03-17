@@ -4,7 +4,7 @@
 	ViewData["Title"] = "Create Session";
 
 	ViewData["BreadcrumbParentText"] = "Session List";
-	ViewData["BreadcrumbParentController"] = "Session";
+	ViewData["BreadcrumbParentController"] = "Semi-Private Session";
 	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
@@ -12,25 +12,25 @@
 
 	<div class="row">
 
-		<h1 class="fw-bold">Create Session</h1>
+		<h1 class="fw-bold">Create Session | Semi-Private</h1>
+		<p>Use the tabs to complete both Client 1 and Client 2 forms before submitting.</p>
 
-		<!-- TAB HEADERS -->
-		<ul class="nav nav-tabs" id="sessionTabs" role="tablist">
+		<ul class="nav nav-tabs custom-tabs" id="sessionTabs" role="tablist">
 			<li class="nav-item" role="presentation">
-				<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab" aria-controls="home" aria-selected="true" style="background-color:#624B78">
+				<button class="nav-link active tab-client1" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab">
 					Client 1
 				</button>
 			</li>
 			<li class="nav-item" role="presentation">
-				<button class="nav-link" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab" aria-controls="profile" aria-selected="false" style="background-color:#A2D45E">
+				<button class="nav-link tab-client1" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab">
 					Client 2
 				</button>
 			</li>
 		</ul>
 
+
 	</div>
 
-	<!-- TAB CONTENT -->
 	<div class="tab-content mt-3" id="tabContent">
 		<div class="tab-pane fade show active" id="client1" role="tabpanel" aria-labelledby="Client1">
 			@Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 0 } })
@@ -96,6 +96,13 @@
 			if (e.target.closest(".btn-delete-exercise")) {
 				e.target.closest("tr").remove();
 			}
+		});
+
+				$(document).ready(function () {
+			$('.select2').select2({
+				width: '100%',
+				placeholder: "Search"
+			});
 		});
 	</script>
 }

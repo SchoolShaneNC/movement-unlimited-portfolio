@@ -196,7 +196,7 @@ namespace MovementUnlimited_Remake.Data
                         new Session
                         {
                             SessionDate = DateTime.Today,
-                            SessionStatus = SessionStatus.Complete,
+                            SessionStatus = SessionStatus.Archived,
                             SessionTypeID = physioSession.ID,
                             AdminNote = "Out of town",
                             AdminInitial = "KP",
@@ -231,7 +231,7 @@ namespace MovementUnlimited_Remake.Data
                         new Session
                         {
                             SessionDate = DateTime.Today.AddDays(-3),
-                            SessionStatus = SessionStatus.Complete,
+                            SessionStatus = SessionStatus.Archived,
                             SessionTypeID = privateSession.ID,
                             AdminNote = "Just got out of surgery",
                             AdminInitial = "ML",
@@ -258,7 +258,7 @@ namespace MovementUnlimited_Remake.Data
                         new Session
                         {
                             SessionDate = DateTime.Today.AddDays(-7),
-                            SessionStatus = SessionStatus.Complete,
+                            SessionStatus = SessionStatus.Archived,
                             SessionTypeID = semiPrivateSession.ID,
                             AdminNote = "Out of town",
                             AdminInitial = "KP",
@@ -285,7 +285,7 @@ namespace MovementUnlimited_Remake.Data
                         new Session
                         {
                             SessionDate = DateTime.Today.AddDays(-3),
-                            SessionStatus = SessionStatus.Complete,
+                            SessionStatus = SessionStatus.Archived,
                             SessionTypeID = semiPrivateSession.ID,
                             AdminNote = "Just got out of surgery",
                             AdminInitial = "ML",

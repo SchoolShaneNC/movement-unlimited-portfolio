@@ -201,8 +201,9 @@ namespace MovementUnlimited_Remake.Controllers
 
             var vm = new SemiPrivateVM
             {
-                Sessions = sessions.Select(s => new SessionExerciseVM
+                Sessions = sessions.Select(s => new SessionExerciseVM 
                 {
+                    SessionStatus = s.SessionStatus = SessionStatus.Complete,
                     Session = s,
                     SessionSOAP = s.SessionSOAP ?? new SessionSOAP(),
                     SessionExercises = s.SessionExercises.ToList()
