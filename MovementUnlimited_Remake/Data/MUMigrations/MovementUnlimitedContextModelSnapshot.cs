@@ -128,6 +128,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("GearBar")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("GroupID")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("HasCommProgress")
                         .HasColumnType("INTEGER");
 

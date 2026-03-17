@@ -259,6 +259,7 @@
 			<div id="collapseClientNotes" class="accordion-collapse show">
 				<div class="accordion-body">
 					<div class="form-group px-3 mb-3">
+						<input type="hidden" asp-for="SessionSOAP.ID">
 						<label asp-for="SessionSOAP.Goals" class="control-label required d-inline-block"
 							   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 						<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
@@ -769,7 +770,7 @@
 
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-							Edit
+							Cancel
 						</button>
 
 						<button id="confirmEditBtn"

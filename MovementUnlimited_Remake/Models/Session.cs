@@ -129,7 +129,7 @@ namespace MovementUnlimited_Remake.Models
         public Client? Client { get; set; }
         public int StaffID { get; set; }
         public Staff? Staff { get; set; }
-
+        public int? GroupID { get; set; }
 
     }
 
@@ -158,5 +158,10 @@ namespace MovementUnlimited_Remake.Models
         Private,
         Physio,
         SemiPrivate
+    }
+
+    public class SessionGroup
+    {
+        public int ID { get; set; }
     }
 }

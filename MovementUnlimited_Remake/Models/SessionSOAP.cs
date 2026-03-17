@@ -43,5 +43,14 @@ namespace MovementUnlimited_Remake.Models
         public int SessionID { get; set; }
         public Session? Session { get; set; }
 
+        public bool IsEmpty =>
+            string.IsNullOrWhiteSpace(Goals) &&
+            string.IsNullOrWhiteSpace(HealthHistory) &&
+            string.IsNullOrWhiteSpace(SubjectiveReports) &&
+            string.IsNullOrWhiteSpace(GeneralComments) &&
+            string.IsNullOrWhiteSpace(ObjectiveFindings) &&
+            string.IsNullOrWhiteSpace(Plan);
+
+
     }
 }

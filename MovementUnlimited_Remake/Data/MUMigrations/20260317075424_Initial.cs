@@ -144,7 +144,8 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     HasHeadPad = table.Column<bool>(type: "INTEGER", nullable: false),
                     HasRubberPads = table.Column<bool>(type: "INTEGER", nullable: false),
                     ClientID = table.Column<int>(type: "INTEGER", nullable: false),
-                    StaffID = table.Column<int>(type: "INTEGER", nullable: false)
+                    StaffID = table.Column<int>(type: "INTEGER", nullable: false),
+                    GroupID = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
                 {

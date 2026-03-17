@@ -119,8 +119,6 @@
 		</div>
 		<div class="d-flex justify-content-between align-items-center mt-4">
 			<a class="btn-back" asp-action="Index">Back to Session List</a>
-
-<<<<<<< HEAD
 			<button id="createBtn"
 					type="button"
 					class="btn-back ms-auto">
@@ -129,142 +127,12 @@
 			<div class="modal fade" id="confirmCreateModal" tabindex="-1">
 				<div class="modal-dialog modal-lg modal-dialog-scrollable">
 					<div class="modal-content">
-=======
-		@if (Model?.Session.Template == Template.Physio)
-		{
-			<!--ACCORDION PHYSIO SESSION-->
-			<div class="accordion-item">
-				<h2 class="accordion-header">
-					<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePhysioCheck" aria-expanded="false" aria-controls="collapsePhysioCheck">
-						<span class="accordion-title d-flex align-items-center">
-							Physiotherapist Section
-							<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
-								 title="This section contains the checklist used in a physiotheraphy session.">
-						</span>
-					</button>
-				</h2>
-				<div id="collapsePhysioCheck" class="accordion-collapse show">
-					<div class="accordion-body">
-						<div class="row">
-							<div class="col">
-								<div class="form-group mb-3">
-									<label asp-for="Session.OngoingAmountUsed" class="control-label required"></label>
-									<input asp-for="Session.OngoingAmountUsed" class="form-control" type="" />
-									<span asp-validation-for="Session.OngoingAmountUsed" class="text-danger"></span>
-								</div>
-								<div class="form-group mb-3">
-									<label asp-for="Session.InsuranceCompany" class="control-label required"></label>
-									<input asp-for="Session.InsuranceCompany" class="form-control" />
-									<span asp-validation-for="Session.InsuranceCompany" class="text-danger"></span>
-								</div>
-							</div>
->>>>>>> pre-main
-
 						<div class="modal-header">
 							<h5 class="modal-title">Confirm Session Creation</h5>
 							<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 						</div>
-
 						<div class="modal-body">
-
-<<<<<<< HEAD
 							<div class="accordion" id="summaryAccordion">
-=======
-		<!--ACCORDION EQUIPMENT SETTINGS-->
-		<div class="accordion-item">
-			<h2 class="accordion-header">
-				<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEquipSetting" aria-expanded="false" aria-controls="collapseEquipSetting">
-					<span class="accordion-title d-flex align-items-center">
-						Equipment Settings
-						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2 mt-1" data-bs-toggle="tooltip" data-bs-placement="right"
-							 title="This section contains all details about the equipments to be used in every session." />
-					</span>
-				</button>
-			</h2>
-			<div id="collapseEquipSetting" class="accordion-collapse show">
-				<div class="accordion-body">
-					<small class="required mb-2">Check all that apply:</small>
-					<div class="row mb-4 ">
-						<div class="col px-4">
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasTowel" />
-								<label class="form-check-label ms-2" asp-for="Session.HasTowel"></label>
-							</div>
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasPosturePillow" />
-								<label class="form-check-label ms-2" asp-for="Session.HasPosturePillow"></label>
-							</div>
-						</div>
-						<div class="col px-4">
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasHeadPad" />
-								<label class="form-check-label ms-2" asp-for="Session.HasHeadPad"></label>
-							</div>
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasRubberPads" />
-								<label class="form-check-label ms-2" asp-for="Session.HasRubberPads"></label>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col">
-							<div class="form-group mb-3">
-								<label asp-for="Session.GearBar" class="control-label d-inline-block"></label>
-								<select asp-for="Session.GearBar" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-									<option value="1">1</option>
-									<option value="2">2</option>
-									<option value="3">3</option>
-									<option value="4">4</option>
-									<option value="5">5</option>
-									<option value="6">6</option>
-								</select>
-								<span asp-validation-for="Session.GearBar" class="text-danger"></span>
-							</div>
-							<div class="form-group mb-3">
-								<label asp-for="Session.StopperSetting" class="control-label d-inline-block"
-										data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-								<select asp-for="Session.StopperSetting" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-									<option value="1">1</option>
-									<option value="2">2</option>
-									<option value="3">3</option>
-									<option value="4">4</option>
-									<option value="5">5</option>
-									<option value="6">6</option>
-								</select>
-								<span asp-validation-for="Session.StopperSetting" class="text-danger"></span>
-							</div>
-						</div>
-						<div class="col">
-							<div class="form-group mb-3">
-								<label asp-for="Session.HeadRest" class="control-label d-inline-block"
-										data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-								<select asp-for="Session.HeadRest" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-									<option value="Down">Down</option>
-									<option value="Middle">Middle</option>
-									<option value="Full">Full</option>
-									<option value="1 Extra Cushion">1 Extra Cushion</option>
-									<option value="2 Extra Cushion">2 Extra Cushion</option>
-									<option value="Posture Pillow">Posture Pillow</option>
-								</select>
-								<span asp-validation-for="Session.HeadRest" class="text-danger"></span>
-							</div>
-							<div class="form-group mb-3">
-								<label asp-for="Session.StrapHandle" class="control-label d-inline-block"
-										data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-								<select asp-for="Session.StrapHandle" asp-items="ViewBag.StrapHandle" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-								</select>
-								<span asp-validation-for="Session.StrapHandle" class="text-danger"></span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
->>>>>>> pre-main
 
 								<!--Session Info Collapsible-->
 								<div class="accordion-item">

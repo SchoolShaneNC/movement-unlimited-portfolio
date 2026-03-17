@@ -4,6 +4,8 @@
 	int sessionIndex = (int)ViewBag.SessionIndex;
 }
 
+<input type="hidden" asp-for="Sessions[@sessionIndex].Session.ID" />
+<input type="hidden" asp-for="Sessions[@sessionIndex].SessionSOAP.ID" />
 <div class="form-group">
 	<label asp-for="Sessions[@sessionIndex].Session.SessionTypeID" class="control-label" hidden></label>
 	<select asp-for="Sessions[@sessionIndex].Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID" hidden></select>
