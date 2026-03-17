@@ -1,0 +1,40 @@
+﻿@model IEnumerable<MovementUnlimited_Remake.ViewModels.SemiPrivateVM>
+
+@{
+    ViewData["Title"] = "Semi‑Private Sessions";
+}
+
+<h1 class="fw-bold mb-4">Semi‑Private Sessions</h1>
+
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="Create" class="btn btn-primary">Create New Session</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Client 1</th>
+            <th>Client 2</th>
+            <th>Staff</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var group in Model)
+        {
+            var s1 = group.Sessions[0];
+            var s2 = group.Sessions[1];
+
+            <tr>
+                <td>@s1.Session.SessionDate.ToShortDateString()</td>
+                <td>@s1.Session.Client.SummaryName</td>
+                <td>@s2.Session.Client.SummaryName</td>
+                <td>@s1.Session.Staff.FormalName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s1.Session.GroupID" class="btn btn-warning btn-sm">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

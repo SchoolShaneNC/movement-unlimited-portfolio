@@ -1,0 +1,370 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using MovementUnlimited_Remake.Data;
+using MovementUnlimited_Remake.Models;
+using MovementUnlimited_Remake.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace MovementUnlimited_Remake.Controllers
+{
+    public class SessionSemiPrivateController : Controller
+    {
+        private readonly MovementUnlimitedContext _context;
+
+        public SessionSemiPrivateController(MovementUnlimitedContext context)
+        {
+            _context = context;
+        }
+
+        // GET: SessionSemiPrivate
+        public async Task<IActionResult> Index()
+        {
+            var groups = await _context.Sessions
+                .Where(s => s.GroupID != null)
+                .Include(s => s.Client)
+                .Include(s => s.Staff)
+                .GroupBy(s => s.GroupID)
+                .ToListAsync();
+
+            var vmList = new List<SemiPrivateVM>();
+
+            foreach (var group in groups)
+            {
+                vmList.Add(new SemiPrivateVM
+                {
+                    Sessions = group.Select(s => new SessionExerciseVM
+                    {
+                        Session = s,
+                        SessionSOAP = s.SessionSOAP,
+                        SessionExercises = s.SessionExercises.ToList()
+                    }).ToList()
+                });
+            }
+
+            return View(vmList);
+        }
+
+
+        // GET: SessionSemiPrivate/Details/5
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var session = await _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (session == null)
+            {
+                return NotFound();
+            }
+
+            return View(session);
+        }
+
+        // GET: SessionSemiPrivate/Create
+        public IActionResult Create()
+        {
+            var vm = new SemiPrivateVM
+            {
+                Sessions = new List<SessionExerciseVM>
+                {
+                    new SessionExerciseVM
+                    {
+                        Session = new Session(),
+                        SessionSOAP = new SessionSOAP(),
+                        SessionExercises = new List<SessionExercise>()
+                    },
+                    new SessionExerciseVM
+                    {
+                        Session = new Session(),
+                        SessionSOAP = new SessionSOAP(),
+                        SessionExercises = new List<SessionExercise>()
+                    }
+                }
+            };
+
+            LoadDropdowns();
+            return View(vm);
+        }
+
+        // POST: SessionSemiPrivate/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(SemiPrivateVM vm)
+        {
+            try
+            {
+                if (vm.Sessions == null || vm.Sessions.Count != 2)
+                {
+                    ModelState.AddModelError("", "Both sessions must be provided.");
+                }
+
+                if (!ModelState.IsValid)
+                {
+                    LoadDropdowns();
+                    return View(vm);
+                }
+
+                // ---------------------------
+                // SAVE FIRST SESSION
+                // ---------------------------
+                var s1 = vm.Sessions[0];
+
+                _context.Sessions.Add(s1.Session);
+                await _context.SaveChangesAsync();
+
+                // Use first session ID as GroupID
+                int groupId = s1.Session.ID;
+                s1.Session.GroupID = groupId;
+                _context.Update(s1.Session);
+
+                // Save SOAP for client 1
+                if (s1.SessionSOAP != null)
+                {
+                    s1.SessionSOAP.SessionID = s1.Session.ID;
+                    _context.SessionSOAPs.Add(s1.SessionSOAP);
+                }
+
+                // Save exercises for client 1
+                foreach (var ex in s1.SessionExercises)
+                {
+                    ex.SessionID = s1.Session.ID;
+                    _context.SessionExercises.Add(ex);
+                }
+
+                await _context.SaveChangesAsync();
+
+                // ---------------------------
+                // SAVE SECOND SESSION
+                // ---------------------------
+                var s2 = vm.Sessions[1];
+
+                s2.Session.GroupID = groupId;
+                _context.Sessions.Add(s2.Session);
+                await _context.SaveChangesAsync();
+
+                // Save SOAP for client 2
+                if (s2.SessionSOAP != null)
+                {
+                    s2.SessionSOAP.SessionID = s2.Session.ID;
+                    _context.SessionSOAPs.Add(s2.SessionSOAP);
+                }
+
+                // Save exercises for client 2
+                foreach (var ex in s2.SessionExercises)
+                {
+                    ex.SessionID = s2.Session.ID;
+                    _context.SessionExercises.Add(ex);
+                }
+
+                await _context.SaveChangesAsync();
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.GetBaseException().Message);
+                throw;
+            }
+        }
+
+
+        // GET: SessionSemiPrivate/Edit/5
+        public async Task<IActionResult> Edit(int id)
+        {
+            var sessions = await _context.Sessions
+                .Where(s => s.GroupID == id)
+                .Include(s => s.Client)
+                .Include(s => s.Staff)
+                .Include(s => s.SessionSOAP)
+                .Include(s => s.SessionExercises)
+                .AsNoTracking()
+                .ToListAsync();
+
+            if (!sessions.Any())
+                return NotFound();
+
+            var vm = new SemiPrivateVM
+            {
+                Sessions = sessions.Select(s => new SessionExerciseVM
+                {
+                    Session = s,
+                    SessionSOAP = s.SessionSOAP ?? new SessionSOAP(),
+                    SessionExercises = s.SessionExercises.ToList()
+                }).ToList()
+            };
+
+            LoadDropdowns();
+            return View(vm);
+        }
+
+
+        // POST: SessionSemiPrivate/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, SemiPrivateVM vm)
+        {
+            // Clean SOAP + Exercises before validation
+            foreach (var s in vm.Sessions)
+            {
+                // Remove SOAP if empty
+                if (s.SessionSOAP != null && s.SessionSOAP.IsEmpty)
+                    s.SessionSOAP = null;
+
+                // Remove empty exercises
+                s.SessionExercises = s.SessionExercises
+                    .Where(e => !e.IsEmpty)
+                    .ToList();
+            }
+
+
+            TryValidateModel(vm);
+
+            if (!ModelState.IsValid)
+            {
+                LoadDropdowns();
+                return View(vm);
+            }
+
+            foreach (var s in vm.Sessions)
+            {
+                // -------------------------
+                // UPDATE SESSION
+                // -------------------------
+                _context.Update(s.Session);
+
+                // -------------------------
+                // UPDATE SOAP
+                // -------------------------
+                if (s.SessionSOAP != null)
+                {
+                    if (s.SessionSOAP.ID == 0)
+                    {
+                        // NEW SOAP
+                        s.SessionSOAP.SessionID = s.Session.ID;
+                        _context.SessionSOAPs.Add(s.SessionSOAP);
+                    }
+                    else
+                    {
+                        // EXISTING SOAP — RELOAD FROM DATABASE
+                        var existingSOAP = await _context.SessionSOAPs
+                            .FirstOrDefaultAsync(x => x.ID == s.SessionSOAP.ID);
+
+                        if (existingSOAP != null)
+                        {
+                            // Update fields manually
+                            existingSOAP.Goals = s.SessionSOAP.Goals;
+                            existingSOAP.HealthHistory = s.SessionSOAP.HealthHistory;
+                            existingSOAP.SubjectiveReports = s.SessionSOAP.SubjectiveReports;
+                            existingSOAP.GeneralComments = s.SessionSOAP.GeneralComments;
+                            existingSOAP.ObjectiveFindings = s.SessionSOAP.ObjectiveFindings;
+                            existingSOAP.Plan = s.SessionSOAP.Plan;
+
+                            _context.Entry(existingSOAP).State = EntityState.Modified;
+                        }
+                    }
+
+                }
+
+                // -------------------------
+                // UPDATE EXERCISES
+                // -------------------------
+                foreach (var ex in s.SessionExercises)
+                {
+                    if (ex.ID == 0)
+                    {
+                        ex.SessionID = s.Session.ID;
+                        _context.SessionExercises.Add(ex);
+                    }
+                    else
+                    {
+                        var existingEx = await _context.SessionExercises
+                            .FirstOrDefaultAsync(x => x.ID == ex.ID);
+
+                        if (existingEx != null)
+                        {
+                            existingEx.ApparatusID = ex.ApparatusID;
+                            existingEx.PropID = ex.PropID;
+                            existingEx.Exercise = ex.Exercise;
+                            existingEx.Spring = ex.Spring;
+                            existingEx.Comments = ex.Comments;
+
+                            _context.Entry(existingEx).State = EntityState.Modified;
+                        }
+                    }
+
+                }
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+
+        // GET: SessionSemiPrivate/Delete/5
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var session = await _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (session == null)
+            {
+                return NotFound();
+            }
+
+            return View(session);
+        }
+
+        // POST: SessionSemiPrivate/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var session = await _context.Sessions.FindAsync(id);
+            if (session != null)
+            {
+                _context.Sessions.Remove(session);
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        private bool SessionExists(int id)
+        {
+            return _context.Sessions.Any(e => e.ID == id);
+        }
+
+        private void LoadDropdowns()
+        {
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "SummaryName");
+            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
+            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
+            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
+            ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
+            ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
+            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
+        }
+    }
+}

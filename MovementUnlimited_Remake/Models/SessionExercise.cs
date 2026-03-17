@@ -35,6 +35,14 @@ namespace MovementUnlimited_Remake.Models
         public int PropID { get; set; }
         public Prop? Prop { get; set; }
 
+        public bool IsEmpty =>
+            string.IsNullOrWhiteSpace(Exercise) &&
+            string.IsNullOrWhiteSpace(Spring) &&
+            string.IsNullOrWhiteSpace(Comments) &&
+            ApparatusID == null &&
+            PropID == null;
+
+
     }
 
     public class Apparatus

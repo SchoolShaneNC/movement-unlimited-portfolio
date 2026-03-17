@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260316074312_Initial")]
+    [Migration("20260317075424_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -129,6 +129,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("GearBar")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("GroupID")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("HasCommProgress")

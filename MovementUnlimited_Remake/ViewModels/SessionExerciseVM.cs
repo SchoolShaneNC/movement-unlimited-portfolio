@@ -12,6 +12,7 @@ namespace MovementUnlimited_Remake.ViewModels
         public int PropID { get; set; }
 
         public int ClientID { get; set; }
+        public SessionStatus SessionStatus { get; set; }
 
     }
 }
