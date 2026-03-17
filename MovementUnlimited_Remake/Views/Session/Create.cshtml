@@ -1,4 +1,4 @@
-﻿  @model MovementUnlimited_Remake.ViewModels.SessionExerciseVM
+﻿@model MovementUnlimited_Remake.ViewModels.AdminOnlyVM
 
 
 @{
@@ -40,19 +40,19 @@
 						<div class="col-4">
 							<div class="form-group">
 								<label asp-for="Session.Client.SummaryName" class="control-label"></label>
-								<select asp-for="Session.ClientID" class="form-control" asp-items="ViewBag.ClientID">
+								<select asp-for="Session.ClientID" class="form-control select2" asp-items="ViewBag.ClientID">
 									<option value="" disabled selected hidden>Select a Client:</option>
 								</select>
-								<span asp-validation-for="Session.Client.SummaryName" class="text-danger"></span>
+								<span asp-validation-for="Session.ClientID" class="text-danger"></span>
 							</div>
 						</div>
 						<div class="col-4">
 							<div class="form-group mb-3">
 								<label asp-for="Session.Staff.FormalName" class="control-label"></label>
-								<select asp-for="Session.StaffID" class="form-control" asp-items="ViewBag.StaffID">
+								<select asp-for="Session.StaffID" class="form-control select2" asp-items="ViewBag.StaffID">
 									<option value="" disabled selected hidden>Select a Staff:</option>
 								</select>
-								<span asp-validation-for="Session.Staff.FormalName" class="text-danger"></span>
+								<span asp-validation-for="Session.StaffID" class="text-danger"></span>
 							</div>
 						</div>
 
@@ -63,7 +63,7 @@
 								<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 							</div>
 						</div>
-						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -93,7 +93,7 @@
 								<div class="col">
 									<div class="form-group">
 										<label asp-for="Session.AdminInitial" class="control-label"></label>
-										<input asp-for="Session.AdminInitial" class="form-control" value="LL">
+										<input asp-for="Session.AdminInitial" class="form-control">
 										<span asp-validation-for="Session.AdminInitial" class="text-danger"></span>
 									</div>
 								</div>
@@ -113,636 +113,99 @@
 								</div>
 							</div>
 						</div>
-					</div> 
-				</div>
-			</div>
-		</div>
-		<!--ACCORDION SESSION CHECKLIST-->
-		<div class="accordion-item">
-			<h2 class="accordion-header">
-				<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSessionCheck" aria-expanded="false" aria-controls="collapseSessionCheck">
-					<span class="accordion-title d-flex align-items-center">
-						Session Checklist
-						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
-							 title="This section contains all the checklist needed for each client session.">
-					</span>
-				</button>
-			</h2>
-			<div id="collapseSessionCheck" class="accordion-collapse show">
-				<div class="accordion-body">
-					<small class="required mb-2">Check all that apply:</small>
-					<div class="row">
-						<div class="col">
-							<div class="form-check mb-3">
-								<input class="form-check-input" asp-for="Session.HasNextAppointment" />
-								<label class="form-check-label ms-2" asp-for="Session.HasNextAppointment"></label>
-							</div>
-							<div class="form-check mb-3">
-								<input class="form-check-input" asp-for="Session.HasCommProgress" />
-								<label class="form-check-label ms-2" asp-for="Session.HasCommProgress"></label>
-							</div>
-							<div class="form-check mb-3">
-								<input class="form-check-input" asp-for="Session.IsReadyToProgress" />
-								<label class="form-check-label ms-2" asp-for="Session.IsReadyToProgress"></label>
-							</div>
-							<div class="form-check mb-3">
-								<input class="form-check-input" asp-for="Session.IsCourseCorrectionNeed" />
-								<label class="form-check-label ms-2" asp-for="Session.IsCourseCorrectionNeed"></label>
-							</div>
-						</div>
-						<div class="col">
-							<div class="form-check mb-3">
-								<input class="form-check-input" asp-for="Session.IsTeamConsult" />
-								<label class="form-check-label ms-2" asp-for="Session.IsTeamConsult"></label>
-							</div>
-							<div class="form-check mb-3">
-								<input class="form-check-input" asp-for="Session.IsReferredExternally" />
-								<label class="form-check-label ms-2" asp-for="Session.IsReferredExternally"></label>
-							</div>
-							<div class="form-group">
-								<label asp-for="Session.ReferredBy" class="control-label"></label>
-								<input asp-for="Session.ReferredBy" class="form-control" disabled />
-								<span asp-validation-for="Session.ReferredBy" class="text-danger"></span>
-							</div>
-							<div class="form-group">
-								<label asp-for="Session.SessionPerWeek" class="control-label"></label>
-								<input asp-for="Session.SessionPerWeek" class="form-control" />
-								<span asp-validation-for="Session.SessionPerWeek" class="text-danger"></span>
-							</div>
-						</div>
 					</div>
 				</div>
 			</div>
 		</div>
+		<div class="d-flex justify-content-between align-items-center mt-4">
+			<a class="btn-back" asp-action="Index">Back to Session List</a>
 
-		@if (Model?.Session.Template == Template.Physio)
-		{
-			<!--ACCORDION PHYSIO SESSION-->
-			<div class="accordion-item">
-				<h2 class="accordion-header">
-					<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePhysioCheck" aria-expanded="false" aria-controls="collapsePhysioCheck">
-						<span class="accordion-title d-flex align-items-center">
-							Physiotherapist Section
-							<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
-								 title="This section contains the checklist used in a physiotheraphy session.">
-						</span>
-					</button>
-				</h2>
-				<div id="collapsePhysioCheck" class="accordion-collapse show">
-					<div class="accordion-body">
-						<div class="row">
-							<div class="col">
-								<div class="form-group mb-3">
-									<label asp-for="Session.OngoingAmountUsed" class="control-label required"></label>
-									<input asp-for="Session.OngoingAmountUsed" class="form-control" />
-									<span asp-validation-for="Session.OngoingAmountUsed" class="text-danger"></span>
-								</div>
-								<div class="form-group mb-3">
-									<label asp-for="Session.InsuranceCompany" class="control-label required"></label>
-									<input asp-for="Session.InsuranceCompany" class="form-control" />
-									<span asp-validation-for="Session.InsuranceCompany" class="text-danger"></span>
-								</div>
-							</div>
+			<button id="createBtn"
+					type="button"
+					class="btn-back ms-auto">
+				Create
+			</button>
+			<div class="modal fade" id="confirmCreateModal" tabindex="-1">
+				<div class="modal-dialog modal-lg modal-dialog-scrollable">
+					<div class="modal-content">
 
-							<div class="col">
-								<div class="form-group mb-3">
-									<label asp-for="Session.CoverageAmountPerYear" class="control-label required"></label>
-									<input asp-for="Session.CoverageAmountPerYear" class="form-control" />
-									<span asp-validation-for="Session.CoverageAmountPerYear" class="text-danger"></span>
-								</div>
-								<div class="form-group mb-3">
-									<label asp-for="Session.PhysioTherapist" class="control-label required"></label>
-									<input asp-for="Session.PhysioTherapist" class="form-control" />
-									<span asp-validation-for="Session.PhysioTherapist" class="text-danger"></span>
-								</div>
-							</div>
+						<div class="modal-header">
+							<h5 class="modal-title">Confirm Session Creation</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 						</div>
-						<div class="row">
-							<div class="col">
-								<div class="form-group mb-3">
-									<label asp-for="Session.CoverageShared" class="control-label required"></label>
-									<input asp-for="Session.CoverageShared" class="form-control" />
-									<span asp-validation-for="Session.CoverageShared" class="text-danger"></span>
-								</div>
-							</div>
-							<div class="col">
-								<div class="form-group mb-3">
-									<label asp-for="Session.CommWithPhysio" class="control-label required"></label>
-									<select asp-for="Session.CommWithPhysio" asp-items="ViewBag.CommWithPhysio" class="form-select drop-setting">
-									</select>
-									<span asp-validation-for="Session.CommWithPhysio" class="text-danger"></span>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		}
 
-		<!--ACCORDION SOAP/CLIENT NOTES CHECKLIST-->
-		<div class="accordion-item">
-			<h2 class="accordion-header">
-				<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClientNotes" aria-expanded="false" aria-controls="collapseClientNotes">
-					<span class="accordion-title d-flex align-items-center">
-						Client Notes
-						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
-						title="This section contains the session SOAP (Subjective, Objective, Action, and Plan).">
-                    </span>
-				</button>
-			</h2>
-			<div id="collapseClientNotes" class="accordion-collapse show">
-				<div class="accordion-body">
-					<div class="form-group px-3 mb-3">
-						<label asp-for="SessionSOAP.Goals" class="control-label required d-inline-block"
-								data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
-						<span asp-validation-for="SessionSOAP.Goals" class="text-danger"></span>
-					</div>
-					<div class="form-group px-3 mb-3">
-						<label asp-for="SessionSOAP.HealthHistory" class="control-label required d-inline-block"
-								data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here"></textarea>
-						<span asp-validation-for="SessionSOAP.HealthHistory" class="text-danger"></span>
-					</div>
-					<div class="form-group px-3 mb-3">
-						<label asp-for="SessionSOAP.SubjectiveReports" class="control-label required d-inline-block"
-								data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.SubjectiveReports" class="form-control" placeholder="Enter text here"></textarea>
-						<span asp-validation-for="SessionSOAP.SubjectiveReports" class="text-danger"></span>
-					</div>
-					<div class="form-group px-3 mb-3">
-						<label asp-for="SessionSOAP.GeneralComments" class="control-label required d-inline-block"
-								data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.GeneralComments" class="form-control" placeholder="Enter text here"></textarea>
-						<span asp-validation-for="SessionSOAP.GeneralComments" class="text-danger"></span>
-					</div>
-					<div class="form-group px-3 mb-3">
-						<label asp-for="SessionSOAP.ObjectiveFindings" class="control-label required d-inline-block"
-								data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.ObjectiveFindings" class="form-control" placeholder="Enter text here"></textarea>
-						<span asp-validation-for="SessionSOAP.ObjectiveFindings" class="text-danger"></span>
-					</div>
-					<div class="form-group px-3 mb-3">
-						<label asp-for="SessionSOAP.Plan" class="control-label required d-inline-block"
-								data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.Plan" class="form-control" placeholder="Enter text here"></textarea>
-						<span asp-validation-for="SessionSOAP.Plan" class="text-danger"></span>
-					</div>
-				</div>
-			</div>
-		</div>
+						<div class="modal-body">
 
-		<!--ACCORDION EQUIPMENT SETTINGS-->
-		<div class="accordion-item">
-			<h2 class="accordion-header">
-				<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClientNotes" aria-expanded="false" aria-controls="collapseEquipmentSettings">
-					<span class="accordion-title d-flex align-items-center">
-						Equipment Settings
-						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2 mt-1" data-bs-toggle="tooltip" data-bs-placement="right"
-							 title="This section contains all details about the equipments to be used in every session." />
-					</span>
-				</button>
-			</h2>
-			<div id="collapseEquipSetting" class="accordion-collapse show">
-				<div class="accordion-body">
-					<small class="required mb-2">Check all that apply:</small>
-					<div class="row mb-4 ">
-						<div class="col px-4">
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasTowel" />
-								<label class="form-check-label ms-2" asp-for="Session.HasTowel"></label>
-							</div>
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasPosturePillow" />
-								<label class="form-check-label ms-2" asp-for="Session.HasPosturePillow"></label>
-							</div>
-						</div>
-						<div class="col px-4">
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasHeadPad" />
-								<label class="form-check-label ms-2" asp-for="Session.HasHeadPad"></label>
-							</div>
-							<div class="form-check px-3 mb-3">
-								<input class="form-check-input" asp-for="Session.HasRubberPads" />
-								<label class="form-check-label ms-2" asp-for="Session.HasRubberPads"></label>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col">
-							<div class="form-group mb-3">
-								<label asp-for="Session.GearBar" class="control-label d-inline-block"></label>
-								<select asp-for="Session.GearBar" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-									<option value="1">1</option>
-									<option value="2">2</option>
-									<option value="3">3</option>
-									<option value="4">4</option>
-									<option value="5">5</option>
-									<option value="6">6</option>
-								</select>
-								<span asp-validation-for="Session.GearBar" class="text-danger"></span>
-							</div>
-							<div class="form-group mb-3">
-								<label asp-for="Session.StopperSetting" class="control-label d-inline-block"
-										data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-								<select asp-for="Session.StopperSetting" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-									<option value="1">1</option>
-									<option value="2">2</option>
-									<option value="3">3</option>
-									<option value="4">4</option>
-									<option value="5">5</option>
-									<option value="6">6</option>
-								</select>
-								<span asp-validation-for="Session.StopperSetting" class="text-danger"></span>
-							</div>
-						</div>
-						<div class="col">
-							<div class="form-group mb-3">
-								<label asp-for="Session.HeadRest" class="control-label d-inline-block"
-										data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-								<select asp-for="Session.HeadRest" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-									<option value="Down">Down</option>
-									<option value="Middle">Middle</option>
-									<option value="Full">Full</option>
-									<option value="1 Extra Cushion">1 Extra Cushion</option>
-									<option value="2 Extra Cushion">2 Extra Cushion</option>
-									<option value="Posture Pillow">Posture Pillow</option>
-								</select>
-								<span asp-validation-for="Session.HeadRest" class="text-danger"></span>
-							</div>
-							<div class="form-group mb-3">
-								<label asp-for="Session.StrapHandle" class="control-label d-inline-block"
-										data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-								<select asp-for="Session.StrapHandle" asp-items="ViewBag.StrapHandle" class="form-select drop-setting">
-									<option value="" disabled selected hidden>Select an option:</option>
-								</select>
-								<span asp-validation-for="Session.StrapHandle" class="text-danger"></span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+							<div class="accordion" id="summaryAccordion">
 
-		<!--EXERCISE TABLE-->
-		<div class="accordion-item">
-			<h2 class="accordion-header">
-				<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExerciseTable" aria-expanded="false" aria-controls="collapseExerciseTable">
-					<span class="accordion-title d-flex align-items-center">
-						Exercise List
-						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
-							 title="This section includes a separate table for adding, editing, viewing, and deleting session exercises." />
-					</span>
-				</button>
-			</h2>
-			<div id="collapseExerciseTable" class="accordion-collapse show">
-				<div class="accordion-body">
-					<div class="d-flex justify-content-md-end">
-						<button type="button" id="addExerciseRow" class="btn btn-success">Add Exercise</button>
-					</div>
-					<select id="apparatusTemplate" class="d-none" hidden>
-						@if (ViewBag.ApparatusID != null)
-						{
-							@foreach (var item in ViewBag.ApparatusID)
-							{
-								<option value="" disabled selected hidden>Select an option:</option>
-								<option value="@item.Value">@item.Text</option>
-							}
-						}
-					</select>
-					<select id="propTemplate" class="d-none" hidden>
-						@foreach (var item in ViewBag.PropID)
-						{
-							<option value="" disabled selected hidden>Select an option:</option>
-							<option value="@item.Value">@item.Text</option>
-						}
-						}
-					</select>
-					<div class="table-responsive">
-						<table class="table">
-							<thead>
-								<tr>
-									<th>
-										Apparatus
-									</th>
-									<th>
-										Prop
-									</th>
-									<th>
-										Exercise
-									</th>
-									<th>
-										Spring
-									</th>
-									<th>
-										Comments
-									</th>
-									<th></th>
-								</tr>
-							</thead>
-							<tbody>
-								@for (int i = 0; i < Model.SessionExercises.Count; i++)
-								{
-									<tr>
-										<td>
-											<input type="hidden" asp-for="SessionExercises[i].ID" />
-											<select asp-for="SessionExercises[i].ApparatusID"
-													asp-items="ViewBag.ApparatusID"
-													class="form-select">
-												<option value="" disabled selected hidden>Select an option:</option>
-											</select>
-											<span asp-validation-for="SessionExercises[i].Apparatus.Name" class="text-danger"></span>
-										</td>
-										<td>
-											<select asp-for="SessionExercises[i].PropID"
-													asp-items="ViewBag.PropID"
-													class="form-select">
-												<option value="" disabled selected hidden>Select an option:</option>
-											</select>
-											<span asp-validation-for="SessionExercises[i].Prop.Name" class="text-danger"></span>
-										</td>
-										<td>
-											<textarea asp-for="SessionExercises[i].Exercise" class="form-control"></textarea>
-											<span asp-validation-for="SessionExercises[i].Exercise" class="text-danger"></span>
-										</td>
-										<td>
-											<textarea asp-for="SessionExercises[i].Spring" class="form-control"></textarea>
-											<span asp-validation-for="SessionExercises[i].Spring" class="text-danger"></span>
-										</td>
-										<td>
-											<textarea asp-for="SessionExercises[i].Comments" class="form-control"></textarea>
-											<span asp-validation-for="SessionExercises[i].Comments" class="text-danger"></span>
-										</td>
-										<td>
-											<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
-										</td>
-									</tr>
-								}
-							</tbody>
-						</table>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+								<!--Session Info Collapsible-->
+								<div class="accordion-item">
+									<h2 class="accordion-header">
+										<button class="accordion-button" type="button"
+												data-bs-toggle="collapse"
+												data-bs-target="#summarySessionInfo">
 
-	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a class="btn-back" asp-action="Index">Back to Session List</a>
+											Session Info
+										</button>
+									</h2>
 
-		<button id="createBtn"
-				type="button"
-				class="btn-back ms-auto">
-			Create
-		</button>
-		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
-			<div class="modal-dialog modal-lg modal-dialog-scrollable">
-				<div class="modal-content">
+									<div id="summarySessionInfo"
+										 class="accordion-collapse collapse show"
+										 data-bs-parent="#summaryAccordion">
 
-					<div class="modal-header">
-						<h5 class="modal-title">Confirm Session Creation</h5>
-						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-					</div>
+										<div class="accordion-body">
 
-					<div class="modal-body">
+											<p><strong>Client:</strong> <span id="summaryClient"></span></p>
+											<p><strong>Staff:</strong> <span id="summaryStaff"></span></p>
+											<p><strong>Date:</strong> <span id="summaryDate"></span></p>
+											<p><strong>Session Type:</strong> <span id="summarySessionType"></span></p>
 
-						<div class="accordion" id="summaryAccordion">
-
-							<!--Session Info Collapsible-->
-							<div class="accordion-item">
-								<h2 class="accordion-header">
-									<button class="accordion-button" type="button"
-											data-bs-toggle="collapse"
-											data-bs-target="#summarySessionInfo">
-
-										Session Info
-									</button>
-								</h2>
-
-								<div id="summarySessionInfo"
-									 class="accordion-collapse collapse show"
-									 data-bs-parent="#summaryAccordion">
-
-									<div class="accordion-body">
-
-										<p><strong>Client:</strong> <span id="summaryClient"></span></p>
-										<p><strong>Staff:</strong> <span id="summaryStaff"></span></p>
-										<p><strong>Date:</strong> <span id="summaryDate"></span></p>
-										<p><strong>Session Type:</strong> <span id="summarySessionType"></span></p>
-
+										</div>
 									</div>
 								</div>
-							</div>
 
-							<!--Admin Section Collapasible-->
-							<div class="accordion-item">
-								<h2 class="accordion-header">
-									<button class="accordion-button collapsed"
-											type="button"
-											data-bs-toggle="collapse"
-											data-bs-target="#summaryAdmin">
-
-										Admin
-									</button>
-								</h2>
-
-								<div id="summaryAdmin"
-									 class="accordion-collapse collapse"
-									 data-bs-parent="#summaryAccordion">
-
-									<div class="accordion-body">
-										<p><strong>Admin Note:</strong> <span id="summaryAdminNote"></span></p>
-										<p><strong>Initial:</strong> <span id="summaryInitial"></span></p>
-										<p><strong>Paid:</strong> <span id="summaryPaid"></span></p>
-										<p><strong>Cancelled:</strong> <span id="summaryCancelled"></span></p>
-
-									</div>
-								</div>
-							</div>
-
-							<!--Session Checklist Collapsible-->
-							<div class="accordion-item">
-								<h2 class="accordion-header">
-									<button class="accordion-button collapsed"
-											type="button"
-											data-bs-toggle="collapse"
-											data-bs-target="#summarySessionCheckList">
-
-										Session Checklist
-									</button>
-								</h2>
-
-								<div id="summarySessionCheckList"
-									 class="accordion-collapse collapse"
-									 data-bs-parent="#summaryAccordion">
-
-									<div class="accordion-body">
-
-										<p><strong>Next Appointment Booked:</strong> <span id="summaryAppt"></span></p>
-										<p><strong>Communication Progress:</strong> <span id="summaryCommProg"></span></p>
-										<p><strong>Ready To Progress:</strong> <span id="summaryReadyToProg"></span></p>
-										<p><strong>Course Correction Needed:</strong> <span id="summaryCourseCorrection"></span></p>
-										<p><strong>Team Consult:</strong> <span id="summaryTeamConsult"></span></p>
-										<p><strong>Referred Externally:</strong> <span id="summaryReferredExt"></span></p>
-										<p><strong>Referred By:</strong> <span id="summaryReferredBy"></span></p>
-										<p><strong>Session Per Week:</strong> <span id="summarySessionPerWeek"></span></p>
-
-									</div>
-								</div>
-							</div>
-
-							@if (Model?.Session.Template == Template.Physio)
-							{
+								<!--Admin Section Collapasible-->
 								<div class="accordion-item">
 									<h2 class="accordion-header">
 										<button class="accordion-button collapsed"
 												type="button"
 												data-bs-toggle="collapse"
-												data-bs-target="#summaryPhysio">
+												data-bs-target="#summaryAdmin">
 
-											Physio Information
+											Admin
 										</button>
 									</h2>
 
-									<div id="summaryPhysio"
+									<div id="summaryAdmin"
 										 class="accordion-collapse collapse"
 										 data-bs-parent="#summaryAccordion">
 
 										<div class="accordion-body">
-
-											<p>
-												<strong>Amount Used:</strong>
-												<span id="summaryAmountUsed"></span>
-											</p>
-											<p>
-												<strong>Insurance Company:</strong>
-												<span id="summaryInsurance"></span>
-											</p>
-											<p>
-												<strong>Coverage Per Year:</strong>
-												<span id="summaryCoverage"></span>
-											</p>
-											<p>
-												<strong>Physio Therapist:</strong>
-												<span id="summaryTherapist"></span>
-											</p>
-											<p>
-												<strong>Coverage Shared:</strong>
-												<span id="summaryCoverageShared"></span>
-											</p>
-											<p>
-												<strong>Communication with Physio:</strong>
-												<span id="summaryCommPhysio"></span>
-											</p>
+											<p><strong>Admin Note:</strong> <span id="summaryAdminNote"></span></p>
+											<p><strong>Initial:</strong> <span id="summaryInitial"></span></p>
+											<p><strong>Paid:</strong> <span id="summaryPaid"></span></p>
+											<p><strong>Cancelled:</strong> <span id="summaryCancelled"></span></p>
 
 										</div>
 									</div>
 								</div>
-							}
 
-							<!--Client Notes Collapsible-->
-							<div class="accordion-item">
-								<h2 class="accordion-header">
-									<button class="accordion-button collapsed"
-											type="button"
-											data-bs-toggle="collapse"
-											data-bs-target="#summaryClientNotes">
-
-										Client Notes
-									</button>
-								</h2>
-
-								<div id="summaryClientNotes"
-									 class="accordion-collapse collapse"
-									 data-bs-parent="#summaryAccordion">
-
-									<div class="accordion-body">
-
-										<p><strong>Goals:</strong> <span id="summaryGoals"></span></p>
-										<p><strong>Medical History:</strong> <span id="summaryMedicalHistory"></span></p>
-										<p><strong>Subjective Reports:</strong> <span id="summarySubjectiveReports"></span></p>
-										<p><strong>General Comments:</strong> <span id="summaryGeneralComments"></span></p>
-										<p><strong>Objective Findings:</strong> <span id="summaryObjFindings"></span></p>
-										<p><strong>Plan:</strong> <span id="summaryPlan"></span></p>
-
-									</div>
-								</div>
 							</div>
 
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+									Edit
+								</button>
 
-							<!--Equipment Settings Collapsible-->
-							<div class="accordion-item">
-								<h2 class="accordion-header">
-									<button class="accordion-button collapsed"
-											type="button"
-											data-bs-toggle="collapse"
-											data-bs-target="#summaryEquipmentSettings">
-
-										Equipment Settings
-									</button>
-								</h2>
-
-								<div id="summaryEquipmentSettings"
-									 class="accordion-collapse collapse"
-									 data-bs-parent="#summaryAccordion">
-
-									<div class="accordion-body">
-
-										<p><strong>Towel:</strong> <span id="summaryTowel"></span></p>
-										<p><strong>Posture Pillow:</strong> <span id="summaryPosturePillow"></span></p>
-										<p><strong>Head Pad:</strong> <span id="summaryHeadPad"></span></p>
-										<p><strong>Rubber Pads:</strong> <span id="summaryRubberPads"></span></p>
-										<p><strong>Gear Bar:</strong> <span id="summaryGearBar"></span></p>
-										<p><strong>Stopper Setting:</strong> <span id="summaryStopperSetting"></span></p>
-										<p><strong>Head Rest:</strong> <span id="summaryHeadRest"></span></p>
-										<p><strong>Strap or Handle:</strong> <span id="summaryStrapHandle"></span></p>
-
-									</div>
-								</div>
+								<button type="submit" class="btn btn-primary" onclick="sessionCreatedSuccess()">
+									Yes, Create
+								</button>
 							</div>
-
-							<!--Exercises Section Collapsible-->
-							<div class="accordion-item">
-								<h2 class="accordion-header">
-									<button class="accordion-button collapsed"
-											type="button"
-											data-bs-toggle="collapse"
-											data-bs-target="#summaryExercisesSection">
-
-										Exercises
-									</button>
-								</h2>
-
-								<div id="summaryExercisesSection"
-									 class="accordion-collapse collapse"
-									 data-bs-parent="#summaryAccordion">
-
-									<div class="accordion-body">
-
-										<ul id="summaryExercises"></ul>
-
-									</div>
-								</div>
-							</div>
-
-						</div>
-
-						<div class="modal-footer">
-							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-								Edit
-							</button>
-
-							<button type="submit" class="btn btn-primary" onclick="sessionCreatedSuccess()">
-								Yes, Create
-							</button>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-	</div>
 </form>
 
 @section Scripts {
@@ -750,45 +213,6 @@
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
 	<script>
-
-		// For adding new exercise rows
-		let index = @(Model.SessionExercises.Count);
-
-		document.getElementById("addExerciseRow").addEventListener("click", () => {
-			const tableBody = document.querySelector("table tbody");
-			const newRow = document.createElement("tr");
-
-			const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
-			const propOptions = document.getElementById("propTemplate").innerHTML;
-
-			newRow.innerHTML = `
-			<td>
-				<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
-				<select name="SessionExercises[${index}].ApparatusID" class="form-select">
-					${apparatusOptions}
-				</select>
-			</td>
-			<td>
-				<select name="SessionExercises[${index}].PropID" class="form-select">
-					${propOptions}
-				</select>
-			</td>
-			<td><textarea name="SessionExercises[${index}].Exercise" class="form-control"></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Spring" class="form-control"></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Comments" class="form-control"></textarea></td>
-			<td>
-				<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
-			</td>
-			`;
-			tableBody.appendChild(newRow);
-			index++;
-		});
-
-		// Remove exercise rows
-		function deleteExerciseRow(btn) {
-			const row = btn.closest("tr");
-			row.remove();
-		}
 
 		// Safe function to set innerText if element exists
 		function safeSetText(id, value) {
@@ -814,65 +238,6 @@
 				safeSetText("summaryInitial", document.querySelector("[name='Session.AdminInitial']")?.value);
 				safeSetText("summaryPaid", document.querySelector("[name='Session.IsPaid']")?.checked ? "Yes" : "No");
 				safeSetText("summaryCancelled", document.querySelector("[name='Session.IsCancelled']")?.checked ? "Yes" : "No");
-
-				// PHYSIO SECTION
-				safeSetText("summaryAmountUsed", document.querySelector("[name='Session.OngoingAmountUsed']")?.value);
-				safeSetText("summaryInsurance", document.querySelector("[name='Session.InsuranceCompany']")?.value);
-				safeSetText("summaryCoverage", document.querySelector("[name='Session.CoverageAmountPerYear']")?.value);
-				safeSetText("summaryTherapist", document.querySelector("[name='Session.PhysioTherapist']")?.value);
-				safeSetText("summaryCoverageShared", document.querySelector("[name='Session.CoverageShared']")?.value);
-
-				const comm = document.querySelector("[name='Session.CommWithPhysio']");
-				safeSetText("summaryCommPhysio", comm?.selectedIndex >= 0 ? comm.selectedOptions[0].text : "");
-
-				// SESSION CHECKLIST
-				safeSetText("summaryAppt", document.querySelector("[name='Session.HasNextAppointment']")?.checked ? "Yes" : "No");
-				safeSetText("summaryCommProg", document.querySelector("[name='Session.HasCommProgress']")?.checked ? "Yes" : "No");
-				safeSetText("summaryReadyToProg", document.querySelector("[name='Session.IsReadyToProgress']")?.checked ? "Yes" : "No");
-				safeSetText("summaryCourseCorrection", document.querySelector("[name='Session.IsCourseCorrectionNeed']")?.checked ? "Yes" : "No");
-				safeSetText("summaryTeamConsult", document.querySelector("[name='Session.IsTeamConsult']")?.checked ? "Yes" : "No");
-				safeSetText("summaryReferredExt", document.querySelector("[name='Session.IsReferredExternally']")?.checked ? "Yes" : "No");
-				safeSetText("summaryReferredBy", document.querySelector("[name='Session.ReferredBy']")?.value);
-				safeSetText("summarySessionPerWeek", document.querySelector("[name='Session.SessionPerWeek']")?.value);
-
-				// CLIENT NOTES
-				safeSetText("summaryGoals", document.querySelector("[name='SessionSOAP.Goals']")?.value);
-				safeSetText("summaryMedicalHistory", document.querySelector("[name='SessionSOAP.HealthHistory']")?.value);
-				safeSetText("summarySubjectiveReports", document.querySelector("[name='SessionSOAP.SubjectiveReports']")?.value);
-				safeSetText("summaryGeneralComments", document.querySelector("[name='SessionSOAP.GeneralComments']")?.value);
-				safeSetText("summaryObjFindings", document.querySelector("[name='SessionSOAP.ObjectiveFindings']")?.value);
-				safeSetText("summaryPlan", document.querySelector("[name='SessionSOAP.Plan']")?.value);
-
-				// EQUIPMENT SETTINGS
-				safeSetText("summaryTowel", document.querySelector("[name='Session.HasTowel']")?.checked ? "Yes" : "No");
-				safeSetText("summaryPosturePillow", document.querySelector("[name='Session.HasPosturePillow']")?.checked ? "Yes" : "No");
-				safeSetText("summaryHeadPad", document.querySelector("[name='Session.HasHeadPad']")?.checked ? "Yes" : "No");
-				safeSetText("summaryRubberPads", document.querySelector("[name='Session.HasRubberPads']")?.checked ? "Yes" : "No");
-				safeSetText("summaryGearBar", document.querySelector("[name='Session.GearBar']")?.selectedOptions[0]?.text);
-				safeSetText("summaryStopperSetting", document.querySelector("[name='Session.StopperSetting']")?.selectedOptions[0]?.text);
-				safeSetText("summaryHeadRest", document.querySelector("[name='Session.HeadRest']")?.selectedOptions[0]?.text);
-				safeSetText("summaryStrapHandle", document.querySelector("[name='Session.StrapHandle']")?.selectedOptions[0]?.text);
-
-				// EXERCISES
-				const exerciseList = document.getElementById("summaryExercises");
-				if (exerciseList) {
-					exerciseList.innerHTML = "";
-					document.querySelectorAll("tbody tr").forEach(row => {
-					const apparatus = row.querySelector("select[name*='ApparatusID']")?.selectedOptions[0]?.text || "";
-					const prop = row.querySelector("select[name*='PropID']")?.selectedOptions[0]?.text || "";
-					const exercise = row.querySelector("textarea[name*='Exercise']")?.value || "";
-					const spring = row.querySelector("textarea[name*='Spring']")?.value || "";
-					const comments = row.querySelector("textarea[name*='Comments']")?.value || "";
-
-					if (exercise) {
-						const li = document.createElement("li");
-						li.textContent = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comments}`;
-						exerciseList.appendChild(li);
-					}
-				});
-				}
-
-				// Show modal
 				showConfirmModal();
 			}
 		}
@@ -893,6 +258,13 @@
 		document.addEventListener("DOMContentLoaded", function () {
 		const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
 		tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el));
+		});
+
+		$(document).ready(function () {
+			$('.select2').select2({
+				width: '100%',
+				placeholder: "Search"
+			});
 		});
 	</script>
 }

@@ -546,7 +546,7 @@
 						</button>
 
 						<button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
-							Yes, Save Changes
+							Yes!!! Complete Form
 						</button>
 					</div>
 				</div>
@@ -805,58 +805,15 @@
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
-@* 	<script>
-		let index = @(Model.SessionExercises.Count);
-
-
-		document.getElementById("addExerciseRow").addEventListener("click", () => {
-			const tableBody = document.querySelector("table tbody");
-			const newRow = document.createElement("tr");
-
-			const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
-			const propOptions = document.getElementById("propTemplate").innerHTML;
-
-						newRow.innerHTML = `
-			<td>
-				<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
-				<select name="SessionExercises[${index}].ApparatusID" class="form-select">
-					${apparatusOptions}
-				</select>
-			</td>
-			<td>
-				<select name="SessionExercises[${index}].PropID" class="form-select">
-					${propOptions}
-				</select>
-			</td>
-			<td><textarea name="SessionExercises[${index}].Exercise" class="form-control" ></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Spring" class="form-control" ></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Comments" class="form-control" ></textarea></td>
-			<td>
-				<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
-			</td>
-		`;
-			tableBody.appendChild(newRow);
-			index++;
-		});
-
-		function deleteExerciseRow(btn) {
-			const row = btn.closest("tr");
-			row.remove();
-		}
-
-					document.getElementById('createBtn').addEventListener('click', function () {
-			const form = this.closest('form')
-
-			if ($(form).valid()) {
-				const modal = new bootstrap.Modal(
-					document.getElementById('confirmCreateModal')
-				);
-				modal.show();
-			}
-		});
-
-	</script> *@
 	<script>
+
+				$(document).ready(function () {
+			$('.select2').select2({
+				width: '100%',
+				placeholder: "Search"
+			});
+		});
+
 		let index = @(Model.SessionExercises.Count);
 
 
