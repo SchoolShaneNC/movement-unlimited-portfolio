@@ -491,7 +491,12 @@
 	</div>
 
 	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a class="btn-back" asp-action="Index">Back to Session List</a>
+		<a href="#"
+		   id="backBtn"
+		   class="btn-back"
+		   data-url="@Url.Action("Index", "Session")">
+			Back to Session List
+		</a>
 
 		<button id="editBtn"
 				type="button"
@@ -772,7 +777,7 @@
 	</div>
 </form>
 
-
+@await Html.PartialAsync("_ConfirmBackModal")
 @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
