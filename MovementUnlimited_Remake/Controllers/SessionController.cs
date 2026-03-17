@@ -183,17 +183,17 @@ namespace MovementUnlimited_Remake.Controllers
             {
 
                 var now = DateTime.Now;
-                var vm = new SessionExerciseVM
+                var vm = new AdminOnlyVM
                 {
                     Session = new Session
                     {
-                        SessionStatus = SessionStatus.Complete,
+                        SessionStatus = SessionStatus.Incomplete,
                         Template = template,
                         SessionDate = DateTime.Today
-                    },
-                    SessionSOAP = new SessionSOAP(),
-                    SessionExercises = new List<SessionExercise> { new SessionExercise()
                     }
+                    //SessionSOAP = new SessionSOAP(),
+                    //SessionExercises = new List<SessionExercise> { new SessionExercise()
+                    //}
                 };
 
                 //logic so when template is selected, it will select the right session type
@@ -231,7 +231,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(SessionExerciseVM vm)
+        public async Task<IActionResult> Create(AdminOnlyVM vm)
         {
 
             try
@@ -239,27 +239,15 @@ namespace MovementUnlimited_Remake.Controllers
 
                 if (ModelState.IsValid)
                 {
-
                     _context.Add(vm.Session);
                     await _context.SaveChangesAsync();
 
-
-                    vm.SessionSOAP.SessionID = vm.Session.ID;
-                    _context.Add(vm.SessionSOAP);
+                    var soap = new SessionSOAP { SessionID = vm.Session.ID };
+                    _context.Add(soap);
                     await _context.SaveChangesAsync();
-
-
-                    // Save exercises
-                    foreach (var ex in vm.SessionExercises.Where(e => !string.IsNullOrWhiteSpace(e.Exercise)))
-                    {
-                        ex.SessionID = vm.Session.ID;
-                        _context.Add(ex);
-
-                    }
 
                     await _context.SaveChangesAsync();
                     return RedirectToAction(nameof(Index));
-
                 }
             }
             catch (Exception ex)
@@ -415,6 +403,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
             var vm = new SessionExerciseVM
             {
+                SessionStatus = SessionStatus.Complete,
                 Session = session,
                 SessionSOAP = session.SessionSOAP,
                 SessionExercises = session.SessionExercises.ToList()
