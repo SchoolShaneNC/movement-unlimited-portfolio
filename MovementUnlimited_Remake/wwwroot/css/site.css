@@ -241,13 +241,13 @@ table tbody tr {
     --bs-tooltip-bg: #495057;
     --bs-tooltip-color: #ffffff;
     --bs-tooltip-opacity: 1;
-    font-size: 0.6rem;
     border-radius: 0.5rem;
 }
 
 .tooltip-inner {
-    max-width: 400px;
+    max-width: 500px;
     white-space: normal;
+    font-size: 0.75rem;
 }
 
 .control-label {
