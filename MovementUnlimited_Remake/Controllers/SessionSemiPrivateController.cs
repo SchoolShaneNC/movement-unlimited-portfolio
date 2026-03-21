@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.Data;
@@ -28,6 +29,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .Where(s => s.GroupID != null)
                 .Include(s => s.Client)
                 .Include(s => s.Staff)
+                .Include(s => s.SessionType)
                 .GroupBy(s => s.GroupID)
                 .ToListAsync();
 
@@ -80,13 +82,21 @@ namespace MovementUnlimited_Remake.Controllers
                 {
                     new SessionExerciseVM
                     {
-                        Session = new Session(),
+                        Session = new Session{
+                            SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
+                            SessionStatus = SessionStatus.Incomplete,
+                            SessionDate = DateTime.Today
+                        },
                         SessionSOAP = new SessionSOAP(),
                         SessionExercises = new List<SessionExercise>()
                     },
                     new SessionExerciseVM
                     {
-                        Session = new Session(),
+                        Session = new Session{
+                            SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
+                            SessionStatus = SessionStatus.Incomplete,
+                            SessionDate = DateTime.Today
+                        },
                         SessionSOAP = new SessionSOAP(),
                         SessionExercises = new List<SessionExercise>()
                     }
@@ -106,9 +116,20 @@ namespace MovementUnlimited_Remake.Controllers
         {
             try
             {
-                if (vm.Sessions == null || vm.Sessions.Count != 2)
+                // Remove SOAP and exercises completely for admin-only create
+                foreach (var s in vm.Sessions)
                 {
-                    ModelState.AddModelError("", "Both sessions must be provided.");
+                    s.SessionSOAP = null;
+                    s.SessionExercises = new List<SessionExercise>();
+                }
+
+                // Clear validation for SOAP + exercises
+                foreach (var key in ModelState.Keys
+                    .Where(k => k.Contains("SessionSOAP") || k.Contains("SessionExercises"))
+                    .ToList())
+                {
+                    ModelState[key].Errors.Clear();
+                    ModelState[key].ValidationState = ModelValidationState.Valid;
                 }
 
                 if (!ModelState.IsValid)
@@ -117,57 +138,37 @@ namespace MovementUnlimited_Remake.Controllers
                     return View(vm);
                 }
 
-                // ---------------------------
                 // SAVE FIRST SESSION
-                // ---------------------------
                 var s1 = vm.Sessions[0];
 
                 _context.Sessions.Add(s1.Session);
                 await _context.SaveChangesAsync();
 
-                // Use first session ID as GroupID
                 int groupId = s1.Session.ID;
                 s1.Session.GroupID = groupId;
                 _context.Update(s1.Session);
 
-                // Save SOAP for client 1
-                if (s1.SessionSOAP != null)
+                var soap1 = new SessionSOAP
                 {
-                    s1.SessionSOAP.SessionID = s1.Session.ID;
-                    _context.SessionSOAPs.Add(s1.SessionSOAP);
-                }
-
-                // Save exercises for client 1
-                foreach (var ex in s1.SessionExercises)
-                {
-                    ex.SessionID = s1.Session.ID;
-                    _context.SessionExercises.Add(ex);
-                }
+                    SessionID = s1.Session.ID
+                };
+                _context.SessionSOAPs.Add(soap1);
 
                 await _context.SaveChangesAsync();
 
-                // ---------------------------
                 // SAVE SECOND SESSION
-                // ---------------------------
                 var s2 = vm.Sessions[1];
 
                 s2.Session.GroupID = groupId;
                 _context.Sessions.Add(s2.Session);
                 await _context.SaveChangesAsync();
 
-                // Save SOAP for client 2
-                if (s2.SessionSOAP != null)
+                // Create EMPTY SOAP (admin-only)
+                var soap2 = new SessionSOAP
                 {
-                    s2.SessionSOAP.SessionID = s2.Session.ID;
-                    _context.SessionSOAPs.Add(s2.SessionSOAP);
-                }
-
-                // Save exercises for client 2
-                foreach (var ex in s2.SessionExercises)
-                {
-                    ex.SessionID = s2.Session.ID;
-                    _context.SessionExercises.Add(ex);
-                }
+                    SessionID = s2.Session.ID
+                };
+                _context.SessionSOAPs.Add(soap2);
 
                 await _context.SaveChangesAsync();
 
@@ -178,7 +179,9 @@ namespace MovementUnlimited_Remake.Controllers
                 Debug.WriteLine(ex.GetBaseException().Message);
                 throw;
             }
+
         }
+
 
 
         // GET: SessionSemiPrivate/Edit/5
@@ -198,8 +201,9 @@ namespace MovementUnlimited_Remake.Controllers
 
             var vm = new SemiPrivateVM
             {
-                Sessions = sessions.Select(s => new SessionExerciseVM
+                Sessions = sessions.Select(s => new SessionExerciseVM 
                 {
+                    SessionStatus = s.SessionStatus = SessionStatus.Complete,
                     Session = s,
                     SessionSOAP = s.SessionSOAP ?? new SessionSOAP(),
                     SessionExercises = s.SessionExercises.ToList()

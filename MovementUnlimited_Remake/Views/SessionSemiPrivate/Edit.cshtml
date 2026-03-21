@@ -1,28 +1,35 @@
 ﻿@model MovementUnlimited_Remake.ViewModels.SemiPrivateVM
 
 @{
-	ViewData["Title"] = "Edit";
+	ViewData["Title"] = "Edit Session";
+
+	ViewData["BreadcrumbParentText"] = "Session List";
+	ViewData["BreadcrumbParentController"] = "Semi-Private Session";
+	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
-<h1>Edit</h1>
-
-<h4>Session</h4>
-<hr />
 
 <form asp-action="Edit" method="post">
 
-	<ul class="nav nav-tabs">
-		<li class="nav-item">
-			<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab" aria-controls="home" aria-selected="true" style="background-color:#624B78">
-				Client 1
-			</button>
-		</li>
-		<li class="nav-item">
-			<button class="nav-link" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab" aria-controls="profile" aria-selected="false" style="background-color:#A2D45E">
-				Client 2
-			</button>
-		</li>
-	</ul>
+	<div class="row">
+
+		<h1 class="fw-bold">Edit Session | Semi-Private</h1>
+		<p>Use the tabs to complete both Client 1 and Client 2 forms before submitting.</p>
+
+		<ul class="nav nav-tabs custom-tabs" id="sessionTabs" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active tab-client1" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab">
+					Client 1
+				</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link tab-client1" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab">
+					Client 2
+				</button>
+			</li>
+		</ul>
+	</div>
+
 
 	<div class="tab-content mt-3">
 		<div class="tab-pane fade show active" id="client1">
@@ -33,14 +40,11 @@
 			@Html.Partial("_SessionForm", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 1 } })
 		</div>
 	</div>
-
-	<button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+	<div class="d-flex justify-content-between align-items-center mt-4">
+		<a class="btn-back" asp-action="Index">Back to Session List</a>
+		<button type="submit" class="btn btn-back mt-3">Save Changes</button>
+	</div>
 </form>
-
-
-<div>
-	<a asp-action="Index">Back to List</a>
-</div>
 
 @section Scripts {
 	@{

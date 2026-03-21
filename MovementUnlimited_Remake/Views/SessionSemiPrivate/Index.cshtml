@@ -2,21 +2,27 @@
 
 @{
     ViewData["Title"] = "Semi‑Private Sessions";
+
 }
 
-<h1 class="fw-bold mb-4">Semi‑Private Sessions</h1>
+<h1 class="text-center fw-bold">Semi-Private Sessions</h1>
 
 <div class="d-flex justify-content-end mb-3">
-    <a asp-action="Create" class="btn btn-primary">Create New Session</a>
+    <a class="btn btn-success rounded px-3 py-2 " asp-action="Create"
+            style="min-width:200px; max-height:40px;">
+        <strong>&#x271A; Create Semi-Private Session</strong>
+    </a>
 </div>
 
-<table class="table">
-    <thead>
+<table class="table table-striped mt-4 rounded overflow-hidden">
+    <thead class="border-2 border-opacity-75">
         <tr>
             <th>Date</th>
             <th>Client 1</th>
             <th>Client 2</th>
             <th>Staff</th>
+            <th>Session Type</th>
+            <th>Status</th>
             <th></th>
         </tr>
     </thead>
@@ -27,12 +33,15 @@
             var s2 = group.Sessions[1];
 
             <tr>
-                <td>@s1.Session.SessionDate.ToShortDateString()</td>
+                <td>@s1.Session.SessionDate.ToString("yyyy-MM-dd")</td>
                 <td>@s1.Session.Client.SummaryName</td>
                 <td>@s2.Session.Client.SummaryName</td>
                 <td>@s1.Session.Staff.FormalName</td>
+                <td>@s1.Session?.SessionType?.Name</td>
+                <td>@s1.Session?.SessionStatus</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@s1.Session.GroupID" class="btn btn-warning btn-sm">Edit</a>
+                    <a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@s1.Session.GroupID"
+                       data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
                 </td>
             </tr>
         }

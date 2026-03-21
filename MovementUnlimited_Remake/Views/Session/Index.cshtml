@@ -76,9 +76,9 @@
 					<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio">
 						@Template.Physio
 					</a>
-					<a class="dropdown-item" asp-controller="Session" asp-action="CreateSemiPrivate" asp-route-template="@Template.SemiPrivate">
+@* 					<a class="dropdown-item" asp-controller="Session" asp-action="CreateSemiPrivate" asp-route-template="@Template.SemiPrivate">
 					@Template.SemiPrivate
-				</a>
+				</a> *@
 				</div>
 			</div>
 		</div>
@@ -133,8 +133,11 @@
 						@Html.DisplayFor(modelItem => item.SessionStatus)
 					</td>
 					<td class="text-end pe-4">
+				@if (item.SessionStatus != SessionStatus.Archived)
+				{
 						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+				}
 						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
 						@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
