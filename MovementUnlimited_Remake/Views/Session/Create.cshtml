@@ -26,7 +26,7 @@
 		<!--ACCORDION SESSION INFO-->
 		<div class="accordion-item">
 			<h2 class="accordion-header">
-				<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSession" aria-expanded="false" aria-controls="collapseSession">
+				<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSession" aria-expanded="false" aria-controls="collapseSession">
 					<span class="accordion-title d-flex align-items-center">
 						Session Info
 						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
@@ -39,7 +39,7 @@
 					<div class="row">
 						<div class="col-4">
 							<div class="form-group">
-								<label asp-for="Session.Client.SummaryName" class="control-label"></label>
+								<label asp-for="Session.Client.SummaryName" class="control-label required"></label>
 								<select asp-for="Session.ClientID" class="form-control select2" asp-items="ViewBag.ClientID">
 									<option value="" disabled selected hidden>Select a Client:</option>
 								</select>
@@ -48,7 +48,7 @@
 						</div>
 						<div class="col-4">
 							<div class="form-group mb-3">
-								<label asp-for="Session.Staff.FormalName" class="control-label"></label>
+								<label asp-for="Session.Staff.FormalName" class="control-label required"></label>
 								<select asp-for="Session.StaffID" class="form-control select2" asp-items="ViewBag.StaffID">
 									<option value="" disabled selected hidden>Select a Staff:</option>
 								</select>
@@ -58,7 +58,7 @@
 
 						<div class="col-4">
 							<div class="form-group mb-3">
-								<label asp-for="Session.SessionDate" class="control-label"></label>
+								<label asp-for="Session.SessionDate" class="control-label required"></label>
 								<input asp-for="Session.SessionDate" class="form-control" />
 								<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 							</div>
@@ -70,11 +70,11 @@
 		<!--ACCORDION ADMIN SECTION-->
 		<div class="accordion-item">
 			<h2 class="accordion-header">
-				<button class="accordion-button py-3 px-4 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdmin" aria-expanded="false" aria-controls="collapseAdmin">
+				<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdmin" aria-expanded="false" aria-controls="collapseAdmin">
 					<span class="accordion-title d-flex align-items-center">
 						Admin Section
 						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
-							 title="This section contains the general information about the session list including the client's name and date of birth, the teacher assigned and the date when the form was created.">
+							 title="This section is filled up by the admin.">
 					</span>
 				</button>
 			</h2>
@@ -85,7 +85,7 @@
 							<div class="form-group mt-3">
 								<label asp-for="Session.AdminNote" class="control-label"></label>
 								<textarea asp-for="Session.AdminNote" class="form-control" value="Sample notes"></textarea>
-								<span asp-validation-for="Session.AdminNote" class="text-danger"></span>
+								@* <span asp-validation-for="Session.AdminNote" class="text-danger"></span> *@
 							</div>
 						</div>
 						<div class="col">
@@ -94,7 +94,7 @@
 									<div class="form-group">
 										<label asp-for="Session.AdminInitial" class="control-label"></label>
 										<input asp-for="Session.AdminInitial" class="form-control">
-										<span asp-validation-for="Session.AdminInitial" class="text-danger"></span>
+										@* <span asp-validation-for="Session.AdminInitial" class="text-danger"></span> *@
 									</div>
 								</div>
 							</div>
@@ -202,6 +202,7 @@
 				</div>
 			</div>
 		</div>
+	</div>
 </form>
 
 @section Scripts {
