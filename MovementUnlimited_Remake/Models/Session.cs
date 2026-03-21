@@ -21,6 +21,7 @@ namespace MovementUnlimited_Remake.Models
         public SessionType? SessionType { get; set; }
 
         public Template Template { get; set; }
+
         #region Admin Notes
         [Display(Name = "Admin Notes")]
         [StringLength(500, ErrorMessage = "Note cannot be more than 500 characters long.")]
@@ -125,8 +126,11 @@ namespace MovementUnlimited_Remake.Models
         #endregion
         public virtual List<SessionExercise> SessionExercises { get; set; } = new List<SessionExercise>();
 
+        [Required(ErrorMessage = "Client name is required.")]
         public int ClientID { get; set; }
         public Client? Client { get; set; }
+
+        [Required(ErrorMessage = "Staff name is required.")]
         public int StaffID { get; set; }
         public Staff? Staff { get; set; }
         public int? GroupID { get; set; }

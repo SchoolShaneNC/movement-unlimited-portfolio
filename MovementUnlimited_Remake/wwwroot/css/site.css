@@ -169,33 +169,6 @@ label.required::after {
     --bs-breadcrumb-divider: '>';
 }
 
-/*.breadcrumb a {
-    color: #6c757d;
-}
-
-.breadcrumb a:hover {
-    color: #0D6EFD;
-}
-*/
-
-/*skip link*/
-/*.skip-link {
-    position: absolute;
-    top: 40px;
-    left: 0;
-    background-color: #000;
-    color: #fff;
-    padding: 8px 16px;
-    z-index: 1000;
-    transition: top 0.3s ease-in-out;
-}*/
-
-
-/*.mx-7 {
-    margin-left: 4rem;
-    margin-right: 4rem;
-}*/
-
 .btn-filter:hover,
 .btn-table:hover,
 .btn-back:hover {
@@ -298,8 +271,18 @@ table tbody tr {
 }
 
 .accordion-title {
+    color: black;
     font-size: 1.2rem;
     font-weight: 600;
+}
+
+.select2 {
+    border-width: 1px;
+    border-color: black;
+}
+
+.form-select {
+    border: 1px solid black;
 }
 
 /* William changes to fix drop down*/
