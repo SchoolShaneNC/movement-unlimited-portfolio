@@ -98,6 +98,12 @@ StyleCopReport.xml
 *.svclog
 *.scc
 
+#Database files
+*.mdf
+*.ldf
+*.db-wal
+*.db-shm
+
 # Chutzpah Test files
 _Chutzpah*
 
