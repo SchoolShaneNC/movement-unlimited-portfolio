@@ -53,21 +53,23 @@
 			</div>
 		</div>
 
-		<div class="col-md d-flex justify-content-md-end gap-3 mt-3">
+		<div class="col-auto d-flex align-items-start justify-content-end">
 
 			<!-- Download Button -->
-			<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-
-			<a asp-controller="Session" asp-action="DownloadSessions" class="btn btn-success rounded px-3 py-2" style="min-width:200px; max-height:40px;">
-				<i class="bi bi-download text-white" style="background:transparent;"></i><b> Download Sessions Summary</b>
-			</a>
+			<div>
+				<a asp-controller="Session" asp-action="DownloadSessions" class="btn btn-success rounded px-3 py-2 me-2"
+				   style="min-width:100px; max-height:40px;" data-bs-toggle="tooltip" data-bs-placement="top"
+				   title="Download session summary">
+					<i class="bi bi-download text-white" style="background:transparent;"></i><b> Download</b>
+				</a>
+			</div>
 
 			<!-- Create Session Dropdown -->
 			<div class="dropdown">
-				<button class="btn btn-success rounded px-3 py-2 dropdown-toggle"
-						style="min-width:200px; max-height:40px;"
-						data-bs-toggle="dropdown">
-					<strong>&#x271A; Create New Session</strong>
+				<button class="btn btn-success rounded px-3 py-2 text-decoration-none me-2" 
+						style="min-width: 100px; max-height: 40px;" data-bs-toggle="tooltip" data-bs-placement="top"
+					    title="Add a new session">
+					<strong>&#x271A; Create</strong>
 				</button>
 				<div class="dropdown-menu">
 					<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private">
@@ -81,6 +83,13 @@
 				</a> *@
 				</div>
 			</div>
+
+			<!--Help Button-->
+			<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none me-2"
+					style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
+					data-bs-target="#helpModal">
+				<i class="bi bi-question-circle-fill"></i> Help
+			</button>
 		</div>
 	</div>
 	<table class="table table-striped mt-4 rounded overflow-hidden">
@@ -164,6 +173,80 @@
 			</div>
 		</div>
 	</div>
+	<!--help modal-->
+	<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+		<div class="modal-dialog custom-modal">
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title" id="helpModalLabel">
+						<i class="bi bi-question-circle-fill"></i> Help
+					</h5>
+					<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body ms-2">
+					<p><strong>Managing Sessions:</strong></p>
+					<ul>
+						<li>
+							Click
+							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+								<i class="bi bi-download text-white" style="background:transparent;"></i><b> Download</b>
+							</span>
+							to download session summary.
+						</li>
+						<li>
+							Click
+							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								+ Create
+							</span>
+							to add a new session.
+						</li>
+
+						<li>
+							Click
+							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								Edit
+							</span>
+							to modify session information.
+						</li>
+
+						<li>
+							Click
+							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								Details
+							</span>
+							to view all session information.
+						</li>
+					</ul>
+					<p><strong>Filtering/Searching:</strong></p>
+					<ul>
+						<li>
+							Use the
+							<span class="btn btn-outline-secondary btn-sm">
+								Filter/Search
+							</span>
+							button to find specific items by name or date of birth.
+						</li>
+					</ul>
+					<p><strong>Sorting:</strong></p>
+					<ul>
+						<li>Click the <span class="text-primary text-decoration-underline fw-bold">column headers</span>  to sort the list.</li>
+					</ul>
+				</div>
+
+				<div class="modal-footer">
+					<small class="ms-1">
+						Need more help?
+						<a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+					</small>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
 </form>
 @section Scripts {
 	<script>
@@ -182,6 +265,12 @@
 
 				sessionStorage.removeItem('toastMessage');
 			}
+		});
+	</script>
+	<script>
+		const tooltipTriggerList = document.querySelectorAll('[title]');
+		tooltipTriggerList.forEach(el => {
+			new bootstrap.Tooltip(el);
 		});
 	</script>
 }
