@@ -36,10 +36,14 @@
     <!-- Action Buttons -->
     <div class="dashboard-actions">
 
-        <a asp-controller="Session" asp-action="Create" class="dashboard-card">
-            <img src="~/images/SessionCreate.png" alt="New Session">
-            <h2>New Session</h2>
-            <p>Create a new session</p>
+        <a asp-controller="Session" asp-action="Create" class="dashboard-card d-flex">
+            <div>
+                <img src="~/images/SessionCreate.png" alt="New Session">
+            </div>
+           <div>
+                <h2>New Session</h2>
+                <p>Create a new session</p>
+           </div>
         </a>
 
         <a asp-controller="Client" asp-action="Create" class="dashboard-card">
@@ -60,7 +64,7 @@
                 <tr>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionDate)</th>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().Client)</th>
-                    <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionType)</th>
+                    <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionType.Name)</th>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().Staff)</th>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionStatus)</th>
                     <th></th>
@@ -92,10 +96,15 @@
                         @if (session.SessionStatus != SessionStatus.Archived)
                         {
                             <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
-                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+                                    <i class="bi bi-pencil-square"></i>
+                           </a>
                         }
                             <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
-                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+                                    <i class="bi bi-layout-text-sidebar-reverse"></i>
+
+                           </a>
                             @* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
  *@					</td>
                     </tr>

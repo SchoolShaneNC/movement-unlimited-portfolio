@@ -10,14 +10,21 @@
 
 <!--main details content-->
 <div class="details">
+    <!--export pdf-->
     <div class="d-flex justify-content-between align-items-center mt-4">
         <h1>@Html.DisplayFor(model => model.Client.SummaryName) - @Html.DisplayFor(model => model.SessionType.Name)</h1>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
         <a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID"
            class="btn btn-success rounded px-3 py-2 mt-3 text-decoration-none" style="min-width: 200px; max-height: 40px;">
-            <strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export to PDF</strong>
+            <strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export</strong>
         </a>
     </div>
+    <!--Help Button-->
+    <button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none me-2"
+            style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
+            data-bs-target="#helpModal">
+        <i class="bi bi-question-circle-fill"></i> Help
+    </button>
     <hr />
     <!--details row 1: SESSION INFORMATION-->
     <div class="card shadow-sm mb-4">

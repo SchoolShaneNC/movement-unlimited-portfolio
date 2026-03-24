@@ -18,11 +18,10 @@
 	<input type="hidden" asp-for="@Model.Session.ID" />
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-	<h1 class="fw-bold">Edit Session</h1>
-		<h4><span>
+	<h3>
+		<span>
 			<strong>Client:</strong> @Model.Session.Client.SummaryName
 		</span>
-
 
 		<span class="text-muted">|</span>
 
@@ -35,7 +34,7 @@
 		<span>
 			<strong>Date:</strong> @Model.Session.SessionDate.ToString("MMM dd, yyyy")
 		</span>
-	</h4>
+	</h3>
 	<div class="form-group">
 		<label asp-for="Session.SessionTypeID" class="control-label" hidden></label>
 		<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID" hidden></select>
@@ -47,8 +46,7 @@
 	<hr />
 	<div class="accordion mb-3" id="accordionSession">
 		<!--ACCORDION SESSION INFO-->
-<<<<<<< HEAD
-		<div class="accordion-item">
+		<div class="accordion-item visually-hidden">
 			<h2 class="accordion-header">
 				<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSession" aria-expanded="false" aria-controls="collapseSession">
 					<span class="accordion-title d-flex align-items-center">
@@ -79,15 +77,18 @@
 								<span asp-validation-for="Session.StaffID" class="text-danger"></span>
 							</div>
 						</div>
-				<input asp-for="Session.ClientID" class="form-control" hidden />
-				<input asp-for="Session.StaffID" class="form-control" hidden />
-@* 						<div class="col-4">
+						<div class="col-4">
 							<div class="form-group mb-3">
 								<label asp-for="Session.SessionDate" class="control-label required"></label>
 								<input asp-for="Session.SessionDate" class="form-control" />
 								<span asp-validation-for="Session.SessionDate" class="text-danger"></span>
 							</div>
-						</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		<!--ACCORDION ADMIN SECTION-->
 		<div class="accordion-item">
 			<h2 class="accordion-header">
@@ -557,7 +558,8 @@
 							<h2 class="accordion-header">
 								<button class="accordion-button" type="button"
 										data-bs-toggle="collapse"
-										data-bs-target="#summarySessionInfo">
+										data-bs-target="#summarySessionInfo"
+										hidden>
 
 									Session Info
 								</button>
