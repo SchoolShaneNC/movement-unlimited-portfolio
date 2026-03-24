@@ -381,3 +381,28 @@ table tbody tr {
     width: 80px;
     margin-bottom: 15px;
 }
+
+.help-modal-li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.modal-body ul {
+    padding-left: 1.2rem;
+}
+
+.modal-body li {
+    margin-bottom: 8px;
+}
+
+.custom-modal {
+    max-width: 650px;
+}
+
+@media (max-width: 576px) {
+    .custom-modal {
+        max-width: 75%;
+        margin: auto;
+    }
+}

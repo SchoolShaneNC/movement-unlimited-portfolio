@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/MovementUnlimited.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
 
     @await RenderSectionAsync("Head", required: false)
@@ -46,7 +48,7 @@
                         <li class="nav-item">
                             <a class="nav-link @IsActive("Index", "Home")"
                                asp-controller="Home" asp-action="Index">
-                                Home
+                                Dashboard
                             </a>
                         </li>
                         <li class="nav-item">
@@ -58,15 +60,15 @@
                         <li class="nav-item">
                             <a class="nav-link @IsActive(null, "Session")"
                                asp-controller="Session" asp-action="Index">
-                                Solo-Sessions
+                                Sessions
                             </a>
                         </li>
-@*                         <li class="nav-item">
-                            <a class="nav-link @IsActive(null, "SessionSemiPrivate")"
-                               asp-controller="SessionSemiPrivate" asp-action="Index">
-                                Semi-Private-Sessions
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("Help", "Home")"
+                               asp-controller="Home" asp-action="Help">
+                                Help
                             </a>
-                        </li> *@
+                        </li>
                     </ul>
                 </div>
             </div>
