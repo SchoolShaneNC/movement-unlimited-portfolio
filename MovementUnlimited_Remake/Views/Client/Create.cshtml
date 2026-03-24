@@ -19,20 +19,21 @@
 			<div class="form-group mb-3">
 				<label asp-for="FirstName" class="control-label required d-inline-block"
 					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-				<input asp-for="FirstName" class="form-control" />
+				<input asp-for="FirstName" class="form-control" id="firstName"/>
 				<span asp-validation-for="FirstName" class="text-danger"></span>
 			</div>
 			<div class="form-group mb-3">
 				<label asp-for="LastName" class="control-label required"
 					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-				<input asp-for="LastName" class="form-control" />
+				<input asp-for="LastName" class="form-control" id="lastName"/>
 				<span asp-validation-for="LastName" class="text-danger"></span>
 			</div>
 			<div class="form-group mb-3">
 				<label asp-for="DOB" class="control-label required"
 					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 				<input asp-for="DOB" class="form-control" type="date" id="DOB" min="@DateTime.Today.AddYears(-99).ToString("yyyy-MM-dd")"
-					   max="@DateTime.Today.AddYears(-8).ToString("yyyy-MM-dd")" />
+					   max="@DateTime.Today.AddYears(-8).ToString("yyyy-MM-dd")"
+				/>
 				<span asp-validation-for="DOB" class="text-danger"></span>
 			</div>
 			@* 			<div class="form-group mb-3">
@@ -49,7 +50,7 @@
 
 				<button id="createBtn"
 						type="button"
-						class="btn-back ms-auto">
+						class="btn-back ms-auto" >
 					Create
 				</button>
 				<div class="modal fade" id="confirmCreateModal" tabindex="-1">
@@ -69,7 +70,7 @@
 									Cancel
 								</button>
 
-								<button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
+								<button type="submit" class="btn btn-primary" data-bs-dismiss="modal" >
 									Yes, Create
 								</button>
 							</div>
@@ -81,21 +82,60 @@
 	</div>
 </div>
 
-
 @section Scripts {
 	@{
-		await Html.RenderPartialAsync("_ValidationScriptsPartial");
-		<script>
-			document.getElementById('createBtn').addEventListener('click', function () {
+		//script first gets all elements for entry and checks if they are empty instead of valid because
+		//even when empty they still return valid. if any of the input fields are empty then button gets disabled and 
+		//I added css for on disabled for this single button, if everything is entered button appears and works
+		// date picker max and min restrict the button itself for when bad data gets typed in
+		// validateForm() runs on page load so button is greyed out instantly 
+
+		//await Html.RenderPartialAsync("_ValidationScriptsPartial");
+		<partial name="_ValidationScriptsPartial" />
+	//	<script src="~/jsScripts/validationTest.js"></script>
+
+			<script>
+			const firstName = document.getElementById('firstName');
+			const lastName = document.getElementById('lastName');
+			const dob = document.getElementById('DOB');
+			const createBtn = document.getElementById('createBtn');
+
+			function validateForm() {
+				const firstValid = firstName.value.trim() !== '';
+				const lastValid = lastName.value.trim() !== '';
+				const dobValid = dob.value !== '';
+
+				createBtn.disabled = !(firstValid && lastValid && dobValid);
+			}
+
+			firstName.addEventListener('input', validateForm);
+			lastName.addEventListener('input', validateForm);
+			dob.addEventListener('change', validateForm);
+
+			validateForm();
+
+
+				document.getElementById('createBtn').addEventListener('click', function () {
 				const form = this.closest('form')
 
 				if ($(form).valid()) {
+					console.log("this is inside valid if")
 					const modal = new bootstrap.Modal(
 						document.getElementById('confirmCreateModal')
 					);
 					modal.show();
 				}
+
 			});
 		</script>
-	}
-}
+
+
+
+		}
+		}
+
+
+
+
+
+
