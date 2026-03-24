@@ -1,8 +1,4 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Client>
-@* 
-<a class="visually-hidden-focusable" href="#main-content">
-    Skip to main content
-</a> *@
 
 @{
 	// @if (TempData["SuccessMessage"] != null)
@@ -21,12 +17,9 @@
 <form asp-action="Index" method="get" class="client-list" id="#main-content">
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
-
-	<div class="row align-items-start">
-
-
+	<div class="row">
 		<div class="col">
-			<div class="form-horizontal mb-3">
+				<div class="form-horizontal mb-3">
 				<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle"
 						data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
 					Filter/Search @ViewData["numberFilters"]
@@ -54,19 +47,29 @@
 								<input type="submit" name="actionButton" value="Apply" class="btn btn-primary" />
 								<a asp-action="Index" class="btn btn-secondary">Clear</a>
 							</div>
-
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 
-
 		<div class="col-auto d-flex align-items-start justify-content-end">
-			<a asp-action="Create"
-			   class="btn btn-success rounded px-3 py-2 mt-3 text-decoration-none" style="min-width: 200px; max-height: 40px;">
-				<strong>&#x271A; Create New Client</strong>
-			</a>
+			<!--Create Button-->
+			<div>
+				<a asp-action="Create"
+				   class="btn btn-success rounded px-3 py-2 text-decoration-none me-2" style="min-width: 100px; max-height: 40px;"
+				   data-bs-toggle="tooltip" data-bs-placement="top" title="Add a new client">
+					<strong>&#x271A; Create</strong>
+				</a>
+			</div>
+			
+			<!--Help Button-->
+			<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none me-2" 
+					style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal" 
+					data-bs-target="#helpModal">
+				<i class="bi bi-question-circle-fill"></i> Help
+			</button>
+			
 		</div>
 
 	</div>
@@ -124,8 +127,117 @@
 			</div>
 		</div>
 	</div>
+	<!--help modal-->
+	<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+		<div class="modal-dialog custom-modal">
+		@* <div class="modal-dialog modal-lg modal-dialog-centered custom-modal"> *@
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title" id="helpModalLabel">
+						<i class="bi bi-question-circle-fill"></i> Help
+					</h5>
+					<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body ms-2">
+					<p><strong>Managing Clients:</strong></p>
+					<ul>
+						<li>
+							Click
+							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+								<strong>+ Create</strong>
+							</span>
+							to add a new item.
+						</li>
+						<li>
+							Click
+							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								Edit
+							</span>
+							to modify client information.
+						</li>
+
+						<li>
+							Click
+							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								Details
+							</span>
+							to view all client information.
+						</li>
+						@* <li>
+							<div class="dalign-items-center gap-2">
+								<span>Click</span>
+								<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+									<strong>+ Create</strong>
+								</span>
+								<span>to add a new item.</span>
+							</div>
+						</li>
+						<li>
+							<div class="d-flex align-items-center gap-2">
+								<span>Click</span>
+								<span class="btn btn-list btn-sm rounded px-2 py-1 shadow" style="pointer-events:none;">
+									Edit
+								</span>
+								<span>to modify client information.</span>
+							</div>
+						</li>
+						<li>
+							<div class="d-flex align-items-center gap-2">
+								<span>Click</span>
+								<span class="btn btn-list btn-sm rounded px-2 py-1 shadow" style="pointer-events:none;">
+									Details
+								</span>
+								<span>to view all client information.</span>
+							</div>
+						</li> *@
+						@* <li>Click <strong>Create</strong> to add a new client.</li>
+						<li>Click <strong>Edit</strong>to modify client information.</li>
+						<li>Click <strong>Details</strong>to view all client information.</li> *@
+					</ul>
+					<p><strong>Filtering/Searching:</strong></p>
+					<ul>
+						<li>
+							Use the
+							<span class="btn btn-outline-secondary btn-sm">
+								Filter/Search
+							</span>
+							button to find specific items by name or date of birth. 
+						</li>
+						@* <li>
+							<div class=" d-flex align-items-center gap-2">
+								<span>Use the</span>
+								<span class="btn btn-outline-secondary btn-sm">
+									Filter/Search
+								</span>
+								<span>button to find specific items by name or date of birth. </span>
+							</div>
+						</li> *@
+						@* <li>Use the <strong>Filter/Search</strong> button to find specific items by name or date of birth. </li> *@
+					</ul>
+					<p><strong>Sorting:</strong></p>
+					<ul>
+						<li>Click the <span class="text-primary text-decoration-underline fw-bold">column headers</span> to sort the list.</li>
+					</ul>
+				</div>
+
+				<div class="modal-footer">
+					<small class="ms-1">
+						Need more help?
+						<a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+					</small>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
 </form>
+
 @section Scripts {
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 	<script>
 		@if (TempData["ClientCreated"] != null || TempData["ClientUpdated"] != null)
 		{
@@ -144,5 +256,11 @@
 				});
 				</text>
 		}
+	</script>
+	<script>
+		const tooltipTriggerList = document.querySelectorAll('[title]');
+		tooltipTriggerList.forEach(el => {
+			new bootstrap.Tooltip(el);
+		});
 	</script>
 }
