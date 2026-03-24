@@ -478,3 +478,10 @@ table tbody tr {
         margin: auto;
     }
 }
+
+@media (max-width: 1400px) {
+    .summary-card h3 {
+        margin-bottom: 5px;
+        font-size: 1.0rem;
+    }
+}
