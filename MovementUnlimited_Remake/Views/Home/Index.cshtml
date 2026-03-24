@@ -1,20 +1,54 @@
 ﻿@model MovementUnlimited_Remake.ViewModels.RecentSessionVM
 @{
+<<<<<<< HEAD
     ViewData["HideBreadcrumb"] = true;
 }
 
 <div class="dashboard-container">
 
    @*  <h1 class="dashboard-title">Dashboard</h1> *@
+=======
+    // ViewData["Title"] = "Dashboard";
+} 
+
+<div class="dashboard-container">
+
+    <div class="dashboard-summary">
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.TotalClients)</h3>
+            <p>@Model.TotalClients</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.TotalSessions)</h3>
+            <p>@Model.TotalSessions</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.CompletedSessions)</h3>
+            <p>@Model.CompletedSessions</p>
+        </div>
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.IncompleteSessions)</h3>
+            <p>@Model.IncompleteSessions</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.ArchivedSessions)</h3>
+            <p>@Model.ArchivedSessions</p>
+        </div>
+
+    </div>
+>>>>>>> main
 
     <!-- Action Buttons -->
     <div class="dashboard-actions">
-@* 
+
         <a asp-controller="Session" asp-action="Create" class="dashboard-card">
             <img src="~/images/SessionCreate.png" alt="New Session">
             <h2>New Session</h2>
             <p>Create a new session</p>
-        </a> *@
+        </a>
 
         <a asp-controller="Client" asp-action="Create" class="dashboard-card">
             <img src="~/images/ClientCreate.png" alt="New Client">
@@ -42,6 +76,8 @@
             </thead>
 
             <tbody>
+                @if (Model.RecentSessions.Any())
+                {
                 @foreach (var session in Model.RecentSessions)
                 {
                     <tr class="table-row-focus">
@@ -72,10 +108,51 @@
  *@					</td>
                     </tr>
                 }
+                }
             </tbody>
 
         </table>
 
     </div>
+
+
+
+@*         <div class="summary-card">
+            <h3>Session Status</h3>
+
+            <div class="status-row">
+                <span>Completed</span>
+                <span>@Model.CompletedSessions</span>
+            </div>
+                                        design all status totals in one card with rows for each status
+            <div class="status-row">
+                <span>Incomplete</span>
+                <span>@Model.IncompleteSessions</span>
+            </div>
+
+            <div class="status-row">
+                <span>Archived</span>
+                <span>@Model.ArchivedSessions</span>
+            </div>
+        </div> *@
+
+
+@*         <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.TotalClients)</h3>
+            <p>@Model.TotalClients</p>
+        </div>
+                                            design option 2
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.TotalSessions)</h3>
+            <p>@Model.TotalSessions</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Status Summary Totals</h3>
+            <p>@Html.DisplayNameFor(model => model.CompletedSessions): @Model.CompletedSessions</p>
+            <p>@Html.DisplayNameFor(model => model.IncompleteSessions): @Model.IncompleteSessions</p>
+            <p>@Html.DisplayNameFor(model => model.ArchivedSessions): @Model.ArchivedSessions</p>
+        </div> *@
+
 
 </div>
