@@ -26,7 +26,7 @@ namespace MovementUnlimited_Remake.Controllers
 
         // GET: Client
         public async Task<IActionResult> Index(int? page, int? pageSizeID, int? ClientID,
-            string actionButton, string SearchString, DateOnly? filterDOB, string sortDirection = "desc", string sortField = "FirstName")
+            string actionButton, string SearchFullName, int? filterDOB, string sortDirection = "desc", string sortField = "FirstName")
         {
 
             string[] sortOptions = new[] { "SummaryName", "DOB" };
@@ -47,18 +47,42 @@ namespace MovementUnlimited_Remake.Controllers
                  .Include(c => c.Sessions)
                  .AsNoTracking();
 
-            if (!String.IsNullOrEmpty(SearchString))
+            if (!string.IsNullOrEmpty(SearchFullName))
             {
-                string search = SearchString.ToUpper();
+                var parts = SearchFullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-                clients = clients.Where(c =>
-                    c.FirstName.ToUpper().StartsWith(search)
-                    || c.LastName.ToUpper().StartsWith(search));
+                if (parts.Length == 1)
+                {
+                    string initial = parts[0].Trim()[0].ToString().ToLower();
+
+                    //Match either first OR last initial
+                    clients = clients.Where(c =>
+                        c.FirstName.ToLower().StartsWith(initial) ||
+                        c.LastName.ToLower().StartsWith(initial)
+                    );
+                }
+                else if (parts.Length >= 2)
+                {
+                    string firstInitial = parts[0].Trim()[0].ToString().ToLower();
+                    string lastInitial = parts[1].Trim()[0].ToString().ToLower();
+
+                    //Match both initials
+                    clients = clients.Where(c =>
+                        c.FirstName.ToLower().StartsWith(firstInitial) &&
+                        c.LastName.ToLower().StartsWith(lastInitial)
+                    );
+                }
+
                 numberFilters++;
             }
             if (filterDOB.HasValue)
             {
-                clients = clients.Where(c => c.DOB == filterDOB.Value);
+                /*clients = clients.Where(c => c.DOB == filterDOB.Value);
+                numberFilters++;*/
+                var startDate = new DateOnly(filterDOB.Value, 1, 1);
+                var endDate = new DateOnly(filterDOB.Value, 12, 31);
+
+                clients = clients.Where(c => c.DOB >= startDate && c.DOB <= endDate);
                 numberFilters++;
             }
             //Give feedback about the state of the filters
