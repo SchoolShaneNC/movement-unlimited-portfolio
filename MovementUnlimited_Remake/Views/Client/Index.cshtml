@@ -37,15 +37,15 @@
 						<div class="d-flex flex-wrap gap-3 align-items-end">
 
 							<div class="form-group">
-								<label>Search Name:
+								<label>Search by client name:
 									<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
-										 title="Search client name by their first name, last name, or by initial.">
+										 title="Search client by their full name or first name and last name initial.">
 								</label>
-								@Html.TextBox("SearchString", null, new { @class = "form-control", style = "width:220px" })
+								@Html.TextBox("SearchFullName", null, new { @class = "form-control", style = "width:320px" })
 							</div>
 							<div class="form-group">
 								<label>Filter by Date of Birth:</label>
-								<input type="date" name="filterDOB"
+								<input type="number" name="filterDOB"
 									   value="@Context.Request.Query["filterDOB"]"
 									   class="form-control" style="width:180px" />
 							</div>
