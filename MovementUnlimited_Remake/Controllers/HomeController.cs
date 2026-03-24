@@ -28,10 +28,19 @@ namespace MovementUnlimited_Remake.Controllers
                  .Include(s => s.Client)
                  .Include(s => s.SessionType)
                  .Include(s => s.Staff)
+                 .Where(s => s.SessionStatus == Models.SessionStatus.Incomplete)
                  .OrderByDescending(s => s.SessionDate)
                  .Take(5)
-                 .ToList()
+                 .ToList(),
+                 
+                TotalClients = _context.Clients.Count(),
+                TotalSessions = _context.Sessions.Count(),
+
+                CompletedSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Complete),
+                IncompleteSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Incomplete),
+                ArchivedSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Archived)
             };
+
 
             return View(model);
 
