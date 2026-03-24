@@ -1,11 +1,36 @@
 ﻿@model MovementUnlimited_Remake.ViewModels.RecentSessionVM
 @{
     // ViewData["Title"] = "Dashboard";
-}
+} 
 
 <div class="dashboard-container">
 
-    <h1 class="dashboard-title">Dashboard</h1>
+    <div class="dashboard-summary">
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.TotalClients)</h3>
+            <p>@Model.TotalClients</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.TotalSessions)</h3>
+            <p>@Model.TotalSessions</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.CompletedSessions)</h3>
+            <p>@Model.CompletedSessions</p>
+        </div>
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.IncompleteSessions)</h3>
+            <p>@Model.IncompleteSessions</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>@Html.DisplayNameFor(model => model.ArchivedSessions)</h3>
+            <p>@Model.ArchivedSessions</p>
+        </div>
+
+    </div>
 
     <!-- Action Buttons -->
     <div class="dashboard-actions">
@@ -81,30 +106,6 @@
 
     </div>
 
-    <div class="dashboard-summary">
-        <div class="summary-card">
-            <h3>@Html.DisplayNameFor(model => model.TotalClients)</h3>
-            <p>@Model.TotalClients</p>
-        </div>
-
-        <div class="summary-card">
-            <h3>@Html.DisplayNameFor(model => model.TotalSessions)</h3>
-            <p>@Model.TotalSessions</p>
-        </div>
-
-        <div class="summary-card">
-            <h3>@Html.DisplayNameFor(model => model.CompletedSessions)</h3>
-            <p>@Model.CompletedSessions</p>
-        </div>
-        <div class="summary-card">
-            <h3>@Html.DisplayNameFor(model => model.IncompleteSessions)</h3>
-            <p>@Model.IncompleteSessions</p>
-        </div>
-
-        <div class="summary-card">
-            <h3>@Html.DisplayNameFor(model => model.ArchivedSessions)</h3>
-            <p>@Model.ArchivedSessions</p>
-        </div>
 
 
 @*         <div class="summary-card">
@@ -143,8 +144,6 @@
             <p>@Html.DisplayNameFor(model => model.IncompleteSessions): @Model.IncompleteSessions</p>
             <p>@Html.DisplayNameFor(model => model.ArchivedSessions): @Model.ArchivedSessions</p>
         </div> *@
-
-    </div>
 
 
 </div>

@@ -382,9 +382,6 @@ table tbody tr {
     margin-bottom: 15px;
 }
 
-<<<<<<< HEAD
-
-
 
 .dashboard-summary {
     display: flex;
@@ -457,7 +454,6 @@ table tbody tr {
         font-weight: 600;
         margin: 0;
     }*/
-=======
 .help-modal-li {
     display: flex;
     align-items: center;
@@ -482,4 +478,3 @@ table tbody tr {
         margin: auto;
     }
 }
->>>>>>> df1433b956887f87967a23244453f7c1fac7ec9e
