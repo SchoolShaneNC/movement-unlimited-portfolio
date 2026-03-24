@@ -12,6 +12,8 @@
     var title = ViewData["Title"]?.ToString();
 }
 
+@if (!(ViewData["HideBreadcrumb"] as bool? ?? false))
+{
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
 
@@ -52,3 +54,4 @@
 
     </ol>
 </nav>
+}

@@ -21,7 +21,7 @@
     </a>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
+            <div class="container">
                 <a data-bs-toggle="tooltip" data-bs-placement="bottom" title="Home" asp-controller="Home" asp-action="Index">
                     <img src="~/images/MU-logo.png" alt="Movement Unlimited Logo" height="55">
                 </a>
@@ -75,7 +75,7 @@
         </nav>
     </header>
     @* maincontent *@
-    <div class="container-fluid px-5">
+    <div class="container px-5">
         <main id="main-content" role="main">
             @await Html.PartialAsync("_Breadcrumbs")
             @RenderBody()
