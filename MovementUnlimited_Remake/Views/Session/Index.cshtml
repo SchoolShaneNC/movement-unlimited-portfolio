@@ -67,7 +67,7 @@
 			<!-- Create Session Dropdown -->
 			<div class="dropdown">
 				<button class="btn btn-success rounded px-3 py-2 text-decoration-none me-2" 
-						style="min-width: 100px; max-height: 40px;" data-bs-toggle="tooltip" data-bs-placement="top"
+						style="min-width: 100px; max-height: 40px;" data-bs-toggle="dropdown" data-bs-placement="top"
 					    title="Add a new session">
 					<strong>&#x271A; Create</strong>
 				</button>
@@ -266,8 +266,7 @@
 				sessionStorage.removeItem('toastMessage');
 			}
 		});
-	</script>
-	<script>
+
 		const tooltipTriggerList = document.querySelectorAll('[title]');
 		tooltipTriggerList.forEach(el => {
 			new bootstrap.Tooltip(el);
