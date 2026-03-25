@@ -1,0 +1,42 @@
+﻿@model IEnumerable<MovementUnlimited_Remake.ViewModels.SemiPrivateVM>
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-success rounded px-3 py-2 " asp-action="Create"
+       style="min-width:200px; max-height:40px;">
+        <strong>&#x271A; Create Semi-Private Session</strong>
+    </a>
+</div>
+
+<table class="table table-striped mt-4 rounded overflow-hidden">
+    <thead class="border-2 border-opacity-75">
+        <tr>
+            <th>Date</th>
+            <th>Client 1</th>
+            <th>Client 2</th>
+            <th>Staff</th>
+            <th>Session Type</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var group in Model)
+        {
+            var s1 = group.Sessions[0];
+            var s2 = group.Sessions[1];
+
+            <tr>
+                <td>@s1.Session.SessionDate.ToString("yyyy-MM-dd")</td>
+                <td>@s1.Session.Client.SummaryName</td>
+                <td>@s2.Session.Client.SummaryName</td>
+                <td>@s1.Session.Staff.FormalName</td>
+                <td>@s1.Session?.SessionType?.Name</td>
+                <td>@s1.Session?.SessionStatus</td>
+                <td>
+                    <a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@s1.Session.GroupID"
+                       data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

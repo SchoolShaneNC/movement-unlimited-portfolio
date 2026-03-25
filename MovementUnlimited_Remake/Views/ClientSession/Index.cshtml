@@ -21,23 +21,6 @@
 			</div>
 		</form>
 	</div>
-
-@* 	<div class="col-md d-flex justify-content-md-end mt-3 mt-md-0 ">
-		<button type="button" class="btn btn-success rounded px-3 py-2 mt-3" style="min-width: 200px; max-height: 40px;" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-			<strong>&#x271A; Create New Session</strong>
-		</button>
-		<div class="dropdown-menu">
-			<a class="dropdown-item" asp-action="Create" asp-route-template="@Template.Private" asp-route-clientID="@client.ID">
-				@Template.Private
-			</a>
-			<a class="dropdown-item" asp-action="Create" asp-route-template="@Template.Physio" asp-route-clientID="@client.ID">
-				@Template.Physio
-			</a>
-							<a class="dropdown-item" asp-action="Create" asp-route-template="@Template.SemiPrivate">
-					@Template.SemiPrivate
-				</a>
-		</div>
-	</div> *@
 </div>
 <form asp-action="Index" method="get">
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
@@ -83,10 +66,10 @@
 						@Html.DisplayFor(modelItem => item.SessionStatus)
 					</td>
 					<td class="text-end pe-4">
-					@if (item.SessionStatus != SessionStatus.Archived)
+						@if (item.SessionStatus != SessionStatus.Archived)
 						{
 							<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
-							data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
 						}
 						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
@@ -106,6 +89,22 @@
 			 style="background-color:#d1e7dd; color:#0f5132; border:1px solid #badbcc; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
 			<div style="display: flex; align-items: center;">
 				<div class="toast-body" id="toastMessage" style="font-weight:500;">
+				</div>
+				<button type="button" class="btn-close btn-close-dark me-2 m-auto"
+						data-bs-dismiss="toast"></button>
+			</div>
+		</div>
+	</div>
+	<!-- Error toast -->
+	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
+		<div id="errorToast"
+			 class="toast align-items-center border-0"
+			 role="alert"
+			 aria-live="assertive"
+			 aria-atomic="true"
+			 style="background-color:#f8d7da; color:#842029; border:1px solid #f5c2c7; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
+			<div style="display: flex; align-items: center;">
+				<div class="toast-body" style="font-weight:500;">
 				</div>
 				<button type="button" class="btn-close btn-close-dark me-2 m-auto"
 						data-bs-dismiss="toast"></button>
@@ -153,14 +152,18 @@
 			.catch(err => console.error(err));
 		});
 		document.addEventListener("DOMContentLoaded", function () {
-		var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
-		var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
-		if (message || feedback) {
-			document.getElementById("toastMessage").innerHTML = (feedback || "");
-			const toastEl = document.getElementById("successToast");
-			const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
-			toast.show();
-		}
+			var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
+			var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
+			var toastType = @Html.Raw(Json.Serialize(TempData["ToastType"])); // "success" or "error"
+
+			if (message || feedback) {
+				const toastEl = document.getElementById(toastType === "error" ? "errorToast" : "successToast");
+				if (toastEl) {
+					toastEl.querySelector(".toast-body").innerHTML = feedback || message || "";
+					const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+					toast.show();
+				}
+			}
 		});
 	</script>
 }

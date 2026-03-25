@@ -370,11 +370,11 @@ namespace MovementUnlimited_Remake.Controllers
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel, int clientID)
         {
             string feedBack = string.Empty;
+            string error = string.Empty;
             if (theExcel == null || theExcel.Length == 0)
             {
-                // No file uploaded — just return a friendly message
-                feedBack = "No file uploaded. Nothing to import.";
-                TempData["Feedback"] = feedBack;
+                TempData["Feedback"] = "&#10007; Error: No file uploaded.";
+                TempData["ToastType"] = "error";
                 return RedirectToAction(nameof(Index), new { clientID });
             }
 
@@ -524,6 +524,9 @@ namespace MovementUnlimited_Remake.Controllers
                                 _context.Sessions.Add(session);
                                 _context.SaveChanges();
                                 successCount++;
+                                feedBack = $"&#10003; Successfully imported {successCount} record(s).";
+                                TempData["Feedback"] = feedBack;
+                                TempData["ToastType"] = errorCount > 0 ? "error" : "success";
                             }
                             catch (DbUpdateException dex)
                             {
@@ -543,6 +546,10 @@ namespace MovementUnlimited_Remake.Controllers
                                     feedBack += "Error: Session record was rejected because it was not in the correct format.<br />";
                                 else
                                     feedBack += "Error: Session record caused an error.<br />";
+
+                                feedBack = $"Error: {ex.GetBaseException().Message}";
+                                TempData["Feedback"] = feedBack;
+                                TempData["ToastType"] = "error";
                             }
                             feedBack += "&#10003; Successfully imported " + (successCount).ToString() +
                                         " record.";
