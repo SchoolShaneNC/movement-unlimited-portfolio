@@ -26,7 +26,7 @@
 			<th></th>
 		</tr>
 	</thead>
-	<tbody>
+	<tbody class="border-2 border-opacity-75">
 		@foreach (var item in Model)
 		{
 			<tr class="table-row-focus">
@@ -45,11 +45,15 @@
 				<td class="text-end pe-4">
 					@if (item.SessionStatus != SessionStatus.Archived)
 					{
-						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
-						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+						<a class="btn btn-list shadow me-2" asp-action="Edit" asp-route-id="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+							<i class="bi bi-pencil-square"></i>
+						</a>
 					}
 					<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-					   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
+					   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+						<i class="bi bi-layout-text-sidebar-reverse"></i>
+					</a>
 					@*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
 				</td>
 			</tr>
