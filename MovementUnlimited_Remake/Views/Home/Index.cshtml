@@ -36,20 +36,24 @@
     <!-- Action Buttons -->
     <div class="dashboard-actions">
 
+        <a asp-controller="Client" asp-action="Create" class="dashboard-card d-flex">
+            <div>
+                <img src="~/images/ClientCreate.png" alt="New Client">
+            </div>
+           <div>
+                <h2>New Client</h2>
+                <p>Add a new client</p>
+           </div>
+        </a>
+
         <a asp-controller="Session" asp-action="Create" class="dashboard-card d-flex">
             <div>
                 <img src="~/images/SessionCreate.png" alt="New Session">
             </div>
-           <div>
+            <div>
                 <h2>New Session</h2>
                 <p>Create a new session</p>
-           </div>
-        </a>
-
-        <a asp-controller="Client" asp-action="Create" class="dashboard-card">
-            <img src="~/images/ClientCreate.png" alt="New Client">
-            <h2>New Client</h2>
-            <p>Add a new client</p>
+            </div>
         </a>
 
     </div>
@@ -67,7 +71,7 @@
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionType.Name)</th>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().Staff)</th>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionStatus)</th>
-                    <th></th>
+                    <th class="actions"></th>
                 </tr>
             </thead>
 
