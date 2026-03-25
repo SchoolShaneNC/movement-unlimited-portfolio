@@ -53,23 +53,42 @@ namespace MovementUnlimited_Remake.Controllers
 
                 if (parts.Length == 1)
                 {
-                    string initial = parts[0].Trim()[0].ToString().ToLower();
+                    string term = parts[0].Trim().ToLower();
 
-                    //Match either first OR last initial
-                    clients = clients.Where(c =>
-                        c.FirstName.ToLower().StartsWith(initial) ||
-                        c.LastName.ToLower().StartsWith(initial)
-                    );
+                    if (term.Length == 1)
+                    {
+                        //Initial search
+                        clients = clients.Where(c =>
+                            c.FirstName.ToLower().StartsWith(term) ||
+                            c.LastName.ToLower().StartsWith(term)
+                        );
+                    }
+                    else
+                    {
+                        //Full name search
+                        clients = clients.Where(c =>
+                            c.FirstName.ToLower().Contains(term) ||
+                            c.LastName.ToLower().Contains(term)
+                        );
+                    }
                 }
                 else if (parts.Length >= 2)
                 {
-                    string firstInitial = parts[0].Trim()[0].ToString().ToLower();
-                    string lastInitial = parts[1].Trim()[0].ToString().ToLower();
+                    string firstPart = parts[0].Trim().ToLower();
+                    string lastPart = parts[1].Trim().ToLower();
 
-                    //Match both initials
                     clients = clients.Where(c =>
-                        c.FirstName.ToLower().StartsWith(firstInitial) &&
-                        c.LastName.ToLower().StartsWith(lastInitial)
+                        //First name: full or initial
+                        (firstPart.Length == 1
+                            ? c.FirstName.ToLower().StartsWith(firstPart)
+                            : c.FirstName.ToLower().Contains(firstPart)
+                        )
+                        &&
+                        //Last name: full or initial
+                        (lastPart.Length == 1
+                            ? c.LastName.ToLower().StartsWith(lastPart)
+                            : c.LastName.ToLower().Contains(lastPart)
+                        )
                     );
                 }
 
