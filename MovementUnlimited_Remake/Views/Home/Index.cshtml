@@ -71,7 +71,7 @@
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionType.Name)</th>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().Staff)</th>
                     <th>@Html.DisplayNameFor(model => model.RecentSessions.First().SessionStatus)</th>
-                    <th class="actions"></th>
+                    <th></th>
                 </tr>
             </thead>
 
@@ -99,7 +99,7 @@
                         <td class="text-end pe-4">
                         @if (session.SessionStatus != SessionStatus.Archived)
                         {
-                            <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
+                            <a class="btn btn-list shadow me-2" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
                                     <i class="bi bi-pencil-square"></i>
                            </a>

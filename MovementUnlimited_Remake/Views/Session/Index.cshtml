@@ -37,8 +37,11 @@
 						</div>
 						<div class="row">
 							<div class="form-group col-md-6">
-								<label class="control-label">Search Client Name:</label>
-								@Html.TextBox("SearchString", null, htmlAttributes: new { @class = "form-control" })
+								<label class="control-label">Search by Client Name:
+									<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
+										 title="Search client by their full name or first name and last name initial.">
+								</label>
+								@Html.TextBox("SearchFullName", null, htmlAttributes: new { @class = "form-control" })
 							</div>
 							<div class="form-group col-md-4 align-self-end">
 								<input type="submit" name="actionButton" value="Filter"
@@ -155,14 +158,15 @@
 						<li>
 							Click
 							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
-								<i class="bi bi-download text-white" style="background:transparent;"></i><b> Download</b>
+								<i class="bi bi-download text-white" style="background:transparent;"></i>
+								<b> Download</b>
 							</span>
 							to download session summary.
 						</li>
 						<li>
 							Click
-							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								+ Create
+							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+								<b>+ Create</b>
 							</span>
 							to add a new session.
 						</li>
@@ -170,7 +174,7 @@
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								Edit
+								<i class="bi bi-pencil-square"></i>
 							</span>
 							to modify session information.
 						</li>
@@ -178,7 +182,7 @@
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								Details
+								<i class="bi bi-layout-text-sidebar-reverse"></i>
 							</span>
 							to view all session information.
 						</li>
@@ -190,7 +194,8 @@
 							<span class="btn btn-outline-secondary btn-sm">
 								Filter/Search
 							</span>
-							button to find specific items by name or date of birth.
+							button to:
+							<p>- filter by instructor, search by client name, and filter by date ranges.</p>
 						</li>
 					</ul>
 					<p><strong>Sorting:</strong></p>

@@ -10,330 +10,333 @@
 
 <!--main details content-->
 <div class="details">
-    <!--export pdf-->
-    <div class="d-flex justify-content-between align-items-center mt-4">
-        <h1>@Html.DisplayFor(model => model.Client.SummaryName) - @Html.DisplayFor(model => model.SessionType.Name)</h1>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-        <a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID"
-           class="btn btn-top btn-success rounded px-3 py-2 mt-3 text-decoration-none">
-            <strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export</strong>
-        </a>
-    </div>
-    <!--Help Button-->
-    <button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none me-2"
-            style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
-            data-bs-target="#helpModal">
-        <i class="bi bi-question-circle-fill"></i> Help
-    </button>
-    <hr />
-    <!--details row 1: SESSION INFORMATION-->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-light">
-            <h5 class="mb-0">
-                <i class="bi bi-calendar-event me-2"></i> Session Information
-            </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-4">
-                    <dl class="row">
-                        <dt class="col-sm-5">Date</dt>
-                        <dd class="col-sm-7">@Html.DisplayFor(model => model.SessionDate)</dd>
-                        <dt class="col-sm-5">Instructor</dt>
-                        <dd class="col-sm-7">@Html.DisplayFor(model => model.Staff.FormalName)</dd>
-                        <dt class="col-sm-5">Status</dt>
-                        <dd class="col-sm-7">@Html.DisplayFor(model => model.SessionStatus)</dd>
-                    </dl>
-                </div>
-                <div class="col-md-8">
-                    <dl class="row">
-                        <dt class="col-sm-3">Admin</dt>
-                        <dd class="col-sm-9">
-                            @Html.DisplayFor(model => model.AdminInitial) -
-                            @Html.DisplayFor(model => model.AdminNote)
-                        </dd>
-                        <dt class="col-sm-3">Payment</dt>
-                        <dd class="col-sm-9">
-                            <i class="bi @(Model.HasNextAppointment ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        </dd>
-                        <dt class="col-sm-3">Cancelled</dt>
-                        <dd class="col-sm-9">
-                            <i class="bi @(Model.IsCancelled ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        </dd>
-                    </dl>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--details row 2: SESSION CHECKLIST-->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-light">
-            <h5 class="mb-0">
-                <i class="bi bi-check2-square me-2"></i> Session Checklist
-            </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-4">
-                    <p>
-                        <i class="bi @(Model.HasNextAppointment ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        Next Appointment Booked
-                    </p>
-                    <p>
-                        <i class="bi @(Model.HasCommProgress ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        Communication Progress
-                    </p>
-                    <p>
-                        <i class="bi @(Model.IsReadyToProgress ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        Ready to Progress
-                    </p>
-                </div>
-                <div class="col-md-4">
-                    <p>
-                        <i class="bi @(Model.IsCourseCorrectionNeed ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        Course Correction Needed
-                    </p>
-                    <p>
-                        <i class="bi @(Model.IsTeamConsult ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        Team Consult
-                    </p>
-                    <p>
-                        <i class="bi @(Model.IsReferredExternally ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        Referred Externally
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-    @if (Model?.SessionType.ID == 2)
-    {
-        <!--details row 3: PHYSIO-->
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-light">
-                <h5 class="mb-0">
-                    <i class="bi-list-check"></i> Physiotheraphy Checklist
-                </h5>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-4">
-                        <dl class="row">
-                            <dt class="col-sm-7">
-                                @Html.DisplayNameFor(model => model.OngoingAmountUsed)
-                            </dt>
-                            <dd class="col-sm-5">
-                                @Html.DisplayFor(model => model.OngoingAmountUsed)
-                            </dd>
-                            <dt class="col-sm-7">
-                                @Html.DisplayNameFor(model => model.InsuranceCompany)
-                            </dt>
-                            <dd class="col-sm-5">
-                                @Html.DisplayFor(model => model.InsuranceCompany)
-                            </dd>
-                            <dt class="col-sm-7">
-                                @Html.DisplayNameFor(model => model.CoverageAmountPerYear)
-                            </dt>
-                            <dd class="col-sm-5">
-                                @Html.DisplayFor(model => model.CoverageAmountPerYear)
-                            </dd>
-                            <dt class="col-sm-7">
-                                @Html.DisplayNameFor(model => model.PhysioTherapist)
-                            </dt>
-                            <dd class="col-sm-5">
-                                @Html.DisplayFor(model => model.PhysioTherapist)
-                            </dd>
-                        </dl>
-                    </div>
-                    <div class="col-6">
-                        <dl class="row">
-                            <dt class="col-sm-7">
-                                @Html.DisplayNameFor(model => model.CoverageResets)
-                            </dt>
-                            <dd class="col-sm-5">
-                                @Model.CoverageResets.ToString("MMMM dd, yyyy")
-                            </dd>
-                            <dt class="col-sm-7">
-                                @Html.DisplayNameFor(model => model.CoverageShared)
-                            </dt>
-                            <dd class="col-sm-5">
-                                @Html.DisplayFor(model => model.CoverageShared)
-                            </dd>
-                            <dt class="col-sm-7">
-                                @Html.DisplayNameFor(model => model.CommWithPhysio)
-                            </dt>
-                            <dd class="col-sm-5">
-                                @Html.DisplayFor(model => model.CommWithPhysio)
-                            </dd>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </div>
-    }
-    <!--details row 4: SOAP-->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-light">
-            <h5 class="mb-0">
-                <i class="bi bi-journal-medical me-2"></i> SOAP Notes
-            </h5>
-        </div>
-        <div class="card-body">
-            <dl class="row">
-                <dt class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.SessionSOAP.Goals)
-                </dt>
-                <dd class="col-sm-10">
-                    @Html.DisplayFor(model => model.SessionSOAP.Goals)
-                </dd>
-                <dt class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.SessionSOAP.HealthHistory)
-                </dt>
-                <dd class="col-sm-10">
-                    @Html.DisplayFor(model => model.SessionSOAP.HealthHistory)
-                </dd>
-                <dt class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.SessionSOAP.SubjectiveReports)
-                </dt>
-                <dd class="col-sm-10">
-                    @Html.DisplayFor(model => model.SessionSOAP.SubjectiveReports)
-                </dd>
-                <dt class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.SessionSOAP.ObjectiveFindings)
-                </dt>
-                <dd class="col-sm-10">
-                    @Html.DisplayFor(model => model.SessionSOAP.ObjectiveFindings)
-                </dd>
-                <dt class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.SessionSOAP.Plan)
-                </dt>
-                <dd class="col-sm-10">
-                    @Html.DisplayFor(model => model.SessionSOAP.Plan)
-                </dd>
-                <dt class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.SessionSOAP.GeneralComments)
-                </dt>
-                <dd class="col-sm-10">
-                    @Html.DisplayFor(model => model.SessionSOAP.GeneralComments)
-                </dd>
-            </dl>
-        </div>
-    </div>
-    <!--details row 5: EQUIPMENT SETTINGS-->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-light">
-            <h5 class="mb-0">
-                <i class="bi-check2-circle me-2"></i> Equipment Settings
-            </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-4">
-                    <dl class="row">
-                        <dt class="col-sm-5">
-                            @Html.DisplayNameFor(model => model.GearBar)
-                        </dt>
-                        <dd class="col-sm-7">
-                            @Html.DisplayFor(model => model.GearBar)
-                        </dd>
-                        <dt class="col-sm-5">
-                            @Html.DisplayNameFor(model => model.StopperSetting)
-                        </dt>
-                        <dd class="col-sm-7">
-                            @Html.DisplayFor(model => model.StopperSetting)
-                        </dd>
-                        <dt class="col-sm-5">
-                            @Html.DisplayNameFor(model => model.HeadRest)
-                        </dt>
-                        <dd class="col-sm-7">
-                            @Html.DisplayFor(model => model.HeadRest)
-                        </dd>
-                        <dt class="col-sm-5">
-                            @Html.DisplayNameFor(model => model.StrapHandle)
-                        </dt>
-                        <dd class="col-sm-7">
-                            @Html.DisplayFor(model => model.StrapHandle)
-                        </dd>
-                    </dl>
-                </div>
-                <div class="col-md-8">
-                    <dl class="row">
-                        <dt class="col-sm-3">Towel</dt>
-                        <dd class="col-sm-9">
-                            <i class="bi @(Model.HasTowel ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        </dd>
-                        <dt class="col-sm-3">Posture Pillow</dt>
-                        <dd class="col-sm-9">
-                            <i class="bi @(Model.HasPosturePillow ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        </dd>
-                        <dt class="col-sm-3">Head Pad</dt>
-                        <dd class="col-sm-9">
-                            <i class="bi @(Model.HasHeadPad ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        </dd>
-                        <dt class="col-sm-3">Rubber Pad</dt>
-                        <dd class="col-sm-9">
-                            <i class="bi @(Model.HasRubberPads ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
-                        </dd>
-                    </dl>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--details row 6: EXERCISE TABLE-->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-light">
-            <h5 class="mb-0">
-                <i class="bi bi-table me-2"></i> Exercises
-            </h5>
-        </div>
-        <div class="card-body">
-            @if (Model.SessionExercises != null && Model.SessionExercises.Any())
-		    {
-            <div class="table-responsive">
-                <table class="table table-hover table-bordered align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width:5%">#</th>
-                            <th style="width:15%">Apparatus</th>
-                            <th style="width:15%">Prop</th>
-                            <th style="width:20%">Exercise</th>
-                            <th style="width:20%">Spring</th>
-                            <th style="width:25%">Comments</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @{
-                            int i = 1;
-                        }
-                        @foreach (var exercise in Model.SessionExercises)
-                        {
-                            <tr>
-                                <td>@i</td>
-                                <td>@exercise.Apparatus?.Name</td>
-                                <td>@exercise.Prop?.Name</td>
-                                <td class="small">
-                                    @exercise.Exercise
-                                </td>
-                                <td class="small">
-                                    @exercise.Spring
-                                </td>
-                                <td class="text-muted small">
-                                    @exercise.Comments
-                                </td>
-                            </tr>
-                            i++;
-                        }
-                    </tbody>
-                </table>
-            </div>
-            }
-            else
-            {
-                <p>No exercises have been added for this session.</p>
-            }
-        </div>
-    </div>
-	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a class="btn-back" asp-action="Index">Back to Sesssion List</a>
-		<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>
+	<!--export pdf-->
+	<div class="d-flex justify-content-between align-items-center">
+		<h1>@Html.DisplayFor(model => model.Client.SummaryName) - @Html.DisplayFor(model => model.SessionType.Name)</h1>
+
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+		<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID"
+		   class="btn btn-top btn-success rounded px-3 py-2 mt-3 text-decoration-none">
+			<strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export</strong>
+		</a>
+		<!--Help Button-->
+		<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none me-2"
+				style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
+				data-bs-target="#helpModal">
+			<i class="bi bi-question-circle-fill"></i> Help
+		</button>
 	</div>
 </div>
+
+<hr />
+<!--details row 1: SESSION INFORMATION-->
+<div class="card shadow-sm mb-4">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="bi bi-calendar-event me-2"></i> Session Information
+		</h5>
+	</div>
+	<div class="card-body">
+		<div class="row">
+			<div class="col-md-4">
+				<dl class="row">
+					<dt class="col-sm-5">Date</dt>
+					<dd class="col-sm-7">@Html.DisplayFor(model => model.SessionDate)</dd>
+					<dt class="col-sm-5">Instructor</dt>
+					<dd class="col-sm-7">@Html.DisplayFor(model => model.Staff.FormalName)</dd>
+					<dt class="col-sm-5">Status</dt>
+					<dd class="col-sm-7">@Html.DisplayFor(model => model.SessionStatus)</dd>
+				</dl>
+			</div>
+			<div class="col-md-8">
+				<dl class="row">
+					<dt class="col-sm-3">Admin</dt>
+					<dd class="col-sm-9">
+						@Html.DisplayFor(model => model.AdminInitial) -
+						@Html.DisplayFor(model => model.AdminNote)
+					</dd>
+					<dt class="col-sm-3">Payment</dt>
+					<dd class="col-sm-9">
+						<i class="bi @(Model.HasNextAppointment ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					</dd>
+					<dt class="col-sm-3">Cancelled</dt>
+					<dd class="col-sm-9">
+						<i class="bi @(Model.IsCancelled ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					</dd>
+				</dl>
+			</div>
+		</div>
+	</div>
+</div>
+<!--details row 2: SESSION CHECKLIST-->
+<div class="card shadow-sm mb-4">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="bi bi-check2-square me-2"></i> Session Checklist
+		</h5>
+	</div>
+	<div class="card-body">
+		<div class="row">
+			<div class="col-md-4">
+				<p>
+					<i class="bi @(Model.HasNextAppointment ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					Next Appointment Booked
+				</p>
+				<p>
+					<i class="bi @(Model.HasCommProgress ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					Communication Progress
+				</p>
+				<p>
+					<i class="bi @(Model.IsReadyToProgress ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					Ready to Progress
+				</p>
+			</div>
+			<div class="col-md-4">
+				<p>
+					<i class="bi @(Model.IsCourseCorrectionNeed ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					Course Correction Needed
+				</p>
+				<p>
+					<i class="bi @(Model.IsTeamConsult ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					Team Consult
+				</p>
+				<p>
+					<i class="bi @(Model.IsReferredExternally ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					Referred Externally
+				</p>
+			</div>
+		</div>
+	</div>
+</div>
+@if (Model?.SessionType.ID == 2)
+{
+	<!--details row 3: PHYSIO-->
+	<div class="card shadow-sm mb-4">
+		<div class="card-header bg-light">
+			<h5 class="mb-0">
+				<i class="bi-list-check"></i> Physiotheraphy Checklist
+			</h5>
+		</div>
+		<div class="card-body">
+			<div class="row">
+				<div class="col-4">
+					<dl class="row">
+						<dt class="col-sm-7">
+							@Html.DisplayNameFor(model => model.OngoingAmountUsed)
+						</dt>
+						<dd class="col-sm-5">
+							@Html.DisplayFor(model => model.OngoingAmountUsed)
+						</dd>
+						<dt class="col-sm-7">
+							@Html.DisplayNameFor(model => model.InsuranceCompany)
+						</dt>
+						<dd class="col-sm-5">
+							@Html.DisplayFor(model => model.InsuranceCompany)
+						</dd>
+						<dt class="col-sm-7">
+							@Html.DisplayNameFor(model => model.CoverageAmountPerYear)
+						</dt>
+						<dd class="col-sm-5">
+							@Html.DisplayFor(model => model.CoverageAmountPerYear)
+						</dd>
+						<dt class="col-sm-7">
+							@Html.DisplayNameFor(model => model.PhysioTherapist)
+						</dt>
+						<dd class="col-sm-5">
+							@Html.DisplayFor(model => model.PhysioTherapist)
+						</dd>
+					</dl>
+				</div>
+				<div class="col-6">
+					<dl class="row">
+						<dt class="col-sm-7">
+							@Html.DisplayNameFor(model => model.CoverageResets)
+						</dt>
+						<dd class="col-sm-5">
+							@Model.CoverageResets.ToString("MMMM dd, yyyy")
+						</dd>
+						<dt class="col-sm-7">
+							@Html.DisplayNameFor(model => model.CoverageShared)
+						</dt>
+						<dd class="col-sm-5">
+							@Html.DisplayFor(model => model.CoverageShared)
+						</dd>
+						<dt class="col-sm-7">
+							@Html.DisplayNameFor(model => model.CommWithPhysio)
+						</dt>
+						<dd class="col-sm-5">
+							@Html.DisplayFor(model => model.CommWithPhysio)
+						</dd>
+					</dl>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+<!--details row 4: SOAP-->
+<div class="card shadow-sm mb-4">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="bi bi-journal-medical me-2"></i> SOAP Notes
+		</h5>
+	</div>
+	<div class="card-body">
+		<dl class="row">
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.SessionSOAP.Goals)
+			</dt>
+			<dd class="col-sm-10">
+				@Html.DisplayFor(model => model.SessionSOAP.Goals)
+			</dd>
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.SessionSOAP.HealthHistory)
+			</dt>
+			<dd class="col-sm-10">
+				@Html.DisplayFor(model => model.SessionSOAP.HealthHistory)
+			</dd>
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.SessionSOAP.SubjectiveReports)
+			</dt>
+			<dd class="col-sm-10">
+				@Html.DisplayFor(model => model.SessionSOAP.SubjectiveReports)
+			</dd>
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.SessionSOAP.ObjectiveFindings)
+			</dt>
+			<dd class="col-sm-10">
+				@Html.DisplayFor(model => model.SessionSOAP.ObjectiveFindings)
+			</dd>
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.SessionSOAP.Plan)
+			</dt>
+			<dd class="col-sm-10">
+				@Html.DisplayFor(model => model.SessionSOAP.Plan)
+			</dd>
+			<dt class="col-sm-2">
+				@Html.DisplayNameFor(model => model.SessionSOAP.GeneralComments)
+			</dt>
+			<dd class="col-sm-10">
+				@Html.DisplayFor(model => model.SessionSOAP.GeneralComments)
+			</dd>
+		</dl>
+	</div>
+</div>
+<!--details row 5: EQUIPMENT SETTINGS-->
+<div class="card shadow-sm mb-4">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="bi-check2-circle me-2"></i> Equipment Settings
+		</h5>
+	</div>
+	<div class="card-body">
+		<div class="row">
+			<div class="col-md-4">
+				<dl class="row">
+					<dt class="col-sm-5">
+						@Html.DisplayNameFor(model => model.GearBar)
+					</dt>
+					<dd class="col-sm-7">
+						@Html.DisplayFor(model => model.GearBar)
+					</dd>
+					<dt class="col-sm-5">
+						@Html.DisplayNameFor(model => model.StopperSetting)
+					</dt>
+					<dd class="col-sm-7">
+						@Html.DisplayFor(model => model.StopperSetting)
+					</dd>
+					<dt class="col-sm-5">
+						@Html.DisplayNameFor(model => model.HeadRest)
+					</dt>
+					<dd class="col-sm-7">
+						@Html.DisplayFor(model => model.HeadRest)
+					</dd>
+					<dt class="col-sm-5">
+						@Html.DisplayNameFor(model => model.StrapHandle)
+					</dt>
+					<dd class="col-sm-7">
+						@Html.DisplayFor(model => model.StrapHandle)
+					</dd>
+				</dl>
+			</div>
+			<div class="col-md-8">
+				<dl class="row">
+					<dt class="col-sm-3">Towel</dt>
+					<dd class="col-sm-9">
+						<i class="bi @(Model.HasTowel ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					</dd>
+					<dt class="col-sm-3">Posture Pillow</dt>
+					<dd class="col-sm-9">
+						<i class="bi @(Model.HasPosturePillow ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					</dd>
+					<dt class="col-sm-3">Head Pad</dt>
+					<dd class="col-sm-9">
+						<i class="bi @(Model.HasHeadPad ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					</dd>
+					<dt class="col-sm-3">Rubber Pad</dt>
+					<dd class="col-sm-9">
+						<i class="bi @(Model.HasRubberPads ? "bi-check-circle-fill text-success" : "bi-x-circle text-danger")"></i>
+					</dd>
+				</dl>
+			</div>
+		</div>
+	</div>
+</div>
+<!--details row 6: EXERCISE TABLE-->
+<div class="card shadow-sm mb-4">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="bi bi-table me-2"></i> Exercises
+		</h5>
+	</div>
+	<div class="card-body">
+		@if (Model.SessionExercises != null && Model.SessionExercises.Any())
+		{
+			<div class="table-responsive">
+				<table class="table table-hover table-bordered align-middle">
+					<thead class="table-light">
+						<tr>
+							<th style="width:5%">#</th>
+							<th style="width:15%">Apparatus</th>
+							<th style="width:15%">Prop</th>
+							<th style="width:20%">Exercise</th>
+							<th style="width:20%">Spring</th>
+							<th style="width:25%">Comments</th>
+						</tr>
+					</thead>
+					<tbody>
+						@{
+							int i = 1;
+						}
+						@foreach (var exercise in Model.SessionExercises)
+						{
+							<tr>
+								<td>@i</td>
+								<td>@exercise.Apparatus?.Name</td>
+								<td>@exercise.Prop?.Name</td>
+								<td class="small">
+									@exercise.Exercise
+								</td>
+								<td class="small">
+									@exercise.Spring
+								</td>
+								<td class="text-muted small">
+									@exercise.Comments
+								</td>
+							</tr>
+							i++;
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+		else
+		{
+			<p>No exercises have been added for this session.</p>
+		}
+	</div>
+</div>
+<div class="d-flex justify-content-between align-items-center mt-4">
+	<a class="btn-back" asp-action="Index">Back to Sesssion List</a>
+	<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>
+</div>
+

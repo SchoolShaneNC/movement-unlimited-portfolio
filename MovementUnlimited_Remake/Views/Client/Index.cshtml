@@ -74,7 +74,7 @@
 		</div>
 
 	</div>
-	<table class="table table-striped mt-4 rounded overflow-hidden">
+	<table class="table client-table table-striped mt-4 rounded overflow-hidden">
 		<thead class="border-2 border-opacity-75">
 			<tr>
 				<th>
@@ -106,7 +106,7 @@
 					<td tabindex="0">@item.SummaryName</td>
 					<td tabindex="0">@item.DOB?.ToString("MMM dd, yyyy")</td>
 					<td class="text-end pe-4">
-						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
+						<a class="btn btn-list shadow me-2" asp-action="Edit" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Client Info">
 							<i class="bi bi-pencil-square"></i>
 					    </a>
@@ -157,12 +157,12 @@
 							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
 								<strong>+ Create</strong>
 							</span>
-							to add a new item.
+							to add a new client record.
 						</li>
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								Edit
+								<i class="bi bi-pencil-square"></i>
 							</span>
 							to modify client information.
 						</li>
@@ -170,9 +170,9 @@
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								Details
+								<i class="bi bi-person-square"></i>
 							</span>
-							to view all client information.
+							to view the client's profile information.
 						</li>
 						@* <li>
 							<div class="dalign-items-center gap-2">
@@ -212,7 +212,8 @@
 							<span class="btn btn-outline-secondary btn-sm">
 								Filter/Search
 							</span>
-							button to find specific items by name or date of birth. 
+							button to:
+							<p>- search by client name, and filter by date of birth.</p>
 						</li>
 						@* <li>
 							<div class=" d-flex align-items-center gap-2">

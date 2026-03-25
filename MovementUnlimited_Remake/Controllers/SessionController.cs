@@ -32,7 +32,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session
-        public async Task<IActionResult> Index(string? SearchString, DateTime? startDate, DateTime? endDate, int? ClientID,
+        public async Task<IActionResult> Index(string? SearchFullName, DateTime? startDate, DateTime? endDate, int? ClientID,
             int? StaffID, int? page, int? pageSizeID,
             string? actionButton, string sortDirection = "desc", string sortField = "SessionDate")
         {
@@ -53,12 +53,51 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
-            if (!String.IsNullOrEmpty(SearchString))
+            if (!string.IsNullOrEmpty(SearchFullName))
             {
-                string search = SearchString.ToUpper();
+                var parts = SearchFullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-                sessions = sessions.Where(p =>
-                    p.Client.FirstName.ToUpper().StartsWith(search));
+                if (parts.Length == 1)
+                {
+                    string term = parts[0].Trim().ToLower();
+
+                    if (term.Length == 1)
+                    {
+                        //Initial search
+                        sessions = sessions.Where(s =>
+                            s.Client.FirstName.ToLower().StartsWith(term) ||
+                            s.Client.LastName.ToLower().StartsWith(term)
+                        );
+                    }
+                    else
+                    {
+                        //Full name search
+                        sessions = sessions.Where(s =>
+                            s.Client.FirstName.ToLower().Contains(term) ||
+                            s.Client.LastName.ToLower().Contains(term)
+                        );
+                    }
+                }
+                else if (parts.Length >= 2)
+                {
+                    string firstPart = parts[0].Trim().ToLower();
+                    string lastPart = parts[1].Trim().ToLower();
+
+                    sessions = sessions.Where(s =>
+                        //First name: full or initial
+                        (firstPart.Length == 1
+                            ? s.Client.FirstName.ToLower().StartsWith(firstPart)
+                            : s.Client.FirstName.ToLower().Contains(firstPart)
+                        )
+                        &&
+                        //Last name: full or initial
+                        (lastPart.Length == 1
+                            ? s.Client.LastName.ToLower().StartsWith(lastPart)
+                            : s.Client.LastName.ToLower().Contains(lastPart)
+                        )
+                    );
+                }
+
                 numberFilters++;
             }
             if (StaffID.HasValue)
