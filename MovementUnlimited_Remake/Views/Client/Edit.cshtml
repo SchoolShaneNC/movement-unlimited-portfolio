@@ -81,14 +81,14 @@
 
 @await Html.PartialAsync("_ConfirmBackModal")
 @section Scripts {
-	@{
-		<partial name="_ValidationScriptsPartial" />
-	}
-	<script>
-		const firstName = document.getElementById('firstName');
-		const lastName = document.getElementById('lastName');
-		const dob = document.getElementById('DOB');
-		const submitBtn = document.getElementById('submitBtn');
+    @{
+        <partial name="_ValidationScriptsPartial" />
+
+        <script>
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const dob = document.getElementById('DOB');
+            const submitBtn = document.getElementById('submitBtn');
 
 		function validateForm() {
 			const firstValid = firstName.value.trim() !== '';
@@ -117,5 +117,6 @@
 
 		});
 	</script>
+	}
 
 }
