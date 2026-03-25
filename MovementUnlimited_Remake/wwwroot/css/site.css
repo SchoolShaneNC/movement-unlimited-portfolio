@@ -583,6 +583,10 @@ table tbody tr {
         overflow: hidden;
     }
 
+    .actions {
+        width: 200px;
+    }
+
     .btn-top {
         min-width: 4rem;
         max-height: 4rem;
