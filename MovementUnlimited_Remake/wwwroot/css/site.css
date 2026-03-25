@@ -2,12 +2,6 @@ html {
     font-size: 14px;
 }
 
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
@@ -355,15 +349,18 @@ table tbody tr {
     grid-template-columns: repeat(2,1fr);
     gap: 25px;
     margin-bottom: 30px;
+    margin-top: 30px;
+    
 }
 
 .dashboard-card {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    gap:15px;
     justify-content: center;
-    padding: 40px;
-    text-align: center;
+    padding: 20px;
+    text-align: left;
     background: white;
     border-radius: 12px;
     text-decoration: none;
@@ -378,10 +375,8 @@ table tbody tr {
 }
 
 .dashboard-card img {
-    width: 80px;
-    margin-bottom: 15px;
+    width: 65px;
 }
-
 
 .dashboard-summary {
     display: flex;
@@ -389,23 +384,15 @@ table tbody tr {
     margin: 20px 0;
 }
 
-.summary-card {
-    flex: 1;
-    padding: 20px;
-    background: #f8f9fa;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+.dashboard-card h2 {
+    font-size:1.4rem;
+    margin:0;
 }
 
-    .summary-card h3 {
-        margin-bottom: 5px;
-        font-size: 1.2rem;
-    }
-
-    .summary-card p {
-        font-size: 1.5rem;
-        font-weight: bold;
-    }
+.dashboard-card p {
+    font-size: 0.9rem;
+    margin:0;
+}
 
 /*.summary-card {
     flex: 1;
@@ -454,6 +441,7 @@ table tbody tr {
         font-weight: 600;
         margin: 0;
     }*/
+
 .help-modal-li {
     display: flex;
     align-items: center;
@@ -472,6 +460,48 @@ table tbody tr {
     max-width: 650px;
 }
 
+.recent-section h2 {
+    font-size:1.5rem;
+}
+
+.summary-card {
+    display: grid;
+    flex: 1;
+    grid-template-rows: auto 1fr;
+    min-height: 100px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;/*
+    border: 2px solid #624b78;*/
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);/*
+    box-shadow: 0 2px 6px #624b78;*/
+}
+
+.summary-card h3 {
+    margin: 0;
+    line-height: 1.2;
+    min-height: 1.1em;
+    font-size: 1.1rem;
+}
+
+.summary-card p {
+    margin: 0;
+    align-self: end;
+    justify-self: start;
+}
+
+.summary-card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/*.summary-card h3 {
+    margin-bottom: 5px;
+    font-size: 1.0rem;
+}*/
+
+
+/*RESPONSIVE DESIGN - default screen size is 1220px*/
 @media (max-width: 576px) {
     .custom-modal {
         max-width: 75%;
@@ -479,9 +509,62 @@ table tbody tr {
     }
 }
 
-@media (max-width: 1400px) {
-    .summary-card h3 {
-        margin-bottom: 5px;
-        font-size: 1.0rem;
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+
+    .container {
+        max-width: 95%;
+    }
+
+    .actions {
+        width: 150px;
     }
 }
+
+@media (min-width: 1024px) {
+    html {
+        font-size: 16px;
+    }
+
+    .container {
+        max-width: 92%;
+    }
+
+    .actions {
+        width: 180px;
+    }
+}
+
+@media (min-width: 1200px) {
+    html {
+        font-size: 15px;
+    }
+
+    .container {
+        max-width: 90%;
+    }
+
+    .actions {
+        width: 150px;
+    }
+}
+
+@media (min-width: 1400px) {
+    html {
+        font-size: 18px;
+    }
+
+    .container {
+        max-width: 85%;
+    }
+
+    .summary-card h3 {
+        white-space: nowrap; 
+        min-height: auto;
+        overflow: hidden;
+    }
+
+
+
