@@ -1,14 +1,11 @@
 html {
     font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-    position: relative;
-    min-height: 100%;
 }
 
 form, .details {
@@ -471,9 +468,9 @@ table tbody tr {
     min-height: 100px;
     padding: 15px;
     background: #f8f9fa;
-    border-radius: 10px;/*
-    border: 2px solid #624b78;*/
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);/*
+    border-radius: 10px;
+    border: 1px solid #624b78;
+    /*box-shadow: 0 2px 6px rgba(0,0,0,0.1);*//*
     box-shadow: 0 2px 6px #624b78;*/
 }
 
@@ -500,6 +497,10 @@ table tbody tr {
     font-size: 1.0rem;
 }*/
 
+.btn-top {
+    min-width: 100px; 
+    max-height: 40px;
+}
 
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
 @media (max-width: 576px) {
@@ -539,7 +540,7 @@ table tbody tr {
 
 @media (min-width: 1200px) {
     html {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .container {
@@ -549,7 +550,13 @@ table tbody tr {
     .actions {
         width: 150px;
     }
+
+    .btn-top {
+        min-width: 3rem;
+        max-height: 3rem;
+    }
 }
+
 
 @media (min-width: 1400px) {
     html {
@@ -561,10 +568,16 @@ table tbody tr {
     }
 
     .summary-card h3 {
-        white-space: nowrap; 
+        white-space: nowrap;
         min-height: auto;
         overflow: hidden;
     }
+
+    .btn-top {
+        min-width: 4rem;
+        max-height: 4rem;
+    }
+}
 
 
 
