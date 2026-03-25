@@ -146,14 +146,14 @@
 					<td class="text-end pe-4">
 				@if (item.SessionStatus != SessionStatus.Archived)
 				{
-						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
+						<a class="btn btn-list shadow me-2" asp-action="Edit" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
 								<i class="bi bi-pencil-square"></i>
 					    </a>
 				}
 						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-							<i class="bi bi-layout-text-sidebar-reverse"></i>
+								<i class="bi bi-layout-text-sidebar-reverse"></i>
 					    </a>
 						@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
  *@					</td>
@@ -197,14 +197,15 @@
 						<li>
 							Click
 							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
-								<i class="bi bi-download text-white" style="background:transparent;"></i><b> Download</b>
+								<i class="bi bi-download text-white" style="background:transparent;"></i>
+								<b> Download</b>
 							</span>
 							to download session summary.
 						</li>
 						<li>
 							Click
-							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								+ Create
+							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+								<b>+ Create</b>
 							</span>
 							to add a new session.
 						</li>
@@ -212,7 +213,7 @@
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								Edit
+								<i class="bi bi-pencil-square"></i>
 							</span>
 							to modify session information.
 						</li>
@@ -220,7 +221,7 @@
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								Details
+								<i class="bi bi-layout-text-sidebar-reverse"></i>
 							</span>
 							to view all session information.
 						</li>
@@ -232,7 +233,8 @@
 							<span class="btn btn-outline-secondary btn-sm">
 								Filter/Search
 							</span>
-							button to find specific items by name or date of birth.
+							button to:
+							<p>- filter by instructor, search by client name, and filter by date ranges.</p>
 						</li>
 					</ul>
 					<p><strong>Sorting:</strong></p>
