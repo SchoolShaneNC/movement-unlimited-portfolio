@@ -172,6 +172,7 @@ label.required::after {
     text-decoration: none;
     border: 1.5px solid #a2d45e;
     background-color: #ffffff;
+    width: 80px;
 }
 
     .btn-list:hover {
@@ -502,6 +503,15 @@ table tbody tr {
     max-height: 40px;
 }
 
+/*.client-table {
+    border-collapse: collapse;
+}
+
+.client-table th,
+.client-table td {
+    padding: 8px 50px; 
+}
+*/
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
 @media (max-width: 576px) {
     .custom-modal {
@@ -534,7 +544,7 @@ table tbody tr {
     }
 
     .actions {
-        width: 180px;
+        width: 200px;
     }
 }
 
@@ -548,7 +558,7 @@ table tbody tr {
     }
 
     .actions {
-        width: 150px;
+        width: 200px;
     }
 
     .btn-top {
