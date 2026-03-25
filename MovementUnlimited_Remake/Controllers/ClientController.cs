@@ -104,6 +104,8 @@ namespace MovementUnlimited_Remake.Controllers
                 clients = clients.Where(c => c.DOB >= startDate && c.DOB <= endDate);
                 numberFilters++;
             }
+            ViewData["SearchFullName"] = SearchFullName;
+            ViewData["filterDOB"] = filterDOB;
             //Give feedback about the state of the filters
             if (numberFilters != 0)
             {

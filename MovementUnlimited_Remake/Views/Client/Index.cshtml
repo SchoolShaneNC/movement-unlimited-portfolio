@@ -80,7 +80,9 @@
 				<th>
 					<a asp-action="Index"
 					   asp-route-sortField="SummaryName"
-					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+					   asp-route-SearchFullName="@ViewData["SearchFullName"]"
+					   asp-route-filterDOB="@ViewData["filterDOB"]">
 						@Html.DisplayNameFor(model => model.SummaryName)
 					</a>
 				</th>
@@ -88,7 +90,9 @@
 				<th>
 					<a asp-action="Index"
 					   asp-route-sortField="DOB"
-					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+					   asp-route-SearchFullName="@ViewData["SearchFullName"]"
+					   asp-route-filterDOB="@ViewData["filterDOB"]">
 						@Html.DisplayNameFor(model => model.DOB)
 					</a>
 				</th>

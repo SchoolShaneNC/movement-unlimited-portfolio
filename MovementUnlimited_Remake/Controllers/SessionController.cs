@@ -34,7 +34,7 @@ namespace MovementUnlimited_Remake.Controllers
         // GET: Session
         public async Task<IActionResult> Index(string? SearchFullName, DateTime? startDate, DateTime? endDate, int? ClientID,
             int? StaffID, int? page, int? pageSizeID,
-            string? actionButton, string sortDirection = "asc", string sortField = "Client.FirstName")
+            string? actionButton, string sortDirection = "desc", string sortField = "SessionDate")
         {
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings

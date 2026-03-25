@@ -8,8 +8,6 @@
 <h1 class="text-center fw-bold">Sessions</h1>
 
 <form asp-action="Index" method="get">
-	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
-	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 	<div class="row">
 		<div class="col">
 			<div class="form-horizontal mb-3">
@@ -81,9 +79,9 @@
 					<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio">
 						@Template.Physio
 					</a>
-@* 					<a class="dropdown-item" asp-controller="Session" asp-action="CreateSemiPrivate" asp-route-template="@Template.SemiPrivate">
+					<a class="dropdown-item" asp-controller="SessionSemiPrivate" asp-action="Create" asp-route-template="@Template.SemiPrivate">
 					@Template.SemiPrivate
-				</a> *@
+				</a>
 				</div>
 			</div>
 
@@ -94,73 +92,36 @@
 			</button>
 		</div>
 	</div>
-	<table class="table table-striped mt-4 rounded overflow-hidden">
-		<thead class="border-2 border-opacity-75">
-			<tr>
-				<th>
-					<a asp-action="Index"
-					   asp-route-sortField="SessionDate"
-					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-						@Html.DisplayNameFor(model => model.SessionDate)
-					</a>
-				</th>
-				<th>
-					<a asp-action="Index"
-					   asp-route-sortField="Client.SummaryName"
-					   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-						@Html.DisplayNameFor(model => model.Client)
-					</a>
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.SessionType.Name)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.Staff)
-				</th>
-				<th>
-					@Html.DisplayNameFor(model => model.SessionStatus)
-				</th>
-				<th></th>
-			</tr>
-		</thead>
-		<tbody>
+	<!-- Button group -->
+	<div class="btn-group mt-3" role="group">
+		<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
+		<label class="btn btn-outline-primary px-4" for="btn-all">All</label>
 
-			@foreach (var item in Model)
-			{
-				<tr class="table-row-focus">
-					<td>
-						@Html.DisplayFor(modelItem => item.SessionDate)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Client.SummaryName)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.SessionType.Name)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Staff.FormalName)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.SessionStatus)
-					</td>
-					<td class="text-end pe-4">
-				@if (item.SessionStatus != SessionStatus.Archived)
-				{
-						<a class="btn btn-list shadow me-2" asp-action="Edit" asp-route-id="@item.ID"
-						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-								<i class="bi bi-pencil-square"></i>
-					    </a>
-				}
-						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-								<i class="bi bi-layout-text-sidebar-reverse"></i>
-					    </a>
-						@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
- *@					</td>
-				</tr>
-			}
-		</tbody>
-	</table>
+		<input type="radio" class="btn-check" name="filter" id="btn-physio">
+		<label class="btn btn-outline-primary px-4" for="btn-physio">Physio</label>
+
+		<input type="radio" class="btn-check" name="filter" id="btn-private">
+		<label class="btn btn-outline-primary px-4" for="btn-private">Private</label>
+
+		<input type="radio" class="btn-check" name="filter" id="btn-semi">
+		<label class="btn btn-outline-primary px-4" for="btn-semi">Semi-Private</label>
+	</div>
+
+	<!-- Navigations-->
+	<div class="tab-content mt-3">
+		<div class="tab-pane fade show active" id="all">
+			@Html.Partial("_SessionTable", Model)
+		</div>
+		<div class="tab-pane fade" id="physio">
+			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Physio"))
+		</div>
+		<div class="tab-pane fade" id="private">
+			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Private"))
+		</div>
+		<div class="tab-pane fade" id="semi">
+			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Semi-Private"))
+		</div>
+	</div>
 	<partial name="_PagingNavBar" />
 	<!--success toast  messager-->
 	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
@@ -278,6 +239,25 @@
 		const tooltipTriggerList = document.querySelectorAll('[title]');
 		tooltipTriggerList.forEach(el => {
 			new bootstrap.Tooltip(el);
+		});
+
+		// Wait for DOM
+		document.addEventListener('DOMContentLoaded', function () {
+			document.querySelectorAll('.btn-check').forEach(btn => {
+				btn.addEventListener('change', function () {
+					// Hide all tab panes
+					document.querySelectorAll('.tab-pane').forEach(pane => {
+						pane.classList.remove('show', 'active');
+					});
+
+					// Show the pane based on button
+					let target = this.id.replace('btn-', ''); // btn-all -> all
+					let pane = document.getElementById(target);
+					if (pane) {
+						pane.classList.add('show', 'active');
+					}
+				});
+			});
 		});
 	</script>
 }
