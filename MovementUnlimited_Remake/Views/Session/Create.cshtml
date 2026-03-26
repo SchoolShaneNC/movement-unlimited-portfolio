@@ -12,7 +12,7 @@
 <form asp-action="Create" method="post">
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-	<h1 class="fw-bold">Create Session | @Model.Session.Template</h1>
+	<h1 class="">Create Session | @Model.Session.Template</h1>
 	<div class="form-group">
 		<label asp-for="Session.SessionTypeID" class="control-label" hidden></label>
 		<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID" hidden></select>
@@ -21,7 +21,6 @@
 		<label asp-for="Session.SessionStatus" class="control-label" hidden></label>
 		<select asp-for="Session.SessionStatus" class="form-control" asp-items="ViewBag.SessionStatus" hidden></select>
 	</div>
-	<hr />
 	<div class="accordion mb-3" id="accordionSession">
 		<!--ACCORDION SESSION INFO-->
 		<div class="accordion-item">

@@ -392,54 +392,6 @@ table tbody tr {
     margin:0;
 }
 
-/*.summary-card {
-    flex: 1;
-    padding: 16px 20px;
-    background: #f8f9fa;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-
-    .summary-card h3 {
-        font-size: 0.9rem;
-        color: #6c757d;
-        margin-bottom: 5px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .summary-card p {
-        font-size: 2.2rem;
-        font-weight: 600;
-        margin: 0;
-    }*/
-/*
-.dashboard-summary {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.summary-card {
-    flex: 0 0 auto;
-    min-width: 160px;
-    padding: 14px 18px;
-    border-radius: 10px;
-    background: #f8f9fa;
-}
-
-    .summary-card h3 {
-        font-size: 0.85rem;
-        color: #6c757d;
-        margin-bottom: 4px;
-    }
-
-    .summary-card p {
-        font-size: 2rem;
-        font-weight: 600;
-        margin: 0;
-    }*/
-
 .help-modal-li {
     display: flex;
     align-items: center;
@@ -493,25 +445,30 @@ table tbody tr {
     font-weight: bold;
 }
 
-/*.summary-card h3 {
-    margin-bottom: 5px;
-    font-size: 1.0rem;
-}*/
-
 .btn-top {
     min-width: 100px; 
     max-height: 40px;
 }
 
-/*.client-table {
-    border-collapse: collapse;
+.help-header {
+    font-size: 1.1rem; 
+    font-weight: 600;
+    padding: 0.5rem 1rem; 
+    background-color: #f8f9fa; 
 }
 
-.client-table th,
-.client-table td {
-    padding: 8px 50px; 
+.accordion-button.help-header {
+    padding: 0.8rem 1rem;
+    font-size: 1.1rem;
 }
-*/
+
+.accordion-button:not(.collapsed) {
+    background-color: #f8f9fa;
+    color: inherit;
+    box-shadow: none;
+}
+
+
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
 @media (max-width: 576px) {
     .custom-modal {
