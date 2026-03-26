@@ -30,18 +30,55 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: ClientSession
-        public async Task<IActionResult> Index(int? clientID, string? actionButton, string sortDirection = "asc", string sortField = "Session")
+        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, string sortDirection = "desc", string sortField = "SessionDate")
         {
             var sessions = _context.Sessions
             .Include(s => s.Client)
-            .Include(s => s.SessionDate)
             .Include(s => s.SessionType)
             .Include(s => s.Staff)
+                .Where(s => s.ClientID == clientID)
             .AsNoTracking();
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
             string[] sortOptions = new[] { "SessionDate" };
 
+            //Count the number of filters applied - start by assuming no filters
+            ViewData["Filtering"] = "btn-outline-secondary";
+            int numberFilters = 0;
+
+            PopulateDropDownLists();
+
+            if (StaffID.HasValue)
+            {
+                sessions = sessions.Where(p => p.StaffID == StaffID);
+                numberFilters++;
+            }
+            if (startDate.HasValue)
+            {
+                sessions = sessions.Where(s => s.SessionDate >= startDate.Value);
+                numberFilters++;
+            }
+            if (endDate.HasValue)
+            {
+                var endOfDay = endDate.Value.Date.AddDays(1);
+                sessions = sessions.Where(s => s.SessionDate < endOfDay);
+                numberFilters++;
+            }
+            /*            ViewData["StaffID"] = StaffID;
+                        ViewData["startDate"] = startDate?.ToString("yyyy-MM-dd");
+                        ViewData["endDate"] = endDate?.ToString("yyyy-MM-dd");*/
+            //Give feedback about the state of the filters
+            if (numberFilters != 0)
+            {
+                //Toggle the Open/Closed state of the collapse depending on if we are filtering
+                ViewData["Filtering"] = " btn-danger";
+                //Show how many filters have been applied
+                ViewData["numberFilters"] = "(" + numberFilters.ToString()
+                    + " Filter" + (numberFilters > 1 ? "s" : "") + " Applied)";
+                //Keep the Bootstrap collapse open
+                @ViewData["ShowFilter"] = " show";
+
+            }
             //Before we sort, see if we have called for a change of filtering or sorting
             if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
             {
@@ -60,12 +97,12 @@ namespace MovementUnlimited_Remake.Controllers
                 if (sortDirection == "asc")
                 {
                     sessions = sessions
-                        .OrderBy(p => p.SessionDate.Date);
+                        .OrderBy(p => p.SessionDate);
                 }
                 else
                 {
                     sessions = sessions
-                        .OrderByDescending(p => p.SessionDate.Date);
+                        .OrderByDescending(p => p.SessionDate);
                 }
             }
             //Set sort for next time
@@ -78,13 +115,13 @@ namespace MovementUnlimited_Remake.Controllers
 
             ViewBag.Client = client;
 
-            var session = await _context.Sessions
-                .Include(s => s.Staff)
-                .Include(s => s.SessionType)
-                .Where(s => s.ClientID == clientID)
-                .ToListAsync();
+            //Handle Paging
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
+            var pagedData = await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), page ?? 1, pageSize);
 
-            return View(session);
+            return View(pagedData);
+
         }
 
         // GET: ClientSession/Details/5
@@ -736,6 +773,18 @@ namespace MovementUnlimited_Remake.Controllers
             }).GeneratePdf();
 
             return File(pdf, "application/pdf", $"Session_{session.Client.SummaryName}_{session.SessionDate:yyyyMMdd}.pdf");
+        }
+
+        private SelectList StaffSelectList(int? id)
+        {
+            var dQuery = from d in _context.Staffs
+                         orderby d.LastName, d.FirstName
+                         select d;
+            return new SelectList(dQuery, "ID", "FormalName", id);
+        }
+        private void PopulateDropDownLists(Session? session = null)
+        {
+            ViewData["StaffID"] = StaffSelectList(session?.StaffID);
         }
     }
 }

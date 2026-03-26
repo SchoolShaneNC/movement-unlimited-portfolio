@@ -8,7 +8,6 @@ namespace MovementUnlimited_Remake.Models
         public int ID { get; set; }
 
         [Display(Name = "Goals")]
-        [Required(ErrorMessage = "Goals is required.")]
         [MaxLength(255, ErrorMessage = "Limit of 255 characters for Goals.")]
         [DataType(DataType.MultilineText)]
         public string? Goals { get; set; } = "";
@@ -16,12 +15,12 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Medical History")]
         [MaxLength(255, ErrorMessage = "Limit of 255 characters for Goals.")]
         [DataType(DataType.MultilineText)]
-        public string HealthHistory { get; set; } = "";
+        public string? HealthHistory { get; set; } = "";
 
         [Display(Name = "General Comments")]
         [MaxLength(255, ErrorMessage = "Limit of 255 characters for Goals.")]
         [DataType(DataType.MultilineText)]
-        public string GeneralComments { get; set; } = "";
+        public string? GeneralComments { get; set; } = "";
 
 
         [Display(Name = "Subjective Reports")]
@@ -33,12 +32,12 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Objective Findings")]
         [MaxLength(255, ErrorMessage = "Limit of 255 characters for Objective Findings.")]
         [DataType(DataType.MultilineText)]
-        public string ObjectiveFindings { get; set; } = "";
+        public string? ObjectiveFindings { get; set; } = "";
 
         [Display(Name = "Plan")]
         [MaxLength(255, ErrorMessage = "Limit of 255 characters for Plan.")]
         [DataType(DataType.MultilineText)]
-        public string Plan { get; set; } = "";
+        public string? Plan { get; set; } = "";
 
         public int SessionID { get; set; }
         public Session? Session { get; set; }
