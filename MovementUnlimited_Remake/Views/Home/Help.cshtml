@@ -2,7 +2,344 @@
     ViewData["Title"] = "Help";
 }     
 
-<div class="text-center">
-    <h1 class="display-4">HELPPPPPP</h1>
-    <h2 class="display-5">Palmer Tech Solutions</h2>
+<h1 class="text-center fw-bold">Help Page</h1>
+<p class="text-center">
+	Here you’ll find answers to common questions, step-by-step guides, and tips to get the most out of our platform.
+</p>
+<div class="accordion shadow-sm my-3" id="accordionStarted">
+	<div class="accordion-item">
+		<div>
+			<button class="accordion-button help-header"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#collapseStarted">
+				<i class="bi bi-key me-2"></i> Getting Started
+			</button>
+		</div>
+		<div id="collapseStarted" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<p><strong>How to login?</strong></p>
+				<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+			</div>
+		</div>
+	</div>
 </div>
+<div class="accordion shadow-sm mt-3" id="accordionClient">
+	<div class="accordion-item">
+		<div>
+			<button class="accordion-button help-header"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#collapseClient">
+
+				<i class="bi bi-person me-2"></i> Client Page
+
+			</button>
+		</div>
+		<div id="collapseClient" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<div class="row">
+					<div class="col-md-6">
+						<p class="fw-bold">Managing Sessions:</p>
+						<ul class="ps-3">
+							<li class="mb-2">
+								Click
+								<span class="btn btn-success btn-sm" style="pointer-events:none;">
+									<i class="bi bi-download"></i> Download
+								</span>
+								to download session summary.
+							</li>
+
+							<li class="mb-2">
+								Click
+								<span class="btn btn-success btn-sm" style="pointer-events:none;">
+									+ Create
+								</span>
+								to add a new session.
+							</li>
+
+							<li class="mb-2">
+								Click
+								<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+									<i class="bi bi-pencil-square"></i>
+								</span>
+								to modify session information.
+							</li>
+
+							<li class="mb-2">
+								Click
+								<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+									<i class="bi bi-layout-text-sidebar-reverse"></i>
+								</span>
+								to view all session information.
+							</li>
+						</ul>
+					</div>
+					<div class="col-md-6">
+						<p class="fw-bold">Filtering & Searching:</p>
+						<ul class="ps-3">
+							<li class="mb-2">
+								Use the
+								<span class="btn btn-outline-secondary btn-sm">Filter/Search</span>
+								button to filter by instructor, client name, or date range.
+							</li>
+						</ul>
+
+						<p class="fw-bold mt-3">Sorting:</p>
+						<ul class="ps-3">
+							<li>
+								Click <span class="text-primary fw-bold text-decoration-underline">column headers</span> to sort the list.
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="accordion shadow-sm my-3" id="accordionFAQ">
+	<div class="accordion-item">
+		<div>
+			<button class="accordion-button help-header"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#collapseFAQ">
+				<i class="bi bi-question-lg me-2"></i> FAQs
+			</button>
+		</div>
+		<div id="collapseFAQ" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<p><strong>Can I use this on mobile?</strong></p>
+				<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+			</div>
+		</div>
+	</div>
+</div>
+@* <div class="row">
+	<div class="col-md-6">
+		<!-- LEFT COLUMN -->
+		<div class="accordion shadow-sm my-3" id="accordionStarted">
+			<div class="accordion-item">
+				<div>
+					<button class="accordion-button help-header"
+							type="button"
+							data-bs-toggle="collapse"
+							data-bs-target="#collapseStarted">
+						<i class="bi bi-key me-2"></i> Getting Started
+					</button>
+				</div>
+				<div id="collapseStarted" class="accordion-collapse collapse">
+					<div class="accordion-body">
+						<p><strong>How to login?</strong></p>
+						<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="accordion shadow-sm mt-3" id="accordionClient">
+			<div class="accordion-item">
+				<div>
+					<button class="accordion-button help-header"
+							type="button"
+							data-bs-toggle="collapse"
+							data-bs-target="#collapseClient">
+
+						<i class="bi bi-person me-2"></i> Client Page
+
+					</button>
+				</div>
+				<div id="collapseClient" class="accordion-collapse collapse">
+					<div class="accordion-body">
+						<div class="row">
+							<div class="col-md-6">
+								<p class="fw-bold">Managing Sessions:</p>
+								<ul class="ps-3">
+									<li class="mb-2">
+										Click
+										<span class="btn btn-success btn-sm" style="pointer-events:none;">
+											<i class="bi bi-download"></i> Download
+										</span>
+										to download session summary.
+									</li>
+
+									<li class="mb-2">
+										Click
+										<span class="btn btn-success btn-sm" style="pointer-events:none;">
+											+ Create
+										</span>
+										to add a new session.
+									</li>
+
+									<li class="mb-2">
+										Click
+										<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+											<i class="bi bi-pencil-square"></i>
+										</span>
+										to modify session information.
+									</li>
+
+									<li class="mb-2">
+										Click
+										<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+											<i class="bi bi-layout-text-sidebar-reverse"></i>
+										</span>
+										to view all session information.
+									</li>
+								</ul>
+							</div>
+							<div class="col-md-6">
+								<p class="fw-bold">Filtering & Searching:</p>
+								<ul class="ps-3">
+									<li class="mb-2">
+										Use the
+										<span class="btn btn-outline-secondary btn-sm">Filter/Search</span>
+										button to filter by instructor, client name, or date range.
+									</li>
+								</ul>
+
+								<p class="fw-bold mt-3">Sorting:</p>
+								<ul class="ps-3">
+									<li>
+										Click <span class="text-primary fw-bold text-decoration-underline">column headers</span> to sort the list.
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="accordion shadow-sm my-3" id="accordionFAQ">
+			<div class="accordion-item">
+				<div>
+					<button class="accordion-button help-header"
+							type="button"
+							data-bs-toggle="collapse"
+							data-bs-target="#collapseClient">
+						<i class="bi bi-question-lg me-2"></i> FAQs
+					</button>
+				</div>
+				<div id="collapseFAQ" class="accordion-collapse collapse">
+					<div class="accordion-body">
+						<p><strong>Can I use this on mobile?</strong></p>
+						<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-md-6">
+		<!-- RIGHT COLUMN -->
+		<div class="accordion shadow-sm my-3" id="accordionStarted1">
+			<div class="accordion-item">
+				<div>
+					<button class="accordion-button help-header"
+							type="button"
+							data-bs-toggle="collapse"
+							data-bs-target="#collapseStarted1">
+						<i class="bi bi-key me-2"></i> Getting Started
+					</button>
+				</div>
+				<div id="collapseStarted1" class="accordion-collapse collapse">
+					<div class="accordion-body">
+						<p><strong>How to login?</strong></p>
+						<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="accordion shadow-sm mt-3" id="accordionClient1">
+			<div class="accordion-item">
+				<div>
+					<button class="accordion-button help-header"
+							type="button"
+							data-bs-toggle="collapse"
+							data-bs-target="#collapseClient1">
+
+						<i class="bi bi-person me-2"></i> Client Page
+
+					</button>
+				</div>
+				<div id="collapseClient1" class="accordion-collapse collapse">
+					<div class="accordion-body">
+						<div class="row">
+							<div class="col-md-6">
+								<p class="fw-bold">Managing Sessions:</p>
+								<ul class="ps-3">
+									<li class="mb-2">
+										Click
+										<span class="btn btn-success btn-sm" style="pointer-events:none;">
+											<i class="bi bi-download"></i> Download
+										</span>
+										to download session summary.
+									</li>
+
+									<li class="mb-2">
+										Click
+										<span class="btn btn-success btn-sm" style="pointer-events:none;">
+											+ Create
+										</span>
+										to add a new session.
+									</li>
+
+									<li class="mb-2">
+										Click
+										<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+											<i class="bi bi-pencil-square"></i>
+										</span>
+										to modify session information.
+									</li>
+
+									<li class="mb-2">
+										Click
+										<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+											<i class="bi bi-layout-text-sidebar-reverse"></i>
+										</span>
+										to view all session information.
+									</li>
+								</ul>
+							</div>
+							<div class="col-md-6">
+								<p class="fw-bold">Filtering & Searching:</p>
+								<ul class="ps-3">
+									<li class="mb-2">
+										Use the
+										<span class="btn btn-outline-secondary btn-sm">Filter/Search</span>
+										button to filter by instructor, client name, or date range.
+									</li>
+								</ul>
+
+								<p class="fw-bold mt-3">Sorting:</p>
+								<ul class="ps-3">
+									<li>
+										Click <span class="text-primary fw-bold text-decoration-underline">column headers</span> to sort the list.
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="accordion shadow-sm my-3" id="accordionFAQ1">
+			<div class="accordion-item">
+				<div>
+					<button class="accordion-button help-header"
+							type="button"
+							data-bs-toggle="collapse"
+							data-bs-target="#collapseFAQ1">
+						<i class="bi bi-question-lg me-2"></i> FAQs
+					</button>
+				</div>
+				<div id="collapseFAQ1" class="accordion-collapse collapse">
+					<div class="accordion-body">
+						<p><strong>Can I use this on mobile?</strong></p>
+						<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+ *@
