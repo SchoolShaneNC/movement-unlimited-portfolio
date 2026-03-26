@@ -4,13 +4,18 @@
 <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 
 
-<table class="table table-striped mt-4 rounded overflow-hidden">
+<table class="table table-striped rounded overflow-hidden">
 	<thead class="border-2 border-opacity-75">
 		<tr>
 			<th>
 				<a asp-action="Index"
+				   asp-route-clientID="@ViewBag.Client.ID"
 				   asp-route-sortField="SessionDate"
-				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+				   asp-route-sortDirection="@(ViewData["sortField"]?.ToString() == "SessionDate"
+							   && ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-StaffID="@ViewData["StaffID"]"
+				   asp-route-startDate="@ViewData["startDate"]"
+				   asp-route-endDate="@ViewData["endDate"]">
 					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
