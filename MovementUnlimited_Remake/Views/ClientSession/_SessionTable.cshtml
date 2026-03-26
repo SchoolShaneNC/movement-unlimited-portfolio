@@ -12,7 +12,7 @@
 				   asp-route-clientID="@ViewBag.Client.ID"
 				   asp-route-sortField="SessionDate"
 				   asp-route-sortDirection="@(ViewData["sortField"]?.ToString() == "SessionDate"
-							   && ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+							   	   && ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
 				   asp-route-StaffID="@ViewData["StaffID"]"
 				   asp-route-startDate="@ViewData["startDate"]"
 				   asp-route-endDate="@ViewData["endDate"]">
@@ -55,10 +55,13 @@
 							<i class="bi bi-pencil-square"></i>
 						</a>
 					}
-					<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-					   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-						<i class="bi bi-layout-text-sidebar-reverse"></i>
-					</a>
+					@if (item.SessionStatus != SessionStatus.Incomplete)
+					{
+						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
+						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+							<i class="bi bi-layout-text-sidebar-reverse"></i>
+						</a>
+					}
 					@*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
 				</td>
 			</tr>
