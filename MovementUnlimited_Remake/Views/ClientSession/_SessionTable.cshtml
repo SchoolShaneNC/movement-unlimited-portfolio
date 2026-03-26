@@ -13,7 +13,7 @@
 				   asp-route-sortField="SessionDate"
 				   asp-route-sortDirection="@(ViewData["sortField"]?.ToString() == "SessionDate"
 							   	   && ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
-				   asp-route-StaffID="@ViewData["StaffID"]"
+				   asp-route-StaffID="@ViewData["SelectedStaffID"]"
 				   asp-route-startDate="@ViewData["startDate"]"
 				   asp-route-endDate="@ViewData["endDate"]">
 					@Html.DisplayNameFor(model => model.SessionDate)
