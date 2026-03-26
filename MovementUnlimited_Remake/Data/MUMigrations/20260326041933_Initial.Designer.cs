@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260325054853_Initial")]
+    [Migration("20260326041933_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -104,11 +104,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("AdminInitial")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("AdminNote")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
@@ -118,17 +116,16 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("CommWithPhysio")
                         .HasColumnType("INTEGER");
 
-                    b.Property<double>("CoverageAmountPerYear")
+                    b.Property<double?>("CoverageAmountPerYear")
                         .HasColumnType("REAL");
 
                     b.Property<DateTime>("CoverageResets")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("CoverageShared")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("GearBar")
+                    b.Property<int?>("GearBar")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("GroupID")
@@ -156,11 +153,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("HeadRest")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("InsuranceCompany")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsCancelled")
@@ -181,15 +176,13 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<bool>("IsTeamConsult")
                         .HasColumnType("INTEGER");
 
-                    b.Property<double>("OngoingAmountUsed")
+                    b.Property<double?>("OngoingAmountUsed")
                         .HasColumnType("REAL");
 
                     b.Property<string>("PhysioTherapist")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ReferredBy")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("SessionDate")
@@ -207,7 +200,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("StaffID")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("StopperSetting")
+                    b.Property<int?>("StopperSetting")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("StrapHandle")
@@ -275,27 +268,22 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("GeneralComments")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Goals")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("HealthHistory")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ObjectiveFindings")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Plan")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 

@@ -273,12 +273,10 @@
 						<input type="hidden" asp-for="SessionSOAP.ID" />
 						<label asp-for="SessionSOAP.Goals" class="control-label"></label>
 						<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
-						@* <span asp-validation-for="SessionSOAP.Goals" class="text-danger"></span> *@
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.HealthHistory" class="control-label"></label>
 						<textarea asp-for="SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here"></textarea>
-						@* <span asp-validation-for="SessionSOAP.HealthHistory" class="text-danger"></span> *@
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.SubjectiveReports" class="control-label required d-inline-block"
@@ -290,18 +288,15 @@
 						<label asp-for="SessionSOAP.GeneralComments" class="control-label"
 							   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 						<textarea asp-for="SessionSOAP.GeneralComments" class="form-control" placeholder="Enter text here"></textarea>
-						@* <span asp-validation-for="SessionSOAP.GeneralComments" class="text-danger"></span> *@
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.ObjectiveFindings" class="control-label"
 							   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 						<textarea asp-for="SessionSOAP.ObjectiveFindings" class="form-control" placeholder="Enter text here"></textarea>
-						@* <span asp-validation-for="SessionSOAP.ObjectiveFindings" class="text-danger"></span> *@
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.Plan" class="control-label"></label>
 						<textarea asp-for="SessionSOAP.Plan" class="form-control" placeholder="Enter text here"></textarea>
-						@* <span asp-validation-for="SessionSOAP.Plan" class="text-danger"></span> *@
 					</div>
 				</div>
 			</div>
@@ -353,7 +348,6 @@
 									<option value="2">2</option>
 									<option value="3">3</option>
 								</select>
-								@* <span asp-validation-for="Session.GearBar" class="text-danger"></span> *@
 							</div>
 							<div class="form-group mb-3">
 								<label asp-for="Session.StopperSetting" class="control-label"></label>
@@ -362,11 +356,7 @@
 									<option value="1">1</option>
 									<option value="2">2</option>
 									<option value="3">3</option>
-									<option value="4">4</option>
-									<option value="5">5</option>
-									<option value="6">6</option>
 								</select>
-								@* <span asp-validation-for="Session.StopperSetting" class="text-danger"></span> *@
 							</div>
 						</div>
 						<div class="col">
@@ -381,14 +371,12 @@
 									<option value="2 Extra Cushion">2 Extra Cushion</option>
 									<option value="Posture Pillow">Posture Pillow</option>
 								</select>
-								@* <span asp-validation-for="Session.HeadRest" class="text-danger"></span> *@
 							</div>
 							<div class="form-group mb-3">
 								<label asp-for="Session.StrapHandle" class="control-label"></label>
 								<select asp-for="Session.StrapHandle" asp-items="ViewBag.StrapHandle" class="form-select drop-setting">
 									<option value="" disabled selected hidden>Select an option:</option>
 								</select>
-								@* <span asp-validation-for="Session.StrapHandle" class="text-danger"></span> *@
 							</div>
 						</div>
 					</div>
