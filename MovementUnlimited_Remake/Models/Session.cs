@@ -25,10 +25,10 @@ namespace MovementUnlimited_Remake.Models
         #region Admin Notes
         [Display(Name = "Admin Notes")]
         [StringLength(500, ErrorMessage = "Note cannot be more than 500 characters long.")]
-        public string AdminNote { get; set; } = "";
+        public string? AdminNote { get; set; } = "";
 
         [Display(Name = "Admin Initial")]
-        public string AdminInitial { get; set; } = "";
+        public string? AdminInitial { get; set; } = "";
 
         [Display(Name = "Paid")]
         public bool IsPaid { get; set; } = false;
@@ -53,7 +53,7 @@ namespace MovementUnlimited_Remake.Models
         public bool IsReferredExternally { get; set; }
 
         [Display(Name = "Referred By")]
-        public string ReferredBy { get; set; } = "";
+        public string? ReferredBy { get; set; } = "";
 
         [Display(Name = "Ready To Progress")]
         public bool IsReadyToProgress { get; set; }
@@ -67,26 +67,26 @@ namespace MovementUnlimited_Remake.Models
 
         #region Physio Session Status
         [Display(Name = "Ongoing Amount Used")]
-        public double OngoingAmountUsed { get; set; }
+        public double? OngoingAmountUsed { get; set; }
 
 
         [Display(Name = "Insurance Company")]
-        public string InsuranceCompany { get; set; } = "";
+        public string? InsuranceCompany { get; set; } = "";
 
 
         [Display(Name = "Amount Per Year")]
-        public double CoverageAmountPerYear { get; set; }
+        public double? CoverageAmountPerYear { get; set; }
 
 
         [Display(Name = "Physiotherapist")]
-        public string PhysioTherapist { get; set; } = "";
+        public string? PhysioTherapist { get; set; } = "";
 
         //get clarification on if this is date it resets
         [Display(Name = "Coverage Resets")]
         public DateTime CoverageResets { get; set; }
         //get clarification
         [Display(Name = "Coverage Shared")]
-        public string CoverageShared { get; set; } = "";
+        public string? CoverageShared { get; set; } = "";
 
         [Display(Name = "Communicated With Physio")]
         public bool HasCommWithPhysio { get; set; } = false;
@@ -99,13 +99,13 @@ namespace MovementUnlimited_Remake.Models
 
         #region Session Settings
         [Display(Name = "Gear Bar")]
-        public int GearBar { get; set; }
+        public int? GearBar { get; set; }
 
         [Display(Name = "Stopper Setting")]
-        public int StopperSetting { get; set; }
+        public int? StopperSetting { get; set; }
 
         [Display(Name = "Head Rest")]
-        public string HeadRest { get; set; } = "";
+        public string? HeadRest { get; set; } = "";
 
         [Display(Name = "Strap or Handle")]
         public StrapHandle? StrapHandle { get; set; }

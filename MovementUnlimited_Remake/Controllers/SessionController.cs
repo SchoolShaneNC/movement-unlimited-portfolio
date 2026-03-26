@@ -229,6 +229,7 @@ namespace MovementUnlimited_Remake.Controllers
                         SessionStatus = SessionStatus.Incomplete,
                         Template = template,
                         SessionDate = DateTime.Today
+
                     }
                     //SessionSOAP = new SessionSOAP(),
                     //SessionExercises = new List<SessionExercise> { new SessionExercise()
