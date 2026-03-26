@@ -46,6 +46,7 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["Filtering"] = "btn-outline-secondary";
             int numberFilters = 0;
 
+            ViewData["SelectedStaffID"] = StaffID;
             PopulateDropDownLists();
 
             if (StaffID.HasValue)
@@ -53,21 +54,23 @@ namespace MovementUnlimited_Remake.Controllers
                 sessions = sessions.Where(p => p.StaffID == StaffID);
                 numberFilters++;
             }
+
             if (startDate.HasValue)
             {
                 sessions = sessions.Where(s => s.SessionDate >= startDate.Value);
                 numberFilters++;
             }
+
             if (endDate.HasValue)
             {
                 var endOfDay = endDate.Value.Date.AddDays(1);
                 sessions = sessions.Where(s => s.SessionDate < endOfDay);
                 numberFilters++;
             }
-            /*            ViewData["StaffID"] = StaffID;
-                        ViewData["startDate"] = startDate?.ToString("yyyy-MM-dd");
-                        ViewData["endDate"] = endDate?.ToString("yyyy-MM-dd");*/
-            //Give feedback about the state of the filters
+
+            ViewData["startDate"] = startDate?.ToString("yyyy-MM-dd");
+            ViewData["endDate"] = endDate?.ToString("yyyy-MM-dd");
+            ViewData["ClientID"] = clientID;
             if (numberFilters != 0)
             {
                 //Toggle the Open/Closed state of the collapse depending on if we are filtering
@@ -152,7 +155,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: ClientSession/Create
-        public async Task<IActionResult>Create(Template template, Session session, int clientID)
+        public async Task<IActionResult> Create(Template template, Session session, int clientID)
         {
             {
                 var client = await _context.Clients
@@ -236,7 +239,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                     await _context.SaveChangesAsync();
                     TempData["ToastMessage"] = "&#10003; Session created successfully!";
-                    return RedirectToAction("Index", "ClientSession", new {clientId = clientID});
+                    return RedirectToAction("Index", "ClientSession", new { clientId = clientID });
 
                 }
             }

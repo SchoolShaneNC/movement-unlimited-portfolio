@@ -53,6 +53,12 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
+            var semiPrivateGroups = sessions
+                .Where(s => s.SessionType.Name == "Semi-Private")
+                .GroupBy(s => s.GroupID)
+                .Select(g => g.ToList())
+                .ToList();
+
             if (!string.IsNullOrEmpty(SearchFullName))
             {
                 var parts = SearchFullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
