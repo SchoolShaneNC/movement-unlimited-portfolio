@@ -8,6 +8,8 @@
 	ViewData["BreadcrumbParentText"] = "Client List";
 	ViewData["BreadcrumbParentController"] = "Client";
 	ViewData["BreadcrumbParentAction"] = "Index";
+
+	// ViewData["CurrentSessionType"] = sessionType;
 }
 
 
@@ -59,17 +61,33 @@
 		<div class="col">
 			<!-- Button group -->
 			<div class="btn-group" role="group">
-				<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
-				<label class="btn btn-outline-primary px-4" for="btn-all">All</label>
+				<a asp-action="Index"
+				   asp-route-clientID="@ViewData["ClientID"]"
+				   asp-route-sessionType="All"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
+					All
+				</a>
 
-				<input type="radio" class="btn-check" name="filter" id="btn-physio">
-				<label class="btn btn-outline-primary px-4" for="btn-physio">Physio</label>
+				<a asp-action="Index"
+				   asp-route-clientID="@ViewData["ClientID"]"
+				   asp-route-sessionType="Physio"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
+					Physio
+				</a>
 
-				<input type="radio" class="btn-check" name="filter" id="btn-private">
-				<label class="btn btn-outline-primary px-4" for="btn-private">Private</label>
+				<a asp-action="Index"
+				   asp-route-clientID="@ViewData["ClientID"]"
+				   asp-route-sessionType="Private"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
+					Private
+				</a>
 
-				<input type="radio" class="btn-check" name="filter" id="btn-semi">
-				<label class="btn btn-outline-primary px-4" for="btn-semi">Semi-Private</label>
+				<a asp-action="Index"
+				   asp-route-clientID="@ViewData["ClientID"]"
+				   asp-route-sessionType="Semi-Private"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
+					Semi-Private
+				</a>
 			</div>
 		</div>
 

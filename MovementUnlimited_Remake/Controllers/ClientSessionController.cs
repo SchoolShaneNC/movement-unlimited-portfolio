@@ -30,7 +30,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: ClientSession
-        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, string? sessionType, string sortDirection = "desc", string sortField = "SessionDate")
         {
             var sessions = _context.Sessions
             .Include(s => s.Client)
@@ -107,6 +107,12 @@ namespace MovementUnlimited_Remake.Controllers
                     sessions = sessions
                         .OrderByDescending(p => p.SessionDate);
                 }
+            }
+
+            if (!string.IsNullOrEmpty(sessionType) && sessionType != "All")
+            {
+                sessions = sessions.Where(s => s.SessionType.Name == sessionType);
+                numberFilters++;
             }
             //Set sort for next time
             ViewData["sortField"] = sortField;

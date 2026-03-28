@@ -172,7 +172,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                 await _context.SaveChangesAsync();
 
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index", "Session");
             }
             catch (Exception ex)
             {
@@ -246,14 +246,10 @@ namespace MovementUnlimited_Remake.Controllers
 
             foreach (var s in vm.Sessions)
             {
-                // -------------------------
                 // UPDATE SESSION
-                // -------------------------
                 _context.Update(s.Session);
 
-                // -------------------------
                 // UPDATE SOAP
-                // -------------------------
                 if (s.SessionSOAP != null)
                 {
                     if (s.SessionSOAP.ID == 0)
@@ -284,9 +280,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                 }
 
-                // -------------------------
                 // UPDATE EXERCISES
-                // -------------------------
                 foreach (var ex in s.SessionExercises)
                 {
                     if (ex.ID == 0)
@@ -315,7 +309,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index","Session");
         }
 
 
