@@ -18,77 +18,105 @@
 		</div>
 		<div id="collapseStarted" class="accordion-collapse collapse">
 			<div class="accordion-body">
-				<p><strong>How to login?</strong></p>
-				<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+				<div class="row">
+					<div class="col-md-6">
+						<p><strong>How do I log in?</strong></p>
+						<p>Enter your username and password on the login page, then click <strong>Login</strong>.</p>
+					</div>
+					<div class="col-md-6">
+						<p><strong>What can I do after logging in?</strong></p>
+						<p>You can manage clients, create sessions, track records, and generate reports.</p>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
-<div class="accordion shadow-sm mt-3" id="accordionClient">
+<div class="accordion shadow-sm my-3" id="accordionNav">
 	<div class="accordion-item">
-		<div>
-			<button class="accordion-button help-header"
+		<h2 class="accordion-header">
+			<button class="accordion-button help-header collapsed"
 					type="button"
 					data-bs-toggle="collapse"
-					data-bs-target="#collapseClient">
-
-				<i class="bi bi-person me-2"></i> Client Page
-
+					data-bs-target="#collapseNav">
+				<i class="bi bi-compass me-2"></i> Navigating the Application
 			</button>
-		</div>
-		<div id="collapseClient" class="accordion-collapse collapse">
+		</h2>
+		<div id="collapseNav" class="accordion-collapse collapse">
 			<div class="accordion-body">
 				<div class="row">
 					<div class="col-md-6">
-						<p class="fw-bold">Managing Sessions:</p>
+						<p class="fw-bold">Main Navigation:</p>
+						<ul class="ps-3">
+							<li class="mb-2">Use the navigation bar to switch between different pages of the application.</li>
+							<li class="mb-2">The highlighted (green) tab indicates your current page.</li>
+						</ul>
+					</div>
+					<div class="col-md-6">
+						<p class="fw-bold">Navigation Tips:</p>
+						<ul class="ps-3">
+							<li class="mb-2">Use filters and search to quickly locate records.</li>
+							<li class="mb-2">Use sorting to organize data in tables.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="accordion shadow-sm my-3" id="accordionBtn">
+	<div class="accordion-item">
+		<h2 class="accordion-header">
+			<button class="accordion-button help-header collapsed"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#collapseBtn">
+				<i class="bi bi-menu-button-wide me-2"></i> Buttons and Icons
+			</button>
+		</h2>
+		<div id="collapseBtn" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				<div class="row">
+					<div class="col-md-6">
 						<ul class="ps-3">
 							<li class="mb-2">
-								Click
-								<span class="btn btn-success btn-sm" style="pointer-events:none;">
-									<i class="bi bi-download"></i> Download
-								</span>
-								to download session summary.
+								<span class="btn btn-success btn-sm" style="pointer-events:none;">+ Create</span>
+								– Add new client/session records.
 							</li>
-
 							<li class="mb-2">
-								Click
-								<span class="btn btn-success btn-sm" style="pointer-events:none;">
-									+ Create
-								</span>
-								to add a new session.
-							</li>
-
-							<li class="mb-2">
-								Click
-								<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								<span class="btn btn-list btn-sm" style="pointer-events:none;">
 									<i class="bi bi-pencil-square"></i>
 								</span>
-								to modify session information.
+								– Edit existing information.
 							</li>
-
 							<li class="mb-2">
-								Click
-								<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								<span class="btn btn-list btn-sm" style="pointer-events:none;">
+									<i class="bi bi-person-square"></i>
+								</span>
+								– View client information.
+							</li>
+							<li class="mb-2">
+								<span class="btn btn-list btn-sm" style="pointer-events:none;">
 									<i class="bi bi-layout-text-sidebar-reverse"></i>
 								</span>
-								to view all session information.
+								– View session information.
 							</li>
 						</ul>
 					</div>
 					<div class="col-md-6">
-						<p class="fw-bold">Filtering & Searching:</p>
-						<ul class="ps-3">
+						<ul>
 							<li class="mb-2">
-								Use the
-								<span class="btn btn-outline-secondary btn-sm">Filter/Search</span>
-								button to filter by instructor, client name, or date range.
+								<span class="btn btn-primary btn-sm" style="pointer-events:none;">
+									<i class="bi bi-upload"></i> Import
+								</span>
+								– Upload data (e.g., Excel files).
 							</li>
-						</ul>
 
-						<p class="fw-bold mt-3">Sorting:</p>
-						<ul class="ps-3">
-							<li>
-								Click <span class="text-primary fw-bold text-decoration-underline">column headers</span> to sort the list.
+							<li class="mb-2">
+								<span class="btn btn-success btn-sm" style="pointer-events:none;">
+									<i class="bi bi-download"></i> Download
+								</span>
+								– Download or export data.
 							</li>
 						</ul>
 					</div>
@@ -99,22 +127,132 @@
 </div>
 <div class="accordion shadow-sm my-3" id="accordionFAQ">
 	<div class="accordion-item">
-		<div>
-			<button class="accordion-button help-header"
+		<h2 class="accordion-header">
+			<button class="accordion-button help-header collapsed"
 					type="button"
 					data-bs-toggle="collapse"
 					data-bs-target="#collapseFAQ">
 				<i class="bi bi-question-lg me-2"></i> FAQs
 			</button>
-		</div>
-		<div id="collapseFAQ" class="accordion-collapse collapse">
-			<div class="accordion-body">
-				<p><strong>Can I use this on mobile?</strong></p>
-				<p>Yes, the platform is fully responsive and works on mobile devices.</p>
+		</h2>
+		<div id="collapseFAQ" class="accordion-collapse collapse show">
+			<div class="accordion-body p-2">
+				<div class="accordion" id="accordionFAQItems">
+					<div class="accordion-item">
+						<h2 class="accordion-header">
+							<button class="accordion-button collapsed"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#faq1">
+								<b>Can I use this on mobile/tablet?</b>
+							</button>
+						</h2>
+						<div id="faq1" class="accordion-collapse collapse"
+							 data-bs-parent="#accordionFAQItems">
+							<div class="accordion-body">
+								Yes, the platform is fully responsive and works on mobile devices.
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header">
+							<button class="accordion-button collapsed"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#faq2">
+								<b>How do I filter sessions?</b>
+							</button>
+						</h2>
+						<div id="faq2" class="accordion-collapse collapse"
+							 data-bs-parent="#accordionFAQItems">
+							<div class="accordion-body">
+								Use the Filter/Search button to filter by instructor, client name, or date range.
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header">
+							<button class="accordion-button collapsed"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#faq3">
+								<b>Can I edit a session after creating it?</b>
+							</button>
+						</h2>
+						<div id="faq3" class="accordion-collapse collapse"
+							 data-bs-parent="#accordionFAQItems">
+							<div class="accordion-body">
+								Yes, click the edit <i class="bi bi-pencil-square"></i> icon to update session details.
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header">
+							<button class="accordion-button collapsed"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#faq4">
+								<b>What if I enter incorrect information?</b>
+							</button>
+						</h2>
+						<div id="faq4" class="accordion-collapse collapse"
+							 data-bs-parent="#accordionFAQItems">
+							<div class="accordion-body">
+								You can edit or update records at any time using the edit button.
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header">
+							<button class="accordion-button collapsed"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#faq5">
+								<b>Is my data saved automatically?</b>
+							</button>
+						</h2>
+						<div id="faq5" class="accordion-collapse collapse"
+							 data-bs-parent="#accordionFAQItems">
+							<div class="accordion-body">
+								Data is saved when you submit forms or create/update records.
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header">
+							<button class="accordion-button collapsed"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#faq6">
+								<b>What are the different session types?</b>
+							</button>
+						</h2>
+						<div id="faq6" class="accordion-collapse collapse"
+							 data-bs-parent="#accordionFAQItems">
+							<div class="accordion-body">
+								<ul class="ps-3">
+									<li class="mb-2">
+										<strong>Private:</strong> A one-on-one session where a single client pays.
+									</li>
+									<li class="mb-2">
+										<strong>Physiotherapy:</strong> A one-on-one session covered by the client’s extended health benefits.
+									</li>
+									<li class="mb-2">
+										<strong>Semi-Private:</strong> A shared session with two clients and one instructor, where each client pays separately.
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+
 			</div>
 		</div>
 	</div>
 </div>
+<p class="text-center text-muted mt-4">
+	Still need help? Contact your system administrator for further assistance.
+</p>
 @* <div class="row">
 	<div class="col-md-6">
 		<!-- LEFT COLUMN -->
