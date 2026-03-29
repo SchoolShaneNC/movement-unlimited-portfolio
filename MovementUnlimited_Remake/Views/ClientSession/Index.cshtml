@@ -56,6 +56,13 @@
 				</div>
 			</div>
 		</div>
+		<div class="col-auto d-flex align-items-start justify-content-end">
+			<!--Help Button-->
+			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
+					data-bs-toggle="modal" data-bs-target="#helpModal">
+				<i class="bi bi-question-circle-fill"></i> Help
+			</button>
+		</div>
 	</div>
 	<div class="row">
 		<div class="col">
@@ -97,7 +104,9 @@
 				<div class="input-group" data-bs-toggle="tooltip" data-bs-placement="right"
 					 title="Add excel files to import client data.">
 					<input type="file" id="excelUpload" class="form-control" name="theExcel" style="width:auto;">
-					<button type="submit" id="uploadExcelBtn" class="btn btn-primary">Import Excel</button>
+					<button type="submit" id="uploadExcelBtn" class="btn btn-primary">
+						<i class="bi bi-upload"></i> Import
+					</button>
 				</div>
 			</form>
 		</div>
@@ -144,6 +153,104 @@
 	</div>
 	<div class="d-flex justify-content-between align-items-center mt-4">
 		<a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>
+	</div>
+	<!--help modal-->
+	<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+		<div class="modal-dialog custom-modal">
+			@* <div class="modal-dialog modal-lg modal-dialog-centered custom-modal"> *@
+			<div class="modal-content">
+
+				<div class="modal-header">
+					<h5 class="modal-title" id="helpModalLabel">
+						<i class="bi bi-question-circle-fill"></i> Help
+					</h5>
+					<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
+				</div>
+
+				<div class="modal-body ms-2">
+					<p><strong>Managing Client Profile:</strong></p>
+					<ul>
+						<li>
+							Click
+							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								<i class="bi bi-pencil-square"></i>
+							</span>
+							to modify session information.
+						</li>
+
+						<li>
+							Click
+							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
+								<i class="bi bi-layout-text-sidebar-reverse"></i>
+							</span>
+							to view all session information.
+						</li>
+						<li>
+							Click the filter buttons to filter through session type records:
+							<div class="col mt-2">
+								<!-- Button group -->
+								<div class="btn-group" role="group" style="pointer-events:none;">
+									<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-all">All</label>
+
+									<input type="radio" class="btn-check" name="filter" id="btn-physio">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-physio">Physio</label>
+
+									<input type="radio" class="btn-check" name="filter" id="btn-private">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-private">Private</label>
+
+									<input type="radio" class="btn-check" name="filter" id="btn-semi">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-semi">Semi-Private</label>
+								</div>
+							</div>
+						</li>
+						@* <li>
+							Click
+							<span class="btn btn-back btn-sm px-2 py-1" style="pointer-events:none;">
+								Back to Client List
+							</span>
+							to navigate back to the client list page.
+						</li>
+ *@
+					</ul>
+					<p><strong>Importing Files</strong></p>
+					<ul>
+						<li>
+							Upload excel files through the
+							<button type="submit" id="uploadExcelBtn" class="btn btn-primary btn-sm" style="pointer-events:none;">
+								<i class="bi bi-upload"></i> Import
+							</button>
+							button
+						</li>
+					</ul>
+					<p><strong>Filtering/Searching:</strong></p>
+					<ul>
+						<li>
+							Use the
+							<span class="btn btn-outline-secondary btn-sm" style="pointer-events:none;">
+								Filter/Search
+							</span>
+							button to:
+							<p>- search by client name, and filter by date of birth.</p>
+						</li>
+					</ul>
+					<p><strong>Sorting:</strong></p>
+					<ul>
+						<li>Click the <span class="text-primary text-decoration-underline fw-bold">column headers</span> to sort the list.</li>
+					</ul>
+				</div>
+
+				<div class="modal-footer">
+					<small class="ms-1">
+						Need more help?
+						<a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+					</small>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
 	</div>
 </form>
 

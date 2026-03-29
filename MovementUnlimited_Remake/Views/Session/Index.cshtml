@@ -144,14 +144,12 @@
 	<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
 		<div class="modal-dialog custom-modal">
 			<div class="modal-content">
-
 				<div class="modal-header">
 					<h5 class="modal-title" id="helpModalLabel">
 						<i class="bi bi-question-circle-fill"></i> Help
 					</h5>
 					<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
 				</div>
-
 				<div class="modal-body ms-2">
 					<p><strong>Managing Sessions:</strong></p>
 					<ul>
@@ -170,7 +168,6 @@
 							</span>
 							to add a new session.
 						</li>
-
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
@@ -178,7 +175,6 @@
 							</span>
 							to modify session information.
 						</li>
-
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
@@ -186,12 +182,31 @@
 							</span>
 							to view all session information.
 						</li>
+						<li>
+							Click the filter buttons to filter through session type records:
+							<div class="col mt-2">
+								<!-- Button group -->
+								<div class="btn-group" role="group" style="pointer-events:none;">
+									<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-all">All</label>
+
+									<input type="radio" class="btn-check" name="filter" id="btn-physio">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-physio">Physio</label>
+
+									<input type="radio" class="btn-check" name="filter" id="btn-private">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-private">Private</label>
+
+									<input type="radio" class="btn-check" name="filter" id="btn-semi">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-semi">Semi-Private</label>
+								</div>
+							</div>
+						</li>
 					</ul>
 					<p><strong>Filtering/Searching:</strong></p>
 					<ul>
 						<li>
 							Use the
-							<span class="btn btn-outline-secondary btn-sm">
+							<span class="btn btn-outline-secondary btn-sm" style="pointer-events:none;">
 								Filter/Search
 							</span>
 							button to:
