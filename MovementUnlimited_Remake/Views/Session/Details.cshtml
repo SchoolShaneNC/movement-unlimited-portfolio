@@ -336,7 +336,11 @@
 	</div>
 </div>
 <div class="d-flex justify-content-between align-items-center mt-4">
-	<a class="btn-back" asp-action="Index">Back to Sesssion List</a>
+	<a href="@Url.Action("Index", "Session", new { sessionType = ViewData["CurrentSessionType"] ?? "All" })"
+	   id="backBtn"
+	   class="btn-back">
+		Back to Session List
+	</a>
 	<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>
 </div>
 

@@ -108,15 +108,6 @@
 		<div class="tab-pane fade show active" id="all">
 			@Html.Partial("_SessionTable", Model)
 		</div>
-		<div class="tab-pane fade" id="physio">
-			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Physio"))
-		</div>
-		<div class="tab-pane fade" id="private">
-			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Private"))
-		</div>
-		<div class="tab-pane fade" id="semi">
-			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Semi-Private"))
-		</div>
 	</div>
 	<partial name="_PagingNavBar" />
 	<!--success toast  messager-->

@@ -124,6 +124,14 @@ namespace MovementUnlimited_Remake.Controllers
 
             ViewBag.Client = client;
 
+            //Filter Session Types
+            if (!string.IsNullOrEmpty(sessionType) && sessionType != "All")
+            {
+                sessions = sessions.Where(s => s.SessionType.Name == sessionType);
+            }
+
+            ViewData["CurrentSessionType"] = sessionType;
+
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
@@ -151,6 +159,7 @@ namespace MovementUnlimited_Remake.Controllers
                     .ThenInclude(e => e.Apparatus)
                 .Include(s => s.SessionExercises)
                     .ThenInclude(e => e.Prop)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (session == null)
             {
@@ -353,7 +362,6 @@ namespace MovementUnlimited_Remake.Controllers
                     _context.SessionExercises.Remove(ex);
             }
 
-            // 5. Add or update exercises
             foreach (var ex in vm.SessionExercises)
             {
                 ex.SessionID = vm.Session.ID;
