@@ -10,24 +10,25 @@
 
 <!--main details content-->
 <div class="details">
-	<!--export pdf-->
 	<div class="d-flex justify-content-between align-items-center">
 		<h1>@Html.DisplayFor(model => model.Client.SummaryName) - @Html.DisplayFor(model => model.SessionType.Name)</h1>
 
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-		<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID"
-		   class="btn btn-top btn-success rounded px-3 py-2 mt-3 text-decoration-none">
-			<strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export</strong>
-		</a>
-		<!--Help Button-->
-		<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none me-2"
-				style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
-				data-bs-target="#helpModal">
-			<i class="bi bi-question-circle-fill"></i> Help
-		</button>
+		<div class="col-auto d-flex align-items-start justify-content-end">
+			<!--export pdf-->
+			<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID"
+			   class="btn btn-top btn-success rounded px-3 py-2 me-2 text-decoration-none">
+				<strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export</strong>
+			</a>
+			<!--Help Button-->
+			<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none"
+					style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
+					data-bs-target="#helpModal">
+				<i class="bi bi-question-circle-fill"></i> Help
+			</button>
+		</div>
 	</div>
 </div>
-
 <hr />
 <!--details row 1: SESSION INFORMATION-->
 <div class="card shadow-sm mb-4">
@@ -335,8 +336,58 @@
 		}
 	</div>
 </div>
-<div class="d-flex justify-content-between align-items-center mt-4">
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
 	<a class="btn-back" asp-action="Index">Back to Sesssion List</a>
 	<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>
 </div>
-
+<!--help modal-->
+<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+	<div class="modal-dialog custom-modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="helpModalLabel">
+					<i class="bi bi-question-circle-fill"></i> Help
+				</h5>
+				<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body ms-2">
+				<p><strong>Managing Session Details:</strong></p>
+				<ul>
+					<li>
+						Click
+						<span class="btn btn-top btn-success rounded btn-sm px-2 py-1" style="pointer-events:none;">
+							<i class="bi bi-download text-white" style="background:transparent;"></i>
+							<b> Export</b>
+						</span>
+						to download client's session details to your local computer.
+					</li>
+					<li>
+						Click
+						<span class="btn btn-back btn-sm px-2 py-1" style="pointer-events:none;">
+							Edit Session
+						</span>
+						to edit/update the session details.
+					</li>
+				</ul>
+				<p class="fw-bold mt-3">Field Status Indicators:</p>
+				<ul>
+					<li>
+						<i class="bi-check-circle-fill text-success"></i> – indicates that the field is completed or applicable.
+					</li>
+					<li>
+						<i class="bi-x-circle text-danger"></i> – indicates that the field is not applicable or incomplete.
+					</li>
+				</ul>
+			</div>
+			<div class="modal-footer">
+				<small class="ms-1">
+					Need more help?
+					<a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+				</small>
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+					Close
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
