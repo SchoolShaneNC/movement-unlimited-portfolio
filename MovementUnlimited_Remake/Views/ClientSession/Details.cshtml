@@ -44,6 +44,8 @@
 			<div class="row">
 				<div class="col-md-4">
 					<dl class="row">
+						<dt>CLIENTID</dt><dd>@Html.DisplayFor(model => model.ClientID)</dd>
+						<dt>SESSIONTYPE</dt><dd>@Html.DisplayFor(model => model.Template)</dd>
 						<dt class="col-sm-5">Date</dt>
 						<dd class="col-sm-7">@Html.DisplayFor(model => model.SessionDate)</dd>
 						<dt class="col-sm-5">Instructor</dt>
@@ -340,7 +342,11 @@
 		</div>
 	</div>
 	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a class="btn-back" asp-action="Index" asp-route-clientID="@Model.ClientID">Back to Client Profile</a>
+		<a href="@Url.Action("Index", "ClientSession", new { clientID = Model.ClientID, SessionType = Model.Template })"
+		   id="backBtn"
+		   class="btn-back">
+			Back to Client Profile
+		</a>
 		<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID">Edit Session</a>
 	</div>
 </div>

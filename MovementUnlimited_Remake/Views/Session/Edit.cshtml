@@ -13,7 +13,7 @@
 	<input type="hidden" asp-for="@Model.Session.ID" />
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-	<h1 class="fw-bold">Edit Session | @Model.Session.Template</h1>
+	<h1 class="fw-bold">Edit Session | @Model.Session.SessionType.Name</h1>
 	<h3>
 		<span>
 			<strong>Client:</strong> @Model.Session.Client.SummaryName
@@ -211,7 +211,7 @@
 							<div class="col">
 								<div class="form-group mb-3">
 									<label asp-for="Session.OngoingAmountUsed" class="control-label"></label>
-									<input asp-for="Session.OngoingAmountUsed" class="form-control" />
+									<input asp-for="Session.OngoingAmountUsed" class="form-control" type="number" />
 									@* <span asp-validation-for="Session.OngoingAmountUsed" class="text-danger"></span> *@
 								</div>
 								<div class="form-group mb-3">
@@ -224,7 +224,7 @@
 							<div class="col">
 								<div class="form-group mb-3">
 									<label asp-for="Session.CoverageAmountPerYear" class="control-label"></label>
-									<input asp-for="Session.CoverageAmountPerYear" class="form-control" />
+									<input asp-for="Session.CoverageAmountPerYear" class="form-control" type="number" />
 									@* <span asp-validation-for="Session.CoverageAmountPerYear" class="text-danger"></span> *@
 								</div>
 								<div class="form-group mb-3">
@@ -486,7 +486,7 @@
 		<a href="#"
 		   id="backBtn"
 		   class="btn-back"
-		   data-url="@Url.Action("Index", "Session")">
+		   data-url="@Url.Action("Index", "Session", new { SessionType = Model.Session.Template })">
 			Back to Session List
 		</a>
 
@@ -587,56 +587,6 @@
 							</div>
 						</div>
 
-						@if (Model?.Session.Template == Template.Physio)
-						{
-							<div class="accordion-item">
-								<h2 class="accordion-header">
-									<button class="accordion-button collapsed"
-											type="button"
-											data-bs-toggle="collapse"
-											data-bs-target="#summaryPhysio">
-
-										Physio Information
-									</button>
-								</h2>
-
-								<div id="summaryPhysio"
-									 class="accordion-collapse collapse"
-									 data-bs-parent="#summaryAccordion">
-
-									<div class="accordion-body">
-
-										<p>
-											<strong>Amount Used:</strong>
-											<span id="summaryAmountUsed"></span>
-										</p>
-										<p>
-											<strong>Insurance Company:</strong>
-											<span id="summaryInsurance"></span>
-										</p>
-										<p>
-											<strong>Coverage Per Year:</strong>
-											<span id="summaryCoverage"></span>
-										</p>
-										<p>
-											<strong>Physio Therapist:</strong>
-											<span id="summaryTherapist"></span>
-										</p>
-										<p>
-											<strong>Coverage Shared:</strong>
-											<span id="summaryCoverageShared"></span>
-										</p>
-										<p>
-											<strong>Communication with Physio:</strong>
-											<span id="summaryCommPhysio"></span>
-										</p>
-
-									</div>
-								</div>
-							</div>
-						}
-
-
 						<!--Session Checklist Collapsible-->
 						<div class="accordion-item">
 							<h2 class="accordion-header">
@@ -668,7 +618,7 @@
 							</div>
 						</div>
 
-						@if (Model?.Session.Template == Template.Physio)
+						@if (Model?.Session.SessionTypeID == 2)
 						{
 							<div class="accordion-item">
 								<h2 class="accordion-header">
@@ -953,6 +903,24 @@
 
 				document.getElementById("summarySessionPerWeek").innerText =
 					document.querySelector("[name='Session.SessionPerWeek']").value;
+
+				// PHYSIO CHECKLIST
+				document.getElementById("summaryInsurance").innerText =
+					document.querySelector("[name='Session.InsuranceCompany']").value;
+
+				document.getElementById("summaryCoverage").innerText =
+					document.querySelector("[name='Session.CoverageAmountPerYear']").value;
+
+				document.getElementById("summaryAmountUsed").innerText =
+					document.querySelector("[name='Session.OngoingAmountUsed']").value;
+
+				document.getElementById("summaryTherapist").innerText =
+					document.querySelector("[name='Session.PhysioTherapist']").value;
+
+				const commPhysio = document.querySelector("[name='Session.CommWithPhysio']");
+				document.getElementById("summaryCommPhysio").innerText =
+					commPhysio.selectedIndex >= 0 ? commPhysio.selectedOptions[0].text : "";
+
 
 				// CLIENT NOTES
 				document.getElementById("summaryGoals").innerText =

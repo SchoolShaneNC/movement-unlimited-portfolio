@@ -32,9 +32,9 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session
-        public async Task<IActionResult> Index(string? SearchFullName, DateTime? startDate, DateTime? endDate, int? ClientID,
+        public async Task<IActionResult> Index(string? SearchFullName, DateTime? startDate, DateTime? endDate, int? clientID,
             int? StaffID, int? page, int? pageSizeID,
-            string? actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+            string? actionButton,string? sessionType, string sortDirection = "desc", string sortField = "SessionDate")
         {
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
@@ -106,6 +106,10 @@ namespace MovementUnlimited_Remake.Controllers
 
                 numberFilters++;
             }
+
+            ViewData["startDate"] = startDate?.ToString("yyyy-MM-dd");
+            ViewData["endDate"] = endDate?.ToString("yyyy-MM-dd");
+            ViewData["ClientID"] = clientID;
             if (StaffID.HasValue)
             {
                 sessions = sessions.Where(p => p.StaffID == StaffID);
@@ -181,11 +185,13 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
-            /*            var movementUnlimitedContext = _context.Sessions
-                            .Include(s => s.Staff)
-                            .Include(s => s.Client)
-                            .Include(s => s.SessionType);
-                        return View(await movementUnlimitedContext.ToListAsync());*/
+            //Filter Session Types
+            if (!string.IsNullOrEmpty(sessionType) && sessionType != "All")
+            {
+                sessions = sessions.Where(s => s.SessionType.Name == sessionType);
+            }
+            ViewData["CurrentSessionType"] = sessionType ?? "All";
+
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
@@ -196,7 +202,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Details(int? id, string? sessionType)
         {
             if (id == null)
             {
@@ -219,6 +225,7 @@ namespace MovementUnlimited_Remake.Controllers
                 return NotFound();
             }
 
+            ViewData["CurrentSessionType"] = sessionType;
             return View(session);
         }
 

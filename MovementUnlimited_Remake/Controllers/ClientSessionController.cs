@@ -30,7 +30,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: ClientSession
-        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, string? sessionType, string sortDirection = "desc", string sortField = "SessionDate")
         {
             var sessions = _context.Sessions
             .Include(s => s.Client)
@@ -108,6 +108,12 @@ namespace MovementUnlimited_Remake.Controllers
                         .OrderByDescending(p => p.SessionDate);
                 }
             }
+
+            if (!string.IsNullOrEmpty(sessionType) && sessionType != "All")
+            {
+                sessions = sessions.Where(s => s.SessionType.Name == sessionType);
+                numberFilters++;
+            }
             //Set sort for next time
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
@@ -117,6 +123,14 @@ namespace MovementUnlimited_Remake.Controllers
                 return NotFound();
 
             ViewBag.Client = client;
+
+            //Filter Session Types
+            if (!string.IsNullOrEmpty(sessionType) && sessionType != "All")
+            {
+                sessions = sessions.Where(s => s.SessionType.Name == sessionType);
+            }
+
+            ViewData["CurrentSessionType"] = sessionType;
 
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
@@ -145,6 +159,7 @@ namespace MovementUnlimited_Remake.Controllers
                     .ThenInclude(e => e.Apparatus)
                 .Include(s => s.SessionExercises)
                     .ThenInclude(e => e.Prop)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (session == null)
             {
@@ -347,7 +362,6 @@ namespace MovementUnlimited_Remake.Controllers
                     _context.SessionExercises.Remove(ex);
             }
 
-            // 5. Add or update exercises
             foreach (var ex in vm.SessionExercises)
             {
                 ex.SessionID = vm.Session.ID;

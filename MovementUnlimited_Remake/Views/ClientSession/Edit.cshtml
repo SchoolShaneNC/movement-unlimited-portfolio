@@ -17,7 +17,7 @@
 <form asp-action="Edit" method="post">
 	<input type="hidden" asp-for="@Model.Session.ID" />
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
-	<h1 class="fw-bold">Edit Session | @Model.Session.Template</h1>
+	<h1 class="fw-bold">Edit Session | @Model.Session.SessionType.Name</h1>
 	<h3>
 		<span>
 			<strong>Client:</strong> @Model.Session.Client.SummaryName
@@ -504,7 +504,7 @@
 		<a href="#"
 		   id="backBtn"
 		   class="btn-back"
-		   data-url="@Url.Action("Index", "ClientSession", new { clientID = Model.Session.ClientID })">
+		   data-url="@Url.Action("Index", "ClientSession", new { clientID = Model.Session.ClientID, SessionType = Model.Session.Template })">
 			Back to Client Profile
 		</a>
 
@@ -512,8 +512,6 @@
 				type="button"
 				class="btn-back ms-auto">
 			Save Changes
-			@* 					data-bs-toggle="modal"
-						data-bs-target="#confirmCreateModal" *@
 		</button>
 		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
 			<div class="modal-dialog">
@@ -637,7 +635,7 @@
 							</div>
 						</div>
 
-						@if (Model?.Session.Template == Template.Physio)
+						@if (Model?.Session.SessionTypeID == 2)
 						{
 							<div class="accordion-item">
 								<h2 class="accordion-header">

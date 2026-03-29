@@ -94,32 +94,32 @@
 	</div>
 	<!-- Button group -->
 	<div class="btn-group" role="group">
-		<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
-		<label class="btn btn-outline-primary px-4" for="btn-all">All</label>
-
-		<input type="radio" class="btn-check" name="filter" id="btn-physio">
-		<label class="btn btn-outline-primary px-4" for="btn-physio">Physio</label>
-
-		<input type="radio" class="btn-check" name="filter" id="btn-private">
-		<label class="btn btn-outline-primary px-4" for="btn-private">Private</label>
-
-		<input type="radio" class="btn-check" name="filter" id="btn-semi">
-		<label class="btn btn-outline-primary px-4" for="btn-semi">Semi-Private</label>
+		<a asp-action="Index"
+		   asp-route-sessionType="All"
+		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
+			All
+		</a>
+		<a asp-action="Index"
+		   asp-route-sessionType="Physio"
+		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
+			Physio
+		</a>
+		<a asp-action="Index"
+		   asp-route-sessionType="Private"
+		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
+			Private
+		</a>
+		<a asp-action="Index"
+		   asp-route-sessionType="Semi-Private"
+		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
+			Semi-Private
+		</a>
 	</div>
 
 	<!-- Navigations-->
-	<div class="tab-content">
-		<div class="tab-pane fade show active" id="all">
+	<div class="tab-content mt-3">
+		<div class="tab-pane show active">
 			@Html.Partial("_SessionTable", Model)
-		</div>
-		<div class="tab-pane fade" id="physio">
-			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Physio"))
-		</div>
-		<div class="tab-pane fade" id="private">
-			@Html.Partial("_SessionTable", Model.Where(s => s.SessionType.Name == "Private"))
-		</div>
-		<div class="tab-pane fade" id="semi">
-			@Html.Partial("_SessionTableSemi", Model.Where(s => s.SessionType.Name == "Semi-Private"))
 		</div>
 	</div>
 	<partial name="_PagingNavBar" />
@@ -256,7 +256,7 @@
 			new bootstrap.Tooltip(el);
 		});
 
-		// Wait for DOM
+				// Wait for DOM
 		document.addEventListener('DOMContentLoaded', function () {
 			document.querySelectorAll('.btn-check').forEach(btn => {
 				btn.addEventListener('change', function () {

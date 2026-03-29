@@ -259,7 +259,7 @@ namespace MovementUnlimited_Remake.Data
                         {
                             SessionDate = DateTime.Today.AddDays(-7),
                             SessionStatus = SessionStatus.Archived,
-                            SessionTypeID = semiPrivateSession.ID,
+                            SessionTypeID = privateSession.ID,
                             AdminNote = "Out of town",
                             AdminInitial = "KP",
                             IsPaid = true,
@@ -286,7 +286,7 @@ namespace MovementUnlimited_Remake.Data
                         {
                             SessionDate = DateTime.Today.AddDays(-3),
                             SessionStatus = SessionStatus.Archived,
-                            SessionTypeID = semiPrivateSession.ID,
+                            SessionTypeID = privateSession.ID,
                             AdminNote = "Just got out of surgery",
                             AdminInitial = "ML",
                             IsPaid = true,
