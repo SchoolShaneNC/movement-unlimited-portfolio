@@ -32,13 +32,12 @@
 	</div>
 
 	<div class="tab-content mt-3" id="tabContent">
-		<div class="tab-pane fade show active" id="client1" role="tabpanel" aria-labelledby="Client1">
-			@Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 0 } })
-		</div>
-		<div class="tab-pane fade" id="client2" role="tabpanel" aria-labelledby="Client2">
-			@Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 1 } })
-		</div>
-
+        <div class="tab-pane fade show active" id="client1" role="tabpanel" aria-labelledby="Client1">
+            @Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 0 } })
+        </div>
+        <div class="tab-pane fade " id="client2" role="tabpanel" aria-labelledby="Client2">
+            @Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 1 } })
+        </div>
 	</div>
 	<div class="d-flex justify-content-between align-items-center mt-4">
 		<a class="btn-back" asp-controller="Session" asp-action="Index">Back to Session List</a>
@@ -48,61 +47,51 @@
 
 
 @section Scripts {
-	<script>
-		// Add exercise row for both sessions
-		document.addEventListener("click", function (e) {
-			if (e.target.matches("[id^='addExerciseRow_']")) {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+    <script>
+           $(document).ready(function () {
+            //Validation for hidden tabs
+            var validator = $("form").validate({
+                ignore: []
+            });
 
-				const sessionIndex = e.target.id.split("_")[1];
-				const tableBody = document.querySelector(`#exerciseTable_${sessionIndex} tbody`);
+            $('.select2').select2({
+                width: '100%',
+                placeholder: "Search"
+            }).on('change', function () {
+                $(this).valid();
+            });
 
-				const apparatusOptions = document.getElementById(`apparatusTemplate_${sessionIndex}`).innerHTML;
-				const propOptions = document.getElementById(`propTemplate_${sessionIndex}`).innerHTML;
+            //"Create" Button Logic
+            $('button[type="submit"]').on('click', function (e) {
+                var isTab1Active = $('#client1').hasClass('active');
 
-				// Track index per session
-				if (!window.exerciseIndex) window.exerciseIndex = {};
-				if (!window.exerciseIndex[sessionIndex]) {
-					window.exerciseIndex[sessionIndex] = parseInt(e.target.dataset.count) || 0;
-				}
+                if (isTab1Active) {
+                    e.preventDefault();
 
-				const index = window.exerciseIndex[sessionIndex];
+                    var tab1Inputs = $('#client1').find('input, select, textarea');
+                    var isTab1Valid = true;
 
-				const newRow = document.createElement("tr");
-				newRow.innerHTML = `
-					<td>
-						<input type="hidden" name="Sessions[${sessionIndex}].SessionExercises[${index}].ID" value="0" />
-						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].ApparatusID" class="form-select">
-							${apparatusOptions}
-						</select>
-					</td>
-					<td>
-						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].PropID" class="form-select">
-							${propOptions}
-						</select>
-					</td>
-					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Exercise" class="form-control"></textarea></td>
-					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Spring" class="form-control"></textarea></td>
-					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Comments" class="form-control"></textarea></td>
-					<td><button type="button" class="btn btn-danger btn-md btn-delete-exercise">Delete</button></td>
-				`;
+                    tab1Inputs.each(function () {
+                        if (!$(this).valid()) {
+                            isTab1Valid = false;
+                        }
+                    });
 
-				tableBody.appendChild(newRow);
-				window.exerciseIndex[sessionIndex]++;
-			}
-		});
+                    if (isTab1Valid) {
+                        var nextTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]'));
+                        nextTab.show();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        console.log("Fix errors in Client 1 first.");
+                    }
+                } else {
+                    //Client 2
+                }
+            });
+        });
+    </script>
 
-		// Delete row handler (works for both sessions)
-		document.addEventListener("click", function (e) {
-			if (e.target.closest(".btn-delete-exercise")) {
-				e.target.closest("tr").remove();
-			}
-		});
-
-				$(document).ready(function () {
-			$('.select2').select2({
-				width: '100%',
-				placeholder: "Search"
-			});
-		});
-	</script>
 }
