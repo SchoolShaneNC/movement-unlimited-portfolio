@@ -141,6 +141,14 @@
                 syncClientData();
             });
 
+            function validateTab(tabId) {
+                let isValid = true;
+                $(`#${tabId}`).find('input, select, textarea').each(function () {
+                    if (!$(this).valid()) isValid = false;
+                });
+                return isValid;
+            }
+
             function safeSet(id, value) {
                 const el = document.getElementById(id);
                 if (el) el.innerText = value || "";
@@ -154,7 +162,7 @@
                 return el.value;
             }
 
-            // Fill modal summary
+            //Summary Modal
             function fillSummary() {
                 // Client 1
                 safeSet("c1Client", getText("[name='Sessions[0].Session.ClientID']"));
@@ -180,32 +188,23 @@
                 modal.show();
             }
 
+             //Create button click
             $("#createBtn").on("click", function () {
-                var isTab1Active = $('#client1').hasClass('active');
-                if (isTab1Active) {
-                    var tab1Inputs = $('#client1').find('input, select, textarea');
-                    var isTab1Valid = true;
 
-                    tab1Inputs.each(function () {
-                        if (!$(this).valid()) {
-                            isTab1Valid = false;
-                        }
-                    });
-
-                    if (!isTab1Valid) {
+                if ($('#client1').hasClass('active')) {
+                    if (!validateTab('client1')) {
                         $('html, body').animate({
                             scrollTop: $(".input-validation-error").first().offset().top - 100
                         }, 300);
                         return;
                     }
 
-                    var nextTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]'));
-                    nextTab.show();
+                    new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]')).show();
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                     return;
                 }
 
-                if (!$("form").valid()) {
+                if (!validateTab('client2')) {
                     $('html, body').animate({
                         scrollTop: $(".input-validation-error").first().offset().top - 100
                     }, 300);

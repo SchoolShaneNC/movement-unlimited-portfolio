@@ -14,7 +14,7 @@
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-sessionType="@Context.Request.Query["CurrentSessionType"]">
-					Session Date
+					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
 			<th><a asp-action="Index"
@@ -24,15 +24,18 @@
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-sessionType="@Context.Request.Query["sessionType"]">Client(s)</a></th>
-			<th>
-				Session Type
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
+					@Html.DisplayNameFor(model => model.Client)<text>(s)</text>
+				</a>
 			</th>
 			<th>
-				Staff
+				@Html.DisplayNameFor(model => model.SessionType.Name)
 			</th>
 			<th>
-				Status
+				@Html.DisplayNameFor(model => model.Staff)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.SessionStatus)
 			</th>
 			<th></th>
 		</tr>
@@ -62,7 +65,7 @@
 					</td>
 					<td>@s1.Staff.FormalName</td>
 					<td>@s1.SessionType.Name</td>
-					<td>@s1.SessionStatus</td>
+					<td>@Html.DisplayFor(model => s1.SessionStatus)</td>
 					<td>
 						<a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" asp-action="Edit" asp-route-id="@s1.GroupID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info"><i class="bi bi-pencil-square"></i></a>
