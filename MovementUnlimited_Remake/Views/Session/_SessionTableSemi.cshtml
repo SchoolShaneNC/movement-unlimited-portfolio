@@ -1,13 +1,39 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
+<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 <table class="table table-striped mt-4 rounded overflow-hidden">
 	<thead class="border-2 border-opacity-75">
 		<tr>
-			<th>Date Created</th>
-			<th>Client(s)</th>
-			<th>Staff</th>
-			<th>Session Type</th>
-			<th>Status</th>
+			<th>
+				<a asp-action="Index"
+				   asp-route-sortField="SessionDate"
+				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["CurrentSessionType"]">
+					@Html.DisplayNameFor(model => model.SessionDate)
+				</a>
+			</th>
+			<th><a asp-action="Index"
+				   asp-route-sortField="Client.SummaryName"
+				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]">Client(s)</a></th>
+			<th>
+				@Html.DisplayNameFor(model => model.SessionType.Name)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Staff)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.SessionStatus)
+			</th>
 			<th></th>
 		</tr>
 	</thead>
@@ -33,8 +59,8 @@
 						@s1.Client.SummaryName <br />
 						@s2.Client.SummaryName
 					</td>
-					<td>@s1.Staff.FormalName</td>
 					<td>@s1.SessionType.Name</td>
+					<td>@s1.Staff.FormalName</td>
 					<td>@s1.SessionStatus</td>
 					<td>
 						<a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" asp-action="Edit" asp-route-id="@s1.GroupID"
@@ -50,8 +76,8 @@
 					<tr>
 						<td>@s.SessionDate.ToString("yyyy-MM-dd")</td>
 						<td>@s.Client.SummaryName</td>
-						<td>@s.Staff.FormalName</td>
 						<td>@s.SessionType.Name</td>
+						<td>@s.Staff.FormalName</td>
 						<td>@s.SessionStatus</td>
 						<td>
 							@if (s.SessionStatus != SessionStatus.Archived)

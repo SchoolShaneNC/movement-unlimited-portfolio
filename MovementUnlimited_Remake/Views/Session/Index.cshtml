@@ -7,6 +7,7 @@
 <h1 class="text-center fw-bold">Sessions</h1>
 
 <form asp-action="Index" method="get">
+	<input type="hidden" name="sessionType" value="@ViewData["CurrentSessionType"]" />
 	<div class="row">
 		<div class="col">
 			<div class="form-horizontal mb-3">
@@ -95,22 +96,36 @@
 	<div class="btn-group" role="group">
 		<a asp-action="Index"
 		   asp-route-sessionType="All"
+		   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+		   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+		   asp-route-startDate="@Context.Request.Query["startDate"]"
+		   asp-route-endDate="@Context.Request.Query["endDate"]"
 		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
 			All
 		</a>
 		<a asp-action="Index"
 		   asp-route-sessionType="Physio"
+		   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+		   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+		   asp-route-startDate="@Context.Request.Query["startDate"]"
+		   asp-route-endDate="@Context.Request.Query["endDate"]"
 		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
 			Physio
 		</a>
 		<a asp-action="Index"
 		   asp-route-sessionType="Private"
+		   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+		   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+		   asp-route-startDate="@Context.Request.Query["startDate"]"
+		   asp-route-endDate="@Context.Request.Query["endDate"]"
 		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
 			Private
 		</a>
-		<a asp-action="Index"
-		   asp-route-sessionType="Semi-Private"
-		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
+			<a asp-action="Index"
+			   asp-route-sessionType="Semi-Private"
+			   asp-route-startDate="@Context.Request.Query["startDate"]"
+			   asp-route-endDate="@Context.Request.Query["endDate"]"
+			   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
 			Semi-Private
 		</a>
 	</div>
