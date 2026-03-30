@@ -1,47 +1,221 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Staff>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Staff List";
 }
 
-<h1>Index</h1>
+<h1 class="text-center fw-bold">Staff</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.FirstName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.LastName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Department)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.FirstName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.LastName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Department.Name)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
+<form asp-action="Index" method="get" class="client-list" id="main-content">
+    <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+    <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
+
+    <div class="row">
+        <div class="col">
+            <div class="form-horizontal mb-3">
+                <button class="btn @ViewData["Filtering"]" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseFilter">
+                    Filter/Search @ViewData["numberFilters"]
+                </button><br />
+
+                <div class="collapse @ViewData["ShowFilter"]" id="collapseFilter">
+                    <div class="card card-body bg-light mt-3">
+                        <div class="d-flex flex-wrap gap-3 align-items-end">
+
+                            <!-- Search by Name -->
+                            <div class="form-group">
+                                <label>Search by Staff Name:</label>
+                                @Html.TextBox("SearchFullName", Context.Request.Query["SearchFullName"],
+                                         new { @class = "form-control", style = "width:320px" })
+                            </div>
+
+                            <!-- Filter by Department -->
+
+                            <div class="form-group">
+                                <label>Filter by Department:</label>
+                                @Html.DropDownList("DepartmentID", null, "All Departments",
+                                         new { @class = "form-control", style = "width:220px" })
+                            </div>
+
+                            <div>
+                                <input type="submit" name="actionButton" value="Filter"
+                                       class="btn btn-outline-primary" />
+                                <a asp-action="Index" class="btn btn-outline-dark">Clear</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Buttons -->
+        <div class="col-auto d-flex align-items-start justify-content-end">
+            <a asp-action="Create"
+               class="btn btn-top btn-success rounded px-3 py-2 me-2"
+               title="Add a new staff member">
+                <strong>&#x271A; Create</strong>
+            </a>
+
+            <button type="button"
+                    class="btn btn-top btn-secondary px-3 py-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#helpModal">
+                <i class="bi bi-question-circle-fill"></i> Help
+            </button>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <table class="table client-table table-striped mt-4 rounded overflow-hidden">
+        <thead class="border-2 border-opacity-75">
+            <tr>
+                <!-- Teacher Name -->
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="FormalName"
+                       asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+                       asp-route-SearchFullName="@ViewData["SearchFullName"]"
+                       asp-route-DepartmentID="@ViewData["DepartmentID"]">
+                        @Html.DisplayNameFor(model => model.FormalName)
+                    </a>
+                </th>
+
+                <!-- Department -->
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="Department"
+                       asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+                       asp-route-SearchFullName="@ViewData["SearchFullName"]"
+                       asp-route-DepartmentID="@ViewData["DepartmentID"]">
+						@Html.DisplayNameFor(model => model.Department.Name)
+                    </a>
+                </th>
+
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="SessionTotal"
+                       asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+                       asp-route-SearchFullName="@ViewData["SearchFullName"]"
+                       asp-route-DepartmentID="@ViewData["DepartmentID"]"
+                       asp-route-SessionTotal="@ViewData["SessionTotal"]">
+
+                        @Html.DisplayNameFor(model => model.Sessions)
+                    </a>
+                </th>
+
+                <th class="visually-hidden">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="table-row-focus">
+                    <!-- Name -->
+                    <td tabindex="0">@item.FormalName</td>
+
+                    <!-- Department -->
+                    <td tabindex="0">@item.Department?.Name</td>
+
+
+                    <td tabindex="0">@item.Sessions.Count</td>
+                     
+
+
+                    <!-- Actions -->
+                    <td class="text-end pe-4">
+                        <a class="btn btn-list shadow me-2"
+                           asp-action="Edit"
+                           asp-route-id="@item.ID"
+                           title="Edit Staff">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+
+                        <a class="btn btn-list shadow"
+                           asp-action="Details"
+                           asp-route-id="@item.ID"
+                           title="View Staff Details">
+                            <i class="bi bi-person-badge"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <partial name="_PagingNavBar" />
+
+    <!-- SUCCESS TOAST -->
+    <div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
+        <div id="successToast"
+             class="toast align-items-center border-0"
+             style="background-color:#d1e7dd; color:#0f5132;">
+            <div class="d-flex">
+                <div class="toast-body"></div>
+                <button class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HELP MODAL -->
+    <div class="modal fade" id="helpModal">
+        <div class="modal-dialog custom-modal">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-question-circle-fill"></i> Help
+                    </h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p><strong>Managing Staff:</strong></p>
+                    <ul>
+                        <li>
+                            Click
+                            <span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+                                <strong>+ Create</strong>
+                            </span>
+                            to add a new staff member.
+                        </li>
+                        <li>Use the pencil icon to edit staff information.</li>
+                        <li>Use the profile icon to view staff details.</li>
+                    </ul>
+
+                    <p><strong>Filtering/Searching:</strong></p>
+                    <ul>
+                        <li>Search by staff name or filter by department.</li>
+                    </ul>
+
+                    <p><strong>Sorting:</strong></p>
+                    <ul>
+                        <li>Click column headers to sort the list.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-footer">
+                    <small>
+                        Need more help?
+                        <a asp-controller="Home" asp-action="Help">Visit the help page</a>
+                    </small>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        const tooltipTriggerList = document.querySelectorAll('[title]');
+        tooltipTriggerList.forEach(el => {
+            new bootstrap.Tooltip(el);
+        });
+    </script>
 }
-    </tbody>
-</table>
