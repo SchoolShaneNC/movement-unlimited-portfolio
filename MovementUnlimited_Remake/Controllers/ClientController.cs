@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization.Infrastructure;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -6,15 +8,16 @@ using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.Utilities;
+using MovementUnlimited_Remake.ViewModels;
+using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using OfficeOpenXml;
-using MovementUnlimited_Remake.ViewModels;
 
 namespace MovementUnlimited_Remake.Controllers
 {
+    [Authorize]
     public class ClientController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
@@ -176,6 +179,7 @@ namespace MovementUnlimited_Remake.Controllers
             return View(pagedData);
         }
         // GET: Client/Details/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -194,6 +198,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Client/Create
+        [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult Create()
         {
             return View();
@@ -204,6 +209,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DOB")] Client client)
         {
             if (ModelState.IsValid)
@@ -218,6 +224,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Client/Edit/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int? id, SessionExerciseVM vm)
         {
             if (id == null)
@@ -239,6 +246,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DOB")] Client client)
         {
             if (id != client.ID)
@@ -272,6 +280,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Client/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -290,6 +299,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // POST: Client/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

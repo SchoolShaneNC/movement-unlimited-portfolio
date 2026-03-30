@@ -101,9 +101,10 @@ StyleCopReport.xml
 #Database files
 *.mdf
 *.ldf
-*.db-wal
 *.db-shm
+*.db-wal
 *.db
+
 
 # Chutzpah Test files
 _Chutzpah*
@@ -368,3 +369,4 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+MovementUnlimited_Remake/MovementUnlimited.db

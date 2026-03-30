@@ -1,9 +1,10 @@
-using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.ViewModels;
+using System.Diagnostics;
 
 namespace MovementUnlimited_Remake.Controllers
 {
@@ -19,6 +20,7 @@ namespace MovementUnlimited_Remake.Controllers
             _context = context;
 
         }
+        [Authorize(Roles = "Teacher, Admin, Supervisor")]
 
         public IActionResult Index()
         {
