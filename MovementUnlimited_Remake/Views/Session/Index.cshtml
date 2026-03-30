@@ -119,7 +119,14 @@
 	<!-- Navigations-->
 	<div class="tab-content mt-3">
 		<div class="tab-pane show active">
-			@Html.Partial("_SessionTable", Model)
+			@if (ViewData["CurrentSessionType"]?.ToString() == "Semi-Private")
+			{
+				@Html.Partial("_SessionTableSemi", Model.Where(s => s.SessionType.Name == "Semi-Private"))
+			}
+			else
+			{
+				@Html.Partial("_SessionTable", Model)
+			}
 		</div>
 	</div>
 	<partial name="_PagingNavBar" />

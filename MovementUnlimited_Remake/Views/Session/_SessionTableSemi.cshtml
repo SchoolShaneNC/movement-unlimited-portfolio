@@ -21,7 +21,7 @@
 		{
 			var sessionsInGroup = group.ToList();
 
-			if (sessionsInGroup.Count == 2 && sessionsInGroup[0].SessionType.Name == "Semi-Private")
+			if (sessionsInGroup.Count >= 2 && sessionsInGroup[0].SessionType.Name == "Semi-Private")
 			{
 				// Render semi-private session as a single row with two clients
 				var s1 = sessionsInGroup[0];
