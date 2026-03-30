@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +14,7 @@ using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
+    [Authorize]
     public class SessionSemiPrivateController : Controller
     {
         private readonly MovementUnlimitedContext _context;
@@ -53,6 +55,7 @@ namespace MovementUnlimited_Remake.Controllers
 
 
         // GET: SessionSemiPrivate/Details/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -74,6 +77,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: SessionSemiPrivate/Create
+        [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult Create()
         {
             var vm = new SemiPrivateVM
@@ -112,6 +116,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Create(SemiPrivateVM vm)
         {
             try
@@ -185,6 +190,7 @@ namespace MovementUnlimited_Remake.Controllers
 
 
         // GET: SessionSemiPrivate/Edit/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int id)
         {
             var sessions = await _context.Sessions
@@ -220,6 +226,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int id, SemiPrivateVM vm)
         {
             // Clean SOAP + Exercises before validation
@@ -314,6 +321,7 @@ namespace MovementUnlimited_Remake.Controllers
 
 
         // GET: SessionSemiPrivate/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -337,6 +345,7 @@ namespace MovementUnlimited_Remake.Controllers
         // POST: SessionSemiPrivate/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var session = await _context.Sessions.FindAsync(id);

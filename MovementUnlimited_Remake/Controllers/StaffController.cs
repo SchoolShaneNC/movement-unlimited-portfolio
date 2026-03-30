@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +8,10 @@ using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
+using Microsoft.AspNetCore.Authorization;
 using MovementUnlimited_Remake.Utilities;
+
+
 
 namespace MovementUnlimited_Remake.Controllers
 {
@@ -23,6 +25,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Staff
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Index(int? page, int? pageSizeID, int? DepartmentID,
             string actionButton, string SearchFullName, string sortDirection = "desc", string sortField = "FirstName")
         {
@@ -187,6 +190,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Staff/Details/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -206,6 +210,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Staff/Create
+        [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult Create()
         {
             ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name");
@@ -217,6 +222,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DepartmentID")] Staff staff)
         {
             if (ModelState.IsValid)
@@ -230,6 +236,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Staff/Edit/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -251,6 +258,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID")] Staff staff)
         {
             if (id != staff.ID)
@@ -283,6 +291,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Staff/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -304,6 +313,7 @@ namespace MovementUnlimited_Remake.Controllers
         // POST: Staff/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var staff = await _context.Staffs.FindAsync(id);
