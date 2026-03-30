@@ -751,6 +751,8 @@ namespace MovementUnlimited_Remake.Controllers
                         .Include(a => a.SessionType)
                         .Include(a => a.Staff)
                         .Include(p => p.Client)
+                        // .Include(s => s.SessionStatus)
+                        .Include(s => s.SessionSOAP)
                         orderby a.SessionDate descending
                         select new
                         {
@@ -758,6 +760,12 @@ namespace MovementUnlimited_Remake.Controllers
                             status = a.SessionStatus,
                             Client = a.Client.SummaryName,
                             Staff = a.Staff.FormalName,
+                            goals = a.SessionSOAP.Goals,
+                            Medicalhistory = a.SessionSOAP.HealthHistory,
+                            ObjectiveFinding = a.SessionSOAP.ObjectiveFindings,
+                            SubjectiveFinding = a.SessionSOAP.SubjectiveReports,
+                            plan = a.SessionSOAP.Plan,
+                            Comments = a.SessionSOAP.GeneralComments
                         };
             //How many rows?
             int numRows = appts.Count();
@@ -783,7 +791,7 @@ namespace MovementUnlimited_Remake.Controllers
                     //     ExcelPackage package = new ExcelPackage(memStream);
                     // }
 
-                    var workSheet = excel.Workbook.Worksheets.Add("Appointments");
+                    var workSheet = excel.Workbook.Worksheets.Add("Sessions");
 
                     //Note: Cells[row, column]
                     workSheet.Cells[3, 1].LoadFromCollection(appts, true);
@@ -798,15 +806,17 @@ namespace MovementUnlimited_Remake.Controllers
                     //Make Date and Patient Bold
                     workSheet.Cells[4, 1, numRows + 3, 2].Style.Font.Bold = true;
 
-                    workSheet.Cells[numRows + 4, 3].Value = "Total Staff:";
+                    //workSheet.Cells[numRows + 4, 3].Value = "Total Staff:";
                     workSheet.Cells[numRows + 4, 3].Style.Font.Bold = true;
-                    //Count the number of staff
-                    using (ExcelRange totalStaffCell = workSheet.Cells[numRows + 4, 4])
-                    {
-                        totalStaffCell.Formula = "COUNTA(" + workSheet.Cells[4, 4].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
-                        totalStaffCell.Style.Font.Bold = true;
-                        totalStaffCell.Style.Numberformat.Format = "0"; // plain number
-                    }
+
+                    //Count the number of clients
+                    //using (ExcelRange totalStaffCell = workSheet.Cells[numRows + 3, 3])
+                    //{
+                    //    totalStaffCell.Formula = "COUNTA(" + workSheet.Cells[3, 3].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
+                    //    totalStaffCell.Style.Font.Bold = true;
+                    //    totalStaffCell.Style.Numberformat.Format = "0"; // plain number
+                    //}
+
                     //Note: these are fine if you are only 'doing' one thing to the range of cells.
                     //Otherwise you should USE a range object for efficiency
                     /*using (ExcelRange totalfees = workSheet.Cells[numRows + 4, 4])//
@@ -817,7 +827,7 @@ namespace MovementUnlimited_Remake.Controllers
                     }*/
 
                     //Set Style and backgound colour of headings
-                    using (ExcelRange headings = workSheet.Cells[3, 1, 3, 7])
+                    using (ExcelRange headings = workSheet.Cells[3, 1, 3, 10])
                     {
                         headings.Style.Font.Bold = true;
                         var fill = headings.Style.Fill;
@@ -849,7 +859,7 @@ namespace MovementUnlimited_Remake.Controllers
                     //workSheet.Column(7).Width = 12;
 
                     //Add a title and timestamp at the top of the report
-                    workSheet.Cells[1, 1].Value = "Appointment Report";
+                    workSheet.Cells[1, 1].Value = "Sessions Report";
                     using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 7])
                     {
                         Rng.Merge = true; //Merge columns start and end range
@@ -876,7 +886,7 @@ namespace MovementUnlimited_Remake.Controllers
                     try
                     {
                         Byte[] theData = excel.GetAsByteArray();
-                        string filename = "Appointments.xlsx";
+                        string filename = "Sessions.xlsx";
                         string mimeType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
                         return File(theData, mimeType, filename);
                     }
