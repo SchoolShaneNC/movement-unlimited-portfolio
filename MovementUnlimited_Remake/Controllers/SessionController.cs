@@ -53,12 +53,6 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
-            var semiPrivateGroups = sessions
-                .Where(s => s.SessionType.Name == "Semi-Private")
-                .GroupBy(s => s.GroupID)
-                .Select(g => g.ToList())
-                .ToList();
-
             if (!string.IsNullOrEmpty(SearchFullName))
             {
                 var parts = SearchFullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -196,6 +190,12 @@ namespace MovementUnlimited_Remake.Controllers
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), page ?? 1, pageSize);
+
+            ViewBag.SemiPrivateGroups = pagedData
+                .Where(s => s.SessionType.Name == "Semi-Private")
+                .GroupBy(s => s.GroupID)
+                .Select(g => g.ToList())
+                .ToList();
 
             return View(pagedData);
 
