@@ -100,5 +100,47 @@
 				e.target.closest("tr").remove();
 			}
 		});
+
+				   $(document).ready(function () {
+			//Validation for hidden tabs
+			var validator = $("form").validate({
+				ignore: []
+			});
+
+			$('.select2').select2({
+				width: '100%',
+				placeholder: "Search"
+			}).on('change', function () {
+				$(this).valid();
+			});
+
+			//"Create" Button Logic
+			$('button[type="submit"]').on('click', function (e) {
+				var isTab1Active = $('#client1').hasClass('active');
+
+				if (isTab1Active) {
+					e.preventDefault();
+
+					var tab1Inputs = $('#client1').find('input, select, textarea');
+					var isTab1Valid = true;
+
+					tab1Inputs.each(function () {
+						if (!$(this).valid()) {
+							isTab1Valid = false;
+						}
+					});
+
+					if (isTab1Valid) {
+						var nextTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]'));
+						nextTab.show();
+						window.scrollTo({ top: 0, behavior: 'smooth' });
+					} else {
+						console.log("Fix errors in Client 1 first.");
+					}
+				} else {
+					//Client 2
+				}
+			});
+		});
 	</script>
 }

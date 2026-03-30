@@ -14,7 +14,7 @@
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-sessionType="@Context.Request.Query["CurrentSessionType"]">
-					@Html.DisplayNameFor(model => model.SessionDate)
+					Session Date
 				</a>
 			</th>
 			<th><a asp-action="Index"
@@ -26,13 +26,13 @@
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-sessionType="@Context.Request.Query["sessionType"]">Client(s)</a></th>
 			<th>
-				@Html.DisplayNameFor(model => model.SessionType.Name)
+				Session Type
 			</th>
 			<th>
-				@Html.DisplayNameFor(model => model.Staff)
+				Staff
 			</th>
 			<th>
-				@Html.DisplayNameFor(model => model.SessionStatus)
+				Status
 			</th>
 			<th></th>
 		</tr>
@@ -47,7 +47,8 @@
 		{
 			var sessionsInGroup = group.ToList();
 
-			if (sessionsInGroup.Count >= 2 && sessionsInGroup[0].SessionType.Name == "Semi-Private")
+			if (sessionsInGroup.Count == 2 && sessionsInGroup[0].SessionType.Name == "Semi-Private" 
+								&& sessionsInGroup.Any(s => s.SessionStatus == SessionStatus.Incomplete))
 			{
 				// Render semi-private session as a single row with two clients
 				var s1 = sessionsInGroup[0];
@@ -59,8 +60,8 @@
 						@s1.Client.SummaryName <br />
 						@s2.Client.SummaryName
 					</td>
-					<td>@s1.SessionType.Name</td>
 					<td>@s1.Staff.FormalName</td>
+					<td>@s1.SessionType.Name</td>
 					<td>@s1.SessionStatus</td>
 					<td>
 						<a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" asp-action="Edit" asp-route-id="@s1.GroupID"
@@ -76,8 +77,8 @@
 					<tr>
 						<td>@s.SessionDate.ToString("yyyy-MM-dd")</td>
 						<td>@s.Client.SummaryName</td>
-						<td>@s.SessionType.Name</td>
 						<td>@s.Staff.FormalName</td>
+						<td>@s.SessionType.Name</td>
 						<td>@s.SessionStatus</td>
 						<td>
 							@if (s.SessionStatus != SessionStatus.Archived)
