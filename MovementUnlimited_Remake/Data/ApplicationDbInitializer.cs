@@ -36,7 +36,7 @@ namespace MovementUnlimited_Remake.Data
                 {
                     try
                     {
-                        string[] roleNames = { "Admin", "Supervisor" };
+                        string[] roleNames = {"Teacher", "Admin", "Supervisor" };
 
                         IdentityResult roleResult;
                         foreach (var roleName in roleNames)
@@ -91,6 +91,22 @@ namespace MovementUnlimited_Remake.Data
                             if (result.Succeeded)
                             {
                                 userManager.AddToRoleAsync(user, "Supervisor").Wait();
+                            }
+                        }
+                        if (userManager.FindByEmailAsync("teacher@outlook.com").Result == null)
+                        {
+                            IdentityUser user = new IdentityUser
+                            {
+                                UserName = "teacher@outlook.com",
+                                Email = "teacher@outlook.com",
+                                EmailConfirmed = true
+                            };
+
+                            IdentityResult result = userManager.CreateAsync(user, defaultPassword).Result;
+
+                            if (result.Succeeded)
+                            {
+                                userManager.AddToRoleAsync(user, "Teacher").Wait();
                             }
                         }
                         if (userManager.FindByEmailAsync("user@outlook.com").Result == null)
