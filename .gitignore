@@ -101,6 +101,9 @@ StyleCopReport.xml
 #Database files
 *.mdf
 *.ldf
+*.db-shm
+*.db-wal
+*.db
 
 
 # Chutzpah Test files
