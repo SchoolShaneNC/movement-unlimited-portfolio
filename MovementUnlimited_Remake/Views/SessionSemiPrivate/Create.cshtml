@@ -44,19 +44,72 @@
 		<button type="submit" class="btn-back ms-auto">Create</button>
 	</div>
 </form>
+<div class="modal fade" id="confirmCreateModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Confirm Semi-Private Session</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="accordion" id="summaryAccordion">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#summaryC1">
+                                Client 1 Details
+                            </button>
+                        </h2>
+                        <div id="summaryC1" class="accordion-collapse collapse show" data-bs-parent="#summaryAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Client:</strong> <span id="summaryClient0"></span></p>
+                                <p><strong>Staff:</strong> <span id="summaryStaff0"></span></p>
+                                <p><strong>Date:</strong> <span id="summaryDate0"></span></p>
+                                <p><strong>Note:</strong> <span id="summaryAdminNote0"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#summaryC2">
+                                Client 2 Details
+                            </button>
+                        </h2>
+                        <div id="summaryC2" class="accordion-collapse collapse" data-bs-parent="#summaryAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Client:</strong> <span id="summaryClient1"></span></p>
+                                <p><strong>Staff:</strong> <span id="summaryStaff1"></span></p>
+                                <p><strong>Date:</strong> <span id="summaryDate1"></span></p>
+                                <p><strong>Note:</strong> <span id="summaryAdminNote1"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Edit</button>
+                <button type="submit" class="btn btn-primary" onclick="sessionCreatedSuccess()">
+                    Yes, Create
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 @section Scripts {
-	@{
-		await Html.RenderPartialAsync("_ValidationScriptsPartial");
-	}
-    <script>
-           $(document).ready(function () {
-            //Validation for hidden tabs
-            var validator = $("form").validate({
-                ignore: []
-            });
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 
+    <script>
+        $(document).ready(function () {
+            //Validation Setup (Ensure hidden tabs are validated)
+            $.validator.setDefaults({ ignore: [] });
+
+            //Select2 Initialization
             $('.select2').select2({
                 width: '100%',
                 placeholder: "Search"
@@ -64,34 +117,126 @@
                 $(this).valid();
             });
 
-            //"Create" Button Logic
+            //Sync Data
+            function syncClientData() {
+                const staff1 = $("[name='Sessions[0].Session.StaffID']").val();
+                const staff2 = $("[name='Sessions[1].Session.StaffID']");
+                if (staff1 !== staff2.val()) {
+                    staff2.val(staff1).trigger('change.select2');
+                }
+
+                const date1 = $("[name='Sessions[0].Session.SessionDate']").val();
+                const date2 = $("[name='Sessions[1].Session.SessionDate']");
+                date2.val(date1);
+            }
+
+            $(document).on('change', "[name='Sessions[0].Session.StaffID'], [name='Sessions[0].Session.SessionDate']", function() {
+                syncClientData();
+            });
+
+            //Save changes button
             $('button[type="submit"]').on('click', function (e) {
-                var isTab1Active = $('#client1').hasClass('active');
+                const isTab1Active = $('#client1').hasClass('active');
 
                 if (isTab1Active) {
-                    e.preventDefault();
-
-                    var tab1Inputs = $('#client1').find('input, select, textarea');
-                    var isTab1Valid = true;
-
-                    tab1Inputs.each(function () {
-                        if (!$(this).valid()) {
-                            isTab1Valid = false;
-                        }
-                    });
-
-                    if (isTab1Valid) {
-                        var nextTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]'));
+                    if (validateSection('#client1')) {
+                        e.preventDefault();
+                        const nextTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]'));
                         nextTab.show();
                         window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else {
-                        console.log("Fix errors in Client 1 first.");
                     }
                 } else {
-                    //Client 2
+                    e.preventDefault();
+                    const isTab1Valid = validateSection('#client1');
+                    const isTab2Valid = validateSection('#client2');
+
+                    if (isTab1Valid && isTab2Valid) {
+                        populateSummary();
+                        const myModal = new bootstrap.Modal(document.getElementById('confirmCreateModal'));
+                        myModal.show();
+                    } else if (!isTab1Valid) {
+                        const firstTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client1"]'));
+                        firstTab.show();
+                    }
                 }
             });
         });
-    </script>
 
+        // --- EXERCISE ROW HELPERS ---
+        document.addEventListener("click", function (e) {
+            if (e.target.matches("[id^='addExerciseRow_']")) {
+                const sessionIndex = e.target.id.split("_")[1];
+                const tableBody = document.querySelector(`#exerciseTable_${sessionIndex} tbody`);
+                const apparatusOptions = document.getElementById(`apparatusTemplate_${sessionIndex}`).innerHTML;
+                const propOptions = document.getElementById(`propTemplate_${sessionIndex}`).innerHTML;
+
+                if (!window.exerciseIndex) window.exerciseIndex = {};
+                if (!window.exerciseIndex[sessionIndex]) {
+                    window.exerciseIndex[sessionIndex] = tableBody.querySelectorAll("tr").length;
+                }
+
+                const index = window.exerciseIndex[sessionIndex];
+                const newRow = document.createElement("tr");
+                newRow.innerHTML = `
+                    <td>
+                        <input type="hidden" name="Sessions[${sessionIndex}].SessionExercises[${index}].ID" value="0" />
+                        <select name="Sessions[${sessionIndex}].SessionExercises[${index}].ApparatusID" class="form-select">${apparatusOptions}</select>
+                    </td>
+                    <td>
+                        <select name="Sessions[${sessionIndex}].SessionExercises[${index}].PropID" class="form-select">${propOptions}</select>
+                    </td>
+                    <td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Exercise" class="form-control"></textarea></td>
+                    <td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Spring" class="form-control"></textarea></td>
+                    <td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Comments" class="form-control"></textarea></td>
+                    <td><button type="button" class="btn btn-danger btn-md btn-delete-exercise">Delete</button></td>
+                `;
+                tableBody.appendChild(newRow);
+                window.exerciseIndex[sessionIndex]++;
+            }
+        });
+
+        document.addEventListener("click", function (e) {
+            if (e.target.closest(".btn-delete-exercise")) {
+                e.target.closest("tr").remove();
+            }
+        });
+
+        // --- SUMMARY & MODAL HELPERS ---
+        function validateSection(selector) {
+            let isValid = true;
+            $(selector).find('input, select, textarea').each(function () {
+                if (!$(this).valid()) isValid = false;
+            });
+            return isValid;
+        }
+
+        function populateSummary() {
+            const getVal = (idx, field) => document.querySelector(`[name='Sessions[${idx}].Session.${field}']`);
+            const getSoap = (idx, field) => document.querySelector(`[name='Sessions[${idx}].SessionSOAP.${field}']`);
+            const getTxt = (idx, field) => {
+                const el = getVal(idx, field);
+                return el?.options[el.selectedIndex]?.text || "N/A";
+            };
+
+            for (let i = 0; i <= 1; i++) {
+                safeSetText(`summaryClient${i}`, getTxt(i, "ClientID"));
+                safeSetText(`summaryStaff${i}`, getTxt(i, "StaffID"));
+                safeSetText(`summaryDate${i}`, getVal(i, "SessionDate")?.value);
+                safeSetText(`summarySubjective${i}`, getSoap(i, "SubjectiveReports")?.value);
+                safeSetText(`summaryPlan${i}`, getSoap(i, "Plan")?.value);
+                safeSetText(`summaryInit${i}`, getVal(i, "AdminInitial")?.value);
+                safeSetText(`summaryPaid${i}`, getVal(i, "IsPaid")?.checked ? "Yes" : "No");
+            }
+        }
+
+        function safeSetText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = value || "None";
+        }
+
+        function submitFinalForm() {
+            sessionStorage.setItem('toastMessage', 'Session updated successfully!');
+            document.querySelector("form").submit();
+        }
+    </script>
 }
