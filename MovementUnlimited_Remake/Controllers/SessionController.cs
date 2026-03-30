@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.CustomControllers;
@@ -22,6 +23,7 @@ using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
+    [Authorize]
     public class SessionController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
@@ -202,6 +204,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Details/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Details(int? id, string? sessionType)
         {
             if (id == null)
@@ -230,6 +233,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Create
+        [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult Create(Template template, Session session)
         {
             {
@@ -284,6 +288,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Create(AdminOnlyVM vm)
         {
 
@@ -329,6 +334,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         //GET: Session/CreateSemiPrivate
+        [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult CreateSemiPrivate(Template template)
         {
             var vm = new SemiPrivateVM
@@ -380,6 +386,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> CreateSemiPrivate(SemiPrivateVM vm)
         {
             try
@@ -435,6 +442,7 @@ namespace MovementUnlimited_Remake.Controllers
 
 
         // GET: Session/Edit/5
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -485,6 +493,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int id, SessionExerciseVM vm)
         {
             if (id != vm.Session.ID)
@@ -524,6 +533,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -548,6 +558,7 @@ namespace MovementUnlimited_Remake.Controllers
         // POST: Session/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var session = await _context.Sessions.FindAsync(id);
@@ -833,6 +844,8 @@ namespace MovementUnlimited_Remake.Controllers
                         var fill = headings.Style.Fill;
                         fill.PatternType = ExcelFillStyle.Solid;
                         fill.BackgroundColor.SetColor(System.Drawing.ColorTranslator.FromHtml("#624b78"));
+
+                        headings.Style.Font.Color.SetColor(System.Drawing.Color.White);
                     }
 
                     ////Boy those notes are BIG!
