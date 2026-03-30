@@ -772,9 +772,9 @@ namespace MovementUnlimited_Remake.Controllers
                             Client = a.Client.SummaryName,
                             Staff = a.Staff.FormalName,
                             goals = a.SessionSOAP.Goals,
-                            Medicalhistory = a.SessionSOAP.HealthHistory,
-                            ObjectiveFinding = a.SessionSOAP.ObjectiveFindings,
-                            SubjectiveFinding = a.SessionSOAP.SubjectiveReports,
+                            Medical_History = a.SessionSOAP.HealthHistory,
+                            Objective_Findings = a.SessionSOAP.ObjectiveFindings,
+                            Subjective_Findings = a.SessionSOAP.SubjectiveReports,
                             plan = a.SessionSOAP.Plan,
                             Comments = a.SessionSOAP.GeneralComments
                         };
@@ -872,14 +872,20 @@ namespace MovementUnlimited_Remake.Controllers
                     //workSheet.Column(7).Width = 12;
 
                     //Add a title and timestamp at the top of the report
+
                     workSheet.Cells[1, 1].Value = "Sessions Report";
-                    using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 7])
+                    using (ExcelRange Rng = workSheet.Cells[1, 1])
                     {
-                        Rng.Merge = true; //Merge columns start and end range
-                        Rng.Style.Font.Bold = true; //Font should be bold
+                        Rng.Style.Font.Bold = true;
                         Rng.Style.Font.Size = 18;
-                        Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                     }
+                    //using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 10])
+                    //{
+                    //    Rng.Merge = true; //Merge columns start and end range
+                    //    Rng.Style.Font.Bold = true; //Font should be bold
+                    //    Rng.Style.Font.Size = 18;
+                    //    Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    //}
                     //Since the time zone where the server is running can be different, adjust to 
                     //Local for us.
                     DateTime utcDate = DateTime.UtcNow;
