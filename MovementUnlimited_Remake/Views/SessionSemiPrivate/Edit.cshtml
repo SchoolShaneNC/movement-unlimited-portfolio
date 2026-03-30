@@ -18,12 +18,12 @@
 
 		<ul class="nav nav-tabs custom-tabs" id="sessionTabs" role="tablist">
 			<li class="nav-item" role="presentation">
-				<button class="nav-link active tab-client1" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab">
+				<button class="nav-link-semi active tab-client1" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab">
 					Client 1
 				</button>
 			</li>
 			<li class="nav-item" role="presentation">
-				<button class="nav-link tab-client1" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab">
+				<button class="nav-link-semi tab-client1" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab">
 					Client 2
 				</button>
 			</li>
@@ -46,176 +46,59 @@
 	</div>
 </form>
 
-<div class="modal fade" id="confirmCreateModal" tabindex="-1" aria-hidden="true">
-	<div class="modal-dialog modal-xl modal-dialog-scrollable">
-		<div class="modal-content">
-			<div class="modal-header bg-light">
-				<h5 class="modal-title fw-bold">Review Semi-Private Sessions</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				<div class="row mb-3 border-bottom pb-3 text-center">
-					<div class="col-6 border-end">
-						<h6 class="fw-bold text-primary">Client 1</h6>
-						<div id="summaryClient0" class="fw-bold"></div>
-						<small class="text-muted"><span id="summaryStaff0"></span> | <span id="summaryDate0"></span></small>
-					</div>
-					<div class="col-6">
-						<h6 class="fw-bold text-primary">Client 2</h6>
-						<div id="summaryClient1" class="fw-bold"></div>
-						<small class="text-muted"><span id="summaryStaff1"></span> | <span id="summaryDate1"></span></small>
-					</div>
-				</div>
-
-				<div class="accordion" id="modalSummaryAccordion">
-					<div class="accordion-item">
-						<h2 class="accordion-header">
-							<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModalSoap">
-								SOAP Notes & Admin
-							</button>
-						</h2>
-						<div id="collapseModalSoap" class="accordion-collapse collapse show">
-							<div class="accordion-body">
-								<div class="row">
-									<div class="col-6 border-end">
-										<strong>Subjective:</strong> <p id="summarySubjective0" class="small"></p>
-										<strong>Plan:</strong> <p id="summaryPlan0" class="small"></p>
-										<hr />
-										<strong>Paid:</strong> <span id="summaryPaid0"></span> | <strong>Init:</strong> <span id="summaryInit0"></span>
-									</div>
-									<div class="col-6">
-										<strong>Subjective:</strong> <p id="summarySubjective1" class="small"></p>
-										<strong>Plan:</strong> <p id="summaryPlan1" class="small"></p>
-										<hr />
-										<strong>Paid:</strong> <span id="summaryPaid1"></span> | <strong>Init:</strong> <span id="summaryInit1"></span>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Edit Details</button>
-				<button type="button" class="btn btn-primary" onclick="submitFinalForm()">Confirm & Save Changes</button>
-			</div>
-		</div>
-	</div>
-</div>
 @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
 
 	<script>
-		$(document).ready(function () {
-			//Setup Validation to ignore nothing (validate hidden tabs)
-			$.validator.setDefaults({ ignore: [] });
-
-			//Main Button Logic (Handles "Next" and "Show Summary Modal")
-			$('button[type="submit"]').on('click', function (e) {
-				const isTab1Active = $('#client1').hasClass('active');
-
-				if (isTab1Active) {
-					if (validateSection('#client1')) {
-						e.preventDefault();
-						const nextTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]'));
-						nextTab.show();
-						window.scrollTo({ top: 0, behavior: 'smooth' });
-					}
-				} else {
-					e.preventDefault();
-					const isTab1Valid = validateSection('#client1');
-					const isTab2Valid = validateSection('#client2');
-
-					if (isTab1Valid && isTab2Valid) {
-						populateSummary();
-						const myModal = new bootstrap.Modal(document.getElementById('confirmCreateModal'));
-						myModal.show();
-					} else if (!isTab1Valid) {
-						const firstTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client1"]'));
-						firstTab.show();
-					}
-				}
-			});
-		});
-
-		//Exercise Row Logic
+		// Add exercise row for both sessions
 		document.addEventListener("click", function (e) {
 			if (e.target.matches("[id^='addExerciseRow_']")) {
+
 				const sessionIndex = e.target.id.split("_")[1];
 				const tableBody = document.querySelector(`#exerciseTable_${sessionIndex} tbody`);
 
 				const apparatusOptions = document.getElementById(`apparatusTemplate_${sessionIndex}`).innerHTML;
 				const propOptions = document.getElementById(`propTemplate_${sessionIndex}`).innerHTML;
 
+				// Track index per session
 				if (!window.exerciseIndex) window.exerciseIndex = {};
 				if (!window.exerciseIndex[sessionIndex]) {
-					window.exerciseIndex[sessionIndex] = tableBody.querySelectorAll("tr").length;
+					window.exerciseIndex[sessionIndex] = parseInt(e.target.dataset.count) || 0;
 				}
 
 				const index = window.exerciseIndex[sessionIndex];
+
 				const newRow = document.createElement("tr");
 				newRow.innerHTML = `
 					<td>
 						<input type="hidden" name="Sessions[${sessionIndex}].SessionExercises[${index}].ID" value="0" />
-						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].ApparatusID" class="form-select">${apparatusOptions}</select>
+						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].ApparatusID" class="form-select">
+							${apparatusOptions}
+						</select>
 					</td>
 					<td>
-						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].PropID" class="form-select">${propOptions}</select>
+						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].PropID" class="form-select">
+							${propOptions}
+						</select>
 					</td>
 					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Exercise" class="form-control"></textarea></td>
 					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Spring" class="form-control"></textarea></td>
 					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Comments" class="form-control"></textarea></td>
 					<td><button type="button" class="btn btn-danger btn-md btn-delete-exercise">Delete</button></td>
 				`;
+
 				tableBody.appendChild(newRow);
 				window.exerciseIndex[sessionIndex]++;
 			}
 		});
 
+		// Delete row handler (works for both sessions)
 		document.addEventListener("click", function (e) {
 			if (e.target.closest(".btn-delete-exercise")) {
 				e.target.closest("tr").remove();
 			}
 		});
-
-		//Summary
-		function validateSection(selector) {
-			let isValid = true;
-			$(selector).find('input, select, textarea').each(function () {
-				if (!$(this).valid()) isValid = false;
-			});
-			return isValid;
-		}
-
-		function populateSummary() {
-			const getVal = (idx, field) => document.querySelector(`[name='Sessions[${idx}].Session.${field}']`);
-			const getSoap = (idx, field) => document.querySelector(`[name='Sessions[${idx}].SessionSOAP.${field}']`);
-			const getTxt = (idx, field) => {
-				const el = getVal(idx, field);
-				return el?.options[el.selectedIndex]?.text || "N/A";
-			};
-
-			for (let i = 0; i <= 1; i++) {
-				safeSetText(`summaryClient${i}`, getTxt(i, "ClientID"));
-				safeSetText(`summaryStaff${i}`, getTxt(i, "StaffID"));
-				safeSetText(`summaryDate${i}`, getVal(i, "SessionDate")?.value);
-				safeSetText(`summarySubjective${i}`, getSoap(i, "SubjectiveReports")?.value);
-				safeSetText(`summaryPlan${i}`, getSoap(i, "Plan")?.value);
-				safeSetText(`summaryInit${i}`, getVal(i, "AdminInitial")?.value);
-				safeSetText(`summaryPaid${i}`, getVal(i, "IsPaid")?.checked ? "Yes" : "No");
-			}
-		}
-
-		function safeSetText(id, value) {
-			const el = document.getElementById(id);
-			if (el) el.innerText = value || "N/A";
-		}
-
-		function submitFinalForm() {
-			sessionStorage.setItem('toastMessage', 'Session changes saved successfully!');
-			document.querySelector("form").submit();
-		}
 	</script>
 }
