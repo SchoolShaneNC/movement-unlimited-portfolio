@@ -131,13 +131,18 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 sessions = sessions.Where(s => s.SessionType.Name == sessionType);
             }
-
-            ViewData["CurrentSessionType"] = sessionType;
+            ViewData["CurrentSessionType"] = sessionType ?? "All";
 
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), page ?? 1, pageSize);
+
+            ViewBag.SemiPrivateGroups = pagedData
+                .Where(s => s.SessionType.Name == "Semi-Private")
+                .GroupBy(s => s.GroupID)
+                .Select(g => g.ToList())
+                .ToList();
 
             return View(pagedData);
 

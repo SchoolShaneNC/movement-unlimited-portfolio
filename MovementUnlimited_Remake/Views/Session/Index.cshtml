@@ -7,6 +7,7 @@
 <h1 class="text-center fw-bold">Sessions</h1>
 
 <form asp-action="Index" method="get">
+	<input type="hidden" name="sessionType" value="@ViewData["CurrentSessionType"]" />
 	<div class="row">
 		<div class="col">
 			<div class="form-horizontal mb-3">
@@ -36,7 +37,8 @@
 						</div>
 						<div class="row">
 							<div class="form-group col-md-6">
-								<label class="control-label">Search by Client Name:
+								<label class="control-label">
+									Search by Client Name:
 									<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon" data-bs-toggle="tooltip" data-bs-placement="right"
 										 title="Search client by their full name or first name and last name initial.">
 								</label>
@@ -58,7 +60,7 @@
 			<!-- Download Button -->
 			<div>
 				<a asp-controller="Session" asp-action="DownloadSessions" class="btn btn-top btn-success rounded px-3 py-2 me-2"
-				  data-bs-toggle="tooltip" data-bs-placement="top"
+				   data-bs-toggle="tooltip" data-bs-placement="top"
 				   title="Download session summary">
 					<i class="bi bi-download text-white" style="background:transparent;"></i><b> Download</b>
 				</a>
@@ -68,7 +70,7 @@
 			<div class="dropdown">
 				<button class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
 						data-bs-toggle="dropdown" data-bs-placement="top"
-					    title="Add a new session">
+						title="Add a new session">
 					<strong>&#x271A; Create</strong>
 				</button>
 				<div class="dropdown-menu">
@@ -79,40 +81,69 @@
 						@Template.Physio
 					</a>
 					<a class="dropdown-item" asp-controller="SessionSemiPrivate" asp-action="Create" asp-route-template="@Template.SemiPrivate">
-					@Template.SemiPrivate
-				</a>
+						@Template.SemiPrivate
+					</a>
 				</div>
 			</div>
 
 			<!--Help Button-->
 			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none me-2"
-					 data-bs-toggle="modal" data-bs-target="#helpModal">
+					data-bs-toggle="modal" data-bs-target="#helpModal">
 				<i class="bi bi-question-circle-fill"></i> Help
 			</button>
 		</div>
 	</div>
-	<!-- Button group -->
-	<div class="btn-group" role="group">
-		<a asp-action="Index"
-		   asp-route-sessionType="All"
-		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
-			All
-		</a>
-		<a asp-action="Index"
-		   asp-route-sessionType="Physio"
-		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
-			Physio
-		</a>
-		<a asp-action="Index"
-		   asp-route-sessionType="Private"
-		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
-			Private
-		</a>
-		<a asp-action="Index"
-		   asp-route-sessionType="Semi-Private"
-		   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
-			Semi-Private
-		</a>
+	<div class="row">
+		<div class="col">
+			<!-- Button group -->
+			<div class="btn-group" role="group">
+				<a asp-action="Index"
+				   asp-route-sessionType="All"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
+					All
+				</a>
+				<a asp-action="Index"
+				   asp-route-sessionType="Physio"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
+					Physio
+				</a>
+				<a asp-action="Index"
+				   asp-route-sessionType="Private"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
+					Private
+				</a>
+				<a asp-action="Index"
+				   asp-route-sessionType="Semi-Private"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
+					Semi-Private
+				</a>
+			</div>
+		</div>
+		<div class="col-auto d-flex align-items-start justify-content-end">
+			<input type="checkbox" class="btn-check" id="btn-check-archived" autocomplete="off"
+				   @(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "checked" : "")>
+			<label class="btn btn-outline-warning bi bi-archive-fill" for="btn-check-archived">
+				Show Archives
+			</label>
+		</div>
 	</div>
 
 	<!-- Navigations-->
@@ -279,6 +310,14 @@
 					}
 				});
 			});
+		});
+
+		//For archive checkbox
+		const checkbox = document.getElementById('btn-check-archived');
+		checkbox.addEventListener('change', () => {
+			const url = new URL(window.location.href);
+			url.searchParams.set('showArchived', checkbox.checked);
+			window.location.href = url;
 		});
 	</script>
 }

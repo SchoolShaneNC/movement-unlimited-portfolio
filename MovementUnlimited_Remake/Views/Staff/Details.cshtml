@@ -1,7 +1,17 @@
 ﻿@model MovementUnlimited_Remake.Models.Staff
 
 @{
-    ViewData["Title"] = "Staff Details";
+    MovementUnlimited_Remake.Models.Staff staff = (MovementUnlimited_Remake.Models.Staff)ViewBag.Staff;
+    <div class="mt-3 mb-4">
+        <div class="col">
+            <h3 class="mb-0">
+                @Model.FormalName | @Model.Department.Name
+            </h3>
+        </div>
+    </div>
+
+    ViewData["Title"] = "Client Details";
+
     ViewData["BreadcrumbParentText"] = "Staff List";
     ViewData["BreadcrumbParentController"] = "Staff";
     ViewData["BreadcrumbParentAction"] = "Index";
