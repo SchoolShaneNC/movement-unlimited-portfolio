@@ -13,7 +13,8 @@
 				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
-				   asp-route-endDate="@Context.Request.Query["endDate"]">
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
 					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
@@ -24,7 +25,8 @@
 				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
-				   asp-route-endDate="@Context.Request.Query["endDate"]">
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
 					@Html.DisplayNameFor(model => model.Client)
 				</a>
 			</th>

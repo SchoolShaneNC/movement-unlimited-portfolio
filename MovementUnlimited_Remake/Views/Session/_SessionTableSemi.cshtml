@@ -1,13 +1,42 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
+<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 <table class="table table-striped mt-4 rounded overflow-hidden">
 	<thead class="border-2 border-opacity-75">
 		<tr>
-			<th>Date Created</th>
-			<th>Client(s)</th>
-			<th>Staff</th>
-			<th>Session Type</th>
-			<th>Status</th>
+			<th>
+				<a asp-action="Index"
+				   asp-route-sortField="SessionDate"
+				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["CurrentSessionType"]">
+					@Html.DisplayNameFor(model => model.SessionDate)
+				</a>
+			</th>
+			<th><a asp-action="Index"
+				   asp-route-sortField="Client.SummaryName"
+				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
+					@Html.DisplayNameFor(model => model.Client)<text>(s)</text>
+				</a>
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.SessionType.Name)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Staff)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.SessionStatus)
+			</th>
 			<th></th>
 		</tr>
 	</thead>
@@ -21,7 +50,8 @@
 		{
 			var sessionsInGroup = group.ToList();
 
-			if (sessionsInGroup.Count >= 2 && sessionsInGroup[0].SessionType.Name == "Semi-Private")
+			if (sessionsInGroup.Count == 2 && sessionsInGroup[0].SessionType.Name == "Semi-Private" 
+								&& sessionsInGroup.Any(s => s.SessionStatus == SessionStatus.Incomplete))
 			{
 				// Render semi-private session as a single row with two clients
 				var s1 = sessionsInGroup[0];
@@ -35,7 +65,7 @@
 					</td>
 					<td>@s1.Staff.FormalName</td>
 					<td>@s1.SessionType.Name</td>
-					<td>@s1.SessionStatus</td>
+					<td>@Html.DisplayFor(model => s1.SessionStatus)</td>
 					<td>
 						<a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" asp-action="Edit" asp-route-id="@s1.GroupID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info"><i class="bi bi-pencil-square"></i></a>
