@@ -209,7 +209,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 Sessions = sessions.Select(s => new SessionExerciseVM 
                 {
-                    SessionStatus = s.SessionStatus = SessionStatus.Complete,
+                    SessionStatus = s.SessionStatus = SessionStatus.Completed,
                     Session = s,
                     SessionSOAP = s.SessionSOAP ?? new SessionSOAP(),
                     SessionExercises = s.SessionExercises.ToList()

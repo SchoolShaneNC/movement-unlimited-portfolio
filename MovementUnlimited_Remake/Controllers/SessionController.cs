@@ -360,7 +360,7 @@ namespace MovementUnlimited_Remake.Controllers
                         Session = new Session
                         {
                             SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
-                            SessionStatus = SessionStatus.Complete,
+                            SessionStatus = SessionStatus.Completed,
                             SessionDate = DateTime.Today
                         },
                         SessionSOAP = new SessionSOAP(),
@@ -371,7 +371,7 @@ namespace MovementUnlimited_Remake.Controllers
                         Session = new Session
                         {
                             SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
-                            SessionStatus = SessionStatus.Complete,
+                            SessionStatus = SessionStatus.Completed,
                             SessionDate = DateTime.Today
                         },
                         SessionSOAP = new SessionSOAP(),
@@ -478,7 +478,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
             var vm = new SessionExerciseVM
             {
-                SessionStatus = SessionStatus.Complete,
+                SessionStatus = SessionStatus.Completed,
                 Session = session,
                 SessionSOAP = session.SessionSOAP,
                 SessionExercises = session.SessionExercises.ToList()
@@ -665,7 +665,7 @@ namespace MovementUnlimited_Remake.Controllers
                             table.Cell().BorderBottom(1).Padding(5).Text(session.AdminInitial);
                             table.Cell().BorderBottom(1).Padding(5).Text("Is Paid");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.IsPaid ? "Yes" : "No");
-                            table.Cell().BorderBottom(1).Padding(5).Text("Is Cancelled");
+                            table.Cell().BorderBottom(1).Padding(5).Text("IsCancelled");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.IsCancelled ? "Yes" : "No");
                             table.Cell().BorderBottom(1).Padding(5).Text("Session Per Week");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.SessionPerWeek);
@@ -771,165 +771,174 @@ namespace MovementUnlimited_Remake.Controllers
         //Download to Excel file
         public IActionResult DownloadSessions()
         {
-            //Get the Sesions
-            var appts = from a in _context.Sessions
-                        .Include(a => a.SessionType)
-                        .Include(a => a.Staff)
-                        .Include(p => p.Client)
-                        // .Include(s => s.SessionStatus)
-                        .Include(s => s.SessionSOAP)
-                        orderby a.SessionDate descending
-                        select new
-                        {
-                            Date = a.SessionDate.ToShortDateString(),
-                            status = a.SessionStatus,
-                            Client = a.Client.SummaryName,
-                            Staff = a.Staff.FormalName,
-                            goals = a.SessionSOAP.Goals,
-                            Medical_History = a.SessionSOAP.HealthHistory,
-                            Objective_Findings = a.SessionSOAP.ObjectiveFindings,
-                            Subjective_Findings = a.SessionSOAP.SubjectiveReports,
-                            plan = a.SessionSOAP.Plan,
-                            Comments = a.SessionSOAP.GeneralComments
-                        };
-            //How many rows?
-            int numRows = appts.Count();
-
-            if (numRows > 0) //We have data
-            {
-                //Create a new spreadsheet from scratch.
-                using (ExcelPackage excel = new ExcelPackage())
+            var sessions = _context.Sessions
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Include(s => s.Client)
+                .Include(s => s.SessionSOAP)
+                .OrderByDescending(s => s.SessionDate)
+                .Select(s => new
                 {
+                    Date = s.SessionDate.ToString("yyyy-MM-dd"),
+                    Status = s.SessionStatus,
+                    Client = s.Client.SummaryName,
+                    Staff = s.Staff.FormalName,
+                    Goals = s.SessionSOAP.Goals,
+                    Medical_History = s.SessionSOAP.HealthHistory,
+                    Objective_Findings = s.SessionSOAP.ObjectiveFindings,
+                    Subjective_Findings = s.SessionSOAP.SubjectiveReports,
+                    Plan = s.SessionSOAP.Plan,
+                    Comments = s.SessionSOAP.GeneralComments
+                })
+                .ToList();
 
-                    //Note: you can also pull a spreadsheet out of the database if you
-                    //have saved it in the normal way we do, as a Byte Array in a Model
-                    //such as the UploadedFile class.
-                    //
-                    // Suppose...
-                    //
-                    // var theSpreadsheet = _context.UploadedFiles.Include(f => f.FileContent).Where(f => f.ID == id).SingleOrDefault();
-                    //
-                    //    //Pass the Byte[] FileContent to a MemoryStream
-                    //
-                    // using (MemoryStream memStream = new MemoryStream(theSpreadsheet.FileContent.Content))
-                    // {
-                    //     ExcelPackage package = new ExcelPackage(memStream);
-                    // }
+            int numRows = sessions.Count;
 
-                    var workSheet = excel.Workbook.Worksheets.Add("Sessions");
+            if (numRows == 0)
+                return NotFound("No data.");
 
-                    //Note: Cells[row, column]
-                    workSheet.Cells[3, 1].LoadFromCollection(appts, true);
+            using (ExcelPackage excel = new ExcelPackage())
+            {
+                var ws = excel.Workbook.Worksheets.Add("Sessions");
 
-                    //Style first column for dates
-                    workSheet.Column(1).Style.Numberformat.Format = "yyyy-mm-dd";
+                //Title
+                ws.Cells[1, 1].Value = "Movement Unlimited Sessions Report";
+                ws.Cells[1, 1, 1, 10].Merge = true;
+                ws.Cells[1, 1].Style.Font.Size = 30;
+                ws.Cells[1, 1].Style.Font.Bold = true;
+                ws.Cells[1, 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                ws.Cells[1, 1].Style.Font.Color.SetColor(System.Drawing.Color.White);
+                ws.Cells[1, 1].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                ws.Cells[1, 1].Style.Fill.BackgroundColor.SetColor(
+                    System.Drawing.ColorTranslator.FromHtml("#624b78"));
 
-                    /*//Style fee column for currency
-                    workSheet.Column(4).Style.Numberformat.Format = "###,##0.00";*/
+                //Timestamp
+                DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(
+                    DateTime.UtcNow,
+                    TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
 
-                    //Note: You can define a BLOCK of cells: Cells[startRow, startColumn, endRow, endColumn]
-                    //Make Date and Patient Bold
-                    workSheet.Cells[4, 1, numRows + 3, 2].Style.Font.Bold = true;
+                ws.Cells[2, 1, 2, 10].Merge = true;
+                ws.Cells[2, 1].Value = $"Created: {localDate}";
+                ws.Cells[2, 1].Style.Font.Size = 15;
+                ws.Cells[2, 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                ws.Cells[2, 1].Style.Font.Italic = true;
+                ws.Cells[2, 1].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                ws.Cells[2, 1].Style.Fill.BackgroundColor.SetColor(
+                    System.Drawing.ColorTranslator.FromHtml("#a2d45e"));
 
-                    //workSheet.Cells[numRows + 4, 3].Value = "Total Staff:";
-                    workSheet.Cells[numRows + 4, 3].Style.Font.Bold = true;
+                //Column Title
+                ws.Cells[3, 1].LoadFromCollection(sessions, true);
 
-                    //Count the number of clients
-                    //using (ExcelRange totalStaffCell = workSheet.Cells[numRows + 3, 3])
-                    //{
-                    //    totalStaffCell.Formula = "COUNTA(" + workSheet.Cells[3, 3].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
-                    //    totalStaffCell.Style.Font.Bold = true;
-                    //    totalStaffCell.Style.Numberformat.Format = "0"; // plain number
-                    //}
+                //Column title style
+                using (var headers = ws.Cells[3, 1, 3, 10])
+                {
+                    headers.Style.Font.Bold = true;
+                    ws.Cells[2, 1].Style.Font.Size = 15;
+                    headers.Style.Font.Color.SetColor(System.Drawing.Color.White);
+                    headers.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    headers.Style.Fill.BackgroundColor.SetColor(
+                        System.Drawing.ColorTranslator.FromHtml("#624b78"));
+                    headers.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                }
 
-                    //Note: these are fine if you are only 'doing' one thing to the range of cells.
-                    //Otherwise you should USE a range object for efficiency
-                    /*using (ExcelRange totalfees = workSheet.Cells[numRows + 4, 4])//
+                for (int i = 5; i <= numRows + 3; i++)
+                {
+                    ws.Cells[i, 1].Style.Numberformat.Format = "yyyy-mm-dd";
+                }
+
+                //Column width
+                ws.Column(1).Width = 25;
+
+                //row
+                for (int i = 5; i <= numRows + 3; i++)
+                {
+                    var row = ws.Cells[i, 1, i, 10];
+
+                    if (i % 2 == 0)
                     {
-                        totalfees.Formula = "Sum(" + workSheet.Cells[4, 4].Address + ":" + workSheet.Cells[numRows + 3, 4].Address + ")";
-                        totalfees.Style.Font.Bold = true;
-                        totalfees.Style.Numberformat.Format = "$###,##0.00";
-                    }*/
-
-                    //Set Style and backgound colour of headings
-                    using (ExcelRange headings = workSheet.Cells[3, 1, 3, 10])
-                    {
-                        headings.Style.Font.Bold = true;
-                        var fill = headings.Style.Fill;
-                        fill.PatternType = ExcelFillStyle.Solid;
-                        fill.BackgroundColor.SetColor(System.Drawing.ColorTranslator.FromHtml("#624b78"));
-
-                        headings.Style.Font.Color.SetColor(System.Drawing.Color.White);
+                        row.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        row.Style.Fill.BackgroundColor.SetColor(
+                            System.Drawing.ColorTranslator.FromHtml("#f4f4f4"));
                     }
 
-                    ////Boy those notes are BIG!
-                    ////Lets put them in comments instead.
-                    //for (int i = 4; i < numRows + 4; i++)
-                    //{
-                    //    using (ExcelRange Rng = workSheet.Cells[i, 7])
-                    //    {
-                    //        string[] commentWords = Rng.Value.ToString().Split(' ');
-                    //        Rng.Value = commentWords[0] + "...";
-                    //        //This LINQ adds a newline every 7 words
-                    //        string comment = string.Join(Environment.NewLine, commentWords
-                    //            .Select((word, index) => new { word, index })
-                    //            .GroupBy(x => x.index / 7)
-                    //            .Select(grp => string.Join(" ", grp.Select(x => x.word))));
-                    //        ExcelComment cmd = Rng.AddComment(comment, "Apt. Notes");
-                    //        cmd.AutoFit = true;
-                    //    }
-                    //}
+                    row.Style.WrapText = true;
+                    row.Style.VerticalAlignment = ExcelVerticalAlignment.Top;
+                }
 
-                    //Autofit columns
-                    workSheet.Cells.AutoFitColumns();
-                    //Note: You can manually set width of columns as well
-                    //workSheet.Column(7).Width = 12;
+                //Border
+                using (var table = ws.Cells[1, 1, numRows + 3, 10])
+                {
+                    table.Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    table.Style.Border.Left.Style = ExcelBorderStyle.Thin;
+                    table.Style.Border.Right.Style = ExcelBorderStyle.Thin;
+                    table.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                }
 
-                    //Add a title and timestamp at the top of the report
+                //Highlight the date and status column
+                int startRow = 4;
+                int endRow = numRows + 3;
+                for (int i = startRow; i <= endRow; i++)
+                {
+                    var dateCell = ws.Cells[i, 1];
 
-                    workSheet.Cells[1, 1].Value = "Sessions Report";
-                    using (ExcelRange Rng = workSheet.Cells[1, 1])
+                    dateCell.Style.Numberformat.Format = "yyyy-mm-dd";
+
+                    dateCell.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    dateCell.Style.Fill.BackgroundColor.SetColor(
+                        System.Drawing.ColorTranslator.FromHtml("#a2d45e"));
+
+                    dateCell.Style.Font.Bold = true;
+
+                    var statusCell = ws.Cells[i, 2];
+                    string status = statusCell.Value?.ToString();
+
+                    if (status == "Completed")
                     {
-                        Rng.Style.Font.Bold = true;
-                        Rng.Style.Font.Size = 18;
+                        statusCell.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        statusCell.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGreen);
                     }
-                    //using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 10])
-                    //{
-                    //    Rng.Merge = true; //Merge columns start and end range
-                    //    Rng.Style.Font.Bold = true; //Font should be bold
-                    //    Rng.Style.Font.Size = 18;
-                    //    Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    //}
-                    //Since the time zone where the server is running can be different, adjust to 
-                    //Local for us.
-                    DateTime utcDate = DateTime.UtcNow;
-                    TimeZoneInfo esTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
-                    DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, esTimeZone);
-                    using (ExcelRange Rng = workSheet.Cells[2, 7])
+                    else if (status == "Cancelled")
                     {
-                        Rng.Value = "Created: " + localDate.ToShortTimeString() + " on " +
-                            localDate.ToShortDateString();
-                        Rng.Style.Font.Bold = true; //Font should be bold
-                        Rng.Style.Font.Size = 12;
-                        Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                        statusCell.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        statusCell.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightCoral);
                     }
-
-                    //Ok, time to download the Excel
-
-                    try
+                    else if (status == "Incomplete")
                     {
-                        Byte[] theData = excel.GetAsByteArray();
-                        string filename = "Sessions.xlsx";
-                        string mimeType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-                        return File(theData, mimeType, filename);
+                        statusCell.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        statusCell.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
                     }
-                    catch (Exception)
+                    else if (status == "Archived")
                     {
-                        return BadRequest("Could not build and download the file.");
+                        statusCell.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        statusCell.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.Khaki);
                     }
                 }
+
+                ws.Cells[ws.Dimension.Address].AutoFitColumns();
+                ws.Column(1).Width = 15; //Date
+                ws.Column(2).Width = 15; //Status
+                ws.Column(3).Width = 18; //Client
+                ws.Column(4).Width = 18; //Staff
+                ws.Column(5).Width = 30; //Goals
+                ws.Column(6).Width = 30; //Medical history
+                ws.Column(7).Width = 30; //Obj. Findings
+                ws.Column(8).Width = 30; //Subj. Findings
+                ws.Column(9).Width = 30; //Plan
+                ws.Column(10).Width = 45; //Comments
+                try
+                {
+                    byte[] data = excel.GetAsByteArray();
+                    return File(
+                        data,
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        "Movement_Unlimited_Sessions_Report.xlsx"
+                    );
+                }
+                catch
+                {
+                    return BadRequest("Could not build and download the file.");
+                }
             }
-            return NotFound("No data.");
         }
 
     }

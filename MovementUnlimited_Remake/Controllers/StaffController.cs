@@ -38,7 +38,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .AsNoTracking();
 
 
-            
+
             PopulateDropDownLists();
 
             ViewData["Filtering"] = "btn-outline-secondary";
@@ -164,7 +164,7 @@ namespace MovementUnlimited_Remake.Controllers
                     employees = employees
                         .OrderBy(w => w.Sessions.Count)
                         .ThenBy(w => w.FirstName)
-                        . ThenBy(w => w.LastName);
+                        .ThenBy(w => w.LastName);
                 }
                 else
                 {
@@ -190,17 +190,24 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
 
-            [Authorize(Roles = "Admin, Supervisor")]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Details(int? id, int? page, int? pageSizeID,
-            string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+        string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
         {
             if (id == null)
             {
                 return NotFound();
             }
+
+            string[] sortOptions = new[] { "SessionDate", "FormalName" };
+
+
             var staff = await _context.Staffs
                 .Include(s => s.Department)
                 .Include(s => s.Sessions)
+                .ThenInclude(s => s.Client)
+                  .Include(s => s.Sessions)
+                .ThenInclude(s => s.SessionType)
                 .FirstOrDefaultAsync(s => s.ID == id);
 
             var sessions = _context.Sessions
@@ -208,12 +215,49 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
+
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted so lets sort!
+            {
+                page = 1;//Reset back to first page when sorting or filtering
+
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+            if (sortField == "FormalName")
+            {
+                if (sortDirection == "asc")
+                {
+                    sessions = sessions
+                        .OrderBy(w => w.Client.FormalName);
+                }
+                else
+                {
+                    sessions = sessions
+                        .OrderByDescending(w => w.Client.FormalName);
+                }
+            }
             if (sortField == "SessionDate")
             {
-                sessions = sortDirection == "asc"
-                    ? sessions.OrderBy(s => s.SessionDate)
-                    : sessions.OrderByDescending(s => s.SessionDate);
+                if (sortDirection == "asc")
+                {
+                    sessions = sessions
+                        .OrderBy(w => w.SessionDate)
+                        .ThenBy(w => w.Client.FormalName);
+                }
+                else
+                {
+                    sessions = sessions
+                        .OrderByDescending(w => w.SessionDate)
+                        .ThenBy(w => w.Client.FormalName);
+                }
             }
+
 
             // Pass sort info to view
             ViewData["sortField"] = sortField;
@@ -227,7 +271,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             return View(staff);
 
-           
+
         }
 
         // GET: Staff/Create
@@ -358,7 +402,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .OrderBy(d => d.Name), "ID", "Name", selectedId);
         }
 
-   
+
         private void PopulateDropDownLists(Staff? staff = null)
         {
             ViewData["DepartmentID"] = DepartmentList(staff?.DepartmentID);
