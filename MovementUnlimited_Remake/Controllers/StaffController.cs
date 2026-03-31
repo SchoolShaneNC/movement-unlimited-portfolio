@@ -189,24 +189,45 @@ namespace MovementUnlimited_Remake.Controllers
             return View(pagedData);
         }
 
-        // GET: Staff/Details/5
-        [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Details(int? id)
+
+            [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> Details(int? id, int? page, int? pageSizeID,
+            string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
         {
             if (id == null)
             {
                 return NotFound();
             }
-
             var staff = await _context.Staffs
                 .Include(s => s.Department)
-                .FirstOrDefaultAsync(m => m.ID == id);
+                .Include(s => s.Sessions)
+                .FirstOrDefaultAsync(s => s.ID == id);
+
+            var sessions = _context.Sessions
+                .Where(s => s.StaffID == id)
+                .Include(s => s.Staff)
+                .AsNoTracking();
+
+            if (sortField == "SessionDate")
+            {
+                sessions = sortDirection == "asc"
+                    ? sessions.OrderBy(s => s.SessionDate)
+                    : sessions.OrderByDescending(s => s.SessionDate);
+            }
+
+            // Pass sort info to view
+            ViewData["sortField"] = sortField;
+            ViewData["sortDirection"] = sortDirection;
+
+
             if (staff == null)
             {
                 return NotFound();
             }
 
             return View(staff);
+
+           
         }
 
         // GET: Staff/Create
@@ -229,6 +250,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 _context.Add(staff);
                 await _context.SaveChangesAsync();
+                TempData["StaffCreated"] = true;
                 return RedirectToAction(nameof(Index));
             }
             ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
@@ -272,6 +294,8 @@ namespace MovementUnlimited_Remake.Controllers
                 {
                     _context.Update(staff);
                     await _context.SaveChangesAsync();
+                    TempData["StaffUpdated"] = true;
+
                 }
                 catch (DbUpdateConcurrencyException)
                 {
