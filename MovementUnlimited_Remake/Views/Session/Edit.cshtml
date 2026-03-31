@@ -137,7 +137,7 @@
 		<!--ACCORDION SESSION CHECKLIST-->
 		<div class="accordion-item">
 			<h2 class="accordion-header">
-					<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSessionCheck" aria-expanded="false" aria-controls="collapseSessionCheck">
+				<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSessionCheck" aria-expanded="false" aria-controls="collapseSessionCheck">
 					<span class="accordion-title d-flex align-items-center">
 						Session Checklist
 						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
@@ -259,7 +259,7 @@
 		<!--ACCORDION SOAP/CLIENT NOTES CHECKLIST-->
 		<div class="accordion-item">
 			<h2 class="accordion-header">
-					<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClientNotes" aria-expanded="false" aria-controls="collapseClientNotes">
+				<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClientNotes" aria-expanded="false" aria-controls="collapseClientNotes">
 					<span class="accordion-title d-flex align-items-center">
 						Client Notes
 						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
@@ -305,7 +305,7 @@
 		<!--ACCORDION EQUIPMENT SETTINGS-->
 		<div class="accordion-item">
 			<h2 class="accordion-header">
-					<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEquipSetting" aria-expanded="false" aria-controls="collapseEquipSetting">
+				<button class="accordion-button py-3 px-4 d-flex align-items-center bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEquipSetting" aria-expanded="false" aria-controls="collapseEquipSetting">
 					<span class="accordion-title d-flex align-items-center">
 						Equipment Settings
 						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2 mt-1" data-bs-toggle="tooltip" data-bs-placement="right"
@@ -387,7 +387,7 @@
 		<!--EXERCISE TABLE-->
 		<div class="accordion-item">
 			<h2 class="accordion-header">
-					<button class="accordion-button bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExerciseTable" aria-expanded="false" aria-controls="collapseExerciseTable">
+				<button class="accordion-button bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExerciseTable" aria-expanded="false" aria-controls="collapseExerciseTable">
 					<span class="accordion-title d-flex align-items-center">
 						Exercise List
 						<img src="~/images/help-icon.png" alt="Info Icon" class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="right"
@@ -486,7 +486,7 @@
 		<a href="#"
 		   id="backBtn"
 		   class="btn-back"
-		   data-url="@Url.Action("Index", "Session", new { SessionType = Model.Session.Template })">
+		   data-url="@Url.Action("Index", "Session")">
 			Back to Session List
 		</a>
 
@@ -587,6 +587,56 @@
 							</div>
 						</div>
 
+						@if (Model?.Session.Template == Template.Physio)
+						{
+							<div class="accordion-item">
+								<h2 class="accordion-header">
+									<button class="accordion-button collapsed"
+											type="button"
+											data-bs-toggle="collapse"
+											data-bs-target="#summaryPhysio">
+
+										Physio Information
+									</button>
+								</h2>
+
+								<div id="summaryPhysio"
+									 class="accordion-collapse collapse"
+									 data-bs-parent="#summaryAccordion">
+
+									<div class="accordion-body">
+
+										<p>
+											<strong>Amount Used:</strong>
+											<span id="summaryAmountUsed"></span>
+										</p>
+										<p>
+											<strong>Insurance Company:</strong>
+											<span id="summaryInsurance"></span>
+										</p>
+										<p>
+											<strong>Coverage Per Year:</strong>
+											<span id="summaryCoverage"></span>
+										</p>
+										<p>
+											<strong>Physio Therapist:</strong>
+											<span id="summaryTherapist"></span>
+										</p>
+										<p>
+											<strong>Coverage Shared:</strong>
+											<span id="summaryCoverageShared"></span>
+										</p>
+										<p>
+											<strong>Communication with Physio:</strong>
+											<span id="summaryCommPhysio"></span>
+										</p>
+
+									</div>
+								</div>
+							</div>
+						}
+
+
 						<!--Session Checklist Collapsible-->
 						<div class="accordion-item">
 							<h2 class="accordion-header">
@@ -618,7 +668,7 @@
 							</div>
 						</div>
 
-						@if (Model?.Session.SessionTypeID == 2)
+						@if (Model?.Session.Template == Template.Physio)
 						{
 							<div class="accordion-item">
 								<h2 class="accordion-header">
@@ -774,235 +824,217 @@
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
-	<script>
+		<script>
 
-				$(document).ready(function () {
-			$('.select2').select2({
-				width: '100%',
-				placeholder: "Search"
-			});
-		});
-
-		let index = @(Model.SessionExercises.Count);
-
-
-		document.getElementById("addExerciseRow").addEventListener("click", () => {
-			const tableBody = document.querySelector("table tbody");
-			const newRow = document.createElement("tr");
-
-			const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
-			const propOptions = document.getElementById("propTemplate").innerHTML;
-
-						newRow.innerHTML = `
-			<td>
-				<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
-				<select name="SessionExercises[${index}].ApparatusID" class="form-select">
-					${apparatusOptions}
-				</select>
-			</td>
-			<td>
-				<select name="SessionExercises[${index}].PropID" class="form-select">
-					${propOptions}
-				</select>
-			</td>
-			<td><textarea name="SessionExercises[${index}].Exercise" class="form-control" ></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Spring" class="form-control" ></textarea></td>
-			<td><textarea name="SessionExercises[${index}].Comments" class="form-control" ></textarea></td>
-			<td>
-				<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
-			</td>
-		`;
-			tableBody.appendChild(newRow);
-			index++;
-		});
-
-		function deleteExerciseRow(btn) {
-			const row = btn.closest("tr");
-			row.remove();
-			reindexRows();
-		}
-
-		function reindexRows() {
-			const rows = document.querySelectorAll("tbody tr");
-			rows.forEach((row, i) => {
-				row.querySelectorAll("input, textarea, select").forEach(el => {
-					el.name = el.name.replace(/\[\d+\]/, `[${i}]`);
+					$(document).ready(function () {
+				$('.select2').select2({
+					width: '100%',
+					placeholder: "Search"
 				});
 			});
-			index = rows.length;
-		}
-		// 			document.getElementById('createBtn').addEventListener('click', function () {
-		// 	const form = this.closest('form')
 
-		// 	if ($(form).valid()) {
-		// 		const modal = new bootstrap.Modal(
-		// 			document.getElementById('confirmCreateModal')
-		// 		);
-		// 		modal.show();
-		// 	}
-		// });
-
-		//For creating form confirmation
-		document.getElementById('editBtn').addEventListener('click', function () {
-
-			const form = this.closest('form');
-
-			if ($(form).valid()) {
-
-			// SESSION INFO
-			const clientSelect = document.querySelector("[name='Session.ClientID']");
-			document.getElementById("summaryClient").innerText =
-				clientSelect?.selectedOptions?.[0]?.text || "";
-
-			const staffSelect = document.querySelector("[name='Session.StaffID']");
-			document.getElementById("summaryStaff").innerText =
-				staffSelect?.selectedOptions?.[0]?.text || "";
-
-			document.getElementById("summaryDate").innerText =
-				document.querySelector("[name='Session.SessionDate']")?.value || "";
-
-			const sessionTypeSelect = document.querySelector("[name='Session.SessionTypeID']");
-			document.getElementById("summarySessionType").innerText =
-			sessionTypeSelect?.selectedOptions?.[0]?.text || "";
+			let index = @(Model.SessionExercises.Count);
 
 
-				// ADMIN
-				document.getElementById("summaryAdminNote").innerText =
-					document.querySelector("[name='Session.AdminNote']").value;
-				document.getElementById("summaryInitial").innerText =
-					document.querySelector("[name='Session.AdminInitial']").value;
+			document.getElementById("addExerciseRow").addEventListener("click", () => {
+				const tableBody = document.querySelector("table tbody");
+				const newRow = document.createElement("tr");
 
-				document.getElementById("summaryPaid").innerText =
-					document.querySelector("[name='Session.IsPaid']").checked ? "Yes" : "No";
+				const apparatusOptions = document.getElementById("apparatusTemplate").innerHTML;
+				const propOptions = document.getElementById("propTemplate").innerHTML;
 
-				document.getElementById("summaryCancelled").innerText =
-					document.querySelector("[name='Session.IsCancelled']").checked ? "Yes" : "No";
+							newRow.innerHTML = `
+				<td>
+					<input type="hidden" name="SessionExercises[${index}].ID" value="0" />
+					<select name="SessionExercises[${index}].ApparatusID" class="form-select">
+						${apparatusOptions}
+					</select>
+				</td>
+				<td>
+					<select name="SessionExercises[${index}].PropID" class="form-select">
+						${propOptions}
+					</select>
+				</td>
+				<td><textarea name="SessionExercises[${index}].Exercise" class="form-control" ></textarea></td>
+				<td><textarea name="SessionExercises[${index}].Spring" class="form-control" ></textarea></td>
+				<td><textarea name="SessionExercises[${index}].Comments" class="form-control" ></textarea></td>
+				<td>
+					<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
+				</td>
+			`;
+				tableBody.appendChild(newRow);
+				index++;
+			});
 
+			function deleteExerciseRow(btn) {
+				const row = btn.closest("tr");
+				row.remove();
+				reindexRows();
+			}
 
-				// SESSION CHECKLIST
-				document.getElementById("summaryAppt").innerText =
-					document.querySelector("[name='Session.HasNextAppointment']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryCommProg").innerText =
-					document.querySelector("[name='Session.HasCommProgress']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryReadyToProg").innerText =
-					document.querySelector("[name='Session.IsReadyToProgress']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryCourseCorrection").innerText =
-					document.querySelector("[name='Session.IsCourseCorrectionNeed']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryTeamConsult").innerText =
-					document.querySelector("[name='Session.IsTeamConsult']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryReferredExt").innerText =
-					document.querySelector("[name='Session.IsReferredExternally']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryReferredBy").innerText =
-					document.querySelector("[name='Session.ReferredBy']").value;
-
-				document.getElementById("summarySessionPerWeek").innerText =
-					document.querySelector("[name='Session.SessionPerWeek']").value;
-
-				// PHYSIO CHECKLIST
-				document.getElementById("summaryInsurance").innerText =
-					document.querySelector("[name='Session.InsuranceCompany']").value;
-
-				document.getElementById("summaryCoverage").innerText =
-					document.querySelector("[name='Session.CoverageAmountPerYear']").value;
-
-				document.getElementById("summaryAmountUsed").innerText =
-					document.querySelector("[name='Session.OngoingAmountUsed']").value;
-
-				document.getElementById("summaryTherapist").innerText =
-					document.querySelector("[name='Session.PhysioTherapist']").value;
-
-				const commPhysio = document.querySelector("[name='Session.CommWithPhysio']");
-				document.getElementById("summaryCommPhysio").innerText =
-					commPhysio.selectedIndex >= 0 ? commPhysio.selectedOptions[0].text : "";
-
-
-				// CLIENT NOTES
-				document.getElementById("summaryGoals").innerText =
-					document.querySelector("[name='SessionSOAP.Goals']").value;
-
-				document.getElementById("summaryMedicalHistory").innerText =
-					document.querySelector("[name='SessionSOAP.HealthHistory']").value;
-
-				document.getElementById("summarySubjectiveReports").innerText =
-					document.querySelector("[name='SessionSOAP.SubjectiveReports']").value;
-
-				document.getElementById("summaryGeneralComments").innerText =
-					document.querySelector("[name='SessionSOAP.GeneralComments']").value;
-
-				document.getElementById("summaryObjFindings").innerText =
-					document.querySelector("[name='SessionSOAP.ObjectiveFindings']").value;
-
-				document.getElementById("summaryPlan").innerText =
-					document.querySelector("[name='SessionSOAP.Plan']").value;
-
-
-				// EQUIPMENT SETTINGS
-				document.getElementById("summaryTowel").innerText =
-					document.querySelector("[name='Session.HasTowel']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryPosturePillow").innerText =
-					document.querySelector("[name='Session.HasPosturePillow']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryHeadPad").innerText =
-					document.querySelector("[name='Session.HasHeadPad']").checked ? "Yes" : "No";
-
-				document.getElementById("summaryRubberPads").innerText =
-					document.querySelector("[name='Session.HasRubberPads']").checked ? "Yes" : "No";
-
-				const gearBar = document.querySelector("[name='Session.GearBar']");
-				document.getElementById("summaryGearBar").innerText =
-					gearBar.selectedIndex >= 0 ? gearBar.selectedOptions[0].text : "";
-
-				const stopper = document.querySelector("[name='Session.StopperSetting']");
-				document.getElementById("summaryStopperSetting").innerText =
-					stopper.selectedIndex >= 0 ? stopper.selectedOptions[0].text : "";
-
-				const headRest = document.querySelector("[name='Session.HeadRest']");
-				document.getElementById("summaryHeadRest").innerText =
-					headRest.selectedIndex >= 0 ? headRest.selectedOptions[0].text : "";
-
-				const strapHandle = document.querySelector("[name='Session.StrapHandle']");
-				document.getElementById("summaryStrapHandle").innerText =
-					strapHandle.selectedIndex >= 0 ? strapHandle.selectedOptions[0].text : "";
-
-				// EXERCISES
-				const exerciseList = document.getElementById("summaryExercises");
-				exerciseList.innerHTML = "";
-
-				document.querySelectorAll("tbody tr").forEach(row => {
-					const apparatus = row.querySelector("select[name*='ApparatusID']")?.selectedOptions[0]?.text || "";
-					const prop = row.querySelector("select[name*='PropID']")?.selectedOptions[0]?.text || "";
-					const exercise = row.querySelector("textarea[name*='Exercise']")?.value || "";
-					const spring = row.querySelector("textarea[name*='Spring']")?.value || "";
-					const comments = row.querySelector("textarea[name*='Comments']")?.value || "";
-
-					if (exercise) {
-						const li = document.createElement("li");
-						li.textContent = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comments}`;
-						exerciseList.appendChild(li);
-					}
+			function reindexRows() {
+				const rows = document.querySelectorAll("tbody tr");
+				rows.forEach((row, i) => {
+					row.querySelectorAll("input, textarea, select").forEach(el => {
+						el.name = el.name.replace(/\[\d+\]/, `[${i}]`);
+					});
 				});
+				index = rows.length;
+			}
+			// 			document.getElementById('createBtn').addEventListener('click', function () {
+			// 	const form = this.closest('form')
+
+			// 	if ($(form).valid()) {
+			// 		const modal = new bootstrap.Modal(
+			// 			document.getElementById('confirmCreateModal')
+			// 		);
+			// 		modal.show();
+			// 	}
+			// });
+
+			//For creating form confirmation
+			document.getElementById('editBtn').addEventListener('click', function () {
+
+				const form = this.closest('form');
+
+				if ($(form).valid()) {
+
+				// SESSION INFO
+				const clientSelect = document.querySelector("[name='Session.ClientID']");
+				document.getElementById("summaryClient").innerText =
+					clientSelect?.selectedOptions?.[0]?.text || "";
+
+				const staffSelect = document.querySelector("[name='Session.StaffID']");
+				document.getElementById("summaryStaff").innerText =
+					staffSelect?.selectedOptions?.[0]?.text || "";
+
+				document.getElementById("summaryDate").innerText =
+					document.querySelector("[name='Session.SessionDate']")?.value || "";
+
+				const sessionTypeSelect = document.querySelector("[name='Session.SessionTypeID']");
+				document.getElementById("summarySessionType").innerText =
+				sessionTypeSelect?.selectedOptions?.[0]?.text || "";
 
 
-			const modal = new bootstrap.Modal(
-				document.getElementById('confirmEditModal')
-			);
+					// ADMIN
+					document.getElementById("summaryAdminNote").innerText =
+						document.querySelector("[name='Session.AdminNote']").value;
+					document.getElementById("summaryInitial").innerText =
+						document.querySelector("[name='Session.AdminInitial']").value;
 
-			modal.show();
-		}
+					document.getElementById("summaryPaid").innerText =
+						document.querySelector("[name='Session.IsPaid']").checked ? "Yes" : "No";
 
-		});
-		function sessionEditedSuccess() {
-			sessionStorage.setItem('toastMessage', 'Session updated successfully!');
-			window.location.href = '@Url.Action("Index", "Session")';
-		}
+					document.getElementById("summaryCancelled").innerText =
+						document.querySelector("[name='Session.IsCancelled']").checked ? "Yes" : "No";
 
-	</script>
+
+					// SESSION CHECKLIST
+					document.getElementById("summaryAppt").innerText =
+						document.querySelector("[name='Session.HasNextAppointment']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryCommProg").innerText =
+						document.querySelector("[name='Session.HasCommProgress']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryReadyToProg").innerText =
+						document.querySelector("[name='Session.IsReadyToProgress']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryCourseCorrection").innerText =
+						document.querySelector("[name='Session.IsCourseCorrectionNeed']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryTeamConsult").innerText =
+						document.querySelector("[name='Session.IsTeamConsult']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryReferredExt").innerText =
+						document.querySelector("[name='Session.IsReferredExternally']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryReferredBy").innerText =
+						document.querySelector("[name='Session.ReferredBy']").value;
+
+					document.getElementById("summarySessionPerWeek").innerText =
+						document.querySelector("[name='Session.SessionPerWeek']").value;
+
+					// CLIENT NOTES
+					document.getElementById("summaryGoals").innerText =
+						document.querySelector("[name='SessionSOAP.Goals']").value;
+
+					document.getElementById("summaryMedicalHistory").innerText =
+						document.querySelector("[name='SessionSOAP.HealthHistory']").value;
+
+					document.getElementById("summarySubjectiveReports").innerText =
+						document.querySelector("[name='SessionSOAP.SubjectiveReports']").value;
+
+					document.getElementById("summaryGeneralComments").innerText =
+						document.querySelector("[name='SessionSOAP.GeneralComments']").value;
+
+					document.getElementById("summaryObjFindings").innerText =
+						document.querySelector("[name='SessionSOAP.ObjectiveFindings']").value;
+
+					document.getElementById("summaryPlan").innerText =
+						document.querySelector("[name='SessionSOAP.Plan']").value;
+
+
+					// EQUIPMENT SETTINGS
+					document.getElementById("summaryTowel").innerText =
+						document.querySelector("[name='Session.HasTowel']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryPosturePillow").innerText =
+						document.querySelector("[name='Session.HasPosturePillow']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryHeadPad").innerText =
+						document.querySelector("[name='Session.HasHeadPad']").checked ? "Yes" : "No";
+
+					document.getElementById("summaryRubberPads").innerText =
+						document.querySelector("[name='Session.HasRubberPads']").checked ? "Yes" : "No";
+
+					const gearBar = document.querySelector("[name='Session.GearBar']");
+					document.getElementById("summaryGearBar").innerText =
+						gearBar.selectedIndex >= 0 ? gearBar.selectedOptions[0].text : "";
+
+					const stopper = document.querySelector("[name='Session.StopperSetting']");
+					document.getElementById("summaryStopperSetting").innerText =
+						stopper.selectedIndex >= 0 ? stopper.selectedOptions[0].text : "";
+
+					const headRest = document.querySelector("[name='Session.HeadRest']");
+					document.getElementById("summaryHeadRest").innerText =
+						headRest.selectedIndex >= 0 ? headRest.selectedOptions[0].text : "";
+
+					const strapHandle = document.querySelector("[name='Session.StrapHandle']");
+					document.getElementById("summaryStrapHandle").innerText =
+						strapHandle.selectedIndex >= 0 ? strapHandle.selectedOptions[0].text : "";
+
+					// EXERCISES
+					const exerciseList = document.getElementById("summaryExercises");
+					exerciseList.innerHTML = "";
+
+					document.querySelectorAll("tbody tr").forEach(row => {
+						const apparatus = row.querySelector("select[name*='ApparatusID']")?.selectedOptions[0]?.text || "";
+						const prop = row.querySelector("select[name*='PropID']")?.selectedOptions[0]?.text || "";
+						const exercise = row.querySelector("textarea[name*='Exercise']")?.value || "";
+						const spring = row.querySelector("textarea[name*='Spring']")?.value || "";
+						const comments = row.querySelector("textarea[name*='Comments']")?.value || "";
+
+						if (exercise) {
+							const li = document.createElement("li");
+							li.textContent = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comments}`;
+							exerciseList.appendChild(li);
+						}
+					});
+
+
+				const modal = new bootstrap.Modal(
+					document.getElementById('confirmEditModal')
+				);
+
+				modal.show();
+			}
+
+			});
+			function sessionEditedSuccess() {
+				sessionStorage.setItem('toastMessage', 'Session updated successfully!');
+				window.location.href = '@Url.Action("Index", "Session")';
+			}
+
+		</script>
 
 }
