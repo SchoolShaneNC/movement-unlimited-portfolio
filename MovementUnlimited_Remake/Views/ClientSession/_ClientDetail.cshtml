@@ -1,9 +1,22 @@
 ﻿@model MovementUnlimited_Remake.Models.Client
 
 <div class="mt-3 mb-4">
-    <div class="col">
-        <h3 class="mb-0">
-            @Model.FormalName | Age: @(Model.Age ?? "Unknown")
-        </h3>
-    </div>
+	<div class="row">
+		<div class="col">
+			<h3 class="mb-0">
+				@Model.FormalName | Age: @(Model.Age ?? "Unknown")
+			</h3>
+		</div>
+		<div class="col-auto d-flex align-items-start justify-content-end">
+			<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+				<input type="hidden" name="clientID" value="@Model.ID" />
+				<div class="input-group" data-bs-toggle="tooltip" data-bs-placement="right"
+					 title="Add excel files to import client data.">
+					<input type="file" id="excelUpload" class="form-control" name="theExcel" style="width:auto;">
+					<button type="submit" id="uploadExcelBtn" class="btn btn-primary">Import Excel</button>
+				</div>
+			</form>
+		</div>
+
+	</div>
 </div>

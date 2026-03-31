@@ -129,6 +129,8 @@
 				</a>
 				<a asp-action="Index"
 				   asp-route-sessionType="Semi-Private"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"

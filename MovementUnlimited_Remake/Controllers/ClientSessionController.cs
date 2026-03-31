@@ -34,12 +34,23 @@ namespace MovementUnlimited_Remake.Controllers
         // GET: ClientSession
         public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, string? sessionType, string sortDirection = "desc", string sortField = "SessionDate")
         {
+            // 1️⃣ Get all semi-private group IDs for this client
+            var semiPrivateGroupIDs = await _context.Sessions
+                .Where(s => s.ClientID == clientID && s.SessionType.Name == "Semi-Private")
+                .Select(s => s.GroupID)
+                .Distinct()
+                .ToListAsync();
+
+            // 2️⃣ Get all sessions for this client OR any sessions in the same semi-private groups
             var sessions = _context.Sessions
-            .Include(s => s.Client)
-            .Include(s => s.SessionType)
-            .Include(s => s.Staff)
-                .Where(s => s.ClientID == clientID)
-            .AsNoTracking();
+                .Include(s => s.Client)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Where(s => s.ClientID == clientID
+                            || (s.SessionType.Name == "Semi-Private" && semiPrivateGroupIDs.Contains(s.GroupID)))
+                .AsNoTracking();
+
+
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
             string[] sortOptions = new[] { "SessionDate" };
@@ -438,11 +449,11 @@ namespace MovementUnlimited_Remake.Controllers
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel, int clientID)
         {
             string feedBack = string.Empty;
-            string error = string.Empty;
             if (theExcel == null || theExcel.Length == 0)
             {
-                TempData["Feedback"] = "&#10007; Error: No file uploaded.";
-                TempData["ToastType"] = "error";
+                // No file uploaded — just return a friendly message
+                feedBack = "No file uploaded. Nothing to import.";
+                TempData["Feedback"] = feedBack;
                 return RedirectToAction(nameof(Index), new { clientID });
             }
 
@@ -592,9 +603,6 @@ namespace MovementUnlimited_Remake.Controllers
                                 _context.Sessions.Add(session);
                                 _context.SaveChanges();
                                 successCount++;
-                                feedBack = $"&#10003; Successfully imported {successCount} record(s).";
-                                TempData["Feedback"] = feedBack;
-                                TempData["ToastType"] = errorCount > 0 ? "error" : "success";
                             }
                             catch (DbUpdateException dex)
                             {
@@ -614,10 +622,6 @@ namespace MovementUnlimited_Remake.Controllers
                                     feedBack += "Error: Session record was rejected because it was not in the correct format.<br />";
                                 else
                                     feedBack += "Error: Session record caused an error.<br />";
-
-                                feedBack = $"Error: {ex.GetBaseException().Message}";
-                                TempData["Feedback"] = feedBack;
-                                TempData["ToastType"] = "error";
                             }
                             feedBack += "&#10003; Successfully imported " + (successCount).ToString() +
                                         " record.";
@@ -647,6 +651,7 @@ namespace MovementUnlimited_Remake.Controllers
             TempData["ToastMessage"] = "&#10003; Excel File uploaded successfully!";
             return RedirectToAction(nameof(Index), new { clientID });
         }
+
         public IActionResult ExportSessionPDF(int sessionId)
         {
             var session = _context.Sessions

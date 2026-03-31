@@ -6,66 +6,62 @@
 <table class="table table-striped mt-2 rounded overflow-hidden">
 	<thead class="border-2 border-opacity-75">
 		<tr>
-			<th>
-				<a asp-action="Index"
-				   asp-route-sortField="SessionDate"
-				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
-				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
-				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
-				   asp-route-startDate="@Context.Request.Query["startDate"]"
-				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
+			<th style="width:140px;">
 					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
-			<th>
+			<th style="width:140px;">
 				@Html.DisplayNameFor(model => model.SessionType.Name)
 			</th>
-			<th>
+			<th style="width:140px;">
 				@Html.DisplayNameFor(model => model.Staff)
 			</th>
-			<th>
+			<th style="width:200px;">
 				@Html.DisplayNameFor(model => model.SessionStatus)
 			</th>
-			<th></th>
+			<th style="width:200px;"></th>
 		</tr>
 	</thead>
 	<tbody>
 
 		@foreach (var item in Model)
 		{
-			<tr class="table-row-focus">
-				<td>
-					@Html.DisplayFor(modelItem => item.SessionDate)
-				</td>
-				<td>
-					@Html.DisplayFor(modelItem => item.SessionType.Name)
-				</td>
-				<td>
-					@Html.DisplayFor(modelItem => item.Staff.FormalName)
-				</td>
-				<td>
-					@Html.DisplayFor(modelItem => item.SessionStatus)
-				</td>
-				<td class="text-end pe-4">
-					@if (item.SessionStatus != SessionStatus.Archived)
-					{
-						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
-						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-							<i class="bi bi-pencil-square"></i>
-						</a>
-					}
-					@if (item.SessionStatus != SessionStatus.Incomplete)
-					{
-						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-							<i class="bi bi-layout-text-sidebar-reverse"></i>
-						</a>
-					}
-					@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
- *@
-				</td>
-			</tr>
+			@if (!(item.SessionStatus == SessionStatus.Incomplete
+					&& item.SessionType.Name == "Semi-Private") && item.SessionStatus != SessionStatus.Archived)
+			{
+				<tr class="table-row-focus">
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionDate)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionType.Name)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Staff.FormalName)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SessionStatus)
+					</td>
+					<td class="text-end pe-4">
+						@if (item.SessionStatus != SessionStatus.Archived)
+						{
+							<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
+							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+								<i class="bi bi-pencil-square"></i>
+							</a>
+						}
+						@if (item.SessionStatus != SessionStatus.Incomplete)
+						{
+							<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
+							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+								<i class="bi bi-layout-text-sidebar-reverse"></i>
+							</a>
+						}
+						@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+		 *@
+					</td>
+				</tr>
+			}
 		}
 	</tbody>
 </table>
