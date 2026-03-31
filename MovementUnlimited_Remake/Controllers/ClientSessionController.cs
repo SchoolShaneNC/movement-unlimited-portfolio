@@ -192,7 +192,7 @@ namespace MovementUnlimited_Remake.Controllers
                     Session = new Session
                     {
                         ClientID = client.ID,
-                        SessionStatus = SessionStatus.Complete,
+                        SessionStatus = SessionStatus.Completed,
                         Template = template,
                         SessionDate = DateTime.Today
                     },

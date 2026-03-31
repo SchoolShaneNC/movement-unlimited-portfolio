@@ -38,7 +38,7 @@ namespace MovementUnlimited_Remake.Controllers
                 TotalClients = _context.Clients.Count(),
                 TotalSessions = _context.Sessions.Count(),
 
-                CompletedSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Complete),
+                CompletedSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Completed),
                 IncompleteSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Incomplete),
                 ArchivedSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Archived)
             };

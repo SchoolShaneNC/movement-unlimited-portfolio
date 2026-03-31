@@ -38,7 +38,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .AsNoTracking();
 
 
-            
+
             PopulateDropDownLists();
 
             ViewData["Filtering"] = "btn-outline-secondary";
@@ -164,7 +164,7 @@ namespace MovementUnlimited_Remake.Controllers
                     employees = employees
                         .OrderBy(w => w.Sessions.Count)
                         .ThenBy(w => w.FirstName)
-                        . ThenBy(w => w.LastName);
+                        .ThenBy(w => w.LastName);
                 }
                 else
                 {
@@ -190,9 +190,9 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
 
-            [Authorize(Roles = "Admin, Supervisor")]
+        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Details(int? id, int? page, int? pageSizeID,
-            string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+        string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
         {
             if (id == null)
             {
@@ -271,7 +271,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             return View(staff);
 
-           
+
         }
 
         // GET: Staff/Create
@@ -402,7 +402,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .OrderBy(d => d.Name), "ID", "Name", selectedId);
         }
 
-   
+
         private void PopulateDropDownLists(Staff? staff = null)
         {
             ViewData["DepartmentID"] = DepartmentList(staff?.DepartmentID);
