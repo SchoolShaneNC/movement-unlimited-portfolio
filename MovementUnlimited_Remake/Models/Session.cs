@@ -18,6 +18,8 @@ namespace MovementUnlimited_Remake.Models
         [Display(Name = "Status")]
         public SessionStatus SessionStatus { get; set; }
         public int SessionTypeID { get; set; }
+
+        [Display(Name = "Session Type")]
         public SessionType? SessionType { get; set; }
 
         public Template Template { get; set; }

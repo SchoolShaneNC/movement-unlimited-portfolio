@@ -198,9 +198,16 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 return NotFound();
             }
+
+            string[] sortOptions = new[] { "SessionDate", "FormalName" };
+
+
             var staff = await _context.Staffs
                 .Include(s => s.Department)
                 .Include(s => s.Sessions)
+                .ThenInclude(s => s.Client)
+                  .Include(s => s.Sessions)
+                .ThenInclude(s => s.SessionType)
                 .FirstOrDefaultAsync(s => s.ID == id);
 
             var sessions = _context.Sessions
@@ -208,12 +215,49 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
+
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted so lets sort!
+            {
+                page = 1;//Reset back to first page when sorting or filtering
+
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+            if (sortField == "FormalName")
+            {
+                if (sortDirection == "asc")
+                {
+                    sessions = sessions
+                        .OrderBy(w => w.Client.FormalName);
+                }
+                else
+                {
+                    sessions = sessions
+                        .OrderByDescending(w => w.Client.FormalName);
+                }
+            }
             if (sortField == "SessionDate")
             {
-                sessions = sortDirection == "asc"
-                    ? sessions.OrderBy(s => s.SessionDate)
-                    : sessions.OrderByDescending(s => s.SessionDate);
+                if (sortDirection == "asc")
+                {
+                    sessions = sessions
+                        .OrderBy(w => w.SessionDate)
+                        .ThenBy(w => w.Client.FormalName);
+                }
+                else
+                {
+                    sessions = sessions
+                        .OrderByDescending(w => w.SessionDate)
+                        .ThenBy(w => w.Client.FormalName);
+                }
             }
+
 
             // Pass sort info to view
             ViewData["sortField"] = sortField;
