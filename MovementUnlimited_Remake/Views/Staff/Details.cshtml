@@ -6,34 +6,17 @@
     ViewData["BreadcrumbParentController"] = "Staff";
     ViewData["BreadcrumbParentAction"] = "Index";
 }
-
-<h1>Details</h1>
+<div class="mt-3 mb-4">
+    <div class="col">
+        <h3 class="mb-0">
+            @Model.FormalName | @Html.DisplayNameFor(model => model.Department): @Model.Department.Name
+        </h3>
+    </div>
+</div>
 
 <div>
-    <h4>Staff</h4>
     <hr />
     <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.FirstName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.FirstName)
-        </dd>
-
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.LastName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.LastName)
-        </dd>
-
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Department)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Department.Name)
-        </dd>
-
         <dt class="col-sm-2">
             Total Sessions
         </dt>
@@ -53,34 +36,52 @@
         <thead class="border-2 border-opacity-75">
             <tr>
                 <th>
-               @*      <a asp-action="Details"
+                 @*    <a asp-action="Details"
+                       asp-route-id="@Model.ID"
                        asp-route-sortField="SessionDate"
                        asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                        </a>*@
+                    </a> *@
+
                         @Html.DisplayNameFor(model => model.Sessions.First().SessionDate)
-                   
+                       
                 </th>
                 <th>
-                    @Html.DisplayNameFor(model => model.Sessions.First().Staff)
+                    @Html.DisplayNameFor(model => model.Sessions.First().Client)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Sessions.First().SessionType)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Sessions.First().SessionStatus)
                 </th>
                 <th></th>
             </tr>
         </thead>
         <tbody>
-            @foreach (var session in Model.Sessions.OrderByDescending(s => s.SessionDate))
+            @foreach (var session in Model.Sessions)
             {
                 <tr class="table-row-focus">
                     <td>
-                        @session.SessionDate.ToString("MMM dd, yyyy")
+                        @Html.DisplayFor(modelItem => session.SessionDate)
                     </td>
                     <td>
-                        @Model.FormalName
+                        @Html.DisplayFor(modelItem => session.Client.SummaryName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => session.SessionType.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => session.SessionStatus)
                     </td>
                     <td class="text-end pe-4">
                         <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
-                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">Edit</a>
+                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
                         <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
-                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">Details</a>
+                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+                            <i class="bi bi-person-badge"></i>
+                        </a>
                     </td>
                 </tr>
             }
