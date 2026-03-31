@@ -1,49 +1,23 @@
 ﻿@model MovementUnlimited_Remake.Models.Staff
 
 @{
-    ViewData["Title"] = "Staff Details";
+    MovementUnlimited_Remake.Models.Staff staff = (MovementUnlimited_Remake.Models.Staff)ViewBag.Staff;
+    <div class="mt-3 mb-4">
+        <div class="col">
+            <h3 class="mb-0">
+                @Model.FormalName | @Model.Department.Name
+            </h3>
+        </div>
+    </div>
+
+    ViewData["Title"] = "Client Details";
+
     ViewData["BreadcrumbParentText"] = "Staff List";
     ViewData["BreadcrumbParentController"] = "Staff";
     ViewData["BreadcrumbParentAction"] = "Index";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Staff</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.FirstName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.FirstName)
-        </dd>
-
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.LastName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.LastName)
-        </dd>
-
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Department)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Department.Name)
-        </dd>
-
-        <dt class="col-sm-2">
-            Total Sessions
-        </dt>
-        <dd class="col-sm-10">
-            @Model.Sessions.Count()
-        </dd>
-    </dl>
-</div>
-
-<hr />
+<hr >
 
 <form asp-action="Index" method="get">
     <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
