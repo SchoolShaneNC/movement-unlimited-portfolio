@@ -83,7 +83,7 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
-    MovementUnlimitedInitializer.Initialize(serviceProvider: services, DeleteDatabase: true,
+    MovementUnlimitedInitializer.Initialize(serviceProvider: services, DeleteDatabase: false,
             UseMigrations: true, SeedSampleData: true);
 
     ApplicationDbInitializer.Initialize(serviceProvider: services,
