@@ -80,6 +80,9 @@
                 {
                 @foreach (var session in Model.RecentSessions)
                 {
+                        @if (!(session.SessionStatus == SessionStatus.Incomplete
+                                        && session.SessionType.Name == "Semi-Private") && session.SessionStatus != SessionStatus.Archived)
+        {
                     <tr class="table-row-focus">
                         <td>
                             @Html.DisplayFor(modelItem => session.SessionDate)
@@ -112,6 +115,7 @@
                             @* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
  *@					</td>
                     </tr>
+                    }
                 }
                 }
             </tbody>
