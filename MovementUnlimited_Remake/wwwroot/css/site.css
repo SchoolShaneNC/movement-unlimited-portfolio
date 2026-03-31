@@ -281,6 +281,15 @@ table tbody tr {
     border: 1px solid black;
 }
 
+#logoutForm {
+    display: flex;
+    align-items: center;
+}
+
+#logout {
+    color: white;
+}
+
 /* William changes to fix drop down*/
 
 .select2-container--default .select2-selection--single {
