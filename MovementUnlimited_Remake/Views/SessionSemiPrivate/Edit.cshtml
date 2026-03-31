@@ -42,67 +42,275 @@
 	</div>
 	<div class="d-flex justify-content-between align-items-center mt-4">
 		<a class="btn-back" asp-controller="Session" asp-action="Index">Back to Session List</a>
-		<button type="submit" class="btn btn-back mt-3">Save Changes</button>
+		<button type="button" id="editBtn" class="btn-back ms-auto">Save Changes</button>
 	</div>
 </form>
+<div class="modal fade" id="confirmEditModal" tabindex="-1">
+	<div class="modal-dialog modal-xl modal-dialog-scrollable">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Confirm Edit Semi-Private Session</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+			<div class="modal-body">
+				<div class="accordion" id="summaryAccordion">
+						<!--CLIENT 1-->
+						<div class="accordion-item">
+						<h2 class="accordion-header" id="headingClient1">
+							<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#client1Summary" aria-expanded="true">
+								Client 1
+							</button>
+						</h2>
+						<div id="client1Summary" class="accordion-collapse collapse show" data-bs-parent="#summaryAccordion">
+							<div class="accordion-body">
+
+								<!-- Session Info -->
+								<div class="accordion" id="client1SessionInfo">
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1SessionInfo">
+												Session Info
+											</button>
+										</h2>
+										<div id="c1SessionInfo" class="accordion-collapse collapse show" data-bs-parent="#client1SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Client:</strong> <span id="c1Client"></span></p>
+												<p><strong>Staff:</strong> <span id="c1Staff"></span></p>
+												<p><strong>Date:</strong> <span id="c1Date"></span></p>
+												<p><strong>SessionType:</strong> <span id="c1SessionType"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- Admin Section -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1Admin">
+												Admin
+											</button>
+										</h2>
+										<div id="c1Admin" class="accordion-collapse collapse" data-bs-parent="#client1SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Note:</strong> <span id="c1Note"></span></p>
+												<p><strong>Initial:</strong> <span id="c1Initial"></span></p>
+												<p><strong>Paid:</strong> <span id="c1Paid"></span></p>
+												<p><strong>Cancelled:</strong> <span id="c1Cancelled"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- Session Checklist -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1Checklist">
+												Session Checklist
+											</button>
+										</h2>
+										<div id="c1Checklist" class="accordion-collapse collapse" data-bs-parent="#client1SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Next Appointment Booked:</strong> <span id="c1NextAppt"></span></p>
+												<p><strong>Ready To Progress:</strong> <span id="c1Progress"></span></p>
+												<p><strong>Course Correction Needed:</strong> <span id="c1CorrectNeeded"></span></p>
+												<p><strong>Team Consult:</strong> <span id="c1TeamConsult"></span></p>
+												<p><strong>Referred Externally:</strong> <span id="c1ReferredExt"></span></p>
+												<p><strong>Referred By:</strong> <span id="c1ReferredBy"></span></p>
+												<p><strong>Sessions Per Week:</strong> <span id="c1Sessions"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- SOAP Notes -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1SOAP">
+												Client Notes (SOAP)
+											</button>
+										</h2>
+										<div id="c1SOAP" class="accordion-collapse collapse" data-bs-parent="#client1SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Goals:</strong> <span id="c1Goals"></span></p>
+												<p><strong>Medical History:</strong> <span id="c1MedHistory"></span></p>
+												<p><strong>Subjective Reports:</strong> <span id="c1Subjective"></span></p>
+												<p><strong>General Comments:</strong> <span id="c1GenComments"></span></p>
+												<p><strong>Objective Findings:</strong> <span id="c1Objective"></span></p>
+												<p><strong>Plan:</strong> <span id="c1Plan"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- Equipment Settings -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1Equipment">
+												Equipment Settings
+											</button>
+										</h2>
+										<div id="c1Equipment" class="accordion-collapse collapse" data-bs-parent="#client1SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Posture Pillow:</strong> <span id="c1PostPillow"></span></p>
+												<p><strong>Towel:</strong> <span id="c1Towel"></span></p>
+												<p><strong>Stopper Setting:</strong> <span id="c1Stopper"></span></p>
+												<p><strong>Gear Bar:</strong> <span id="c1GearBar"></span></p>
+												<p><strong>HeadRest:</strong> <span id="c1Headrest"></span></p>
+												<p><strong>Strap Or Handle:</strong> <span id="c1StrapHandle"></span></p>
+											</div>
+										</div>
+									</div>
+									<!--Exercises-->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1ExercisesSection">
+												Exercises (<span id="c1ExerciseCount">0</span>)
+											</button>
+										</h2>
+										<div id="c1ExercisesSection" class="accordion-collapse collapse" data-bs-parent="#client1SessionInfo">
+											<div class="accordion-body">
+												<ul id="c1ExercisesList" class="list-group list-group-flush"></ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!--CLIENT 2-->
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingClient2">
+							<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#client2Summary">
+								Client 2
+							</button>
+						</h2>
+						<div id="client2Summary" class="accordion-collapse collapse" data-bs-parent="#summaryAccordion">
+							<div class="accordion-body">
+
+								<!-- Session Info -->
+								<div class="accordion" id="client2SessionInfo">
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c2SessionInfo">
+												Session Info
+											</button>
+										</h2>
+										<div id="c2SessionInfo" class="accordion-collapse collapse show" data-bs-parent="#client2SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Client:</strong> <span id="c2Client"></span></p>
+												<p><strong>Staff:</strong> <span id="c2Staff"></span></p>
+												<p><strong>Date:</strong> <span id="c2Date"></span></p>
+												<p><strong>SessionType:</strong> <span id="c2SessionType"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- Admin Section -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2Admin">
+												Admin
+											</button>
+										</h2>
+										<div id="c2Admin" class="accordion-collapse collapse" data-bs-parent="#client2SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Note:</strong> <span id="c2Note"></span></p>
+												<p><strong>Initial:</strong> <span id="c2Initial"></span></p>
+												<p><strong>Paid:</strong> <span id="c2Paid"></span></p>
+												<p><strong>Cancelled:</strong> <span id="c2Cancelled"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- Session Checklist -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2Checklist">
+												Session Checklist
+											</button>
+										</h2>
+										<div id="c2Checklist" class="accordion-collapse collapse" data-bs-parent="#client2SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Next Appointment Booked:</strong> <span id="c2NextAppt"></span></p>
+												<p><strong>Ready To Progress:</strong> <span id="c2Progress"></span></p>
+												<p><strong>Course Correction Needed:</strong> <span id="c2CorrectNeeded"></span></p>
+												<p><strong>Team Consult:</strong> <span id="c2TeamConsult"></span></p>
+												<p><strong>Referred Externally:</strong> <span id="c2ReferredExt"></span></p>
+												<p><strong>Referred By:</strong> <span id="c2ReferredBy"></span></p>
+												<p><strong>Sessions Per Week:</strong> <span id="c2Sessions"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- SOAP Notes -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2SOAP">
+												Client Notes (SOAP)
+											</button>
+										</h2>
+										<div id="c2SOAP" class="accordion-collapse collapse" data-bs-parent="#client2SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Goals:</strong> <span id="c2Goals"></span></p>
+												<p><strong>Medical History:</strong> <span id="c2MedHistory"></span></p>
+												<p><strong>Subjective Reports:</strong> <span id="c2Subjective"></span></p>
+												<p><strong>General Comments:</strong> <span id="c2GenComments"></span></p>
+												<p><strong>Objective Findings:</strong> <span id="c2Objective"></span></p>
+												<p><strong>Plan:</strong> <span id="c2Plan"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!-- Equipment Settings -->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2Equipment">
+												Equipment Settings
+											</button>
+										</h2>
+										<div id="c2Equipment" class="accordion-collapse collapse" data-bs-parent="#client2SessionInfo">
+											<div class="accordion-body">
+												<p><strong>Posture Pillow:</strong> <span id="c2PostPillow"></span></p>
+												<p><strong>Towel:</strong> <span id="c2Towel"></span></p>
+												<p><strong>Stopper Setting:</strong> <span id="c2Stopper"></span></p>
+												<p><strong>Gear Bar:</strong> <span id="c2GearBar"></span></p>
+												<p><strong>HeadRest:</strong> <span id="c2Headrest"></span></p>
+												<p><strong>Strap Or Handle:</strong> <span id="c2StrapHandle"></span></p>
+											</div>
+										</div>
+									</div>
+
+									<!--Exercises-->
+									<div class="accordion-item">
+										<h2 class="accordion-header">
+											<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2ExercisesSection">
+												Exercises (<span id="c2ExerciseCount">0</span>)
+											</button>
+										</h2>
+										<div id="c2ExercisesSection" class="accordion-collapse collapse" data-bs-parent="#client2SessionInfo">
+											<div class="accordion-body">
+												<ul id="c2ExercisesList" class="list-group list-group-flush"></ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+					<button type="button" id="confirmSubmit" class="btn btn-primary">Yes, Save Changes</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 
 @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
-
 	<script>
-		// Add exercise row for both sessions
-		document.addEventListener("click", function (e) {
-			if (e.target.matches("[id^='addExerciseRow_']")) {
-
-				const sessionIndex = e.target.id.split("_")[1];
-				const tableBody = document.querySelector(`#exerciseTable_${sessionIndex} tbody`);
-
-				const apparatusOptions = document.getElementById(`apparatusTemplate_${sessionIndex}`).innerHTML;
-				const propOptions = document.getElementById(`propTemplate_${sessionIndex}`).innerHTML;
-
-				// Track index per session
-				if (!window.exerciseIndex) window.exerciseIndex = {};
-				if (!window.exerciseIndex[sessionIndex]) {
-					window.exerciseIndex[sessionIndex] = parseInt(e.target.dataset.count) || 0;
-				}
-
-				const index = window.exerciseIndex[sessionIndex];
-
-				const newRow = document.createElement("tr");
-				newRow.innerHTML = `
-					<td>
-						<input type="hidden" name="Sessions[${sessionIndex}].SessionExercises[${index}].ID" value="0" />
-						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].ApparatusID" class="form-select">
-							${apparatusOptions}
-						</select>
-					</td>
-					<td>
-						<select name="Sessions[${sessionIndex}].SessionExercises[${index}].PropID" class="form-select">
-							${propOptions}
-						</select>
-					</td>
-					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Exercise" class="form-control"></textarea></td>
-					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Spring" class="form-control"></textarea></td>
-					<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Comments" class="form-control"></textarea></td>
-					<td><button type="button" class="btn btn-danger btn-md btn-delete-exercise">Delete</button></td>
-				`;
-
-				tableBody.appendChild(newRow);
-				window.exerciseIndex[sessionIndex]++;
-			}
-		});
-
-		// Delete row handler (works for both sessions)
-		document.addEventListener("click", function (e) {
-			if (e.target.closest(".btn-delete-exercise")) {
-				e.target.closest("tr").remove();
-			}
-		});
-
-				   $(document).ready(function () {
-			//Validation for hidden tabs
+		$(document).ready(function () {
 			var validator = $("form").validate({
 				ignore: []
 			});
@@ -114,32 +322,188 @@
 				$(this).valid();
 			});
 
-			//"Create" Button Logic
-			$('button[type="submit"]').on('click', function (e) {
-				var isTab1Active = $('#client1').hasClass('active');
+			document.addEventListener("click", function (e) {
+				if (e.target.matches("[id^='addExerciseRow_']")) {
+					const sessionIndex = e.target.id.split("_")[1];
+					const tableBody = document.querySelector(`#exerciseTable_${sessionIndex} tbody`);
 
-				if (isTab1Active) {
-					e.preventDefault();
+					const apparatusOptions = document.getElementById(`apparatusTemplate_${sessionIndex}`).innerHTML;
+					const propOptions = document.getElementById(`propTemplate_${sessionIndex}`).innerHTML;
 
-					var tab1Inputs = $('#client1').find('input, select, textarea');
-					var isTab1Valid = true;
-
-					tab1Inputs.each(function () {
-						if (!$(this).valid()) {
-							isTab1Valid = false;
-						}
-					});
-
-					if (isTab1Valid) {
-						var nextTab = new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]'));
-						nextTab.show();
-						window.scrollTo({ top: 0, behavior: 'smooth' });
-					} else {
-						console.log("Fix errors in Client 1 first.");
+					if (!window.exerciseIndex) window.exerciseIndex = {};
+					if (!window.exerciseIndex[sessionIndex]) {
+						window.exerciseIndex[sessionIndex] = parseInt(e.target.dataset.count) || 0;
 					}
-				} else {
-					//Client 2
+
+					const index = window.exerciseIndex[sessionIndex];
+
+					const newRow = document.createElement("tr");
+					newRow.innerHTML = `
+						<td>
+							<input type="hidden" name="Sessions[${sessionIndex}].SessionExercises[${index}].ID" value="0" />
+							<select name="Sessions[${sessionIndex}].SessionExercises[${index}].ApparatusID" class="form-select">
+								${apparatusOptions}
+							</select>
+						</td>
+						<td>
+							<select name="Sessions[${sessionIndex}].SessionExercises[${index}].PropID" class="form-select">
+								${propOptions}
+							</select>
+						</td>
+						<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Exercise" class="form-control"></textarea></td>
+						<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Spring" class="form-control"></textarea></td>
+						<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Comments" class="form-control"></textarea></td>
+						<td><button type="button" class="btn btn-danger btn-md btn-delete-exercise">Delete</button></td>
+					`;
+
+					tableBody.appendChild(newRow);
+					window.exerciseIndex[sessionIndex]++;
 				}
+			});
+
+			document.addEventListener("click", function (e) {
+				if (e.target.closest(".btn-delete-exercise")) {
+					e.target.closest("tr").remove();
+				}
+			});
+
+			function validateTab(tabId) {
+				let isValid = true;
+				$(`#${tabId}`).find('input, select, textarea').each(function () {
+					if (!$(this).valid()) {
+						isValid = false;
+						return false; // break early
+					}
+				});
+				return isValid;
+			}
+
+			function safeSet(id, value) {
+				const el = document.getElementById(id);
+				if (el) el.innerText = value || "";
+			}
+
+			function getText(selector) {
+				const el = document.querySelector(selector);
+				if (!el) return "";
+				if (el.tagName === "SELECT") return el.selectedOptions[0]?.text || "";
+				if (el.type === "checkbox") return el.checked ? "Yes" : "No";
+				let value = el.value || "";
+				return value.length > 100 ? value.substring(0, 100) + "..." : value;
+			}
+		function fillSummary() {
+			const clients = [
+				{ index: 0, prefix: 'c1' },
+				{ index: 1, prefix: 'c2' }
+			];
+
+			clients.forEach(({ index, prefix }) => {
+				// Session Info
+				safeSet(`${prefix}Client`, getText(`[name='Sessions[${index}].Session.ClientID']`));
+				safeSet(`${prefix}Staff`, getText(`[name='Sessions[${index}].Session.StaffID']`));
+				safeSet(`${prefix}Date`, getText(`[name='Sessions[${index}].Session.SessionDate']`));
+				safeSet(`${prefix}SessionType`, getText(`[name='Sessions[${index}].Session.SessionTypeID']`));
+
+				// Admin
+				safeSet(`${prefix}Note`, getText(`[name='Sessions[${index}].Session.AdminNote']`));
+				safeSet(`${prefix}Initial`, getText(`[name='Sessions[${index}].Session.AdminInitial']`));
+				safeSet(`${prefix}Paid`, getText(`[name='Sessions[${index}].Session.IsPaid']`));
+				safeSet(`${prefix}Cancelled`, getText(`[name='Sessions[${index}].Session.IsCancelled']`));
+
+				// Checklist
+				safeSet(`${prefix}NextAppt`, getText(`[name='Sessions[${index}].Session.HasNextAppointment']`));
+				safeSet(`${prefix}Progress`, getText(`[name='Sessions[${index}].Session.IsReadyToProgress']`));
+				safeSet(`${prefix}CorrectNeeded`, getText(`[name='Sessions[${index}].Session.IsCourseCorrectionNeed']`));
+				safeSet(`${prefix}TeamConsult`, getText(`[name='Sessions[${index}].Session.IsTeamConsult']`));
+				safeSet(`${prefix}ReferredExt`, getText(`[name='Sessions[${index}].Session.IsReferredExternally']`));
+				safeSet(`${prefix}ReferredBy`, getText(`[name='Sessions[${index}].Session.ReferredBy']`));
+				safeSet(`${prefix}Sessions`, getText(`[name='Sessions[${index}].Session.SessionPerWeek']`));
+
+				// SOAP
+				safeSet(`${prefix}Goals`, getText(`[name='Sessions[${index}].SessionSOAP.Goals']`));
+				safeSet(`${prefix}MedHistory`, getText(`[name='Sessions[${index}].SessionSOAP.HealthHistory']`));
+				safeSet(`${prefix}Subjective`, getText(`[name='Sessions[${index}].SessionSOAP.SubjectiveReports']`));
+				safeSet(`${prefix}GenComments`, getText(`[name='Sessions[${index}].SessionSOAP.GeneralComments']`));
+				safeSet(`${prefix}Objective`, getText(`[name='Sessions[${index}].SessionSOAP.ObjectiveFindings']`));
+				safeSet(`${prefix}Plan`, getText(`[name='Sessions[${index}].SessionSOAP.Plan']`));
+
+				// Equipment
+				safeSet(`${prefix}PostPillow`, getText(`[name='Sessions[${index}].Session.HasPosturePillow']`));
+				safeSet(`${prefix}Towel`, getText(`[name='Sessions[${index}].Session.HasTowel']`));
+				safeSet(`${prefix}Stopper`, getText(`[name='Sessions[${index}].Session.StopperSetting']`));
+				safeSet(`${prefix}GearBar`, getText(`[name='Sessions[${index}].Session.GearBar']`));
+				safeSet(`${prefix}Headrest`, getText(`[name='Sessions[${index}].Session.HeadRest']`));
+				safeSet(`${prefix}StrapHandle`, getText(`[name='Sessions[${index}].Session.StrapHandle']`));
+
+						// ========== EXERCISES ==========
+				const exerciseRows = document.querySelectorAll(`#exerciseTable_${index} tbody tr`);
+				const exerciseCount = exerciseRows.length;
+				const exerciseList = document.getElementById(`${prefix}ExercisesList`) || document.querySelector(`#${prefix}ExercisesList`);
+
+				// Update count in accordion header
+				document.getElementById(`${prefix}ExerciseCount`).textContent = exerciseCount;
+
+				if (exerciseList) {
+					exerciseList.innerHTML = ''; // Clear existing
+
+					if (exerciseCount === 0) {
+						exerciseList.innerHTML = '<li class="list-group-item text-muted">No exercises added</li>';
+					} else {
+						exerciseRows.forEach((row, rowIndex) => {
+							const apparatus = row.querySelector('select[name*="ApparatusID"]')?.selectedOptions[0]?.text || 'N/A';
+							const prop = row.querySelector('select[name*="PropID"]')?.selectedOptions[0]?.text || 'N/A';
+							const exercise = row.querySelector('textarea[name*="Exercise"]')?.value.substring(0, 50) || 'N/A';
+							const spring = row.querySelector('textarea[name*="Spring"]')?.value || '';
+							const comment = row.querySelector('textarea[name*="Comments"]')?.value || '';
+
+							const li = document.createElement('li');
+							li.className = 'list-group-item';
+							li.innerHTML = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comment}`;
+							exerciseList.appendChild(li);
+						});
+					}
+				}
+			});
+		}
+
+			function showModal() {
+				const modal = new bootstrap.Modal(document.getElementById("confirmEditModal"));
+				modal.show();
+			}
+
+			$("#editBtn").on("click", function (e) {
+				e.preventDefault();
+
+				if ($('#client1').hasClass('active')) {
+					if (!validateTab('client1')) {
+						$('html, body').animate({
+							scrollTop: $(".input-validation-error").first().offset().top - 100
+						}, 300);
+						return;
+					}
+					console.log("Client 1 valid - switching to Client 2");
+					new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]')).show();
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+					return;
+				}
+
+				if ($('#client2').hasClass('active')) {
+					if (!validateTab('client2')) {
+						$('html, body').animate({
+							scrollTop: $(".input-validation-error").first().offset().top - 100
+						}, 300);
+						return;
+					}
+					console.log("Both tabs valid - showing confirmation");
+					fillSummary();
+					showModal();
+					return;
+				}
+			});
+
+			$("#confirmSubmit").on("click", function () {
+				console.log("Confirmed - submitting form");
+				$("form").submit();
 			});
 		});
 	</script>
