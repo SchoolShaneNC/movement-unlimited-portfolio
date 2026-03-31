@@ -304,6 +304,87 @@
 		</div>
 	</div>
 </div>
+<!--help modal-->
+<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+	<div class="modal-dialog custom-modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="helpModalLabel">
+					<i class="bi bi-question-circle-fill"></i> Help
+				</h5>
+				<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body ms-2">
+				<p><strong>Managing Semi-Private Session Edit:</strong></p>
+				<ul>
+					<li>
+						Click the
+						<span class="btn btn-back rounded btn-sm px-2 py-1" style="pointer-events:none;">
+							<i class="bi bi-download text-white" style="background:transparent;"></i>
+							Save Changes
+						</span>
+						to save your changes.
+					</li>
+					<li>
+						<div>
+							<ul class="nav nav-tabs custom-tabs" id="sessionTabs" role="tablist">
+								<li class="nav-item" role="presentation">
+									<button class="nav-link-semi active tab-client1" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab">
+										Client 1
+									</button>
+								</li>
+								<li class="nav-item" role="presentation">
+									<button class="nav-link-semi tab-client1" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab">
+										Client 2
+									</button>
+								</li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+				<p class="fw-bold mt-3">Section Descriptions:</p>
+				<ul>
+					<li>
+						<p>
+							<b>Admin Section</b>- This section is filled up by the admin.
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Session Checklist</b>- This section contains all the checklist needed for each client session.
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Client Notes</b>- This section contains the session SOAP (Subjective, Objective, Action, and Plan).
+
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Equipment Settings</b>- This section contains all details about the equipments to be used in every session.
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Exercise Table</b>- TThis section includes a separate table for adding, editing, viewing, and deleting session exercises.
+
+						</p>
+					</li>
+				</ul>
+			</div>
+			<div class="modal-footer">
+				<small class="ms-1">
+					Need more help?
+					<a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+				</small>
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+					Close
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
 
 @section Scripts {
 	@{

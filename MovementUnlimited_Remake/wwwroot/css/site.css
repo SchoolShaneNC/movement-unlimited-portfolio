@@ -360,8 +360,7 @@ table tbody tr {
     grid-template-columns: repeat(2,1fr);
     gap: 25px;
     margin-bottom: 30px;
-    margin-top: 30px;
-    
+    margin-top: 30px;   
 }
 
 .dashboard-card {
@@ -480,6 +479,54 @@ table tbody tr {
     color: inherit;
     box-shadow: none;
 }
+
+.btn-archive {
+    background-color: #ffc107;
+    /*outline: 1px solid black;*/
+}
+
+.btn-check:checked + .btn-archive {
+    background-color: #28a745; 
+    color: #fff;
+    border-color: #28a745;
+}
+
+/*.nav-link-semi {
+    font-size: 0.95rem; 
+}*/
+
+.custom-tabs-help {
+    border-bottom: none;
+    gap: 8px;
+    color: black;
+    margin: 0;
+    padding: 0;
+}
+
+    .custom-tabs-help .nav-link-semi {
+        border: none;
+        background: #dee2e6;
+        color: black;
+/*        padding: 10px 20px;*/
+        border-radius: 8px 8px 0 0;
+        font-weight: 500;
+        transition: all 0.25s ease;
+    }
+
+        .custom-tabs-help .nav-link-semi:hover {
+            background: #b5dd7e;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .custom-tabs-help .nav-link-semi.active {
+            background: #a2d45e;
+            color: black;
+            font-weight: 600;
+            border-bottom: 3px solid #624b78;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+        }
 
 
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
