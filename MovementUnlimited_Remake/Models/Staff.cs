@@ -12,18 +12,18 @@ namespace MovementUnlimited_Remake.Models
         public int ID { get; set; }
 
         [Display(Name = "First Name")]
-        [Required(ErrorMessage = "You cannot leave the last name blank.")]
+        [Required(ErrorMessage = "First Name is required.")]
         [StringLength(50, ErrorMessage = "First name cannot be more than 100 characters long.")]
         public string FirstName { get; set; } = "";
 
         [Display(Name = "Last Name")]
-        [Required(ErrorMessage = "You cannot leave the last name blank.")]
+        [Required(ErrorMessage = "Last Name is required.")]
         [StringLength(100, ErrorMessage = "Last name cannot be more than 100 characters long.")]
         public string LastName { get; set; } = "";
 
 
         [Display(Name = "Department")]
-        [Required(ErrorMessage = "You cannot leave the department empty.")]
+        [Required(ErrorMessage = "Department is required.")]
         public int DepartmentID { get; set; }
         public Department? Department { get; set; }
         public ICollection<Client> Clients { get; set; } = new HashSet<Client>();
