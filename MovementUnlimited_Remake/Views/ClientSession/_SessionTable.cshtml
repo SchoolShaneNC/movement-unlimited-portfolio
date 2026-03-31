@@ -3,27 +3,26 @@
 <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 
-
-<table class="table table-striped rounded overflow-hidden">
+<table class="table table-striped mt-2 rounded overflow-hidden">
 	<thead class="border-2 border-opacity-75">
 		<tr>
 			<th>
 				<a asp-action="Index"
-				   asp-route-clientID="@ViewBag.Client.ID"
 				   asp-route-sortField="SessionDate"
-				   asp-route-sortDirection="@(ViewData["sortField"]?.ToString() == "SessionDate"
-							   	   && ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
-				   asp-route-StaffID="@ViewData["SelectedStaffID"]"
-				   asp-route-startDate="@ViewData["startDate"]"
-				   asp-route-endDate="@ViewData["endDate"]">
+				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
 					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
 			<th>
-				@Html.DisplayNameFor(model => model.Staff)
+				@Html.DisplayNameFor(model => model.SessionType.Name)
 			</th>
 			<th>
-				@Html.DisplayNameFor(model => model.SessionType.Name)
+				@Html.DisplayNameFor(model => model.Staff)
 			</th>
 			<th>
 				@Html.DisplayNameFor(model => model.SessionStatus)
@@ -31,7 +30,8 @@
 			<th></th>
 		</tr>
 	</thead>
-	<tbody class="border-2 border-opacity-75">
+	<tbody>
+
 		@foreach (var item in Model)
 		{
 			<tr class="table-row-focus">
@@ -39,10 +39,10 @@
 					@Html.DisplayFor(modelItem => item.SessionDate)
 				</td>
 				<td>
-					@Html.DisplayFor(modelItem => item.Staff.FormalName)
+					@Html.DisplayFor(modelItem => item.SessionType.Name)
 				</td>
 				<td>
-					@Html.DisplayFor(modelItem => item.SessionType.Name)
+					@Html.DisplayFor(modelItem => item.Staff.FormalName)
 				</td>
 				<td>
 					@Html.DisplayFor(modelItem => item.SessionStatus)
@@ -50,19 +50,20 @@
 				<td class="text-end pe-4">
 					@if (item.SessionStatus != SessionStatus.Archived)
 					{
-						<a class="btn btn-list shadow me-2" asp-action="Edit" asp-route-id="@item.ID" asp-route-sessionType = "@item.SessionType.Name"
+						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
 							<i class="bi bi-pencil-square"></i>
 						</a>
 					}
 					@if (item.SessionStatus != SessionStatus.Incomplete)
 					{
-						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID" asp-route-sessionType="@item.SessionType.Name"
+						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
 							<i class="bi bi-layout-text-sidebar-reverse"></i>
 						</a>
 					}
-					@*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
+					@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+ *@
 				</td>
 			</tr>
 		}
