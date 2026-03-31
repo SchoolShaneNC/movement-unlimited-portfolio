@@ -66,32 +66,39 @@
 	</div>
 	<div class="row">
 		<div class="col">
-			<!-- Button group -->
 			<div class="btn-group" role="group">
 				<a asp-action="Index"
-				   asp-route-clientID="@ViewData["ClientID"]"
 				   asp-route-sessionType="All"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
 					All
 				</a>
-
 				<a asp-action="Index"
-				   asp-route-clientID="@ViewData["ClientID"]"
 				   asp-route-sessionType="Physio"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
 					Physio
 				</a>
-
 				<a asp-action="Index"
-				   asp-route-clientID="@ViewData["ClientID"]"
 				   asp-route-sessionType="Private"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
 					Private
 				</a>
-
 				<a asp-action="Index"
-				   asp-route-clientID="@ViewData["ClientID"]"
 				   asp-route-sessionType="Semi-Private"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
 					Semi-Private
 				</a>
@@ -114,8 +121,8 @@
 
 	<!-- Navigations-->
 	<div class="tab-content mt-3">
-		<div class="tab-pane fade show active" id="all">
-			@Html.Partial("_SessionTable", Model)
+		<div class="tab-pane show active">
+				@Html.Partial("_SessionTable", Model)
 		</div>
 	</div>
 	<partial name="_PagingNavBar" />
