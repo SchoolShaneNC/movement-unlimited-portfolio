@@ -12,7 +12,6 @@
 	// ViewData["CurrentSessionType"] = sessionType;
 }
 
-
 <form asp-action="Index" method="get">
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
@@ -56,13 +55,6 @@
 				</div>
 			</div>
 		</div>
-		<div class="col-auto d-flex align-items-start justify-content-end">
-			<!--Help Button-->
-			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
-					data-bs-toggle="modal" data-bs-target="#helpModal">
-				<i class="bi bi-question-circle-fill"></i> Help
-			</button>
-		</div>
 	</div>
 	<div class="row">
 		<div class="col">
@@ -104,25 +96,26 @@
 				</a>
 			</div>
 		</div>
-
 		<div class="col-auto d-flex align-items-start justify-content-end">
-			<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data" class="d-flex gap-2">
-				<input type="hidden" name="clientID" value="@client.ID" />
-				<div class="input-group" data-bs-toggle="tooltip" data-bs-placement="right"
-					 title="Add excel files to import client data.">
-					<input type="file" id="excelUpload" class="form-control" name="theExcel" style="width:auto;">
-					<button type="submit" id="uploadExcelBtn" class="btn btn-primary">
-						<i class="bi bi-upload"></i> Import
-					</button>
-				</div>
-			</form>
+			<!--Help Button-->
+			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
+					data-bs-toggle="modal" data-bs-target="#helpModal">
+				<i class="bi bi-question-circle-fill"></i> Help
+			</button>
 		</div>
 	</div>
 
 	<!-- Navigations-->
 	<div class="tab-content mt-3">
 		<div class="tab-pane show active">
+			@if (ViewData["CurrentSessionType"]?.ToString() == "Semi-Private")
+			{
+				@Html.Partial("_SessionTableSemi", Model.Where(s => s.SessionType.Name == "Semi-Private"))
+			}
+			else
+			{
 				@Html.Partial("_SessionTable", Model)
+			}
 		</div>
 	</div>
 	<partial name="_PagingNavBar" />
@@ -267,6 +260,7 @@
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
 	<script>
+
 		document.getElementById("excelUpload").addEventListener("change", function () {
 			const files = this.files;
 			const fileNameDisplay = document.getElementById("fileName");
@@ -300,18 +294,14 @@
 			.catch(err => console.error(err));
 		});
 		document.addEventListener("DOMContentLoaded", function () {
-			var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
-			var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
-			var toastType = @Html.Raw(Json.Serialize(TempData["ToastType"])); // "success" or "error"
-
-			if (message || feedback) {
-				const toastEl = document.getElementById(toastType === "error" ? "errorToast" : "successToast");
-				if (toastEl) {
-					toastEl.querySelector(".toast-body").innerHTML = feedback || message || "";
-					const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
-					toast.show();
-				}
-			}
+		var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
+		var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
+		if (message || feedback) {
+			document.getElementById("toastMessage").innerHTML = (feedback || "");
+			const toastEl = document.getElementById("successToast");
+			const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+			toast.show();
+		}
 		});
 
 				// Wait for DOM
