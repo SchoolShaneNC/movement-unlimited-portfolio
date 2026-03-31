@@ -38,7 +38,7 @@
 			<th style="width: 200px;">
 				@Html.DisplayNameFor(model => model.SessionStatus)
 			</th>
-			<th style="width: 120px;"></th>
+			<th style="width: 200px;"></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -67,7 +67,7 @@
 					<td>@s1.Staff.FormalName</td>
 					<td>@s1.SessionType.Name</td>
 					<td>@Html.DisplayFor(model => s1.SessionStatus)</td>
-					<td>
+					<td class="text-end pe-4">
 						<a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" asp-action="Edit" asp-route-id="@s1.GroupID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info"><i class="bi bi-pencil-square"></i></a>
 					</td>
@@ -84,7 +84,7 @@
 						<td>@s.Staff.FormalName</td>
 						<td>@s.SessionType.Name</td>
 						<td>@s.SessionStatus</td>
-						<td>
+						<td class="text-end pe-4">
 							@if (s.SessionStatus != SessionStatus.Archived)
 							{
 								<a class="btn btn-list"
