@@ -6,7 +6,7 @@
 <table class="table table-striped mt-2 rounded overflow-hidden">
 	<thead class="border-2 border-opacity-75">
 		<tr>
-			<th>
+			<th style="width: 140px;">
 				<a asp-action="Index"
 				   asp-route-sortField="SessionDate"
 				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
@@ -18,7 +18,7 @@
 					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
-			<th>
+			<th style="width: 140px;">
 				<a asp-action="Index"
 				   asp-route-sortField="Client.SummaryName"
 				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
@@ -30,16 +30,16 @@
 					@Html.DisplayNameFor(model => model.Client)
 				</a>
 			</th>
-			<th>
+			<th style="width: 140px;">
 				@Html.DisplayNameFor(model => model.SessionType.Name)
 			</th>
-			<th>
+			<th style="width: 140px;">
 				@Html.DisplayNameFor(model => model.Staff)
 			</th>
-			<th>
+			<th style="width: 200px;">
 				@Html.DisplayNameFor(model => model.SessionStatus)
 			</th>
-			<th></th>
+			<th style="width: 120px;"></th>
 		</tr>
 	</thead>
 	<tbody>

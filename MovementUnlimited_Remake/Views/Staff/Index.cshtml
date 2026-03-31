@@ -72,7 +72,7 @@
         <thead class="border-2 border-opacity-75">
             <tr>
                 <!-- Teacher Name -->
-                <th>
+                <th style="width: 250px;">
                     <a asp-action="Index"
                        asp-route-sortField="FormalName"
                        asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
@@ -83,7 +83,7 @@
                 </th>
 
                 <!-- Department -->
-                <th>
+                <th style="width: 200px;">
                     <a asp-action="Index"
                        asp-route-sortField="Department"
                        asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
@@ -93,7 +93,7 @@
                     </a>
                 </th>
 
-                <th>
+                <th style="width: 120px;">
                     <a asp-action="Index"
                        asp-route-sortField="SessionTotal"
                        asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
@@ -105,7 +105,7 @@
                     </a>
                 </th>
 
-                <th class="visually-hidden">Actions</th>
+                <th class="visually-hidden" style="width: 120px;">Actions</th>
             </tr>
         </thead>
 
