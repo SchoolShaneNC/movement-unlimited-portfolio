@@ -321,6 +321,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateOnly>("DOB")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("DepartmentID")
                         .HasColumnType("INTEGER");
 
