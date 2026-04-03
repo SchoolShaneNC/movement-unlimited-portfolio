@@ -29,7 +29,7 @@ namespace MovementUnlimited_Remake.Controllers
 
         // GET: Client
         public async Task<IActionResult> Index(int? page, int? pageSizeID, int? ClientID,
-            string actionButton, string SearchFullName, int? filterDOB, string sortDirection = "desc", string sortField = "FirstName")
+            string actionButton, string SearchFullName, DateOnly? filterDOB, string sortDirection = "desc", string sortField = "FirstName")
         {
 
             string[] sortOptions = new[] { "SummaryName", "DOB" };
@@ -99,13 +99,13 @@ namespace MovementUnlimited_Remake.Controllers
             }
             if (filterDOB.HasValue)
             {
-                /*clients = clients.Where(c => c.DOB == filterDOB.Value);
-                numberFilters++;*/
-                var startDate = new DateOnly(filterDOB.Value, 1, 1);
-                var endDate = new DateOnly(filterDOB.Value, 12, 31);
-
-                clients = clients.Where(c => c.DOB >= startDate && c.DOB <= endDate);
+                clients = clients.Where(c => c.DOB == filterDOB.Value);
                 numberFilters++;
+                /*                var startDate = new DateOnly(filterDOB.Value, 1, 1);
+                                var endDate = new DateOnly(filterDOB.Value, 12, 31);
+
+                                clients = clients.Where(c => c.DOB >= startDate && c.DOB <= endDate);
+                                numberFilters++;*/
             }
             ViewData["SearchFullName"] = SearchFullName;
             ViewData["filterDOB"] = filterDOB;
