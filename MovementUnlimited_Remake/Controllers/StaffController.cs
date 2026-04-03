@@ -288,7 +288,7 @@ namespace MovementUnlimited_Remake.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DepartmentID")] Staff staff)
+        public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DOB,DepartmentID")] Staff staff)
         {
             if (ModelState.IsValid)
             {
