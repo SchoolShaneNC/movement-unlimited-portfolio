@@ -9,7 +9,7 @@
 	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
-<form asp-action="Edit" method="post" onsubmit="sessionEditedSuccess()">
+<form asp-action="Edit" method="post" onsubmit="sessionEditedSuccess()" id="editForm">
 	<input type="hidden" asp-for="@Model.Session.ID" />
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 

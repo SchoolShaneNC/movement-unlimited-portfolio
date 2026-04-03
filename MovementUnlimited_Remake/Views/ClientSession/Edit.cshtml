@@ -14,7 +14,7 @@
 	ViewData["BreadcrumbGrandParentAction"] = "Index";
 }
 
-<form asp-action="Edit" method="post">
+<form asp-action="Edit" method="post" id="editForm">
 	<input type="hidden" asp-for="@Model.Session.ID" />
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 	<h1 class="fw-bold">Edit Session | @Model.Session.SessionType.Name</h1>

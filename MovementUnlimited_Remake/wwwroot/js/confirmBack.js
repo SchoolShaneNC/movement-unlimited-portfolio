@@ -1,10 +1,20 @@
 ﻿document.addEventListener("DOMContentLoaded", function () {
+
     const backButtons = document.querySelectorAll(".btn-back[data-url]");
     const confirmBackBtn = document.getElementById("confirmBackBtn");
     const modalElement = document.getElementById('confirmBackModal');
+
+    if (!modalElement) return;
+
     const modal = new bootstrap.Modal(modalElement);
 
     let targetUrl = null;
+
+    const form = document.getElementById("editForm"); // ✅ FIXED
+
+    if (form && typeof $ !== "undefined") {
+        $(form).data('original', $(form).serialize());
+    }
 
     backButtons.forEach(btn => {
         btn.addEventListener("click", function (e) {
@@ -12,8 +22,13 @@
 
             targetUrl = this.getAttribute("data-url");
 
-            const form = document.querySelector("form");
-            const isDirty = form && $(form).serialize() !== $(form).data('original');
+            let isDirty = false;
+
+            if (form && typeof $ !== "undefined") {
+                isDirty = $(form).serialize() !== $(form).data('original');
+            }
+
+            console.log("Dirty:", isDirty);
 
             if (isDirty) {
                 modal.show();
@@ -23,15 +38,12 @@
         });
     });
 
-    //Handle confirm back button click
-    confirmBackBtn.addEventListener("click", function () {
-        if (targetUrl) {
-            window.location.href = targetUrl;
-        }
-    });
-
-    const form = document.querySelector("form");
-    if (form) {
-        $(form).data('original', $(form).serialize());
+    if (confirmBackBtn) {
+        confirmBackBtn.addEventListener("click", function () {
+            if (targetUrl) {
+                window.location.href = targetUrl;
+            }
+        });
     }
+
 });
