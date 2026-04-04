@@ -55,6 +55,27 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
+
+            //Login has no connection to staff name
+            //if (User.IsInRole("Staff"))
+            //{
+            //    var currentUserName = User.Identity.Name;
+
+            //    var staff = _context.Staffs
+            //        .FirstOrDefault(s => s.StaffName == currentUserName);
+
+                //if (staff != null)
+                //{
+                  //  sessions = sessions.Where(s => s.StaffID == staff.StaffID);
+                //}
+            //}
+
+            // Hide cancelled sessions from non-admins
+            if (!User.IsInRole("Admin"))
+            {
+                sessions = sessions.Where(s => !s.IsCancelled);
+            }
+
             if (!string.IsNullOrEmpty(SearchFullName))
             {
                 var parts = SearchFullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -247,7 +268,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Session/Create
-        [Authorize(Roles = "Admin, Supervisor")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create(Template template, Session session)
         {
             {
@@ -302,7 +323,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin, Supervisor")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(AdminOnlyVM vm)
         {
 

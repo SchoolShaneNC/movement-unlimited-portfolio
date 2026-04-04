@@ -66,9 +66,11 @@
 				</a>
 			</div>
 
-			<!-- Create Session Dropdown -->
-			<div class="dropdown">
-				<button class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
+			@if (User.IsInRole("Admin"))
+			{
+				<!-- Create Session Dropdown -->
+				<div class="dropdown">
+					<button class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
 						data-bs-toggle="dropdown" data-bs-placement="top"
 						title="Add a new session">
 					<strong>&#x271A; Create</strong>
@@ -85,6 +87,7 @@
 					</a>
 				</div>
 			</div>
+			}
 
 			<!--Help Button-->
 			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none me-2"

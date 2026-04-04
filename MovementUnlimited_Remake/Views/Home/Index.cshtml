@@ -32,9 +32,10 @@
 
     </div>
 
-
-    <!-- Action Buttons -->
-    <div class="dashboard-actions">
+    @if (User.IsInRole("Admin"))
+    {
+        <!-- Action Buttons -->
+        <div class="dashboard-actions">
 
         <a asp-controller="Client" asp-action="Create" class="dashboard-card d-flex">
             <div>
@@ -57,7 +58,7 @@
         </a>
 
     </div>
-
+    }
     <!-- Recent Sessions -->
     <div class="recent-section">
 
