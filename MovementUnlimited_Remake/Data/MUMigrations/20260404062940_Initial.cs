@@ -17,7 +17,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false)
+                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -38,12 +38,27 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Helps",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Title = table.Column<string>(type: "TEXT", nullable: false),
+                    Description = table.Column<string>(type: "TEXT", nullable: false),
+                    Category = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Helps", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Props",
                 columns: table => new
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false)
+                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -71,7 +86,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .Annotation("Sqlite:Autoincrement", true),
                     FirstName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
                     LastName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+<<<<<<<< HEAD:MovementUnlimited_Remake/Data/MUMigrations/20260404062940_Initial.cs
                     PIN = table.Column<string>(type: "TEXT", nullable: false),
+========
+                    DOB = table.Column<DateOnly>(type: "TEXT", nullable: false),
+>>>>>>>> 24ef3be359f685b0d6f941a66b39b3c18a7635a2:MovementUnlimited_Remake/Data/MUMigrations/20260404155212_Initial.cs
                     DepartmentID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
@@ -177,12 +196,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Spring = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Exercise = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Comments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    Spring = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
+                    Exercise = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
+                    Comments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
                     SessionID = table.Column<int>(type: "INTEGER", nullable: false),
-                    ApparatusID = table.Column<int>(type: "INTEGER", nullable: false),
-                    PropID = table.Column<int>(type: "INTEGER", nullable: false)
+                    ApparatusID = table.Column<int>(type: "INTEGER", nullable: true),
+                    PropID = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -282,6 +301,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Helps");
+
             migrationBuilder.DropTable(
                 name: "SessionExercises");
 

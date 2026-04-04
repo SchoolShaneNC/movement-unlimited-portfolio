@@ -18,6 +18,8 @@ namespace MovementUnlimited_Remake.Data
         public DbSet<Apparatus> Apparatuses { get; set; }
         public DbSet<Prop> Props { get; set; }
 
+        public DbSet<Help> Helps { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 

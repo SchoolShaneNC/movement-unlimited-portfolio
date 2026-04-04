@@ -305,8 +305,13 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+<<<<<<< HEAD
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(StaffCreateVM vm)
+=======
+        [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DOB,DepartmentID")] Staff staff)
+>>>>>>> 24ef3be359f685b0d6f941a66b39b3c18a7635a2
         {
             if (!ModelState.IsValid)
             {

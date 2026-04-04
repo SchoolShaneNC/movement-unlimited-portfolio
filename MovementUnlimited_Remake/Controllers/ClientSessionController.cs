@@ -444,6 +444,17 @@ namespace MovementUnlimited_Remake.Controllers
             return _context.Sessions.Any(e => e.ID == id);
         }
 
+        [HttpGet]
+        [Authorize(Roles = "Admin, Supervisor")]
+        public IActionResult DownloadTemplate()
+        {
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/files/Template.xlsx");
+
+            var contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+            return PhysicalFile(filePath, contentType, "SessionTemplate.xlsx");
+        }
+
         //Insert to database from Excel file
         [HttpPost]
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel, int clientID)
@@ -694,7 +705,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                             table.Cell().BorderBottom(1).Padding(5).Text("Client Name");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.Client.SummaryName);
-                            table.Cell().BorderBottom(1).Padding(5).Text("Formal Name");
+                            table.Cell().BorderBottom(1).Padding(5).Text("Staff Name");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.Staff.FormalName);
                             table.Cell().BorderBottom(1).Padding(5).Text("Session Date");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.SessionDate.ToString("MMMM dd, yyyy"));

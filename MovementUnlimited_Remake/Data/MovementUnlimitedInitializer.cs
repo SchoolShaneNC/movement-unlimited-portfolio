@@ -71,14 +71,14 @@ namespace MovementUnlimited_Remake.Data
                     if (!context.Staffs.Any())
                     {
                         context.Staffs.AddRange(
-                           new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1 },
-                           new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 3 },
-                           new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2 },
-                           new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 3 },
-                           new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2 },
-                           new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1 },
-                           new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2 },
-                           new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = 1 }
+                           new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1, DOB = new DateOnly(1987, 5, 17) },
+                           new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 3, DOB = new DateOnly(1990, 01, 27) },
+                           new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2, DOB = new DateOnly(1999, 07, 21) },
+                           new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 3,DOB = new DateOnly(1990, 8, 18) },
+                           new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2, DOB = new DateOnly(1987, 12, 12) },
+                           new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1, DOB = new DateOnly(1998, 11, 13) },
+                           new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2, DOB = new DateOnly(1980, 7, 25) },
+                           new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = 1, DOB = new DateOnly(1986, 9, 3) }
                            );
                         context.SaveChanges();
                     }
@@ -117,6 +117,53 @@ namespace MovementUnlimited_Remake.Data
                             new Client { FirstName = "Joshua", LastName = "Carter", DOB = new DateOnly(1983, 12, 8) }
                          );
                         context.SaveChanges();
+                    }
+                    if (!context.Helps.Any())
+                    {
+                        context.Helps.AddRange(
+                            new Help
+                            {
+                                Title = "Getting Started",
+                                Category = "General",
+                                Description = @"<p><strong>How do I log in?</strong></p>
+						                        <p>Enter your username and password on the login page, then click <strong>Login</strong>.</p>
+
+						                        <p><strong>What can I do after logging in?</strong></p>
+						                        <p>You can manage clients, create sessions, track records, and generate reports.</p>"
+                            },
+                             new Help
+                             {
+                                 Title = "Buttons and Icons",
+                                 Category = "UI",
+                                 Description = @"<ul class=""ps-3"">
+							                        <li class=""mb-2"">
+								                        <span class=""btn btn-success btn-sm"" style=""pointer-events:none;"">+ Create</span>
+								                        – Add new client/session records.
+							                        </li>
+							                        <li class=""mb-2"">
+								                        <span class=""btn btn-list btn-sm"" style=""pointer-events:none;"">
+									                        <i class=""bi bi-pencil-square""></i>
+								                        </span>
+								                        – Edit existing information.
+							                        </li>
+							                        <li class=""mb-2"">
+								                        <span class=""btn btn-list btn-sm"" style=""pointer-events:none;"">
+									                        <i class=""bi bi-person-square""></i>
+								                        </span>
+								                        – View client information.
+							                        </li>
+							                        <li class=""mb-2"">
+								                        <span class=""btn btn-list btn-sm"" style=""pointer-events:none;"">
+									                        <i class=""bi bi-layout-text-sidebar-reverse""></i>
+								                        </span>
+								                        – View session information.
+							                        </li>
+						                        </ul>"
+
+                             }
+                        );
+                        context.SaveChanges();
+
                     }
                 }
                 catch (Exception ex)

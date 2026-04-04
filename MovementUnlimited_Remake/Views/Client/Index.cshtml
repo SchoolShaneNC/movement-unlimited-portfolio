@@ -56,7 +56,12 @@
 		</div>
 
 		<div class="col-auto d-flex align-items-start justify-content-end">
+
+
+
 			<!--Create Button-->
+			@if (User.IsInRole("Admin"))
+			{
 			<div>
 				<a asp-action="Create"
 				   class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
@@ -64,7 +69,7 @@
 					<strong>&#x271A; Create</strong>
 				</a>
 			</div>
-			
+			}	
 			<!--Help Button-->
 			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none me-2" 
 				    data-bs-toggle="modal" data-bs-target="#helpModal">

@@ -198,7 +198,7 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: Client/Create
-        [Authorize(Roles = "Admin, Supervisor")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
@@ -209,7 +209,7 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin, Supervisor")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DOB")] Client client)
         {
             if (ModelState.IsValid)

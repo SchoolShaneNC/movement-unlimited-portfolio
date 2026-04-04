@@ -11,7 +11,11 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
+<<<<<<<< HEAD:MovementUnlimited_Remake/Data/MUMigrations/20260404062940_Initial.Designer.cs
     [Migration("20260404062940_Initial")]
+========
+    [Migration("20260404155212_Initial")]
+>>>>>>>> 24ef3be359f685b0d6f941a66b39b3c18a7635a2:MovementUnlimited_Remake/Data/MUMigrations/20260404155212_Initial.Designer.cs
     partial class Initial
     {
         /// <inheritdoc />
@@ -27,7 +31,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -81,6 +84,29 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.ToTable("Departments");
                 });
 
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Help", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Helps");
+                });
+
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Prop", b =>
                 {
                     b.Property<int>("ID")
@@ -88,7 +114,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -226,27 +251,24 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("ApparatusID")
+                    b.Property<int?>("ApparatusID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Comments")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Exercise")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PropID")
+                    b.Property<int?>("PropID")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("SessionID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Spring")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -324,6 +346,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateOnly>("DOB")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("DepartmentID")
                         .HasColumnType("INTEGER");
 
@@ -387,14 +412,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.HasOne("MovementUnlimited_Remake.Models.Apparatus", "Apparatus")
                         .WithMany("SessionExercises")
                         .HasForeignKey("ApparatusID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MovementUnlimited_Remake.Models.Prop", "Prop")
                         .WithMany("SessionExercises")
                         .HasForeignKey("PropID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
                         .WithMany("SessionExercises")
