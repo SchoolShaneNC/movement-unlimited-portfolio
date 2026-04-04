@@ -86,7 +86,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .Annotation("Sqlite:Autoincrement", true),
                     FirstName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
                     LastName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+<<<<<<<< HEAD:MovementUnlimited_Remake/Data/MUMigrations/20260404062940_Initial.cs
+                    PIN = table.Column<string>(type: "TEXT", nullable: false),
+========
                     DOB = table.Column<DateOnly>(type: "TEXT", nullable: false),
+>>>>>>>> 24ef3be359f685b0d6f941a66b39b3c18a7635a2:MovementUnlimited_Remake/Data/MUMigrations/20260404155212_Initial.cs
                     DepartmentID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>

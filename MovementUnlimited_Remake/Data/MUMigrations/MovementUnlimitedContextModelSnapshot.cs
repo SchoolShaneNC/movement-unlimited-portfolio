@@ -355,6 +355,10 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("PIN")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("ID");
 
                     b.HasIndex("DepartmentID");

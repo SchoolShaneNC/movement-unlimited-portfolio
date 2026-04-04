@@ -1,15 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.CustomControllers;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
-using Microsoft.AspNetCore.Authorization;
 using MovementUnlimited_Remake.Utilities;
+using MovementUnlimited_Remake.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 
 
@@ -18,10 +20,26 @@ namespace MovementUnlimited_Remake.Controllers
     public class StaffController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public StaffController(MovementUnlimitedContext context)
+        public StaffController(MovementUnlimitedContext context,
+                               UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
+        }
+        private string GetRoleFromDepartment(int departmentId)
+        {
+            var dept = _context.Departments.Find(departmentId);
+            if (dept == null) return "Staff"; // fallback role
+
+            return dept.Name switch
+            {
+                "Teaching" => "Teacher",
+                "Physiotherapy" => "Physiotherapist",
+                "Admin" => "Admin",
+                _ => "Staff"
+            };
         }
 
         // GET: Staff
@@ -287,20 +305,53 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+<<<<<<< HEAD
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Create(StaffCreateVM vm)
+=======
         [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DOB,DepartmentID")] Staff staff)
+>>>>>>> 24ef3be359f685b0d6f941a66b39b3c18a7635a2
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                _context.Add(staff);
-                await _context.SaveChangesAsync();
-                TempData["StaffCreated"] = true;
-                return RedirectToAction(nameof(Index));
+                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
+                return View(vm);
             }
-            ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
-            return View(staff);
-        }
 
+            // 1️⃣ Add Staff entity
+            var staff = new Staff
+            {
+                FirstName = vm.FirstName,
+                LastName = vm.LastName,
+                DepartmentID = vm.DepartmentID
+            };
+            _context.Add(staff);
+            await _context.SaveChangesAsync();
+
+            var user = new IdentityUser
+            {
+                UserName = staff.ID.ToString()
+            };
+
+            var result = await _userManager.CreateAsync(user, vm.PIN);
+            if (!result.Succeeded)
+            {
+                _context.Staffs.Remove(staff); // rollback
+                await _context.SaveChangesAsync();
+
+                ModelState.AddModelError("", string.Join(", ", result.Errors.Select(e => e.Description)));
+                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
+                return View(vm);
+            }
+
+            // 3️⃣ Assign role based on department
+            var role = GetRoleFromDepartment(vm.DepartmentID);
+            await _userManager.AddToRoleAsync(user, role);
+
+            TempData["StaffCreated"] = $"Staff {staff.FirstName} {staff.LastName} created successfully!";
+            return RedirectToAction(nameof(Index));
+        }
         // GET: Staff/Edit/5
         [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int? id)
