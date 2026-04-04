@@ -15,6 +15,9 @@ namespace MovementUnlimited_Remake.ViewModels
 
 
         [Required]
+        public DateOnly DOB { get; set; }
+
+        [Required]
         [RegularExpression(@"^\d{4,6}$", ErrorMessage = "PIN must be 4-6 digits")]
         public string PIN { get; set; }
 
