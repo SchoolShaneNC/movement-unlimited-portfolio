@@ -21,11 +21,9 @@ namespace MovementUnlimited_Remake.Models
         [StringLength(100, ErrorMessage = "Last name cannot be more than 100 characters long.")]
         public string LastName { get; set; } = "";
 
-<<<<<<< HEAD
         [Required]
         [RegularExpression(@"^\d{4,6}$", ErrorMessage = "PIN must be 4-6 digits")]
         public string PIN { get; set; } = "";
-=======
         public string? Age
         {
             get
@@ -45,8 +43,6 @@ namespace MovementUnlimited_Remake.Models
         [Required(ErrorMessage = "Date of Birth is required.")]
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateOnly? DOB { get; set; }
-
->>>>>>> 24ef3be359f685b0d6f941a66b39b3c18a7635a2
 
         [Display(Name = "Department")]
         [Required(ErrorMessage = "Department is required.")]

@@ -14,7 +14,7 @@
     .login-container {
         display: flex;
         justify-content: center;
-        align-items: center; 
+        align-items: center;
         height: 90vh;
         width: 100%;
     }
@@ -27,10 +27,10 @@
         color: #fff;
     }
 
-    .logo img {
-        max-width: 80%;
-        height: auto;
-    }
+        .logo img {
+            max-width: 80%;
+            height: auto;
+        }
 
     /* PIN pad area */
     .pin-pad-area {
@@ -108,7 +108,7 @@
     }
     /* Hides the navbar */
     .navbar {
-        display: none !important; 
+        display: none !important;
     }
 </style>
 
@@ -117,7 +117,6 @@
     <div class="logo">
         <img src="~/images/Movement_Unlimited.png" alt="Logo" />
     </div>
-<<<<<<< HEAD
 
     <!-- PIN login -->
     <div class="pin-pad-area">
@@ -150,8 +149,6 @@
             </form>
         </div>
     </div>
-=======
->>>>>>> 24ef3be359f685b0d6f941a66b39b3c18a7635a2
 </div>
 
 @section Scripts {
@@ -196,7 +193,7 @@
                 e.preventDefault();
 
                 if (display.value.length > 0) {
-                    hiddenInput.value = display.value; 
+                    hiddenInput.value = display.value;
                     form.submit();
                 }
             }
