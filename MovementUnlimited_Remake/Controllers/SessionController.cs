@@ -651,7 +651,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                             table.Cell().BorderBottom(1).Padding(5).Text("Client Name");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.Client.SummaryName);
-                            table.Cell().BorderBottom(1).Padding(5).Text("Formal Name");
+                            table.Cell().BorderBottom(1).Padding(5).Text("Staff Name");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.Staff.FormalName);
                             table.Cell().BorderBottom(1).Padding(5).Text("Session Date");
                             table.Cell().BorderBottom(1).Padding(5).Text(session.SessionDate.ToString("MMMM dd, yyyy"));
