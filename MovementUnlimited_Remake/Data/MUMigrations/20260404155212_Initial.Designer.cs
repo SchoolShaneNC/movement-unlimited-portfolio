@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260404061234_Initial")]
+    [Migration("20260404155212_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -27,7 +27,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -111,7 +110,6 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -249,27 +247,24 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("ApparatusID")
+                    b.Property<int?>("ApparatusID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Comments")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Exercise")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PropID")
+                    b.Property<int?>("PropID")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("SessionID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Spring")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -409,14 +404,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.HasOne("MovementUnlimited_Remake.Models.Apparatus", "Apparatus")
                         .WithMany("SessionExercises")
                         .HasForeignKey("ApparatusID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MovementUnlimited_Remake.Models.Prop", "Prop")
                         .WithMany("SessionExercises")
                         .HasForeignKey("PropID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MovementUnlimited_Remake.Models.Session", "Session")
                         .WithMany("SessionExercises")

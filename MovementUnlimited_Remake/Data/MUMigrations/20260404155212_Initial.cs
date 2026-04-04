@@ -17,7 +17,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false)
+                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -58,7 +58,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false)
+                    Name = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -192,12 +192,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Spring = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Exercise = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
-                    Comments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
+                    Spring = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
+                    Exercise = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
+                    Comments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
                     SessionID = table.Column<int>(type: "INTEGER", nullable: false),
-                    ApparatusID = table.Column<int>(type: "INTEGER", nullable: false),
-                    PropID = table.Column<int>(type: "INTEGER", nullable: false)
+                    ApparatusID = table.Column<int>(type: "INTEGER", nullable: true),
+                    PropID = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
                 {

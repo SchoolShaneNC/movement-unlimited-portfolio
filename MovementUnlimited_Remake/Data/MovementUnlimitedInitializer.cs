@@ -71,14 +71,14 @@ namespace MovementUnlimited_Remake.Data
                     if (!context.Staffs.Any())
                     {
                         context.Staffs.AddRange(
-                           new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1 },
-                           new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 3 },
-                           new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2 },
-                           new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 3 },
-                           new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2 },
-                           new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1 },
-                           new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2 },
-                           new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = 1 }
+                           new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1, DOB = new DateOnly(1987, 5, 17) },
+                           new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 3, DOB = new DateOnly(1990, 01, 27) },
+                           new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2, DOB = new DateOnly(1999, 07, 21) },
+                           new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 3,DOB = new DateOnly(1990, 8, 18) },
+                           new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2, DOB = new DateOnly(1987, 12, 12) },
+                           new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1, DOB = new DateOnly(1998, 11, 13) },
+                           new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2, DOB = new DateOnly(1980, 7, 25) },
+                           new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = 1, DOB = new DateOnly(1986, 9, 3) }
                            );
                         context.SaveChanges();
                     }
