@@ -11,28 +11,25 @@ namespace MovementUnlimited_Remake.Models
         public int ID { get; set; }
 
         [Display(Name = "Spring")]
-        [Required(ErrorMessage = "Spring is required.")]
         [MaxLength(255, ErrorMessage = "Srping cannot exceed 255 characters.")]
         [DataType(DataType.MultilineText)]
-        public string Spring { get; set; } = "";
+        public string? Spring { get; set; } = "";
 
         [Display(Name = "Exercise")]
-        [Required(ErrorMessage = "Exercise is required.")]
         [MaxLength(255, ErrorMessage = "Exercise cannot exceed 255 characters.")]
         [DataType(DataType.MultilineText)]
-        public string Exercise { get; set; } = "";
+        public string? Exercise { get; set; } = "";
 
         [Display(Name = "Comments")]
-        [Required(ErrorMessage = "Comments is required.")]
         [MaxLength(255, ErrorMessage = "Comments cannot exceed 255 characters.")]
         [DataType(DataType.MultilineText)]
-        public string Comments { get; set; } = "";
+        public string? Comments { get; set; } = "";
         public int SessionID { get; set; }
         public Session? Session { get; set; }
 
-        public int ApparatusID { get; set; }
+        public int? ApparatusID { get; set; }
         public Apparatus? Apparatus { get; set; }
-        public int PropID { get; set; }
+        public int? PropID { get; set; }
         public Prop? Prop { get; set; }
 
         public bool IsEmpty =>
@@ -50,10 +47,9 @@ namespace MovementUnlimited_Remake.Models
         public int ID { get; set; }
 
         [Display(Name = "Apparatus")]
-        [Required(ErrorMessage = "Apparatus is required.")]
         [MaxLength(255, ErrorMessage = "Comments cannot exceed 255 characters.")]
         [DataType(DataType.MultilineText)]
-        public string Name { get; set; } = "";
+        public string? Name { get; set; } = "";
         public ICollection<SessionExercise> SessionExercises { get; set; } = new HashSet<SessionExercise>();
     }
 
@@ -62,10 +58,9 @@ namespace MovementUnlimited_Remake.Models
     {
         public int ID { get; set; }
         [Display(Name = "Prop")]
-        [Required(ErrorMessage = "Prop is required.")]
         [MaxLength(255, ErrorMessage = "Prop cannot exceed 255 characters.")]
         [DataType(DataType.MultilineText)]
-        public string Name { get; set; } = "";
+        public string? Name { get; set; } = "";
         public ICollection<SessionExercise> SessionExercises { get; set; } = new HashSet<SessionExercise>();
 
     }
