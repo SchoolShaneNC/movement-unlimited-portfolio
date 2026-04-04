@@ -78,6 +78,29 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.ToTable("Departments");
                 });
 
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Help", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Helps");
+                });
+
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Prop", b =>
                 {
                     b.Property<int>("ID")

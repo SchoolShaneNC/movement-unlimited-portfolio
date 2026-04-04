@@ -1,0 +1,41 @@
+﻿@model IEnumerable<MovementUnlimited_Remake.Models.Help>
+
+@{
+    ViewData["Title"] = "Help";
+}
+
+<h1 class="text-center fw-bold">Help Page</h1>
+<p class="text-center">
+	Here you’ll find answers to common questions, step-by-step guides, and tips to get the most out of our platform.
+</p>
+<div class="accordion shadow-sm my-3" id="helpAccordion">
+	@foreach (var item in Model)
+	{
+		<div class="accordion-item">
+		<div>
+			<button class="accordion-button help-header"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#collapse-@item.Id">
+				@item.Title
+			</button>
+		</div>
+		<div id="collapse-@item.Id" class="accordion-collapse collapse">
+			<div class="accordion-body">
+				@Html.Raw(item.Description)
+
+				<div>
+					<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+					<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="mt-2">
+		<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+		<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+	</div>
+	}
+</div>
+
+<a asp-action="Create" class="btn btn-success">+ Add Help</a>
