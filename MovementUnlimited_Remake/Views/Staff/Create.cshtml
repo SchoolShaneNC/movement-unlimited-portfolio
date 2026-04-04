@@ -1,4 +1,5 @@
-﻿@model MovementUnlimited_Remake.Models.Staff
+﻿@using MovementUnlimited_Remake.ViewModels
+@model StaffCreateVM
 
 @{
     ViewData["Title"] = "Create Staff";
@@ -11,6 +12,12 @@
 <h3>Create Staff</h3>
 <hr />
 
+@if (TempData["StaffCreated"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["StaffCreated"]
+    </div>
+}
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
@@ -44,7 +51,17 @@
                 </select>
                 <span asp-validation-for="DepartmentID" class="text-danger"></span>
             </div>
+            <div class="form-group mb-3">
+                <label asp-for="PIN" class="control-label required"></label>
+                <input asp-for="PIN" type="password" class="form-control" id="pin" />
+                <span asp-validation-for="PIN" class="text-danger"></span>
+            </div>
 
+            <div class="form-group mb-3">
+                <label asp-for="ConfirmPIN" class="control-label required"></label>
+                <input asp-for="ConfirmPIN" type="password" class="form-control" />
+                <span asp-validation-for="ConfirmPIN" class="text-danger"></span>
+            </div>
             <!-- Buttons -->
             <div class="d-flex justify-content-between align-items-center mt-4">
                 <a class="btn-back" asp-action="Index">Back to Staff List</a>

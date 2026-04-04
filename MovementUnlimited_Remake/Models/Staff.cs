@@ -21,6 +21,9 @@ namespace MovementUnlimited_Remake.Models
         [StringLength(100, ErrorMessage = "Last name cannot be more than 100 characters long.")]
         public string LastName { get; set; } = "";
 
+        [Required]
+        [RegularExpression(@"^\d{4,6}$", ErrorMessage = "PIN must be 4-6 digits")]
+        public string PIN { get; set; } = "";
 
         [Display(Name = "Department")]
         [Required(ErrorMessage = "Department is required.")]

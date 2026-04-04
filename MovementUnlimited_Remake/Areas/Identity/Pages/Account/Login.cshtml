@@ -1,83 +1,202 @@
 ﻿@page
 @model MovementUnlimited_Remake.Areas.Identity.Pages.Account.LoginModel
 
-@{
-    ViewData["Title"] = "Log in";
-}
 
-<h1>@ViewData["Title"]</h1>
-<div class="row">
-    <div class="col-md-4">
-        <section>
-            <form id="account" method="post">
-                <h2>Use a local account to log in.</h2>
-                <hr />
-                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                    <label asp-for="Input.Email" class="form-label">Email</label>
-                    <span asp-validation-for="Input.Email" class="text-danger"></span>
-                </div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                    <label asp-for="Input.Password" class="form-label">Password</label>
-                    <span asp-validation-for="Input.Password" class="text-danger"></span>
-                </div>
-                <div class="checkbox mb-3">
-                    <label asp-for="Input.RememberMe" class="form-label">
-                        <input class="form-check-input" asp-for="Input.RememberMe" />
-                        @Html.DisplayNameFor(m => m.Input.RememberMe)
-                    </label>
-                </div>
-                <div>
-                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
-                </div>
-                <div>
-                    <p>
-                        <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
-                    </p>
-                    <p>
-                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
-                    </p>
-                    <p>
-                        <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
-                    </p>
-                </div>
-            </form>
-        </section>
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        padding: 0;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center; 
+        height: 90vh;
+        width: 100%;
+    }
+    /* Logo area */
+    .logo {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+    }
+
+    .logo img {
+        max-width: 80%;
+        height: auto;
+    }
+
+    /* PIN pad area */
+    .pin-pad-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .pin-login-container {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    .pin-display {
+        width: 100%;
+        font-size: 2rem;
+        padding: 15px;
+        text-align: center;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        letter-spacing: 0.5rem;
+    }
+
+    .pin-pad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .pin-btn {
+        font-size: 1.5rem;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        background-color: #e0e0e0;
+        cursor: pointer;
+    }
+
+        .pin-btn:hover {
+            background-color: #d0d0d0;
+        }
+
+        .pin-btn.clear {
+            background-color: #a2d45e;
+            color: white;
+        }
+
+        .pin-btn.backspace {
+            font-size: 1.2rem;
+        }
+
+    .login-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background-color: #624b78;
+        font-size: 1.2rem;
+        color: #fff;
+        cursor: pointer;
+    }
+
+        .login-btn:hover {
+            border-width: 2px;
+            border-color: #a2d45e;
+        }
+    /* Hide the breadcrums */
+    .breadcrumb {
+        display: none !important;
+    }
+    /* Hides the navbar */
+    .navbar {
+        display: none !important; 
+    }
+</style>
+
+<div class="login-container">
+    <!-- Logo -->
+    <div class="logo">
+        <img src="~/images/Movement_Unlimited.png" alt="Logo" />
     </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to log in.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
-                            about setting up this ASP.NET application to support logging in via external services</a>.
-                        </p>
-                    </div>
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
-                        </div>
-                    </form>
-                }
+
+    <!-- PIN login -->
+    <div class="pin-pad-area">
+        <div class="pin-login-container">
+            <h3>Enter Your Staff PIN</h3>
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="error-message" style="color: red; margin-bottom: 10px;">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
             }
-        </section>
+            <input id="pin-display" class="pin-display" type="password" maxlength="6" />
+
+            <div class="pin-pad">
+                @for (int i = 1; i <= 9; i++)
+                {
+                    <button type="button" class="pin-btn">@i</button>
+                }
+                <button type="button" class="pin-btn clear">Clear</button>
+                <button type="button" class="pin-btn">0</button>
+                <button type="button" class="pin-btn backspace">&#9003;</button>
+            </div>
+
+            <form id="pin-login-form" method="post">
+                <input type="hidden" asp-for="Input.Password" id="hidden-pin" />
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+        </div>
     </div>
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            display.focus();
+        });
+        const display = document.getElementById("pin-display");
+        const hiddenInput = document.getElementById("hidden-pin");
+
+        document.querySelectorAll(".pin-btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                if (btn.classList.contains("clear")) {
+                    display.value = "";
+                    hiddenInput.value = "";
+                } else if (btn.classList.contains("backspace")) {
+                    display.value = display.value.slice(0, -1);
+                    hiddenInput.value = display.value;
+                } else {
+                    if (display.value.length < 6) {
+                        display.value += btn.textContent;
+                        hiddenInput.value = display.value;
+                    }
+                }
+            });
+        });
+        display.addEventListener("input", function () {
+            // Only allow numbers
+            display.value = display.value.replace(/\D/g, '');
+
+            // Limit to 6 digits
+            if (display.value.length > 6) {
+                display.value = display.value.slice(0, 6);
+            }
+
+            hiddenInput.value = display.value;
+        });
+        const form = document.getElementById("pin-login-form");
+
+        display.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+
+                if (display.value.length > 0) {
+                    hiddenInput.value = display.value; 
+                    form.submit();
+                }
+            }
+        });
+    </script>
 }

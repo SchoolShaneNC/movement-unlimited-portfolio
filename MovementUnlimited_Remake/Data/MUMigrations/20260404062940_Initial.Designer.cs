@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260330041905_Initial")]
+    [Migration("20260404062940_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -335,6 +335,10 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PIN")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("ID");

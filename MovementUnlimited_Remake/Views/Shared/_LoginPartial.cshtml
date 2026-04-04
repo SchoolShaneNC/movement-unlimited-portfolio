@@ -1,14 +1,35 @@
 ﻿@using Microsoft.AspNetCore.Identity
-
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
-@* 
-<ul class="navbar-nav"> *@
+@inject MovementUnlimited_Remake.Data.MovementUnlimitedContext _context
+
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-        <a id="manage" class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @UserManager.GetUserName(User)!</a>
+        @{
+            // Get the logged-in user synchronously
+            var user = UserManager.GetUserAsync(User).GetAwaiter().GetResult();
+            string greetingName = "Hello!";
+
+            if (user != null)
+            {
+                // Find the staff using UserName = Staff.ID.ToString()
+                var staff = _context.Staffs.FirstOrDefault(s => s.ID.ToString() == user.UserName);
+
+                if (staff != null)
+                {
+                    greetingName = !string.IsNullOrWhiteSpace(staff.FormalName)
+                    ? $"Hello, {staff.FormalName}!"
+                    : $"Hello, {staff.FirstName}!";
+                }
+            }
+        }
+
+        <a id="manage" class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+            @greetingName
+        </a>
     </li>
+
     <li class="nav-item">
         <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
             <button id="logout" type="submit" class="nav-link btn btn-link text-dark border-0">Logout</button>
@@ -24,4 +45,3 @@ else
         <a class="nav-link text-dark" id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>
     </li>
 }
-

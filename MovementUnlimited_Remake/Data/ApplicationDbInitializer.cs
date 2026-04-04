@@ -6,18 +6,17 @@ namespace MovementUnlimited_Remake.Data
 {
     public static class ApplicationDbInitializer
     {
-        public static async void Initialize(IServiceProvider serviceProvider,
+        public static async Task Initialize(IServiceProvider serviceProvider,
             bool UseMigrations = true, bool SeedSampleData = true)
         {
             #region Prepare the Database
             if (UseMigrations)
             {
                 using (var context = new ApplicationDbContext(
-                serviceProvider.GetRequiredService<DbContextOptions<ApplicationDbContext>>()))
+                    serviceProvider.GetRequiredService<DbContextOptions<ApplicationDbContext>>()))
                 {
                     try
                     {
-                        //Create the database if it does not exist and apply the Migration
                         context.Database.Migrate();
                     }
                     catch (Exception ex)
@@ -31,105 +30,40 @@ namespace MovementUnlimited_Remake.Data
             #region Seed Sample Data 
             if (SeedSampleData)
             {
-                //Create Roles
-                using (var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>())
-                {
-                    try
-                    {
-                        string[] roleNames = {"Teacher", "Admin", "Supervisor" };
+                var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                string[] roleNames = { "Admin" };
 
-                        IdentityResult roleResult;
-                        foreach (var roleName in roleNames)
-                        {
-                            var roleExist = await roleManager.RoleExistsAsync(roleName);
-                            if (!roleExist)
-                            {
-                                roleResult = await roleManager.CreateAsync(new IdentityRole(roleName));
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Debug.WriteLine(ex.GetBaseException().Message);
-                    }
+                foreach (var roleName in roleNames)
+                {
+                    if (!await roleManager.RoleExistsAsync(roleName))
+                        await roleManager.CreateAsync(new IdentityRole(roleName));
                 }
 
-                //Create Users
-                using (var userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>())
+                var userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
+                string defaultPassword = "123456"; // PIN
+
+                // Create only one admin user
+                if (await userManager.FindByNameAsync("admin") == null)
                 {
-                    try
+                    var user = new IdentityUser
                     {
-                        string defaultPassword = "Pa55w@rd";
+                        UserName = "admin",
+                        Email = null, // email not required
+                        EmailConfirmed = true
+                    };
 
-                        if (userManager.FindByEmailAsync("admin@outlook.com").Result == null)
-                        {
-                            IdentityUser user = new IdentityUser
-                            {
-                                UserName = "admin@outlook.com",
-                                Email = "admin@outlook.com",
-                                EmailConfirmed = true
-                            };
-
-                            IdentityResult result = userManager.CreateAsync(user, defaultPassword).Result;
-
-                            if (result.Succeeded)
-                            {
-                                userManager.AddToRoleAsync(user, "Admin").Wait();
-                            }
-                        }
-                        if (userManager.FindByEmailAsync("super@outlook.com").Result == null)
-                        {
-                            IdentityUser user = new IdentityUser
-                            {
-                                UserName = "super@outlook.com",
-                                Email = "super@outlook.com",
-                                EmailConfirmed = true
-                            };
-
-                            IdentityResult result = userManager.CreateAsync(user, defaultPassword).Result;
-
-                            if (result.Succeeded)
-                            {
-                                userManager.AddToRoleAsync(user, "Supervisor").Wait();
-                            }
-                        }
-                        if (userManager.FindByEmailAsync("teacher@outlook.com").Result == null)
-                        {
-                            IdentityUser user = new IdentityUser
-                            {
-                                UserName = "teacher@outlook.com",
-                                Email = "teacher@outlook.com",
-                                EmailConfirmed = true
-                            };
-
-                            IdentityResult result = userManager.CreateAsync(user, defaultPassword).Result;
-
-                            if (result.Succeeded)
-                            {
-                                userManager.AddToRoleAsync(user, "Teacher").Wait();
-                            }
-                        }
-                        if (userManager.FindByEmailAsync("user@outlook.com").Result == null)
-                        {
-                            IdentityUser user = new IdentityUser
-                            {
-                                UserName = "user@outlook.com",
-                                Email = "user@outlook.com",
-                                EmailConfirmed = true
-                            };
-
-                            IdentityResult result = userManager.CreateAsync(user, defaultPassword).Result;
-                            //Not in any role
-                        }
+                    var result = await userManager.CreateAsync(user, defaultPassword);
+                    if (result.Succeeded)
+                    {
+                        await userManager.AddToRoleAsync(user, "Admin");
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        Debug.WriteLine(ex.GetBaseException().Message);
+                        Debug.WriteLine("Admin user creation failed: " + string.Join(", ", result.Errors));
                     }
                 }
             }
             #endregion
         }
     }
-
 }
