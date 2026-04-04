@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260330041905_Initial")]
+    [Migration("20260404061234_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -79,6 +79,29 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.HasKey("ID");
 
                     b.ToTable("Departments");
+                });
+
+            modelBuilder.Entity("MovementUnlimited_Remake.Models.Help", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Helps");
                 });
 
             modelBuilder.Entity("MovementUnlimited_Remake.Models.Prop", b =>
@@ -323,6 +346,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("DOB")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("DepartmentID")
                         .HasColumnType("INTEGER");

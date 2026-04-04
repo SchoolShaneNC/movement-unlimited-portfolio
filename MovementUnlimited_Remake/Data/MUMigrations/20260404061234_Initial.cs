@@ -38,6 +38,21 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Helps",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Title = table.Column<string>(type: "TEXT", nullable: false),
+                    Description = table.Column<string>(type: "TEXT", nullable: false),
+                    Category = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Helps", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Props",
                 columns: table => new
                 {
@@ -71,6 +86,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .Annotation("Sqlite:Autoincrement", true),
                     FirstName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
                     LastName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    DOB = table.Column<DateOnly>(type: "TEXT", nullable: false),
                     DepartmentID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
@@ -281,6 +297,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Helps");
+
             migrationBuilder.DropTable(
                 name: "SessionExercises");
 
