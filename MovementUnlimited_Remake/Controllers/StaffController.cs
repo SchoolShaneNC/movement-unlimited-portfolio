@@ -314,7 +314,7 @@ namespace MovementUnlimited_Remake.Controllers
                 return View(vm);
             }
 
-            // 1️⃣ Add Staff entity
+            // Add Staff entity
             var staff = new Staff
             {
                 FirstName = vm.FirstName,
@@ -341,13 +341,29 @@ namespace MovementUnlimited_Remake.Controllers
                 return View(vm);
             }
 
-            // 3️⃣ Assign role based on department
+            // Assign role based on department
             var role = GetRoleFromDepartment(vm.DepartmentID);
             await _userManager.AddToRoleAsync(user, role);
 
             TempData["StaffCreated"] = $"Staff {staff.FirstName} {staff.LastName} created successfully!";
             return RedirectToAction(nameof(Index));
         }
+
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> ResetPin(int id)
+        {
+            var staff = await _context.Staffs.FindAsync(id);
+            if (staff == null) return NotFound();
+
+            var vm = new ResetPinVM
+            {
+                StaffID = staff.ID,
+                StaffName = $"{staff.FirstName} {staff.LastName}"
+            };
+
+            return View(vm);
+        }
+
         // GET: Staff/Edit/5
         [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int? id)
@@ -372,7 +388,7 @@ namespace MovementUnlimited_Remake.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID")] Staff staff)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID")] Staff staff, string? NewPin)
         {
             if (id != staff.ID)
             {
@@ -385,8 +401,26 @@ namespace MovementUnlimited_Remake.Controllers
                 {
                     _context.Update(staff);
                     await _context.SaveChangesAsync();
-                    TempData["StaffUpdated"] = true;
 
+                    if (!string.IsNullOrEmpty(NewPin))
+                    {
+                        var user = await _userManager.FindByNameAsync(staff.ID.ToString());
+
+                        if (user != null)
+                        {
+                            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                            var result = await _userManager.ResetPasswordAsync(user, token, NewPin);
+
+                            if (!result.Succeeded)
+                            {
+                                ModelState.AddModelError("", "Failed to reset PIN.");
+                                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
+                                return View(staff);
+                            }
+                        }
+                    }
+
+                    TempData["StaffUpdated"] = "Staff updated successfully.";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -399,8 +433,10 @@ namespace MovementUnlimited_Remake.Controllers
                         throw;
                     }
                 }
+
                 return RedirectToAction(nameof(Index));
             }
+
             ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
             return View(staff);
         }

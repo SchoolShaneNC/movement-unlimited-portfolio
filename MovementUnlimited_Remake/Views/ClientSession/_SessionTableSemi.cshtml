@@ -1,9 +1,22 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
+@{
+	MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
+}
 <table class="table table-striped mt-2 rounded overflow-hidden">
     <thead class="border-2 border-opacity-75">
         <tr>
-            <th style="width:140px;">@Html.DisplayNameFor(m => m.First().SessionDate)</th>
+            <th style="width:140px;">				
+                <a asp-action="Index"
+				   asp-route-sortField="SessionDate"
+				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]"
+				   asp-route-clientID="@client.ID">@Html.DisplayNameFor(m => m.First().SessionDate)</a>
+               </th>
             <th style="width:140px;">Client(s)</th>
             <th style="width:140px;">@Html.DisplayNameFor(m => m.First().SessionType.Name)</th>
             <th style="width:140px;">@Html.DisplayNameFor(m => m.First().Staff.FormalName)</th>

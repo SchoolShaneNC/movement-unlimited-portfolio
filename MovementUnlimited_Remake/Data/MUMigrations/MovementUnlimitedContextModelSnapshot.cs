@@ -51,6 +51,10 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("MedicalHistoryURL")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<int?>("StaffID")
                         .HasColumnType("INTEGER");
 

@@ -11,7 +11,11 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
+<<<<<<<< HEAD:MovementUnlimited_Remake/Data/MUMigrations/20260405031006_Initial.Designer.cs
     [Migration("20260405031006_Initial")]
+========
+    [Migration("20260405001545_Initial")]
+>>>>>>>> f65ab851a7e613271330ff4ac07dba3dc031102e:MovementUnlimited_Remake/Data/MUMigrations/20260405001545_Initial.Designer.cs
     partial class Initial
     {
         /// <inheritdoc />
@@ -51,6 +55,10 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
                     b.Property<string>("LastName")
                         .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MedicalHistoryURL")
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
