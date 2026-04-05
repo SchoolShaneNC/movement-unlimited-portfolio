@@ -110,6 +110,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     FirstName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
                     LastName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
                     DOB = table.Column<DateOnly>(type: "TEXT", nullable: false),
+                    MedicalHistoryURL = table.Column<string>(type: "TEXT", maxLength: 100, nullable: true),
                     StaffID = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>

@@ -29,6 +29,11 @@
 				<span asp-validation-for="LastName" class="text-danger"></span>
 			</div>
 			<div class="form-group mb-3">
+				<label asp-for="MedicalHistoryURL" class="control-label required"
+					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
+				<input asp-for="MedicalHistoryURL" class="form-control" id="medicalHistory" />
+			</div>
+			<div class="form-group mb-3">
 				<label asp-for="DOB" class="control-label required"
 					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 				<input asp-for="DOB" class="form-control" type="date" id="DOB" min="@DateTime.Today.AddYears(-99).ToString("yyyy-MM-dd")"

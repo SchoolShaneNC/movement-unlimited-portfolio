@@ -1,11 +1,27 @@
 ﻿@model MovementUnlimited_Remake.Models.Client
-
+@{
+    var url = Model.MedicalHistoryURL;
+	
+	//validate URL first
+    if (!string.IsNullOrEmpty(url) &&
+        !url.StartsWith("http://") &&
+        !url.StartsWith("https://"))
+    {
+        url = "https://" + url;
+    }
+}
 <div class="mt-3 mb-4">
 	<div class="row">
 		<div class="col">
 			<h3 class="mb-0">
 				@Model.FormalName | Age: @(Model.Age ?? "Unknown")
 			</h3>
+			<div>
+				<a href="@url" class="btn btn-filter rounded px-3 py-2 text-decoration-none"
+				   target="_blank">
+					View Medical History
+				</a>
+			</div>
 		</div>
 		<div class="col-auto d-flex align-items-start justify-content-end">
 			<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data" class="d-flex gap-2">
