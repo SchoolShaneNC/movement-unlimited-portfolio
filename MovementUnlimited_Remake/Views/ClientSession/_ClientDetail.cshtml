@@ -8,11 +8,18 @@
 			</h3>
 		</div>
 		<div class="col-auto d-flex align-items-start justify-content-end">
+
+			<a class="btn btn-success"
+			   href="~/Download/Template.xlsx"
+			   download>
+				Download Template
+			</a>
+
 			<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data" class="d-flex gap-2">
 				<input type="hidden" name="clientID" value="@Model.ID" />
 				<div class="input-group" data-bs-toggle="tooltip" data-bs-placement="right"
 					 title="Add excel files to import client data.">
-					<input type="file" id="excelUpload" class="form-control" name="theExcel" style="width:auto;">
+					<input type="file" id="excelUpload" class="form-control" name="theExcel" multiple style="width:auto;">
 					<button type="submit" id="uploadExcelBtn" class="btn btn-primary">Import Excel</button>
 				</div>
 			</form>
