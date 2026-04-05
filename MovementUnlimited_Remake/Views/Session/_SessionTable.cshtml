@@ -14,7 +14,9 @@
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]">
 					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
@@ -26,7 +28,9 @@
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-sessionType="@Context.Request.Query["sessionType"]">
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]">
 					@Html.DisplayNameFor(model => model.Client)
 				</a>
 			</th>

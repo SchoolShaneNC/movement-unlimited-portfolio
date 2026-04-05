@@ -15,6 +15,8 @@
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-sessionType="@Context.Request.Query["sessionType"]"
+                  asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   asp-route-clientID="@client.ID">@Html.DisplayNameFor(m => m.First().SessionDate)</a>
                </th>
             <th style="width:140px;">Client(s)</th>

@@ -94,6 +94,8 @@
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
 					All
@@ -103,6 +105,8 @@
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
 					Physio
@@ -112,6 +116,8 @@
 				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
 					Private
@@ -120,6 +126,8 @@
 				   asp-route-sessionType="Semi-Private"
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
 					Semi-Private
@@ -127,10 +135,38 @@
 			</div>
 		</div>
 		<div class="col-auto d-flex align-items-start justify-content-end">
+			<!--For complete/incomplete filter-->
+			<div class="btn-group me-2" role="group">
+				<a id="btn-complete"
+				   asp-action="Index"
+				   asp-route-status="Complete"
+				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-clientID="@client.ID"
+				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
+					Complete
+				</a>
+				<a id="btn-incomplete"
+				   asp-action="Index"
+				   asp-route-status="Incomplete"
+				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-clientID="@client.ID"
+				   class="btn btn-outline-danger px-4 @(ViewData["CurrentStatus"]?.ToString() == "Incomplete" ? "active" : "")">
+					Incomplete
+				</a>
+			</div>
 			<input type="checkbox" class="btn-check" id="btn-check-archived" autocomplete="off"
 				   @(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "checked" : "")>
-			<label class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill" for="btn-check-archived" 
-			data-bs-toggle="tooltip" data-bs-placement="bottom" title="View Archives">
+			<label id="archive-label" class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill" for="btn-check-archived">
 				Show Archives
 			</label>
 		</div>
@@ -351,12 +387,46 @@
 		});
 
 
-				//For archive checkbox
+		//Disable complete filter when archives is active
 		const checkbox = document.getElementById('btn-check-archived');
+		const label = document.getElementById('archive-label');
+		const radios = document.querySelectorAll('input[name="status"]');
+
+		function updateStatusButtons(disable) {
+			document.getElementById('btn-complete').classList.toggle('disabled', disable);
+			document.getElementById('btn-incomplete').classList.toggle('disabled', disable);
+			radios.forEach(radio => {
+				radio.disabled = disable;
+			});
+		}
+
+		// Change show to hide archives
+		label.textContent = checkbox.checked ? "Hide Archives" : "Show Archives";
+
 		checkbox.addEventListener('change', () => {
 			const url = new URL(window.location.href);
+
 			url.searchParams.set('showArchived', checkbox.checked);
-			window.location.href = url;
+
+			url.searchParams.set('status', "");
+
+			// Preserve other filters from Razor ViewData/Query
+			url.searchParams.set('sessionType', "@ViewData["CurrentSessionType"]");
+			url.searchParams.set('SearchFullName', "@Context.Request.Query["SearchFullName"]");
+			url.searchParams.set('StaffID', "@Context.Request.Query["StaffID"]");
+			url.searchParams.set('startDate', "@Context.Request.Query["startDate"]");
+			url.searchParams.set('endDate', "@Context.Request.Query["endDate"]");;
+
+			// Disable/enable status buttons based on archive filter
+			updateStatusButtons(checkbox.checked);
+
+			// Redirect
+			window.location.href = url.toString();
 		});
+
+
+		// Initial button state on page load
+		updateStatusButtons(@(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "true" : "false"));
+
 	</script>
 }

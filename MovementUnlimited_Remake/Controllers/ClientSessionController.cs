@@ -32,7 +32,8 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: ClientSession
-        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, string? sessionType, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
+        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, 
+            string? sessionType, string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
         {
             // 1️⃣ Get all semi-private group IDs for this client
             var semiPrivateGroupIDs = await _context.Sessions
@@ -156,6 +157,23 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             ViewData["ShowArchived"] = showArchived;
+
+            //For incomplete/complete
+            if (!string.IsNullOrEmpty(status))
+            {
+                if (status == "Complete")
+                {
+                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Completed);
+                    numberFilters++;
+                }
+                else if (status == "Incomplete")
+                {
+                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Incomplete);
+                    numberFilters++;
+                }
+            }
+            ViewData["CurrentStatus"] = status;
+
 
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
