@@ -1,59 +1,59 @@
 ﻿@model MovementUnlimited_Remake.ViewModels.SemiPrivateVM
 
 @{
-	ViewData["Title"] = "Create Session";
+    ViewData["Title"] = "Create Session";
 
-	ViewData["BreadcrumbParentText"] = "Session List";
-	ViewData["BreadcrumbParentController"] = "Session";
-	ViewData["BreadcrumbParentAction"] = "Index";
+    ViewData["BreadcrumbParentText"] = "Session List";
+    ViewData["BreadcrumbParentController"] = "Session";
+    ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <form asp-action="Create" method="post">
 
-	<div class="row">
+    <div class="row">
 
-		<h1 class="fw-bold">Create Session | Semi-Private</h1>
-		<p>Use the tabs to complete both Client 1 and Client 2 forms before submitting.</p>
+        <h1 class="fw-bold">Create Session | Semi-Private</h1>
+        <p>Use the tabs to complete both Client 1 and Client 2 forms before submitting.</p>
 
-		<ul class="nav nav-tabs custom-tabs" id="sessionTabs" role="tablist">
-			<li class="nav-item" role="presentation">
-				<button class="nav-link-semi active tab-client1" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab">
-					Client 1
-				</button>
-			</li>
-			<li class="nav-item" role="presentation">
-				<button class="nav-link-semi tab-client1" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab">
-					Client 2
-				</button>
-			</li>
-		</ul>
+        <ul class="nav nav-tabs custom-tabs" id="sessionTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link-semi active tab-client1" data-bs-toggle="tab" data-bs-target="#client1" type="button" role="tab">
+                    Client 1
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link-semi tab-client1" data-bs-toggle="tab" data-bs-target="#client2" type="button" role="tab">
+                    Client 2
+                </button>
+            </li>
+        </ul>
 
 
-	</div>
+    </div>
 
-	<div class="tab-content mt-3" id="tabContent">
-		<div class="tab-pane fade show active" id="client1" role="tabpanel" aria-labelledby="Client1">
-			@Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 0 } })
-		</div>
-		<div class="tab-pane fade " id="client2" role="tabpanel" aria-labelledby="Client2">
-			@Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 1 } })
-		</div>
-	</div>
-	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a class="btn-back" asp-controller="Session" asp-action="Index">Back to Session List</a>
-		<button type="button" id="createBtn" class="btn-back ms-auto">Create</button>
-	</div>
+    <div class="tab-content mt-3" id="tabContent">
+        <div class="tab-pane fade show active" id="client1" role="tabpanel" aria-labelledby="Client1">
+            @Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 0 } })
+        </div>
+        <div class="tab-pane fade " id="client2" role="tabpanel" aria-labelledby="Client2">
+            @Html.Partial("_SessionFormAdmin", Model, new ViewDataDictionary(ViewData) { { "SessionIndex", 1 } })
+        </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <a class="btn-back" asp-controller="Session" asp-action="Index">Back to Session List</a>
+        <button type="button" id="createBtn" class="btn-back ms-auto">Create</button>
+    </div>
 </form>
 <div class="modal fade" id="confirmCreateModal" tabindex="-1">
-	<div class="modal-dialog modal-lg modal-dialog-scrollable">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title">Confirm Semi-Private Session</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-			</div>
-			<div class="modal-body">
-				<div class="accordion" id="summaryAccordion">
-					<!-- CLIENT 1 -->
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Semi-Private Session</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="accordion" id="summaryAccordion">
+                    <!-- CLIENT 1 -->
                     <!-- CLIENT 1 -->
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="headingClient1">
@@ -93,16 +93,16 @@
                             </div>
                         </div>
                     </div>
-				</div>
-			</div>
+                </div>
+            </div>
 
-			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Edit</button>
-				<button type="button" id="confirmSubmit" class="btn btn-primary">Yes, Create</button>
-			</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Edit</button>
+                <button type="button" id="confirmSubmit" class="btn btn-primary">Yes, Create</button>
+            </div>
 
-		</div>
-	</div>
+        </div>
+    </div>
 </div>
 
 
