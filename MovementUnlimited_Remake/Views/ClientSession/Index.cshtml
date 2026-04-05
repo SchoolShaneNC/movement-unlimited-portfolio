@@ -316,14 +316,18 @@
 			.catch(err => console.error(err));
 		});
 		document.addEventListener("DOMContentLoaded", function () {
-		var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
-		var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
-		if (message || feedback) {
-			document.getElementById("toastMessage").innerHTML = (feedback || "");
-			const toastEl = document.getElementById("successToast");
-			const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
-			toast.show();
-		}
+			var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
+			var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
+
+			const finalMessage = message || feedback;
+
+			if (finalMessage) {
+				document.getElementById("toastMessage").innerHTML = finalMessage;
+
+				const toastEl = document.getElementById("successToast");
+				const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+				toast.show();
+			}
 		});
 
 

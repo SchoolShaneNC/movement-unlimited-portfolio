@@ -23,12 +23,6 @@
 		</div>
 		<div class="col-auto d-flex align-items-start justify-content-end">
 
-			<a class="btn btn-success"
-			   href="~/Download/Template.xlsx"
-			   download>
-				Download Template
-			</a>
-
 			<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data" class="d-flex gap-2">
 				<input type="hidden" name="clientID" value="@Model.ID" />
 				<div class="input-group" data-bs-toggle="tooltip" data-bs-placement="right"
