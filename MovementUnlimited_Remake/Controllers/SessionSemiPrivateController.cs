@@ -207,7 +207,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             var vm = new SemiPrivateVM
             {
-                Sessions = sessions.Select(s => new SessionExerciseVM 
+                Sessions = sessions.Select(s => new SessionExerciseVM
                 {
                     SessionStatus = s.SessionStatus = SessionStatus.Completed,
                     Session = s,
@@ -317,7 +317,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             await _context.SaveChangesAsync();
             TempData["ToastMessage"] = "&#10003; Semi-Private Session updated successfully!";
-            return RedirectToAction("Index","Session");
+            return RedirectToAction("Index", "Session");
         }
 
 

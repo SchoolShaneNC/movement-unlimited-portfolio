@@ -107,6 +107,7 @@
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				      asp-route-status="@ViewData["CurrentStatus"]"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
 					All
 				</a>
@@ -117,6 +118,7 @@
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
 					Physio
 				</a>
@@ -127,6 +129,7 @@
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
 					Private
 				</a>
@@ -137,15 +140,45 @@
 				   asp-route-startDate="@Context.Request.Query["startDate"]"
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
 					Semi-Private
 				</a>
 			</div>
 		</div>
+
 		<div class="col-auto d-flex align-items-start justify-content-end">
+			<!--For complete/incomplete filter-->
+			<div class="btn-group me-2" role="group">
+				<a id="btn-complete"
+					asp-action="Index"
+				   asp-route-status="Complete"
+				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
+					Complete
+				</a>
+				<a id="btn-incomplete"
+				   asp-action="Index"
+				   asp-route-status="Incomplete"
+				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   class="btn btn-outline-danger px-4 @(ViewData["CurrentStatus"]?.ToString() == "Incomplete" ? "active" : "")">
+					Incomplete
+				</a>
+			</div>
+
 			<input type="checkbox" class="btn-check" id="btn-check-archived" autocomplete="off"
 				   @(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "checked" : "")>
-			<label class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill" for="btn-check-archived">
+			<label id="archive-label" class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill" for="btn-check-archived">
 				Show Archives
 			</label>
 		</div>
@@ -194,7 +227,7 @@
 				</div>
 				<div class="modal-body ms-2">
 					<p><strong>Managing Sessions:</strong></p>
-					<ul >
+					<ul>
 						<li>
 							Click
 							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
@@ -228,34 +261,18 @@
 							Click the filter buttons to filter through session type records:
 							<div class="col mt-2">
 								<!-- Button group -->
-								<div role="group">
-									<div class="btn-group mt-2" role="group">
-										<button type="button" class="btn btn-outline-primary btn-sm active" data-filter="all">All</button>
-										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="physio">Physio</button>
-										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="private">Private</button>
-										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="semi">Semi-Private</button>
-									</div>
-									<div class="mt-3 me-5 p-3 border rounded bg-light" id="filterContent">
-										<div class="filter-item" data-type="all">
-											<strong>All Sessions</strong>
-											<p class="mb-0">Shows all available session types.</p>
-										</div>
+								<div class="btn-group" role="group" style="pointer-events:none;">
+									<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-all">All</label>
 
-										<div class="filter-item d-none" data-type="physio">
-											<strong>Physio Sessions</strong>
-											<p class="mb-0">Displays physiotherapy-related sessions only.</p>
-										</div>
+									<input type="radio" class="btn-check" name="filter" id="btn-physio">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-physio">Physio</label>
 
-										<div class="filter-item d-none" data-type="private">
-											<strong>Private Sessions</strong>
-											<p class="mb-0">One-on-one personal training sessions.</p>
-										</div>
+									<input type="radio" class="btn-check" name="filter" id="btn-private">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-private">Private</label>
 
-										<div class="filter-item d-none" data-type="semi">
-											<strong>Semi-Private Sessions</strong>
-											<p class="mb-0">A grouped session with two clients.</p>
-										</div>
-									</div>
+									<input type="radio" class="btn-check" name="filter" id="btn-semi">
+									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-semi">Semi-Private</label>
 								</div>
 							</div>
 						</li>
@@ -292,7 +309,6 @@
 </form>
 @section Scripts {
 	<script>
-		//SUCCESS TOAST MESSAGE
 		document.addEventListener("DOMContentLoaded", function () {
 
 			const message = sessionStorage.getItem('toastMessage');
@@ -310,13 +326,12 @@
 			}
 		});
 
-		//TOOLTIP
 		const tooltipTriggerList = document.querySelectorAll('[title]');
 		tooltipTriggerList.forEach(el => {
 			new bootstrap.Tooltip(el);
 		});
 
-		//SESSION FILTER BUTTON GROUPP
+				// Wait for DOM
 		document.addEventListener('DOMContentLoaded', function () {
 			document.querySelectorAll('.btn-check').forEach(btn => {
 				btn.addEventListener('change', function () {
@@ -335,14 +350,46 @@
 			});
 		});
 
-		//ARCHIVE BUTTON
+		//Disable complete filter when archives is active
 		const checkbox = document.getElementById('btn-check-archived');
+		const label = document.getElementById('archive-label');
+		const radios = document.querySelectorAll('input[name="status"]');
+
+		function updateStatusButtons(disable) {
+			document.getElementById('btn-complete').classList.toggle('disabled', disable);
+			document.getElementById('btn-incomplete').classList.toggle('disabled', disable);
+			radios.forEach(radio => {
+				radio.disabled = disable;
+			});
+		}
+
+		// Change show to hide archives
+		label.textContent = checkbox.checked ? "Hide Archives" : "Show Archives";
+
 		checkbox.addEventListener('change', () => {
 			const url = new URL(window.location.href);
+
 			url.searchParams.set('showArchived', checkbox.checked);
-			window.location.href = url;
+
+			url.searchParams.set('status', "");
+
+			// Preserve other filters from Razor ViewData/Query
+			url.searchParams.set('sessionType', "@ViewData["CurrentSessionType"]");
+			url.searchParams.set('SearchFullName', "@Context.Request.Query["SearchFullName"]");
+			url.searchParams.set('StaffID', "@Context.Request.Query["StaffID"]");
+			url.searchParams.set('startDate', "@Context.Request.Query["startDate"]");
+			url.searchParams.set('endDate', "@Context.Request.Query["endDate"]");;
+
+			// Disable/enable status buttons based on archive filter
+			updateStatusButtons(checkbox.checked);
+
+			// Redirect
+			window.location.href = url.toString();
 		});
 
+
+		// Initial button state on page load
+		updateStatusButtons(@(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "true" : "false"));
 		//HELP FILTER
 		const buttons = document.querySelectorAll(".btn-group button");
 		const items = document.querySelectorAll(".filter-item");
@@ -369,5 +416,7 @@
 			});
 		  });
 		});
+
+
 	</script>
 }

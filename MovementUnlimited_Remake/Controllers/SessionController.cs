@@ -36,7 +36,8 @@ namespace MovementUnlimited_Remake.Controllers
         // GET: Session
         public async Task<IActionResult> Index(string? SearchFullName, DateTime? startDate, DateTime? endDate, int? clientID,
             int? StaffID, int? page, int? pageSizeID, 
-            string? actionButton,string? sessionType, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
+            string? actionButton,string? sessionType,
+            string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
         {
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
@@ -221,6 +222,22 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             ViewData["ShowArchived"] = showArchived;
+
+            //For incomplete/complete
+            if (!string.IsNullOrEmpty(status))
+            {
+                if (status == "Complete")
+                {
+                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Completed);
+                    numberFilters++;
+                }
+                else if (status == "Incomplete")
+                {
+                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Incomplete);
+                    numberFilters++;
+                }
+            }
+            ViewData["CurrentStatus"] = status;
 
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
