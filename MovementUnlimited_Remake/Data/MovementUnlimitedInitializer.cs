@@ -123,44 +123,21 @@ namespace MovementUnlimited_Remake.Data
                         context.Helps.AddRange(
                             new Help
                             {
-                                Title = "Getting Started",
-                                Category = "General",
-                                Description = @"<p><strong>How do I log in?</strong></p>
-						                        <p>Enter your username and password on the login page, then click <strong>Login</strong>.</p>
-
-						                        <p><strong>What can I do after logging in?</strong></p>
-						                        <p>You can manage clients, create sessions, track records, and generate reports.</p>"
+                                Title = "How do I filter sessions?",
+                                Description = "Use the Filter/Search button to filter by instructor, client name, or date range."
                             },
                              new Help
                              {
-                                 Title = "Buttons and Icons",
-                                 Category = "UI",
-                                 Description = @"<ul class=""ps-3"">
-							                        <li class=""mb-2"">
-								                        <span class=""btn btn-success btn-sm"" style=""pointer-events:none;"">+ Create</span>
-								                        – Add new client/session records.
-							                        </li>
-							                        <li class=""mb-2"">
-								                        <span class=""btn btn-list btn-sm"" style=""pointer-events:none;"">
-									                        <i class=""bi bi-pencil-square""></i>
-								                        </span>
-								                        – Edit existing information.
-							                        </li>
-							                        <li class=""mb-2"">
-								                        <span class=""btn btn-list btn-sm"" style=""pointer-events:none;"">
-									                        <i class=""bi bi-person-square""></i>
-								                        </span>
-								                        – View client information.
-							                        </li>
-							                        <li class=""mb-2"">
-								                        <span class=""btn btn-list btn-sm"" style=""pointer-events:none;"">
-									                        <i class=""bi bi-layout-text-sidebar-reverse""></i>
-								                        </span>
-								                        – View session information.
-							                        </li>
-						                        </ul>"
+                                 Title = "What if I enter incorrect information?",
+                                 Description = "You can edit or update records at any time using the edit button."
 
-                             }
+                             },
+                              new Help
+                              {
+                                  Title = "Is my data saved automatically?",
+                                  Description = "Data is saved when you submit forms or create/update records."
+
+                              }
                         );
                         context.SaveChanges();
 
