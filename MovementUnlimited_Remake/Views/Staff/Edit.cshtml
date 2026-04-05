@@ -54,6 +54,20 @@
                 <span asp-validation-for="DepartmentID" class="text-danger"></span>
             </div>
 
+            <!-- New PIN -->
+            <div class="form-group mb-3">
+                <label>New PIN</label>
+                <input name="NewPIN"
+                       class="form-control"
+                       maxlength="6"
+                       pattern="[0-9]*"
+                       inputmode="numeric"
+                       placeholder="Enter 6-digit PIN" />
+
+                <small class="text-muted">
+                    Leave blank to keep current PIN
+                </small>
+            </div>
             <!-- Buttons -->
             <div class="d-flex justify-content-between align-items-center mt-4">
                 <a href="#"
