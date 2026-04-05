@@ -112,6 +112,9 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
+        document.getElementById("confirmSubmit").addEventListener("click", function () {
+            sessionStorage.setItem("toastMessage", "Session created successfully!");
+        });
         $(document).ready(function () {
 
             var validator = $("form").validate({

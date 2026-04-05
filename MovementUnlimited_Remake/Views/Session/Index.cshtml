@@ -227,7 +227,7 @@
 				</div>
 				<div class="modal-body ms-2">
 					<p><strong>Managing Sessions:</strong></p>
-					<ul>
+					<ul >
 						<li>
 							Click
 							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
@@ -261,18 +261,34 @@
 							Click the filter buttons to filter through session type records:
 							<div class="col mt-2">
 								<!-- Button group -->
-								<div class="btn-group" role="group" style="pointer-events:none;">
-									<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-all">All</label>
+								<div role="group">
+									<div class="btn-group mt-2" role="group">
+										<button type="button" class="btn btn-outline-primary btn-sm active" data-filter="all">All</button>
+										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="physio">Physio</button>
+										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="private">Private</button>
+										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="semi">Semi-Private</button>
+									</div>
+									<div class="mt-3 me-5 p-3 border rounded bg-light" id="filterContent">
+										<div class="filter-item" data-type="all">
+											<strong>All Sessions</strong>
+											<p class="mb-0">Shows all available session types.</p>
+										</div>
 
-									<input type="radio" class="btn-check" name="filter" id="btn-physio">
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-physio">Physio</label>
+										<div class="filter-item d-none" data-type="physio">
+											<strong>Physio Sessions</strong>
+											<p class="mb-0">Displays physiotherapy-related sessions only.</p>
+										</div>
 
-									<input type="radio" class="btn-check" name="filter" id="btn-private">
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-private">Private</label>
+										<div class="filter-item d-none" data-type="private">
+											<strong>Private Sessions</strong>
+											<p class="mb-0">One-on-one personal training sessions.</p>
+										</div>
 
-									<input type="radio" class="btn-check" name="filter" id="btn-semi">
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-semi">Semi-Private</label>
+										<div class="filter-item d-none" data-type="semi">
+											<strong>Semi-Private Sessions</strong>
+											<p class="mb-0">A grouped session with two clients.</p>
+										</div>
+									</div>
 								</div>
 							</div>
 						</li>
@@ -309,6 +325,7 @@
 </form>
 @section Scripts {
 	<script>
+		//SUCCESS TOAST MESSAGE
 		document.addEventListener("DOMContentLoaded", function () {
 
 			const message = sessionStorage.getItem('toastMessage');
@@ -326,12 +343,13 @@
 			}
 		});
 
+		//TOOLTIP
 		const tooltipTriggerList = document.querySelectorAll('[title]');
 		tooltipTriggerList.forEach(el => {
 			new bootstrap.Tooltip(el);
 		});
 
-				// Wait for DOM
+		//SESSION FILTER BUTTON GROUPP
 		document.addEventListener('DOMContentLoaded', function () {
 			document.querySelectorAll('.btn-check').forEach(btn => {
 				btn.addEventListener('change', function () {
@@ -350,7 +368,7 @@
 			});
 		});
 
-		//For archive checkbox
+		//ARCHIVE BUTTON
 		const checkbox = document.getElementById('btn-check-archived');
 		checkbox.addEventListener('change', () => {
 			const url = new URL(window.location.href);
@@ -358,6 +376,7 @@
 			window.location.href = url;
 		});
 
+<<<<<<< HEAD
 		function updateStatusButtons(disable) {
 			document.getElementById('btn-complete').classList.toggle('disabled', disable);
 			document.getElementById('btn-incomplete').classList.toggle('disabled', disable);
@@ -399,6 +418,33 @@
 				// redirect with updated query string
 				window.location.href = url.toString();
 			});
+=======
+		//HELP FILTER
+		const buttons = document.querySelectorAll(".btn-group button");
+		const items = document.querySelectorAll(".filter-item");
+
+		buttons.forEach(button => {
+		  button.addEventListener("click", function () {
+
+			buttons.forEach(btn => btn.classList.remove("active"));
+
+			this.classList.add("active");
+
+			const filter = this.getAttribute("data-filter");
+
+			items.forEach(item => {
+			  const type = item.getAttribute("data-type");
+
+			  if (filter === "all" && type === "all") {
+				item.classList.remove("d-none");
+			  } else if (type === filter) {
+				item.classList.remove("d-none");
+			  } else {
+				item.classList.add("d-none");
+			  }
+			});
+		  });
+>>>>>>> 5a3d7eb6cea7304b3e63a1489985ea2bf8c9a6a1
 		});
 	</script>
 }

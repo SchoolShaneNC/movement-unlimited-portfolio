@@ -176,7 +176,7 @@ namespace MovementUnlimited_Remake.Controllers
                 _context.SessionSOAPs.Add(soap2);
 
                 await _context.SaveChangesAsync();
-
+                TempData["ToastMessage"] = "&#10003; Semi-Private Session created successfully!";
                 return RedirectToAction("Index", "Session");
             }
             catch (Exception ex)
@@ -316,6 +316,7 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["ToastMessage"] = "&#10003; Semi-Private Session updated successfully!";
             return RedirectToAction("Index","Session");
         }
 
@@ -354,6 +355,7 @@ namespace MovementUnlimited_Remake.Controllers
                 _context.Sessions.Remove(session);
             }
 
+            TempData["ToastMessage"] = "&#10003; Session deleted successfully!";
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
