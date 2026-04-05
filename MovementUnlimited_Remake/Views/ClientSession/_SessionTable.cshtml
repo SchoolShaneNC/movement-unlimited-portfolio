@@ -1,5 +1,8 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
+@{
+	MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
+}
 <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 
@@ -7,6 +10,15 @@
 	<thead class="border-2 border-opacity-75">
 		<tr>
 			<th style="width:140px;">
+				<a asp-action="Index"
+				   asp-route-sortField="SessionDate"
+				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-sessionType="@Context.Request.Query["sessionType"]"
+				   asp-route-clientID="@client.ID">
 					@Html.DisplayNameFor(model => model.SessionDate)
 				</a>
 			</th>
@@ -27,7 +39,7 @@
 		@foreach (var item in Model)
 		{
 			@if (!(item.SessionStatus == SessionStatus.Incomplete
-					&& item.SessionType.Name == "Semi-Private") && item.SessionStatus != SessionStatus.Archived)
+					&& item.SessionType.Name == "Semi-Private"))
 			{
 				<tr class="table-row-focus">
 					<td>

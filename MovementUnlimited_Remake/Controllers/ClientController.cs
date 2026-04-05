@@ -210,7 +210,7 @@ namespace MovementUnlimited_Remake.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DOB")] Client client)
+        public async Task<IActionResult> Create([Bind("ID,FirstName,LastName,DOB,MedicalHistoryURL")] Client client)
         {
             if (ModelState.IsValid)
             {
@@ -247,7 +247,7 @@ namespace MovementUnlimited_Remake.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DOB")] Client client)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DOB,MedicalHistoryURL")] Client client)
         {
             if (id != client.ID)
             {

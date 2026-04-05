@@ -21,21 +21,22 @@ namespace MovementUnlimited_Remake.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
+            [Required(ErrorMessage = "PIN is required")]
             [DataType(DataType.Password)]
-            public string Password { get; set; } // this is the PIN
+            [Display(Name = "PIN")]
+            public string PIN { get; set; }
         }
 
         public void OnGet()
         {
-            // nothing needed here
+
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            if (string.IsNullOrEmpty(Input.Password))
+            if (string.IsNullOrEmpty(Input.PIN))
             {
-                ModelState.AddModelError("", "PIN is required");
+                ModelState.AddModelError("", "");
                 return Page();
             }
 
@@ -45,7 +46,7 @@ namespace MovementUnlimited_Remake.Areas.Identity.Pages.Account
 
             foreach (var user in users)
             {
-                var result = await _signInManager.CheckPasswordSignInAsync(user, Input.Password, lockoutOnFailure: false);
+                var result = await _signInManager.CheckPasswordSignInAsync(user, Input.PIN, lockoutOnFailure: false);
                 if (result.Succeeded)
                 {
                     matchedUser = user;
@@ -57,7 +58,6 @@ namespace MovementUnlimited_Remake.Areas.Identity.Pages.Account
             {
                 await _signInManager.SignInAsync(matchedUser, isPersistent: false);
 
-                // Optional: redirect based on role
                 var roles = await _userManager.GetRolesAsync(matchedUser);
                 if (roles.Contains("Admin")) return RedirectToPage("/Admin/Dashboard");
                 else return RedirectToPage("/Staff/Dashboard");

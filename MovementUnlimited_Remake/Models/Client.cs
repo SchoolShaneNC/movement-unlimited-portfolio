@@ -55,6 +55,10 @@ namespace MovementUnlimited_Remake.Models
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         public DateOnly? DOB { get; set; }
 
+        [Display(Name = "URL to Medical Records")]
+        [StringLength(100, ErrorMessage = "Last name cannot be more than 100 characters long.")]
+        [Url]
+        public string? MedicalHistoryURL { get; set; } = "";
         public ICollection<Session> Sessions { get; set; } = new HashSet<Session>();
 
 

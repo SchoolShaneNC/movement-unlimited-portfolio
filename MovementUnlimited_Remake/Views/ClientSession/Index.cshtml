@@ -16,6 +16,7 @@
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 	<input type="hidden" name="clientID" value="@client.ID" />
+	<input type="hidden" name="sessionType" value="@ViewData["CurrentSessionType"]" />
 	<div class="row">
 		<div class="col">
 			<div class="form-horizontal mb-3">
@@ -54,6 +55,35 @@
 					</div>
 				</div>
 			</div>
+		</div>
+		<div class="col-auto d-flex align-items-start justify-content-end">
+			@if (User.IsInRole("Admin"))
+			{
+				<!-- Create Session Dropdown -->
+				<div class="dropdown">
+					<button class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
+							data-bs-toggle="dropdown" data-bs-placement="top"
+							title="Add a new session">
+						<strong>&#x271A; Create</strong>
+					</button>
+					<div class="dropdown-menu">
+						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private">
+							@Template.Private
+						</a>
+						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio">
+							@Template.Physio
+						</a>
+						<a class="dropdown-item" asp-controller="SessionSemiPrivate" asp-action="Create" asp-route-template="@Template.SemiPrivate">
+							@Template.SemiPrivate
+						</a>
+					</div>
+				</div>
+			}
+			<!--Help Button-->
+			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
+					data-bs-toggle="modal" data-bs-target="#helpModal">
+				<i class="bi bi-question-circle-fill"></i> Help
+			</button>
 		</div>
 	</div>
 	<div class="row">
@@ -97,27 +127,29 @@
 			</div>
 		</div>
 		<div class="col-auto d-flex align-items-start justify-content-end">
-			<!--Help Button-->
-			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
-					data-bs-toggle="modal" data-bs-target="#helpModal">
-				<i class="bi bi-question-circle-fill"></i> Help
-			</button>
+			<input type="checkbox" class="btn-check" id="btn-check-archived" autocomplete="off"
+				   @(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "checked" : "")>
+			<label class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill" for="btn-check-archived" 
+			data-bs-toggle="tooltip" data-bs-placement="bottom" title="View Archives">
+				Show Archives
+			</label>
+		</div>
+		<div class="tab-content mt-3">
+			<div class="tab-pane show active">
+				@if (ViewData["CurrentSessionType"]?.ToString() == "Semi-Private")
+				{
+					@Html.Partial("_SessionTableSemi", Model.Where(s => s.SessionType.Name == "Semi-Private"))
+				}
+				else
+				{
+					@Html.Partial("_SessionTable", Model)
+				}
+			</div>
 		</div>
 	</div>
 
 	<!-- Navigations-->
-	<div class="tab-content mt-3">
-		<div class="tab-pane show active">
-			@if (ViewData["CurrentSessionType"]?.ToString() == "Semi-Private")
-			{
-				@Html.Partial("_SessionTableSemi", Model.Where(s => s.SessionType.Name == "Semi-Private"))
-			}
-			else
-			{
-				@Html.Partial("_SessionTable", Model)
-			}
-		</div>
-	</div>
+
 	<partial name="_PagingNavBar" />
 	<!--success toast  messager-->
 	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
@@ -294,6 +326,7 @@
 		}
 		});
 
+
 				// Wait for DOM
 		document.addEventListener('DOMContentLoaded', function () {
 			document.querySelectorAll('.btn-check').forEach(btn => {
@@ -311,6 +344,15 @@
 					}
 				});
 			});
+		});
+
+
+				//For archive checkbox
+		const checkbox = document.getElementById('btn-check-archived');
+		checkbox.addEventListener('change', () => {
+			const url = new URL(window.location.href);
+			url.searchParams.set('showArchived', checkbox.checked);
+			window.location.href = url;
 		});
 	</script>
 }
