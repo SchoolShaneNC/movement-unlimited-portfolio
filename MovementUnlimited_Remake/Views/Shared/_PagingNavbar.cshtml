@@ -9,7 +9,10 @@
 			endDate = ViewData["endDate"],
 			sortField = ViewData["sortField"],
 			sortDirection = ViewData["sortDirection"],
-			sessionType = ViewData["CurrentSessionType"]
+			sessionType = ViewData["CurrentSessionType"],
+			status = ViewData["CurrentStatus"],
+			showArchived = (ViewData["ShowArchived"] ?? false),
+			showSemiPrivate = ViewData["SemiPrivateSolo"]
 		};
 
 		if (Model.TotalPages == 0)

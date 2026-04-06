@@ -3,6 +3,10 @@
 @{
 	MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
 }
+<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
+<input type="hidden" name="sessionType" value="@ViewData["CurrentSessionType"]" />
+<input type="hidden" name="status" value="@ViewData["CurrentStatus"]" />
 <table class="table table-striped mt-2 rounded overflow-hidden">
     <thead class="border-2 border-opacity-75">
         <tr>
@@ -66,6 +70,7 @@
             {
                 foreach (var s in sessionsInGroup.Where(s => s.ClientID == (int)ViewData["ClientID"]))
                 {
+                    @if (s.ClientID == client.ID) { 
                     <tr>
                         <td>@s.SessionDate.ToString("yyyy-MM-dd")</td>
                         <td>@s.Client.SummaryName</td>
@@ -87,6 +92,7 @@
                             }
                         </td>
                     </tr>
+                    }
                 }
             }
         }
