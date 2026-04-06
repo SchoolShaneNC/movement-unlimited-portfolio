@@ -64,6 +64,13 @@
                                 Sessions
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link @IsActive("Index", "Report")"
+                               asp-controller="Report" asp-action="Index">
+                                Reports
+                            </a>
+                        </li>
+                     
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
