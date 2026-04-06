@@ -17,6 +17,9 @@
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 	<input type="hidden" name="clientID" value="@client.ID" />
 	<input type="hidden" name="sessionType" value="@ViewData["CurrentSessionType"]" />
+	<input type="hidden" name="status" value="@ViewData["CurrentStatus"]" />
+	<input type="hidden" name="isSemiPrivate" value="@ViewData["SemiPrivateSolo"]" />
+
 	<div class="row">
 		<div class="col">
 			<div class="form-horizontal mb-3">
@@ -96,6 +99,7 @@
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
 				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "All" ? "active" : "")">
 					All
@@ -107,6 +111,7 @@
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
 				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Physio" ? "active" : "")">
 					Physio
@@ -118,6 +123,7 @@
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
 				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Private" ? "active" : "")">
 					Private
@@ -128,6 +134,7 @@
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
 				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-primary px-4 @(ViewData["CurrentSessionType"]?.ToString() == "Semi-Private" ? "active" : "")">
 					Semi-Private
@@ -146,6 +153,7 @@
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
 				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
 					Complete
@@ -159,6 +167,7 @@
 				   asp-route-endDate="@Context.Request.Query["endDate"]"
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
 				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-danger px-4 @(ViewData["CurrentStatus"]?.ToString() == "Incomplete" ? "active" : "")">
 					Incomplete

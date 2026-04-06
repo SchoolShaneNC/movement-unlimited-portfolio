@@ -32,23 +32,22 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // GET: ClientSession
-        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton, 
-            string? sessionType, string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
+        public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton,
+            string? sessionType, string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false, bool showSemiPrivate = false)
         {
-            // 1️⃣ Get all semi-private group IDs for this client
+            // Get all semi-private group IDs for this client
             var semiPrivateGroupIDs = await _context.Sessions
                 .Where(s => s.ClientID == clientID && s.SessionType.Name == "Semi-Private")
                 .Select(s => s.GroupID)
                 .Distinct()
                 .ToListAsync();
 
-            // 2️⃣ Get all sessions for this client OR any sessions in the same semi-private groups
+            // Get all sessions for this client OR any sessions in the same semi-private groups
             var sessions = _context.Sessions
                 .Include(s => s.Client)
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
-                .Where(s => s.ClientID == clientID
-                            || (s.SessionType.Name == "Semi-Private" && semiPrivateGroupIDs.Contains(s.GroupID)))
+                .Where(s => s.ClientID == clientID)
                 .AsNoTracking();
 
 
@@ -175,16 +174,25 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["CurrentStatus"] = status;
 
 
+            //For sessiontable
+            if (!showSemiPrivate)
+            {
+                sessions = sessions.Where(s => !(s.SessionStatus == SessionStatus.Incomplete
+                                 && s.SessionType.Name == "Semi-Private"));
+            }
+
+            ViewData["SemiPrivateSolo"] = showSemiPrivate;
+
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), page ?? 1, pageSize);
 
-            ViewBag.SemiPrivateGroups = pagedData
-                .Where(s => s.SessionType.Name == "Semi-Private")
-                .GroupBy(s => s.GroupID)
-                .Select(g => g.ToList())
-                .ToList();
+            //ViewBag.SemiPrivateGroups = pagedData
+            //    .Where(s => s.SessionType.Name == "Semi-Private")
+            //    .GroupBy(s => s.GroupID)
+            //    .Select(g => g.ToList())
+            //    .ToList();
 
             return View(pagedData);
 
