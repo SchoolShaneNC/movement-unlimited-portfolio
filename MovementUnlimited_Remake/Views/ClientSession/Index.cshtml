@@ -262,22 +262,80 @@
 							</span>
 							to view all session information.
 						</li>
+
 						<li>
-							Click the filter buttons to filter through session type records:
+							Click
+							<span class="btn btn-filter btn-sm px-2 py-1" style="pointer-events:none;">
+								<i class="bi bi-clipboard2-pulse-fill"></i>
+							</span>
+							to view google drive with medical history records.
+						</li>
+
+						<li>
+							Click
+							<span class="btn btn-primary btn-sm" style="pointer-events:none;">
+								<i class="bi bi-upload"></i> Import
+							</span>
+							to upload data (e.g., Excel files).
+						</li>
+
+						<li>
+							Click the filter buttons to filter through the session table:
 							<div class="col mt-2">
-								<!-- Button group -->
-								<div class="btn-group" role="group" style="pointer-events:none;">
-									<input type="radio" class="btn-check" name="filter" id="btn-all" checked>
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-all">All</label>
+								<!-- Button group for filter session types-->
+								<div role="group">
+									<div class="btn-group mt-2" role="group">
+										<button type="button" class="btn btn-outline-primary btn-sm active" data-filter="all">All</button>
+										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="physio">Physio</button>
+										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="private">Private</button>
+										<button type="button" class="btn btn-outline-primary btn-sm" data-filter="semi">Semi-Private</button>
+									</div>
+									<div class="btn-group mt-2" role="group">
+										<button type="button" class="btn btn-outline-success btn-sm" data-filter="complete">Complete</button>
+										<button type="button" class="btn btn-outline-danger btn-sm" data-filter="incomplete">Incomplete</button>
+									</div>
+									<div class="btn-group mt-2" role="group">
+										<button type="button" class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill btn-sm"
+												id="archive-label" data-filter="archives">
+											Show Archives
+										</button>
+									</div>
+									<div class="mt-3 me-5 p-3 border rounded bg-light" id="filterContent">
+										<div class="filter-item" data-type="all">
+											<strong>All Sessions</strong>
+											<p class="mb-0">Shows all available session types.</p>
+										</div>
 
-									<input type="radio" class="btn-check" name="filter" id="btn-physio">
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-physio">Physio</label>
+										<div class="filter-item d-none" data-type="physio">
+											<strong>Physio Sessions</strong>
+											<p class="mb-0">Displays physiotherapy-related sessions only.</p>
+										</div>
 
-									<input type="radio" class="btn-check" name="filter" id="btn-private">
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-private">Private</label>
+										<div class="filter-item d-none" data-type="private">
+											<strong>Private Sessions</strong>
+											<p class="mb-0">One-on-one personal training sessions.</p>
+										</div>
 
-									<input type="radio" class="btn-check" name="filter" id="btn-semi">
-									<label class="btn btn-outline-primary px-4 btn-sm" for="btn-semi">Semi-Private</label>
+										<div class="filter-item d-none" data-type="semi">
+											<strong>Semi-Private Sessions</strong>
+											<p class="mb-0">A grouped session with two clients.</p>
+										</div>
+
+										<div class="filter-item d-none" data-type="complete">
+											<strong>Completed Sessions</strong>
+											<p class="mb-0">Sessions that are complete.</p>
+										</div>
+
+										<div class="filter-item d-none" data-type="incomplete">
+											<strong>Incomplete Sessions</strong>
+											<p class="mb-0">Sessions that pending for completion.</p>
+										</div>
+
+										<div class="filter-item d-none" data-type="archives">
+											<strong>Show Archives</strong>
+											<p class="mb-0">Sessions are archived once they reach 10 years old.</p> 
+										</div>
+									</div>
 								</div>
 							</div>
 						</li>
@@ -437,5 +495,31 @@
 		// Initial button state on page load
 		updateStatusButtons(@(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "true" : "false"));
 
+		//HELP FILTER
+		const buttons = document.querySelectorAll(".btn-group button");
+		const items = document.querySelectorAll(".filter-item");
+
+		buttons.forEach(button => {
+		  button.addEventListener("click", function () {
+
+			buttons.forEach(btn => btn.classList.remove("active"));
+
+			this.classList.add("active");
+
+			const filter = this.getAttribute("data-filter");
+
+			items.forEach(item => {
+			  const type = item.getAttribute("data-type");
+
+			  if (filter === "all" && type === "all") {
+				item.classList.remove("d-none");
+			  } else if (type === filter) {
+				item.classList.remove("d-none");
+			  } else {
+				item.classList.add("d-none");
+			  }
+			});
+		  });
+		});
 	</script>
 }

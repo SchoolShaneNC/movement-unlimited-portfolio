@@ -528,6 +528,9 @@ table tbody tr {
             box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
         }
 
+#archive-label::before {
+    margin-right: 0.5rem;
+}
 
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
 @media (max-width: 576px) {
