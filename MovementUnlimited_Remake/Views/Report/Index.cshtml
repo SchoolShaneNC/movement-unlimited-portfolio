@@ -67,11 +67,9 @@
     <div class="row mb-4">
 
         <!-- Big Total Sessions Card -->
-        <div class="col-md-6">
+        <div class="col-md-5">
             <div class="summary-card h-100 d-flex flex-column">
-                <h2>Total Sessions</h2>
-                <p class="display-3">@Model.TotalSessions</p>
-
+                <h2>Total Sessions: @Model.TotalSessions</h2>
                 <div class="mt-auto">
                     <h5>Breakdown:</h5>
                     @foreach (var kvp in Model.SessionTypeCounts)
@@ -84,7 +82,7 @@
         </div>
 
         <!-- Smaller 2x2 Cards -->
-        <div class="col-md-6">
+        <div class="col-md-7">
             <div class="row g-3">
 
                 <!-- Top Days -->
@@ -131,12 +129,32 @@
                             View All
                         </button>
                         <div class="collapse mt-2" id="allMonths">
-                            @foreach (var month in Model.AllTopMonths)
-                            {
-                                <div class="status-row">
-                                    <span>@month.Month</span>: <span>@month.Count</span>
-                                </div>
+                            @{
+                                var months = Model.AllTopMonths.ToList();
+                                int half = (int)Math.Ceiling(months.Count / 2.0);
                             }
+
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-6">
+                                    @for (int i = 0; i < half; i++)
+                                    {
+                                        <div class="status-row">
+                                            <span>@months[i].Month</span>: <span>@months[i].Count</span>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="col-6">
+                                    @for (int i = half; i < months.Count; i++)
+                                    {
+                                        <div class="status-row">
+                                            <span>@months[i].Month</span>: <span>@months[i].Count</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
