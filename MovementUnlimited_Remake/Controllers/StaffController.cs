@@ -136,6 +136,91 @@ namespace MovementUnlimited_Remake.Controllers
             return View(pagedData);
         }
 
+        [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> Details(int? id, int? page, int? pageSizeID,
+                    string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            string[] sortOptions = new[] { "SessionDate", "FormalName" };
+
+
+            var staff = await _context.Staffs
+                .Include(s => s.Department)
+                .Include(s => s.Sessions)
+                .ThenInclude(s => s.Client)
+                  .Include(s => s.Sessions)
+                .ThenInclude(s => s.SessionType)
+                .FirstOrDefaultAsync(s => s.ID == id);
+
+            var sessions = _context.Sessions
+                .Where(s => s.StaffID == id)
+                .Include(s => s.Staff)
+                .AsNoTracking();
+
+
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted so lets sort!
+            {
+                page = 1;//Reset back to first page when sorting or filtering
+
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+            if (sortField == "FormalName")
+            {
+                if (sortDirection == "asc")
+                {
+                    sessions = sessions
+                        .OrderBy(w => w.Client.FormalName);
+                }
+                else
+                {
+                    sessions = sessions
+                        .OrderByDescending(w => w.Client.FormalName);
+                }
+            }
+            if (sortField == "SessionDate")
+            {
+                if (sortDirection == "asc")
+                {
+                    sessions = sessions
+                        .OrderBy(w => w.SessionDate)
+                        .ThenBy(w => w.Client.FormalName);
+                }
+                else
+                {
+                    sessions = sessions
+                        .OrderByDescending(w => w.SessionDate)
+                        .ThenBy(w => w.Client.FormalName);
+                }
+            }
+
+
+            // Pass sort info to view
+            ViewData["sortField"] = sortField;
+            ViewData["sortDirection"] = sortDirection;
+
+
+            if (staff == null)
+            {
+                return NotFound();
+            }
+
+            return View(staff);
+
+
+        }
+
+
         // GET: Staff/Create
         [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult Create()
