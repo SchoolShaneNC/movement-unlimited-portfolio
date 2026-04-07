@@ -466,25 +466,50 @@
 					return;
 				}
 
-				// Autofil session
-				const autofillBtn = e.target.closest('.js-autofill-session');
-				if (autofillBtn) {
-					const i = autofillBtn.dataset.sessionIndex;
-					const prefix = `Sessions[${i}]`;
-					const set = (name, value) => {
-						const el = document.querySelector(`[name="${prefix}.${name}"]`);
-						if (!el) return;
-						if (el.type === "checkbox") el.checked = value;
-						else el.value = value;
-					};
+		// Autofil session
+		const autofillBtn = e.target.closest('.js-autofill-session');
+		if (autofillBtn) {
+			const i = autofillBtn.dataset.sessionIndex;
+			const prefix = `Sessions[${i}]`;
+			const set = (name, value) => {
+				const el = document.querySelector(`[name="${prefix}.${name}"]`);
+				if (!el) return;
+				if (el.type === "checkbox") el.checked = value;
+				else el.value = value;
+			};
 
-					// Example autofill
-					set("SessionSOAP.SubjectiveReports", "Client reports mild stiffness.");
-					set("SessionSOAP.Goals", "Improve mobility and core stability.");
-					set("SessionSOAP.Plan", "Continue progressive strengthening.");
-					set("Session.HasPosturePillow", true);
-					return;
-				}
+			// === Session SOAP Notes ===
+			set("SessionSOAP.SubjectiveReports", "Client reports mild stiffness in lower back and shoulders.");
+			set("SessionSOAP.Goals", "Improve mobility, balance, and core stability.");
+			set("SessionSOAP.Plan", "Continue progressive strengthening and posture exercises.");
+			set("SessionSOAP.ObjectiveFindings", "Core engagement: moderate difficulty maintaining neutral spine in supine exercises.");
+			set("SessionSOAP.GeneralComments", "Client is motivated and attends regularly.");
+			set("SessionSOAP.HealthHistory", "Previous lumbar strain; no recent injuries.");
+
+			// === Session Checklist ===
+			set("Session.HasNextAppointment", true);
+			set("Session.HasCommProgress", true);
+			set("Session.IsReadyToProgress", false);
+			set("Session.IsCourseCorrectionNeed", false);
+			set("Session.IsTeamConsult", true);
+			set("Session.IsReferredExternally", false);
+
+			// === Session Info ===
+			set("Session.SessionPerWeek", 2);
+			set("Session.ReferredBy", "Dr. Smith");
+
+			// === Equipment Settings ===
+			set("Session.HasTowel", true);
+			set("Session.HasPosturePillow", true);
+			set("Session.HasHeadPad", false);
+			set("Session.HasRubberPads", true);
+			set("Session.GearBar", "3");
+			set("Session.StopperSetting", "2");
+			set("Session.HeadRest", "Middle");
+			set("Session.StrapHandle", "Standard");
+
+			return;
+		}
 			});
 
 			// Helper function

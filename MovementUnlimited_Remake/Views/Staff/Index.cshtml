@@ -105,6 +105,18 @@
                     </a>
                 </th>
 
+                <th style="width: 120px;">
+                    <a asp-action="Index"
+                       asp-route-sortField="SessionTotal"
+                       asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+                       asp-route-SearchFullName="@ViewData["SearchFullName"]"
+                       asp-route-DepartmentID="@ViewData["DepartmentID"]"
+                       asp-route-SessionTotal="@ViewData["SessionTotal"]">
+
+                        @Html.DisplayNameFor(model => model.Clients)
+                    </a>
+                </th>
+
                 <th class="visually-hidden" style="width: 120px;">Actions</th>
             </tr>
         </thead>
@@ -119,9 +131,9 @@
                     <!-- Department -->
                     <td tabindex="0">@item.Department?.Name</td>
 
-
                     <td tabindex="0">@item.Sessions.Count</td>
 
+                    <td tabindex="0">@item.Clients.Count</td>
 
 
                     <!-- Actions -->
@@ -130,14 +142,14 @@
                            asp-action="Edit"
                            asp-route-id="@item.ID"
                            title="Edit Staff">
-                            <i class="bi bi-pencil-square"></i>
+                            <i class="bi bi-pencil-square"></i> Edit
                         </a>
 
                         <a class="btn btn-list shadow"
                            asp-action="Details"
                            asp-route-id="@item.ID"
                            title="View Staff Details">
-                            <i class="bi bi-person-square"></i>
+                            <i class="bi bi-person-square"></i> View
                         </a>
                     </td>
                 </tr>

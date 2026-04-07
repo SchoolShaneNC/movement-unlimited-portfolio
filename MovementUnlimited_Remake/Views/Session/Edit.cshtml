@@ -181,7 +181,7 @@
 							</div>
 							<div class="form-group">
 								<label asp-for="Session.ReferredBy" class="control-label"></label>
-								<input asp-for="Session.ReferredBy" class="form-control" disabled />
+								<input asp-for="Session.ReferredBy" class="form-control" />
 								@* <span asp-validation-for="Session.ReferredBy" class="text-danger"></span> *@
 							</div>
 							<div class="form-group">
@@ -492,17 +492,12 @@
 		   data-url="@Url.Action("Index", "Session")">
 			Back to Session List
 		</a>
-
-		<button id="editBtn"
-				type="button"
-				class="btn-back ms-auto">
-			Save Changes
-			@* 					data-bs-toggle="modal"
-						data-bs-target="#confirmCreateModal" *@
-		</button>
-		<button class="btn-back" type="button" id="autofillBtn">
-			Autofill
-		</button>
+		<div class="d-flex gap-2">
+			<button type="button" id="autofillSession" class="btn-back">Autofill</button>
+			<button id="editBtn" type="button" class="btn-back">
+				Save Changes
+			</button>
+		</div>
 		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
 			<div class="modal-dialog">
 				<div class="modal-content">
@@ -1106,41 +1101,80 @@
 				window.location.href = '@Url.Action("Index", "Session")';
 			}
 
-
 			//Autofill
-			const savedData = {
-				ongoingAmtUsed: "100",
-				insuranceCmpany: "HealthPlus",
-				coverageAmt: "500",
-				physiotherapist: "Dr. Smith",
-				coverageShared: true,
-				goals: "Improve mobility",
-				healthHistory: "No major injuries",
-				subjective: "Patient feels sore",
-				genComments: "Monitor progress",
-				objective: "Normal ROM",
-				plan: "Increase strength exercises",
-				exercise: "Leg Press",
-				spring: 3,
-				comments: "Focus on form"
-			};
+		document.getElementById('autofillSession').addEventListener('click', function () {
+			// --- Autofill checkboxes ---
+			const checkboxes = document.querySelectorAll('#collapseSessionCheck input[type="checkbox"]');
+			checkboxes.forEach(cb => {
+				switch(cb.name) {
+					case 'Session.HasNextAppointment': cb.checked = true; break;
+					case 'Session.HasCommProgress': cb.checked = true; break;
+					case 'Session.IsReadyToProgress': cb.checked = false; break;
+					case 'Session.IsCourseCorrectionNeed': cb.checked = false; break;
+					case 'Session.IsTeamConsult': cb.checked = true; break;
+					case 'Session.IsReferredExternally': cb.checked = false; break;
+					case 'Session.HasTowel': cb.checked = true; break;
+					case 'Session.HasPosturePillow': cb.checked = false; break;
+					case 'Session.HasHeadPad': cb.checked = true; break;
+					case 'Session.HasRubberPads': cb.checked = false; break;
+				}
+			});
 
-		// Autofill function
-		function autofillForm() {
-		  for (const [key, value] of Object.entries(savedData)) {
-			const el = document.getElementById(key);
-			if (!el) continue;
+			// --- Autofill text inputs ---
+			const inputs = document.querySelectorAll('input[type="text"], input[type="number"]');
+			inputs.forEach(input => {
+				switch(input.name) {
+					case 'Session.ReferredBy': input.value = "Dr. Smith"; break;
+					case 'Session.SessionPerWeek': input.value = 2; break;
+					case 'Session.OngoingAmountUsed': input.value = 5; break;
+					case 'Session.InsuranceCompany': input.value = "ABC Insurance"; break;
+					case 'Session.CoverageAmountPerYear': input.value = 1000; break;
+					case 'Session.PhysioTherapist': input.value = "John Doe"; break;
+					case 'Session.CoverageShared': input.value = "Yes"; break;
+				}
+			});
 
-			if (el.type === "checkbox") {
-			  el.checked = value;
-			} else {
-			  el.value = value;
+			// --- Autofill selects ---
+			const selects = document.querySelectorAll('select');
+			selects.forEach(sel => {
+				switch(sel.name) {
+					case 'Session.CommWithPhysio': sel.selectedIndex = 1; break;
+					case 'Session.GearBar': sel.value = "2"; break;
+					case 'Session.StopperSetting': sel.value = "1"; break;
+					case 'Session.HeadRest': sel.value = "Middle"; break;
+					case 'Session.StrapHandle': if(sel.options.length>1) sel.selectedIndex = 1; break;
+				}
+			});
+
+			// --- Autofill textareas ---
+			const textareas = document.querySelectorAll('textarea');
+			textareas.forEach(ta => {
+				switch(ta.name) {
+					case 'SessionSOAP.Goals': ta.value = "Improve core strength and flexibility"; break;
+					case 'SessionSOAP.HealthHistory': ta.value = "No major issues"; break;
+					case 'SessionSOAP.SubjectiveReports': ta.value = "Mild lower back tightness"; break;
+					case 'SessionSOAP.GeneralComments': ta.value = "Client motivated and engaged"; break;
+					case 'SessionSOAP.ObjectiveFindings': ta.value = "Good posture, mild hip tightness"; break;
+					case 'SessionSOAP.Plan': ta.value = "Focus on core stabilization exercises, 2 sessions/week"; break;
+				}
+			});
+
+			// --- Autofill first exercise row ---
+			const firstRow = document.querySelector('#collapseExerciseTable table tbody tr');
+			if(firstRow){
+				const exerciseTextarea = firstRow.querySelector('textarea[name$=".Exercise"]');
+				const springTextarea = firstRow.querySelector('textarea[name$=".Spring"]');
+				const commentsTextarea = firstRow.querySelector('textarea[name$=".Comments"]');
+				const apparatusSelect = firstRow.querySelector('select[name$=".ApparatusID"]');
+				const propSelect = firstRow.querySelector('select[name$=".PropID"]');
+
+				if(exerciseTextarea) exerciseTextarea.value = "Hundreds - classic Pilates core exercise";
+				if(springTextarea) springTextarea.value = "Medium spring resistance";
+				if(commentsTextarea) commentsTextarea.value = "Focus on controlled breathing and core engagement";
+				if(apparatusSelect) apparatusSelect.selectedIndex = 0;
+				if(propSelect) propSelect.selectedIndex = 0;
 			}
-		  }
-		}
-
-		// Attach to button
-		document.getElementById("autofillBtn").addEventListener("click", autofillForm);
+		});
 		</script>
 
 }

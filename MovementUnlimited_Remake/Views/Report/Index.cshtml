@@ -12,7 +12,18 @@
 }
 
 
-<h1 class="text-center fw-bold">Reports</h1>
+<h1 class="text-center fw-bold">Reports</h1> 
+	<!-- Export PDF Button -->
+<div class="col-auto d-flex align-items-start justify-content-end">
+	<form method="get" asp-action="ExportReportPDF" class="m-0 p-0">
+		<input type="hidden" name="StaffID" value="@Model.StaffID" />
+		<input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+		<input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+		<input type="hidden" name="sessionType" value="@Model.SessionType" />
+		<input type="hidden" name="searchClient" value="@Model.SearchClient" />
+		<button type="submit" class="btn btn-success">Export PDF</button>
+	</form>
+</div>
 <div class="report-container">
 	<div class="row">
 		<div class="col">
@@ -69,175 +80,175 @@
 							</div>
 						</div>
 					</form>
-				@*                 </div>
+					@*                 </div>
  *@            </div>
-		</div>
-		<div class="col-auto d-flex align-items-start justify-content-end">
-			<!--Help Button-->
-			@* <button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
+			</div>
+			<div class="col-auto d-flex align-items-start justify-content-end">
+				<!--Help Button-->
+				@* <button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
                     data-bs-toggle="modal" data-bs-target="#helpModal">
                 <i class="bi bi-question-circle-fill"></i> Help
             </button> *@
-		</div>
-	</div>
-	<div class="row mb-4">
-
-		<!-- Big Total Sessions Card -->
-		<div class="col-md-5">
-			<div class="summary-card h-100 d-flex flex-column">
-				<h2>Total Sessions: @Model.TotalSessions</h2>
-				<div class="mt-auto">
-					<h5>Breakdown:</h5>
-					@foreach (var kvp in Model.SessionTypeCounts)
-					{
-						<span class="badge bg-success me-1 mb-1">@kvp.Key: @kvp.Value</span>
-					}
-
-				</div>
 			</div>
 		</div>
+		<div class="row mb-4">
 
-		<!-- Smaller 2x2 Cards -->
-		<div class="col-md-7">
-			<div class="row g-3">
+			<!-- Big Total Sessions Card -->
+			<div class="col-md-5">
+				<div class="summary-card h-100 d-flex flex-column">
+					<h2>Total Sessions: @Model.TotalSessions</h2>
+					<div class="mt-auto">
+						<h5>Breakdown:</h5>
+						@foreach (var kvp in Model.SessionTypeCounts)
+						{
+							<span class="badge bg-success me-1 mb-1">@kvp.Key: @kvp.Value</span>
+						}
 
-				<!-- Top Days -->
-				<div class="col-md-6">
-					<div class="summary-card d-flex flex-column h-100">
-						<h3>Top Days</h3>
-						<div class="flex-grow-1">
-							@foreach (var day in Model.TopDays)
-							{
-								<div class="status-row">
-									<span>@day.Day</span>: <span>@day.Count</span>
-								</div>
-							}
-						</div>
-						<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-								data-bs-toggle="collapse" data-bs-target="#allDays">
-							View All
-						</button>
-						<div class="collapse mt-2" id="allDays">
-							@foreach (var day in Model.AllTopDays)
-							{
-								<div class="status-row">
-									<span>@day.Day</span>: <span>@day.Count</span>
-								</div>
-							}
-						</div>
 					</div>
 				</div>
+			</div>
 
-				<!-- Top Months -->
-				<div class="col-md-6">
-					<div class="summary-card d-flex flex-column h-100">
-						<h3>Top Months</h3>
-						<div class="flex-grow-1">
-							@foreach (var month in Model.TopMonths)
-							{
-								<div class="status-row">
-									<span>@month.Month</span>: <span>@month.Count</span>
-								</div>
-							}
+			<!-- Smaller 2x2 Cards -->
+			<div class="col-md-7">
+				<div class="row g-3">
+
+					<!-- Top Days -->
+					<div class="col-md-6">
+						<div class="summary-card d-flex flex-column h-100">
+							<h3>Top Days</h3>
+							<div class="flex-grow-1">
+								@foreach (var day in Model.TopDays)
+								{
+									<div class="status-row">
+										<span>@day.Day</span>: <span>@day.Count</span>
+									</div>
+								}
+							</div>
+							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
+									data-bs-toggle="collapse" data-bs-target="#allDays">
+								View All
+							</button>
+							<div class="collapse mt-2" id="allDays">
+								@foreach (var day in Model.AllTopDays)
+								{
+									<div class="status-row">
+										<span>@day.Day</span>: <span>@day.Count</span>
+									</div>
+								}
+							</div>
 						</div>
-						<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-								data-bs-toggle="collapse" data-bs-target="#allMonths">
-							View All
-						</button>
-						<div class="collapse mt-2" id="allMonths">
-							@{
-								var months = Model.AllTopMonths.ToList();
-								int half = (int)Math.Ceiling(months.Count / 2.0);
-							}
+					</div>
 
-							<div class="row">
-								<!-- Left Column -->
-								<div class="col-6">
-									@for (int i = 0; i < half; i++)
-									{
-										<div class="status-row">
-											<span>@months[i].Month</span>: <span>@months[i].Count</span>
-										</div>
-									}
-								</div>
+					<!-- Top Months -->
+					<div class="col-md-6">
+						<div class="summary-card d-flex flex-column h-100">
+							<h3>Top Months</h3>
+							<div class="flex-grow-1">
+								@foreach (var month in Model.TopMonths)
+								{
+									<div class="status-row">
+										<span>@month.Month</span>: <span>@month.Count</span>
+									</div>
+								}
+							</div>
+							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
+									data-bs-toggle="collapse" data-bs-target="#allMonths">
+								View All
+							</button>
+							<div class="collapse mt-2" id="allMonths">
+								@{
+									var months = Model.AllTopMonths.ToList();
+									int half = (int)Math.Ceiling(months.Count / 2.0);
+								}
 
-								<!-- Right Column -->
-								<div class="col-6">
-									@for (int i = half; i < months.Count; i++)
-									{
-										<div class="status-row">
-											<span>@months[i].Month</span>: <span>@months[i].Count</span>
-										</div>
-									}
+								<div class="row">
+									<!-- Left Column -->
+									<div class="col-6">
+										@for (int i = 0; i < half; i++)
+										{
+											<div class="status-row">
+												<span>@months[i].Month</span>: <span>@months[i].Count</span>
+											</div>
+										}
+									</div>
+
+									<!-- Right Column -->
+									<div class="col-6">
+										@for (int i = half; i < months.Count; i++)
+										{
+											<div class="status-row">
+												<span>@months[i].Month</span>: <span>@months[i].Count</span>
+											</div>
+										}
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-				</div>
 
-				<!-- Top Equipment -->
-				<div class="col-md-6">
-					<div class="summary-card d-flex flex-column h-100">
-						<h3>Top Equipment</h3>
-						<div class="flex-grow-1">
-							@foreach (var e in Model.TopEquipment.Take(5))
-							{
-								<div class="status-row">
-									<span>@e.Equipment</span>: <span>@e.Count</span>
-								</div>
-							}
-						</div>
-						<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-								data-bs-toggle="collapse" data-bs-target="#allEquipment">
-							View All
-						</button>
-						<div class="collapse mt-2" id="allEquipment">
-							@foreach (var e in Model.AllEquipment)
-							{
-								<div class="status-row">
-									<span>@e.Equipment</span>: <span>@e.Count</span>
-								</div>
-							}
+					<!-- Top Equipment -->
+					<div class="col-md-6">
+						<div class="summary-card d-flex flex-column h-100">
+							<h3>Top Equipment</h3>
+							<div class="flex-grow-1">
+								@foreach (var e in Model.TopEquipment.Take(5))
+								{
+									<div class="status-row">
+										<span>@e.Equipment</span>: <span>@e.Count</span>
+									</div>
+								}
+							</div>
+							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
+									data-bs-toggle="collapse" data-bs-target="#allEquipment">
+								View All
+							</button>
+							<div class="collapse mt-2" id="allEquipment">
+								@foreach (var e in Model.AllEquipment)
+								{
+									<div class="status-row">
+										<span>@e.Equipment</span>: <span>@e.Count</span>
+									</div>
+								}
+							</div>
 						</div>
 					</div>
-				</div>
 
-				<!-- Session Types -->
-				<div class="col-md-6">
-					<div class="summary-card d-flex flex-column h-100">
-						<h3>Session Types</h3>
-						<div class="flex-grow-1">
-							@foreach (var kvp in Model.SessionTypePercentages.Take(3))
-							{
-								<div class="status-row">
-									<span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
-								</div>
-							}
-						</div>
-						<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-								data-bs-toggle="collapse" data-bs-target="#allSessionTypes">
-							View All
-						</button>
-						<div class="collapse mt-2" id="allSessionTypes">
-							@foreach (var kvp in Model.SessionTypePercentages)
-							{
-								<div class="status-row">
-									<span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
-								</div>
-							}
+					<!-- Session Types -->
+					<div class="col-md-6">
+						<div class="summary-card d-flex flex-column h-100">
+							<h3>Session Types</h3>
+							<div class="flex-grow-1">
+								@foreach (var kvp in Model.SessionTypePercentages.Take(3))
+								{
+									<div class="status-row">
+										<span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
+									</div>
+								}
+							</div>
+							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
+									data-bs-toggle="collapse" data-bs-target="#allSessionTypes">
+								View All
+							</button>
+							<div class="collapse mt-2" id="allSessionTypes">
+								@foreach (var kvp in Model.SessionTypePercentages)
+								{
+									<div class="status-row">
+										<span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
+									</div>
+								}
+							</div>
 						</div>
 					</div>
-				</div>
 
+				</div>
 			</div>
+
 		</div>
-
 	</div>
-
 </div>
 
 <!-- Collapsible Session Table -->
-<div class="recent-section">
+@* <div class="recent-section">
 	<h2>Sessions</h2>
 
 	<div class="d-flex align-items-start mb-3">
@@ -245,15 +256,7 @@
 			Toggle Session Table
 		</button>
 
-		<!-- Export PDF Button -->
-		<form method="get" asp-action="ExportReportPDF" class="m-0 p-0">
-			<input type="hidden" name="StaffID" value="@Model.StaffID" />
-			<input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
-			<input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
-			<input type="hidden" name="sessionType" value="@Model.SessionType" />
-			<input type="hidden" name="searchClient" value="@Model.SearchClient" />
-			<button type="submit" class="btn btn-success">Export PDF</button>
-		</form>
+
 	</div>
 
 	<!-- Table -->
@@ -334,7 +337,7 @@
 			</ul>
 		</nav>
 	</div>
-</div>
+</div> *@
 <!--help modal-->
 <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
 	<div class="modal-dialog custom-modal">

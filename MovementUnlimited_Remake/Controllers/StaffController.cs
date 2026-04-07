@@ -138,87 +138,59 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Details(int? id, int? page, int? pageSizeID,
-                    string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+        public async Task<IActionResult> Details(int? id, string sortField = "SessionDate", string sortDirection = "desc")
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
-            string[] sortOptions = new[] { "SessionDate", "FormalName" };
-
-
+            // Load staff with related data
             var staff = await _context.Staffs
                 .Include(s => s.Department)
+                .Include(s => s.Clients)
                 .Include(s => s.Sessions)
-                .ThenInclude(s => s.Client)
-                  .Include(s => s.Sessions)
-                .ThenInclude(s => s.SessionType)
+                    .ThenInclude(s => s.Client)
+                .Include(s => s.Sessions)
+                    .ThenInclude(s => s.SessionType)
                 .FirstOrDefaultAsync(s => s.ID == id);
+            
+            if (staff == null) return NotFound();
 
-            var sessions = _context.Sessions
-                .Where(s => s.StaffID == id)
-                .Include(s => s.Staff)
-                .AsNoTracking();
+            // Filter only today's sessions AND exclude archived
+            var today = DateTime.Today;
+            var todaysSessions = staff.Sessions
+                .Where(s => s.SessionDate.Date == today && s.SessionStatus != SessionStatus.Archived)
+                .AsQueryable();
 
-
-            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted so lets sort!
-            {
-                page = 1;//Reset back to first page when sorting or filtering
-
-                if (sortOptions.Contains(actionButton))//Change of sort is requested
-                {
-                    if (actionButton == sortField) //Reverse order on same field
-                    {
-                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
-                    }
-                    sortField = actionButton;//Sort by the button clicked
-                }
-            }
+            // Apply sorting
             if (sortField == "FormalName")
-            {
-                if (sortDirection == "asc")
-                {
-                    sessions = sessions
-                        .OrderBy(w => w.Client.FormalName);
-                }
-                else
-                {
-                    sessions = sessions
-                        .OrderByDescending(w => w.Client.FormalName);
-                }
-            }
-            if (sortField == "SessionDate")
-            {
-                if (sortDirection == "asc")
-                {
-                    sessions = sessions
-                        .OrderBy(w => w.SessionDate)
-                        .ThenBy(w => w.Client.FormalName);
-                }
-                else
-                {
-                    sessions = sessions
-                        .OrderByDescending(w => w.SessionDate)
-                        .ThenBy(w => w.Client.FormalName);
-                }
-            }
+                todaysSessions = sortDirection == "asc"
+                    ? todaysSessions.OrderBy(s => s.Client.FormalName)
+                    : todaysSessions.OrderByDescending(s => s.Client.FormalName);
+            else // SessionDate
+                todaysSessions = sortDirection == "asc"
+                    ? todaysSessions.OrderBy(s => s.SessionDate).ThenBy(s => s.Client.FormalName)
+                    : todaysSessions.OrderByDescending(s => s.SessionDate).ThenBy(s => s.Client.FormalName);
 
+            // Build the RecentSessionVM
+            var recentSessionVM = new RecentSessionVM
+            {
+                TotalClients = staff.Clients.Count,
+                TotalSessions = staff.Sessions.Count,
+                CompletedSessions = staff.Sessions.Count(s => s.SessionStatus == SessionStatus.Completed),
+                IncompleteSessions = staff.Sessions.Count(s => s.SessionStatus == SessionStatus.Incomplete),
+                ArchivedSessions = staff.Sessions.Count(s => s.SessionStatus == SessionStatus.Archived),
+                RecentSessions = todaysSessions.ToList() // filtered sessions
+            };
 
-            // Pass sort info to view
+            var viewModel = new StaffStatsVM
+            {
+                Staff = staff,
+                RecentSessionVM = recentSessionVM
+            };
+
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
-
-            if (staff == null)
-            {
-                return NotFound();
-            }
-
-            return View(staff);
-
-
+            return View(viewModel);
         }
 
         // GET: Staff/Create

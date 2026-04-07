@@ -24,5 +24,8 @@ namespace MovementUnlimited_Remake.ViewModels
         [Display(Name = "Archive Sessions")]
         public int ArchivedSessions { get; set; }
 
+        [Display(Name = "Today's Sessions")]
+        public int SessionsToday { get; set; }
+
     }
 }

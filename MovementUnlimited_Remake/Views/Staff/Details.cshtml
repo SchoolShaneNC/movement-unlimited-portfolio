@@ -1,14 +1,25 @@
-﻿@model MovementUnlimited_Remake.Models.Staff
+﻿@model MovementUnlimited_Remake.ViewModels.StaffStatsVM
 
 @{
+    var today = DateTime.Today;
+    var normalSessions = Model.RecentSessionVM.RecentSessions
+        .Where(s => s.SessionType.Name != "Semi-Private" && s.SessionStatus != SessionStatus.Archived && s.SessionDate.Date == today)
+        .ToList();
+
+    // Filter semi-private sessions for the separate table
+    var semiPrivateSessions = Model.RecentSessionVM.RecentSessions
+        .Where(s => s.SessionType.Name == "Semi-Private" && s.SessionStatus != SessionStatus.Archived && s.SessionDate.Date == today)
+        .ToList();
+
     MovementUnlimited_Remake.Models.Staff staff = (MovementUnlimited_Remake.Models.Staff)ViewBag.Staff;
     <div class="mt-3 mb-4">
         <div class="col">
-            <h3 class="mb-0">
-                @Model.FormalName | @Model.Department.Name
-            </h3>
+            <div class="mb-0">
+                <h3>@Model.Staff.FormalName | @Model.Staff.Department?.Name</h3>
+            </div>
         </div>
     </div>
+    @await Html.PartialAsync("_StaffStats", Model.RecentSessionVM)
 
     ViewData["Title"] = "Staff Details";
 
@@ -22,63 +33,89 @@
     <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
     <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 
-    <table class="table table-striped mt-4 rounded overflow-hidden">
+    <h4 class="mt-5">Today's Sessions</h4>
+    <table class="table table-striped">
         <thead class="border-2 border-opacity-75">
             <tr>
-                <th>
-                    @*    <a asp-action="Details"
-                       asp-route-id="@Model.ID"
-                       asp-route-sortField="SessionDate"
-                       asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                    </a> *@
-
-                    @Html.DisplayNameFor(model => model.Sessions.First().SessionDate)
-
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Sessions.First().Client)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Sessions.First().SessionType)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Sessions.First().SessionStatus)
-                </th>
-                <th></th>
+                <th style="width: 140px;">Date</th>
+                <th style="width: 140px;">Client(s)</th>
+                <th style="width: 140px;">Session Type</th>
+                <th style="width: 140px;">Staff</th>
+                <th style="width: 200px;">Status</th>
+                <th style="width: 240px;"></th>
             </tr>
         </thead>
         <tbody>
-            @foreach (var session in Model.Sessions)
+            @if (Model.RecentSessionVM.RecentSessions.Any())
             {
-                <tr class="table-row-focus">
-                    <td>
-                        @Html.DisplayFor(modelItem => session.SessionDate)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => session.Client.SummaryName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => session.SessionType.Name)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => session.SessionStatus)
-                    </td>
-                    <td class="text-end pe-4">
-                        <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
-                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-                            <i class="bi bi-pencil-square"></i> Edit
-                        </a>
-                        <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
-                           data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-                            <i class="bi bi-person-square"></i> Details
-                        </a>
-                    </td>
-                </tr>
+                var today = DateTime.Today;
+
+                // Regular sessions (non semi-private)
+                var regularSessions = Model.RecentSessionVM.RecentSessions
+                    .Where(s => s.SessionType.Name != "Semi-Private"
+                                && s.SessionDate.Date == today);
+
+                foreach (var session in regularSessions)
+                {
+                    <tr>
+                        <td>@session.SessionDate.ToString("MM/dd/yyyy")</td>
+                        <td>@session.Client.SummaryName</td>
+                        <td>@session.SessionType.Name</td>
+                        <td>@session.Staff.FormalName</td>
+                        <td>@Html.DisplayFor(modelItem => session.SessionStatus)</td>                        
+                        <td class="text-end pe-4">
+                            <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+                                <i class="bi bi-person-square"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+                // Semi-private sessions grouped by GroupID
+                var semiPrivateGroups = Model.RecentSessionVM.RecentSessions
+                    .Where(s => s.SessionType.Name == "Semi-Private"
+                                && s.SessionDate.Date == today)
+                    .GroupBy(s => s.GroupID);
+
+                foreach (var group in semiPrivateGroups)
+                {
+                    var sessionsInGroup = group.ToList();
+                    <tr>
+                        <td>@sessionsInGroup[0].SessionDate.ToString("MM/dd/yyyy")</td>
+                        <td>
+                            @foreach (var s in sessionsInGroup)
+                            {
+                                @s.Client.SummaryName <br />
+                            }
+                        </td>
+                        <td>@sessionsInGroup[0].SessionType.Name</td>
+                        <td>@sessionsInGroup[0].Staff.FormalName</td>
+                        <td>
+                            @foreach (var s in sessionsInGroup)
+                            {
+                                @Html.DisplayFor(modelItem => s.SessionStatus) <br />
+                            }
+                        </td>
+                        <td class="text-end pe-4">
+                            <a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" 
+                               asp-action="Edit" asp-route-id="@sessionsInGroup[0].GroupID"
+                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                        </td>
+                    </tr>
+                }
             }
         </tbody>
     </table>
-    <div>
+
+    <div class="mt-4">
         <a asp-action="Index" class="btn-back"
-           data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to Prev Page">Back to Staff List</a>
+           data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to Previous Page">Back to Staff List</a>
     </div>
 </form>

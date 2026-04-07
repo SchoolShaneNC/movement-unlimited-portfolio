@@ -179,10 +179,10 @@ label.required::after {
     width: 95px;
 }
 
-    .btn-list:hover {
-        background-color: #ffffff;
-        border: 1.5px solid #000000;
-    }
+.btn-list:hover {
+    background-color: #ffffff;
+    border: 1.5px solid #000000;
+}
 
 .btn-filter,
 .btn-back,
@@ -645,9 +645,9 @@ table tbody tr {
         max-height: 4rem;
     }
 
-    .btn-list {
+/*    .btn-list {
         width: 120px;
-    }
+    }*/
 }
 
 
