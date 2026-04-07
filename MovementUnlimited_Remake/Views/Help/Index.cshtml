@@ -4,10 +4,11 @@
     ViewData["Title"] = "Help";
 }
 
-<h1 class="text-center fw-bold">Help Page</h1>
-<p class="text-center">
-    Here you’ll find answers to common questions, step-by-step guides, and tips to get the most out of our platform.
+<h1 class="text-center fw-bold mb-2">Help Center</h1>
+<p class="text-center text-muted mb-4">
+    Quick guides, FAQs, and tips to help you use the system efficiently.
 </p>
+<!--GETTING STARTED-->
 <div class="accordion shadow-sm my-3" id="accordionStarted">
     <div class="accordion-item">
         <div>
@@ -23,7 +24,12 @@
                 <div class="row">
                     <div class="col-md-6">
                         <p><strong>How do I log in?</strong></p>
-                        <p>Enter your username and password on the login page, then click <strong>Login</strong>.</p>
+                        <ul>
+                            <li>Go to the login page</li>
+                            <li>Enter your PIN</li>
+                            <li>Click <strong>Sign-In</strong></li>
+                        </ul>
+                        @*   <p>Enter PIN on the login page, then click <strong>Sign-In</strong>.</p> *@
                     </div>
                     <div class="col-md-6">
                         <p><strong>What can I do after logging in?</strong></p>
@@ -34,6 +40,7 @@
         </div>
     </div>
 </div>
+<!--NAVIATING THE APP-->
 <div class="accordion shadow-sm my-3" id="accordionNav">
     <div class="accordion-item">
         <h2 class="accordion-header">
@@ -66,6 +73,7 @@
         </div>
     </div>
 </div>
+<!--BUTTONS AND ICONS-->
 <div class="accordion shadow-sm my-3" id="accordionBtn">
     <div class="accordion-item">
         <h2 class="accordion-header">
@@ -129,15 +137,56 @@
                             </li>
                         </ul>
                     </div>
-
                 </div>
             </div>
         </div>
     </div>
 </div>
+<!--IMPORTING-->
+<div class="accordion shadow-sm my-3" id="accordionImp">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button help-header collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseImp">
+                <i class="bi bi-compass me-2"></i> Importing and Exporting Files
+            </button>
+        </h2>
+        <div id="collapseImp" class="accordion-collapse collapse">
+            <div class="accordion-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="fw-bold">Importing Excel Files:</p>
+                        <ul class="ps-3">
+                            <li class="mb-2">Go to <strong>Clients</strong> -> Click <strong>Details</strong> -> Click <strong>Choose File</strong></li>
+                            <li class="mb-2">Chooose file/s from your local computer.</li>
+                            <li class="mb-2">Click <strong>Import</strong> to upload the file in the system.</li>
+                        </ul>
+
+                        <p class="mt-2"><i>Note: You can upload one or more files in the system.</i></p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="fw-bold">Exporting Excel Summary of All Sessions:</p>
+                        <ul class="ps-3">
+                            <li class="mb-2">Go to <strong>Sessions</strong> -> Click <strong>Download</strong> button.</li>
+                        </ul>
+                        <hr />
+                        <p class="fw-bold mt-2">Exporting PDF Individual Session Summary:</p>
+                        <ul class="ps-3">
+                            <li class="mb-2">Go to <strong>Clients</strong> -> Click <strong>Details</strong> button</li>
+                            <li class="mb-2">In the table, click <strong>Details</strong> -> Click <strong>Export</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--FAQS-->
 @if (User.IsInRole("Admin"))
 {
-    <a asp-action="Create" class="btn btn-success ms-2">+ Add Help</a>
+    <a asp-action="Create" class="btn btn-success ms-2">+ Add FAQs</a>
 }
 <div class="accordion shadow-sm my-3" id="accordionFAQ">
     <div class="accordion-item">
@@ -148,7 +197,6 @@
                     data-bs-target="#collapseFAQ">
                 <i class="bi bi-question-lg me-2"></i> FAQs
             </button>
-
         </h2>
         <div id="collapseFAQ" class="accordion-collapse collapse show">
             <div class="accordion-body p-0">
@@ -157,7 +205,7 @@
                     {
                         <div class="accordion-item">
                             <h2 class="accordion-header">
-                                <button class="accordion-button collapsed show"
+                                <button class="accordion-button show"
                                         type="button"
                                         data-bs-toggle="collapse"
                                         data-bs-target="#faq@help.Id">
@@ -174,8 +222,7 @@
                                             <a asp-action="Edit" asp-route-id="@help.Id" class="btn btn-primary me-2">
                                                 <i class="bi bi-pencil-square"></i> Edit
                                             </a>
-                                            <a asp-action="Delete" asp-route-id="@help.Id" class="btn btn-danger"
-                                            onclick="return confirm('Are you sure you want to delete this FAQ?');">
+                                            <a asp-action="Delete" asp-route-id="@help.Id" class="btn btn-danger">
                                                 <i class="bi bi-trash"></i> Delete
                                             </a>
                                         </div>
@@ -189,6 +236,7 @@
         </div>
     </div>
 </div>
-<p class="text-center text-muted mt-4">
+@* <p class="text-center text-muted mt-4">
     Still need help? Contact your system administrator for further assistance.
 </p>
+ *@

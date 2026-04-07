@@ -1,7 +1,7 @@
 ﻿@model MovementUnlimited_Remake.Models.Help
 
 @{
-    ViewData["Title"] = "Edit Help";
+    ViewData["Title"] = "Create Help";
 
     ViewData["BreadcrumbParentText"] = "Help";
     ViewData["BreadcrumbParentController"] = "Help";
@@ -19,8 +19,8 @@
 
             <div class="form-group mb-3">
                 <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger" placeholder="Enter help title here"></span>
+                <input asp-for="Title" class="form-control" placeholder="Enter title here" />
+                <span asp-validation-for="Title" class="text-danger"></span>
             </div>
 
             <div class="form-group mb-3">
@@ -28,22 +28,22 @@
                 <textarea asp-for="Description"
                           class="form-control"
                           rows="10"
-                          placeholder="Enter help content here"></textarea>
+                          placeholder="Enter content here"></textarea>
                 <span asp-validation-for="Description" class="text-danger"></span>
             </div>
 
             <div class="form-group d-flex">
-                <a class="btn btn-back" asp-action="Index">Back to List</a>
+                <a class="btn btn-back" asp-action="Index">Back to Help Page</a>
 
-          @*       <button type="button"
-                        class="btn btn-primary ms-auto"
+                <button type="button"
+                        class="btn btn-table ms-auto"
                         data-bs-toggle="modal"
-                        data-bs-target="#confirmSaveModal">
-                    Save
-                </button> *@
+                        data-bs-target="#confirmCreateModal">
+                    Create
+                </button>
             </div>
 
-            <div class="modal fade" id="confirmSaveModal" tabindex="-1">
+            <div class="modal fade" id="confirmCreateModal" tabindex="-1">
                 <div class="modal-dialog">
                     <div class="modal-content">
 
@@ -67,11 +67,9 @@
                                 Yes, Create
                             </button>
                         </div>
-
                     </div>
                 </div>
             </div>
-
         </form>
     </div>
 </div>

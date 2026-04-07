@@ -176,7 +176,7 @@ label.required::after {
     text-decoration: none;
     border: 1.5px solid #a2d45e;
     background-color: #ffffff;
-    width: 80px;
+    width: 95px;
 }
 
     .btn-list:hover {
@@ -292,7 +292,7 @@ table tbody tr {
 
 /* William changes to fix drop down*/
 
-.select2-container--default .select2-selection--single {
+/*.select2-container--default .select2-selection--single {
     border-width: 1px;
     border-color: black;
     border: 1px solid black;
@@ -306,7 +306,39 @@ table tbody tr {
 .select2-container--default .select2-selection__arrow {
     height: 36px;
 }
+*/
+.select2-container {
+    width: 100% !important;
+}
 
+.select2-container--default .select2-selection--single {
+    height: 38px !important;
+    border: 1px solid black !important;
+    border-radius: 0.375rem !important;
+    padding: .375rem .75rem;
+    display: flex;
+    align-items: center;
+}
+
+
+/* Text alignment */
+.select2-container--default .select2-selection__rendered {
+    padding: 0 !important;
+    line-height: 1.5 !important;
+}
+
+/* Arrow alignment */
+.select2-container--default .select2-selection__arrow {
+    top: 5px !important;
+    right: 10px;
+
+}
+
+/* Focus (Bootstrap-like) */
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
+}
 /* Focus state like Bootstrap */
 .select2-container--default.select2-container--focus .select2-selection--single {
     border-color: #86b7fe;
@@ -531,6 +563,7 @@ table tbody tr {
 #archive-label::before {
     margin-right: 0.5rem;
 }
+
 
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
 @media (max-width: 576px) {
