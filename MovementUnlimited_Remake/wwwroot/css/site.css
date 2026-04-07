@@ -644,6 +644,10 @@ table tbody tr {
         min-width: 4rem;
         max-height: 4rem;
     }
+
+    .btn-list {
+        width: 120px;
+    }
 }
 
 
