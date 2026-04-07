@@ -392,22 +392,37 @@
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
 	<script>
-		document.getElementById("confirmSubmit").addEventListener("click", function () {
-			sessionStorage.setItem("toastMessage", "Session updated successfully!");
-		});
 		$(document).ready(function () {
-			var validator = $("form").validate({
-				ignore: []
-			});
+
+			// Validation
+			var validator = $("form").validate({ ignore: [] });
 
 			$('.select2').select2({
 				width: '100%',
 				placeholder: "Search"
-			}).on('change', function () {
-				$(this).valid();
+			}).on('change', function () { $(this).valid(); });
+
+			let isDirty = false;
+			const formElements = document.querySelectorAll('#editForm input, #editForm select, #editForm textarea');
+			formElements.forEach(el => {
+				el.addEventListener('change', () => { isDirty = true; });
+				el.addEventListener('input', () => { isDirty = true; });
 			});
 
-			document.addEventListener("click", function (e) {
+			document.addEventListener('click', function (e) {
+				// Handle links with dirty check
+				const link = e.target.closest('a');
+				if (link && isDirty) {
+					e.preventDefault();
+					const modal = new bootstrap.Modal(document.getElementById('confirmBackModal'));
+					modal.show();
+					document.getElementById('confirmBackBtn').onclick = () => {
+						window.location.href = link.href;
+					};
+					return;
+				}
+
+				// Add exercise
 				if (e.target.matches("[id^='addExerciseRow_']")) {
 					const sessionIndex = e.target.id.split("_")[1];
 					const tableBody = document.querySelector(`#exerciseTable_${sessionIndex} tbody`);
@@ -440,24 +455,45 @@
 						<td><textarea name="Sessions[${sessionIndex}].SessionExercises[${index}].Comments" class="form-control"></textarea></td>
 						<td><button type="button" class="btn btn-danger btn-md btn-delete-exercise">Delete</button></td>
 					`;
-
 					tableBody.appendChild(newRow);
 					window.exerciseIndex[sessionIndex]++;
+					return;
 				}
-			});
 
-			document.addEventListener("click", function (e) {
+				// Delete Exercise
 				if (e.target.closest(".btn-delete-exercise")) {
 					e.target.closest("tr").remove();
+					return;
+				}
+
+				// Autofil session
+				const autofillBtn = e.target.closest('.js-autofill-session');
+				if (autofillBtn) {
+					const i = autofillBtn.dataset.sessionIndex;
+					const prefix = `Sessions[${i}]`;
+					const set = (name, value) => {
+						const el = document.querySelector(`[name="${prefix}.${name}"]`);
+						if (!el) return;
+						if (el.type === "checkbox") el.checked = value;
+						else el.value = value;
+					};
+
+					// Example autofill
+					set("SessionSOAP.SubjectiveReports", "Client reports mild stiffness.");
+					set("SessionSOAP.Goals", "Improve mobility and core stability.");
+					set("SessionSOAP.Plan", "Continue progressive strengthening.");
+					set("Session.HasPosturePillow", true);
+					return;
 				}
 			});
 
+			// Helper function
 			function validateTab(tabId) {
 				let isValid = true;
 				$(`#${tabId}`).find('input, select, textarea').each(function () {
 					if (!$(this).valid()) {
 						isValid = false;
-						return false; // break early
+						return false;
 					}
 				});
 				return isValid;
@@ -476,86 +512,83 @@
 				let value = el.value || "";
 				return value.length > 100 ? value.substring(0, 100) + "..." : value;
 			}
-		function fillSummary() {
-			const clients = [
-				{ index: 0, prefix: 'c1' },
-				{ index: 1, prefix: 'c2' }
-			];
 
-			clients.forEach(({ index, prefix }) => {
-				// Session Info
-				safeSet(`${prefix}Client`, getText(`[name='Sessions[${index}].Session.ClientID']`));
-				safeSet(`${prefix}Staff`, getText(`[name='Sessions[${index}].Session.StaffID']`));
-				safeSet(`${prefix}Date`, getText(`[name='Sessions[${index}].Session.SessionDate']`));
-				safeSet(`${prefix}SessionType`, getText(`[name='Sessions[${index}].Session.SessionTypeID']`));
+			function fillSummary() {
+				const clients = [
+					{ index: 0, prefix: 'c1' },
+					{ index: 1, prefix: 'c2' }
+				];
 
-				// Admin
-				safeSet(`${prefix}Note`, getText(`[name='Sessions[${index}].Session.AdminNote']`));
-				safeSet(`${prefix}Initial`, getText(`[name='Sessions[${index}].Session.AdminInitial']`));
-				safeSet(`${prefix}Paid`, getText(`[name='Sessions[${index}].Session.IsPaid']`));
-				safeSet(`${prefix}Cancelled`, getText(`[name='Sessions[${index}].Session.IsCancelled']`));
+				clients.forEach(({ index, prefix }) => {
+					// Session Info
+					safeSet(`${prefix}Client`, getText(`[name='Sessions[${index}].Session.ClientID']`));
+					safeSet(`${prefix}Staff`, getText(`[name='Sessions[${index}].Session.StaffID']`));
+					safeSet(`${prefix}Date`, getText(`[name='Sessions[${index}].Session.SessionDate']`));
+					safeSet(`${prefix}SessionType`, getText(`[name='Sessions[${index}].Session.SessionTypeID']`));
 
-				// Checklist
-				safeSet(`${prefix}NextAppt`, getText(`[name='Sessions[${index}].Session.HasNextAppointment']`));
-				safeSet(`${prefix}Progress`, getText(`[name='Sessions[${index}].Session.IsReadyToProgress']`));
-				safeSet(`${prefix}CorrectNeeded`, getText(`[name='Sessions[${index}].Session.IsCourseCorrectionNeed']`));
-				safeSet(`${prefix}TeamConsult`, getText(`[name='Sessions[${index}].Session.IsTeamConsult']`));
-				safeSet(`${prefix}ReferredExt`, getText(`[name='Sessions[${index}].Session.IsReferredExternally']`));
-				safeSet(`${prefix}ReferredBy`, getText(`[name='Sessions[${index}].Session.ReferredBy']`));
-				safeSet(`${prefix}Sessions`, getText(`[name='Sessions[${index}].Session.SessionPerWeek']`));
+					// Admin
+					safeSet(`${prefix}Note`, getText(`[name='Sessions[${index}].Session.AdminNote']`));
+					safeSet(`${prefix}Initial`, getText(`[name='Sessions[${index}].Session.AdminInitial']`));
+					safeSet(`${prefix}Paid`, getText(`[name='Sessions[${index}].Session.IsPaid']`));
+					safeSet(`${prefix}Cancelled`, getText(`[name='Sessions[${index}].Session.IsCancelled']`));
 
-				// SOAP
-				safeSet(`${prefix}Goals`, getText(`[name='Sessions[${index}].SessionSOAP.Goals']`));
-				safeSet(`${prefix}MedHistory`, getText(`[name='Sessions[${index}].SessionSOAP.HealthHistory']`));
-				safeSet(`${prefix}Subjective`, getText(`[name='Sessions[${index}].SessionSOAP.SubjectiveReports']`));
-				safeSet(`${prefix}GenComments`, getText(`[name='Sessions[${index}].SessionSOAP.GeneralComments']`));
-				safeSet(`${prefix}Objective`, getText(`[name='Sessions[${index}].SessionSOAP.ObjectiveFindings']`));
-				safeSet(`${prefix}Plan`, getText(`[name='Sessions[${index}].SessionSOAP.Plan']`));
+					// Checklist
+					safeSet(`${prefix}NextAppt`, getText(`[name='Sessions[${index}].Session.HasNextAppointment']`));
+					safeSet(`${prefix}Progress`, getText(`[name='Sessions[${index}].Session.IsReadyToProgress']`));
+					safeSet(`${prefix}CorrectNeeded`, getText(`[name='Sessions[${index}].Session.IsCourseCorrectionNeed']`));
+					safeSet(`${prefix}TeamConsult`, getText(`[name='Sessions[${index}].Session.IsTeamConsult']`));
+					safeSet(`${prefix}ReferredExt`, getText(`[name='Sessions[${index}].Session.IsReferredExternally']`));
+					safeSet(`${prefix}ReferredBy`, getText(`[name='Sessions[${index}].Session.ReferredBy']`));
+					safeSet(`${prefix}Sessions`, getText(`[name='Sessions[${index}].Session.SessionPerWeek']`));
 
-				// Equipment
-				safeSet(`${prefix}PostPillow`, getText(`[name='Sessions[${index}].Session.HasPosturePillow']`));
-				safeSet(`${prefix}Towel`, getText(`[name='Sessions[${index}].Session.HasTowel']`));
-				safeSet(`${prefix}Stopper`, getText(`[name='Sessions[${index}].Session.StopperSetting']`));
-				safeSet(`${prefix}GearBar`, getText(`[name='Sessions[${index}].Session.GearBar']`));
-				safeSet(`${prefix}Headrest`, getText(`[name='Sessions[${index}].Session.HeadRest']`));
-				safeSet(`${prefix}StrapHandle`, getText(`[name='Sessions[${index}].Session.StrapHandle']`));
+					// SOAP
+					safeSet(`${prefix}Goals`, getText(`[name='Sessions[${index}].SessionSOAP.Goals']`));
+					safeSet(`${prefix}MedHistory`, getText(`[name='Sessions[${index}].SessionSOAP.HealthHistory']`));
+					safeSet(`${prefix}Subjective`, getText(`[name='Sessions[${index}].SessionSOAP.SubjectiveReports']`));
+					safeSet(`${prefix}GenComments`, getText(`[name='Sessions[${index}].SessionSOAP.GeneralComments']`));
+					safeSet(`${prefix}Objective`, getText(`[name='Sessions[${index}].SessionSOAP.ObjectiveFindings']`));
+					safeSet(`${prefix}Plan`, getText(`[name='Sessions[${index}].SessionSOAP.Plan']`));
 
-						// ========== EXERCISES ==========
-				const exerciseRows = document.querySelectorAll(`#exerciseTable_${index} tbody tr`);
-				const exerciseCount = exerciseRows.length;
-				const exerciseList = document.getElementById(`${prefix}ExercisesList`) || document.querySelector(`#${prefix}ExercisesList`);
+					// Equipment
+					safeSet(`${prefix}PostPillow`, getText(`[name='Sessions[${index}].Session.HasPosturePillow']`));
+					safeSet(`${prefix}Towel`, getText(`[name='Sessions[${index}].Session.HasTowel']`));
+					safeSet(`${prefix}Stopper`, getText(`[name='Sessions[${index}].Session.StopperSetting']`));
+					safeSet(`${prefix}GearBar`, getText(`[name='Sessions[${index}].Session.GearBar']`));
+					safeSet(`${prefix}Headrest`, getText(`[name='Sessions[${index}].Session.HeadRest']`));
+					safeSet(`${prefix}StrapHandle`, getText(`[name='Sessions[${index}].Session.StrapHandle']`));
 
-				// Update count in accordion header
-				document.getElementById(`${prefix}ExerciseCount`).textContent = exerciseCount;
-
-				if (exerciseList) {
-					exerciseList.innerHTML = ''; // Clear existing
-
-					if (exerciseCount === 0) {
-						exerciseList.innerHTML = '<li class="list-group-item text-muted">No exercises added</li>';
-					} else {
-						exerciseRows.forEach((row, rowIndex) => {
-							const apparatus = row.querySelector('select[name*="ApparatusID"]')?.selectedOptions[0]?.text || 'N/A';
-							const prop = row.querySelector('select[name*="PropID"]')?.selectedOptions[0]?.text || 'N/A';
-							const exercise = row.querySelector('textarea[name*="Exercise"]')?.value.substring(0, 50) || 'N/A';
-							const spring = row.querySelector('textarea[name*="Spring"]')?.value || '';
-							const comment = row.querySelector('textarea[name*="Comments"]')?.value || '';
-
-							const li = document.createElement('li');
-							li.className = 'list-group-item';
-							li.innerHTML = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comment}`;
-							exerciseList.appendChild(li);
-						});
+					// Exercises
+					const exerciseRows = document.querySelectorAll(`#exerciseTable_${index} tbody tr`);
+					const exerciseCount = exerciseRows.length;
+					const exerciseList = document.getElementById(`${prefix}ExercisesList`);
+					if (exerciseList) {
+						exerciseList.innerHTML = '';
+						if (exerciseCount === 0) {
+							exerciseList.innerHTML = '<li class="list-group-item text-muted">No exercises added</li>';
+						} else {
+							exerciseRows.forEach((row) => {
+								const apparatus = row.querySelector('select[name*="ApparatusID"]')?.selectedOptions[0]?.text || 'N/A';
+								const prop = row.querySelector('select[name*="PropID"]')?.selectedOptions[0]?.text || 'N/A';
+								const exercise = row.querySelector('textarea[name*="Exercise"]')?.value.substring(0, 50) || 'N/A';
+								const spring = row.querySelector('textarea[name*="Spring"]')?.value || '';
+								const comment = row.querySelector('textarea[name*="Comments"]')?.value || '';
+								const li = document.createElement('li');
+								li.className = 'list-group-item';
+								li.innerHTML = `Apparatus: ${apparatus}, Prop: ${prop}, Exercise: ${exercise}, Spring: ${spring}, Comments: ${comment}`;
+								exerciseList.appendChild(li);
+							});
+						}
+						document.getElementById(`${prefix}ExerciseCount`).textContent = exerciseCount;
 					}
-				}
-			});
-		}
+				});
+			}
 
 			function showModal() {
 				const modal = new bootstrap.Modal(document.getElementById("confirmEditModal"));
 				modal.show();
 			}
 
+			//Edit Button
 			$("#editBtn").on("click", function (e) {
 				e.preventDefault();
 
@@ -566,7 +599,6 @@
 						}, 300);
 						return;
 					}
-					console.log("Client 1 valid - switching to Client 2");
 					new bootstrap.Tab(document.querySelector('button[data-bs-target="#client2"]')).show();
 					window.scrollTo({ top: 0, behavior: 'smooth' });
 					return;
@@ -579,38 +611,17 @@
 						}, 300);
 						return;
 					}
-					console.log("Both tabs valid - showing confirmation");
 					fillSummary();
 					showModal();
-					return;
 				}
 			});
 
 			$("#confirmSubmit").on("click", function () {
-				console.log("Confirmed - submitting form");
+				isDirty = false;
+				sessionStorage.setItem("toastMessage", "Session updated successfully!");
 				$("form").submit();
 			});
-		});
 
-				document.addEventListener('click', function (e) {
-			const btn = e.target.closest('.js-autofill-session');
-			if (!btn) return;
-
-			const i = btn.dataset.sessionIndex;
-			const prefix = `Sessions[${i}]`;
-
-			const set = (name, value) => {
-				const el = document.querySelector(`[name="${prefix}.${name}"]`);
-				if (!el) return;
-				if (el.type === "checkbox") el.checked = value;
-				else el.value = value;
-			};
-
-			// Example autofill values
-			set("SessionSOAP.SubjectiveReports", "Client reports mild stiffness.");
-			set("SessionSOAP.Goals", "Improve mobility and core stability.");
-			set("SessionSOAP.Plan", "Continue progressive strengthening.");
-			set("Session.HasPosturePillow", true);
 		});
 	</script>
 }

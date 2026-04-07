@@ -368,7 +368,7 @@ namespace MovementUnlimited_Remake.Controllers
 
         private void LoadDropdowns()
         {
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "SummaryName");
+            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
             ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
             ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
             ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));

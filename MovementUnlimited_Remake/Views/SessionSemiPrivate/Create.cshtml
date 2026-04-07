@@ -128,22 +128,6 @@
                 $(this).valid();
             });
 
-            function syncClientData() {
-                const staff1 = $("[name='Sessions[0].Session.StaffID']").val();
-                const staff2 = $("[name='Sessions[1].Session.StaffID']");
-                if (staff1 !== staff2.val()) {
-                    staff2.val(staff1).trigger('change.select2');
-                }
-
-                const date1 = $("[name='Sessions[0].Session.SessionDate']").val();
-                const date2 = $("[name='Sessions[1].Session.SessionDate']");
-                date2.val(date1);
-            }
-
-            $(document).on('change', "[name='Sessions[0].Session.StaffID'], [name='Sessions[0].Session.SessionDate']", function () {
-                syncClientData();
-            });
-
             function validateTab(tabId) {
                 let isValid = true;
                 $(`#${tabId}`).find('input, select, textarea').each(function () {
@@ -221,6 +205,82 @@
                 $("form").submit();
             });
 
+        });
+
+        $(document).ready(function () {
+
+            // === CLIENT DUPLICATION PREVENTION ===
+            $('.client-select').on('change', function () {
+                const $select = $(this);
+                const myIndex = parseInt($select.data('index'));
+                const selectedValue = $select.val();
+
+                const otherIndex = myIndex === 0 ? 1 : 0;
+                const otherSelect = $(`.client-select[data-index="${otherIndex}"]`);
+
+                // Reset all options first
+                otherSelect.find('option').prop('disabled', false);
+
+                // Disable selected option in the other dropdown
+                if (selectedValue) {
+                    otherSelect.find(`option[value="${selectedValue}"]`).prop('disabled', true);
+                }
+
+                // Refresh Select2 UI
+                otherSelect.trigger('change.select2');
+
+                // Optionally lock Client 2 if Client 1 is selected
+                if (myIndex === 0) {
+                    lockClient2Staff();
+                }
+            });
+
+            // === LOCK CLIENT 2 STAFF (copy from Client 1) ===
+            function lockClient2Staff() {
+                const client1Staff = $("[name='Sessions[0].Session.StaffID']");
+                const client2Staff = $("[name='Sessions[1].Session.StaffID']");
+
+                // Copy value
+                client2Staff.val(client1Staff.val()).trigger('change.select2');
+
+                // Make it non-editable but still visible
+                client2Staff.css({
+                    'pointer-events': 'none',      // block clicks
+                    'background-color': '#e9ecef'  // Bootstrap disabled look
+                });
+
+                // Prevent Select2 from opening
+                client2Staff.on('select2:opening', function (e) {
+                    e.preventDefault();
+                });
+            }
+
+            // === SYNC STAFF + DATE FROM CLIENT 1 TO CLIENT 2 ===
+            function syncClientData() {
+                const staff1 = $("[name='Sessions[0].Session.StaffID']").val();
+                const staff2 = $("[name='Sessions[1].Session.StaffID']");
+
+                staff2.val(staff1).trigger('change.select2');
+
+                const date1 = $("[name='Sessions[0].Session.SessionDate']").val();
+                const date2 = $("[name='Sessions[1].Session.SessionDate']");
+
+                date2.val(date1);
+            }
+
+            // Watch for changes on Client 1 staff or date
+            $(document).on(
+                'change',
+                "[name='Sessions[0].Session.StaffID'], [name='Sessions[0].Session.SessionDate']",
+                function () {
+                    syncClientData();
+                    lockClient2Staff();
+                }
+            );
+
+            // Run on page load
+            syncClientData();
+            lockClient2Staff();
         });
     </script>
 }
