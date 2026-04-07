@@ -16,23 +16,15 @@
 </div>
 
 <!--SESSION INFO DISPLAY-->
-<h3>
-	<span>
-		<strong>Client:</strong> @Model.Sessions[sessionIndex].Session.Client.SummaryName
-	</span>
 
-	<span class="text-muted">|</span>
-
-	<span>
-		<strong>Staff:</strong> @Model.Sessions[sessionIndex].Session.Staff.FormalName
-	</span>
-
-	<span class="text-muted">|</span>
-
-	<span>
-		<strong>Date:</strong> @Model.Sessions[sessionIndex].Session.SessionDate.ToString("MMM dd, yyyy")
-	</span>
-</h3>
+<div class="p-3 mb-3 border rounded shadow-sm bg-white">
+	<div class="d-flex flex-wrap gap-3 text-muted fs-5">
+		<div><strong class="text-dark">Client:</strong>@Model.Sessions[sessionIndex].Session.Client.SummaryName</div>
+		<div><strong class="text-dark">Staff:</strong> @Model.Sessions[sessionIndex].Session.Staff.FormalName</div>
+		<div><strong class="text-dark">Date:</strong>@Model.Sessions[sessionIndex].Session.SessionDate.ToString("MMM dd, yyyy")</div>
+		<div><strong class="text-dark">Type:</strong>@Model.Sessions[sessionIndex].Session.SessionType.Name</div>
+	</div>
+</div>
 <hr />
 
 <div class="accordion mb-3" id="accordionSession">
@@ -428,5 +420,11 @@
 			</div>
 		</div>
 	</div>
-
 </div>
+
+<button type="button"
+		class="btn-back btn-sm js-autofill-session"
+		data-session-index="@sessionIndex">
+	Autofill
+</button>
+
