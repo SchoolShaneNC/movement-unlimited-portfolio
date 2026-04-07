@@ -161,7 +161,6 @@ namespace MovementUnlimited_Remake.Controllers
                 FirstName = vm.FirstName,
                 LastName = vm.LastName,
                 DepartmentID = vm.DepartmentID,
-                DOB = vm.DOB
             };
             _context.Add(staff);
             await _context.SaveChangesAsync();
@@ -217,7 +216,7 @@ namespace MovementUnlimited_Remake.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID")] Staff staff, string? NewPin)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID,PIN")] Staff staff, string? NewPin)
         {
             if (id != staff.ID) return NotFound();
 
