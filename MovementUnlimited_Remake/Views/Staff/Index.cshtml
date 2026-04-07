@@ -105,7 +105,7 @@
                     </a>
                 </th>
 
-                <th class="visually-hidden" style="width: 120px;">Actions</th>
+                <th class="visually-hidden" style="width: 240px;">Actions</th>
             </tr>
         </thead>
 
@@ -126,18 +126,18 @@
 
                     <!-- Actions -->
                     <td class="text-end pe-4">
-                        <a class="btn btn-list shadow me-2"
+                        <a class="btn btn-list shadow"
                            asp-action="Edit"
                            asp-route-id="@item.ID"
                            title="Edit Staff">
-                            <i class="bi bi-pencil-square"></i>
+                            <i class="bi bi-pencil-square"></i> Edit
                         </a>
 
                         <a class="btn btn-list shadow"
                            asp-action="Details"
                            asp-route-id="@item.ID"
                            title="View Staff Details">
-                            <i class="bi bi-person-square"></i>
+                            <i class="bi bi-person-square"></i> Details
                         </a>
                     </td>
                 </tr>

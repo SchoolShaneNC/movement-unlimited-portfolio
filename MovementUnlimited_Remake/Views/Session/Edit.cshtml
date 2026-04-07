@@ -14,33 +14,26 @@
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
 	<div class="d-flex justify-content-between align-items-center">
-		<h1 class="fw-bold">Edit Session | @Model.Session.SessionType.Name</h1>
-		<div class="col-auto d-flex align-items-start justify-content-end">
-			<!--Help Button-->
-			<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none"
-					style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
-					data-bs-target="#helpModal">
-				<i class="bi bi-question-circle-fill"></i> Help
-			</button>
+		<div>
+			<h1 class="mb-1">Edit Session</h1>@* 
+			<div class="text-muted fs-5">@Model.Session.SessionType.Name</div> *@
+		</div>
+
+		<!--Help Button-->
+		<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none"
+				style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
+				data-bs-target="#helpModal">
+			<i class="bi bi-question-circle-fill"></i> Help
+		</button>
+	</div>
+	<div class="p-3 mb-3 border rounded shadow-sm bg-white">
+		<div class="d-flex flex-wrap gap-3 text-muted fs-5">
+			<div><strong class="text-dark">Client:</strong> @Model.Session.Client.SummaryName</div>
+			<div><strong class="text-dark">Staff:</strong> @Model.Session.Staff.FormalName</div>
+			<div><strong class="text-dark">Date:</strong> @Model.Session.SessionDate.ToString("MMM dd, yyyy")</div>
+			<div><strong class="text-dark">Type:</strong> @Model.Session.SessionType.Name</div>
 		</div>
 	</div>
-	<h3>
-		<span>
-			<strong>Client:</strong> @Model.Session.Client.SummaryName
-		</span>
-
-		<span class="text-muted">|</span>
-
-		<span>
-			<strong>Staff:</strong> @Model.Session.Staff.FormalName
-		</span>
-
-		<span class="text-muted">|</span>
-
-		<span>
-			<strong>Date:</strong> @Model.Session.SessionDate.ToString("MMM dd, yyyy")
-		</span>
-	</h3>
 	<div class="form-group">
 		<label asp-for="Session.SessionTypeID" class="control-label" hidden></label>
 		<select asp-for="Session.SessionTypeID" class="form-control" asp-items="ViewBag.SessionTypeID" hidden></select>

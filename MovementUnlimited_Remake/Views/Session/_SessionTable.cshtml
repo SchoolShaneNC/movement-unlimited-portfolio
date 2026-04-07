@@ -45,7 +45,7 @@
 			<th style="width: 200px;">
 				@Html.DisplayNameFor(model => model.SessionStatus)
 			</th>
-			<th style="width: 200px;"></th>
+			<th style="width: 230px;"></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -75,14 +75,14 @@
 					{
 						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-							<i class="bi bi-pencil-square"></i>
+							<i class="bi bi-pencil-square"></i> Edit
 						</a>
 					}
 					@if (item.SessionStatus != SessionStatus.Incomplete)
 					{
 						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-							<i class="bi bi-layout-text-sidebar-reverse"></i>
+							<i class="bi bi-layout-text-sidebar-reverse"></i> Details
 						</a>
 					}
 				</td>
