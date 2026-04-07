@@ -522,12 +522,17 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 return NotFound();
             }
+
+            var exercises = session.SessionExercises.ToList();
+
+            exercises.Add(new SessionExercise());
+
             var vm = new SessionExerciseVM
             {
                 SessionStatus = SessionStatus.Completed,
                 Session = session,
                 SessionSOAP = session.SessionSOAP,
-                SessionExercises = session.SessionExercises.ToList()
+                SessionExercises = exercises
             };
 
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);

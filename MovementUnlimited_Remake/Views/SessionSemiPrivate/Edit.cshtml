@@ -591,5 +591,26 @@
 				$("form").submit();
 			});
 		});
+
+				document.addEventListener('click', function (e) {
+			const btn = e.target.closest('.js-autofill-session');
+			if (!btn) return;
+
+			const i = btn.dataset.sessionIndex;
+			const prefix = `Sessions[${i}]`;
+
+			const set = (name, value) => {
+				const el = document.querySelector(`[name="${prefix}.${name}"]`);
+				if (!el) return;
+				if (el.type === "checkbox") el.checked = value;
+				else el.value = value;
+			};
+
+			// Example autofill values
+			set("SessionSOAP.SubjectiveReports", "Client reports mild stiffness.");
+			set("SessionSOAP.Goals", "Improve mobility and core stability.");
+			set("SessionSOAP.Plan", "Continue progressive strengthening.");
+			set("Session.HasPosturePillow", true);
+		});
 	</script>
 }

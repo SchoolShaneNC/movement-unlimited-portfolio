@@ -199,6 +199,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .Include(s => s.SessionSOAP)
                 .Include(s => s.SessionExercises)
+                .Include(s => s.SessionType)
                 .AsNoTracking()
                 .ToListAsync();
 

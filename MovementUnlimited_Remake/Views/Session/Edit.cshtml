@@ -214,12 +214,12 @@
 							<div class="col">
 								<div class="form-group mb-3">
 									<label asp-for="Session.OngoingAmountUsed" class="control-label"></label>
-									<input asp-for="Session.OngoingAmountUsed" class="form-control" type="number" />
+									<input asp-for="Session.OngoingAmountUsed" class="form-control" type="number" id="ongoingAmtUsed" />
 									@* <span asp-validation-for="Session.OngoingAmountUsed" class="text-danger"></span> *@
 								</div>
 								<div class="form-group mb-3">
 									<label asp-for="Session.InsuranceCompany" class="control-label"></label>
-									<input asp-for="Session.InsuranceCompany" class="form-control" />
+									<input asp-for="Session.InsuranceCompany" class="form-control" id="insuranceCmpany" />
 									@* <span asp-validation-for="Session.InsuranceCompany" class="text-danger"></span> *@
 								</div>
 							</div>
@@ -227,12 +227,12 @@
 							<div class="col">
 								<div class="form-group mb-3">
 									<label asp-for="Session.CoverageAmountPerYear" class="control-label"></label>
-									<input asp-for="Session.CoverageAmountPerYear" class="form-control" type="number" />
+									<input asp-for="Session.CoverageAmountPerYear" class="form-control" type="number" id ="coverageAmt"/>
 									@* <span asp-validation-for="Session.CoverageAmountPerYear" class="text-danger"></span> *@
 								</div>
 								<div class="form-group mb-3">
 									<label asp-for="Session.PhysioTherapist" class="control-label"></label>
-									<input asp-for="Session.PhysioTherapist" class="form-control" />
+									<input asp-for="Session.PhysioTherapist" class="form-control" itemid="physiotherapist" />
 									@* <span asp-validation-for="Session.PhysioTherapist" class="text-danger"></span> *@
 								</div>
 							</div>
@@ -241,7 +241,7 @@
 							<div class="col">
 								<div class="form-group mb-3">
 									<label asp-for="Session.CoverageShared" class="control-label"></label>
-									<input asp-for="Session.CoverageShared" class="form-control" />
+									<input asp-for="Session.CoverageShared" class="form-control" id="coverageShared"/>
 									@* <span asp-validation-for="Session.CoverageShared" class="text-danger"></span> *@
 								</div>
 							</div>
@@ -275,31 +275,31 @@
 					<div class="form-group px-3 mb-3">
 						<input type="hidden" asp-for="SessionSOAP.ID" />
 						<label asp-for="SessionSOAP.Goals" class="control-label"></label>
-						<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here"></textarea>
+						<textarea asp-for="SessionSOAP.Goals" class="form-control" placeholder="Enter text here" id="goals"></textarea>
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.HealthHistory" class="control-label"></label>
-						<textarea asp-for="SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here"></textarea>
+						<textarea asp-for="SessionSOAP.HealthHistory" class="form-control" placeholder="Enter text here" id="healthHistory"></textarea>
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.SubjectiveReports" class="control-label required d-inline-block"
 							   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.SubjectiveReports" class="form-control" placeholder="Enter text here"></textarea>
+						<textarea asp-for="SessionSOAP.SubjectiveReports" class="form-control" placeholder="Enter text here" id="subjective"></textarea>
 						<span asp-validation-for="SessionSOAP.SubjectiveReports" class="text-danger"></span>
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.GeneralComments" class="control-label"
 							   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.GeneralComments" class="form-control" placeholder="Enter text here"></textarea>
+						<textarea asp-for="SessionSOAP.GeneralComments" class="form-control" placeholder="Enter text here" id="genComments"></textarea>
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.ObjectiveFindings" class="control-label"
 							   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-						<textarea asp-for="SessionSOAP.ObjectiveFindings" class="form-control" placeholder="Enter text here"></textarea>
+						<textarea asp-for="SessionSOAP.ObjectiveFindings" class="form-control" placeholder="Enter text here" id="objective"></textarea>
 					</div>
 					<div class="form-group px-3 mb-3">
 						<label asp-for="SessionSOAP.Plan" class="control-label"></label>
-						<textarea asp-for="SessionSOAP.Plan" class="form-control" placeholder="Enter text here"></textarea>
+						<textarea asp-for="SessionSOAP.Plan" class="form-control" placeholder="Enter text here" id="plan"></textarea>
 					</div>
 				</div>
 			</div>
@@ -464,13 +464,13 @@
 											</select>
 										</td>
 										<td>
-											<textarea asp-for="SessionExercises[i].Exercise" class="form-control"></textarea>
+											<textarea asp-for="SessionExercises[i].Exercise" class="form-control" id="exercise"></textarea>
 										</td>
 										<td>
-											<textarea asp-for="SessionExercises[i].Spring" class="form-control"></textarea>
+											<textarea asp-for="SessionExercises[i].Spring" class="form-control" id="spring"></textarea>
 										</td>
 										<td>
-											<textarea asp-for="SessionExercises[i].Comments" class="form-control"></textarea>
+											<textarea asp-for="SessionExercises[i].Comments" class="form-control" id="comments"></textarea>
 										</td>
 										<td>
 											<button type="button" class="btn btn-danger btn-md" onclick="deleteExerciseRow(this)">Delete</button>
@@ -499,6 +499,9 @@
 			Save Changes
 			@* 					data-bs-toggle="modal"
 						data-bs-target="#confirmCreateModal" *@
+		</button>
+		<button class="btn-back" type="button" id="autofillBtn">
+			Autofill
 		</button>
 		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
 			<div class="modal-dialog">
@@ -1103,6 +1106,41 @@
 				window.location.href = '@Url.Action("Index", "Session")';
 			}
 
+
+			//Autofill
+			const savedData = {
+				ongoingAmtUsed: "100",
+				insuranceCmpany: "HealthPlus",
+				coverageAmt: "500",
+				physiotherapist: "Dr. Smith",
+				coverageShared: true,
+				goals: "Improve mobility",
+				healthHistory: "No major injuries",
+				subjective: "Patient feels sore",
+				genComments: "Monitor progress",
+				objective: "Normal ROM",
+				plan: "Increase strength exercises",
+				exercise: "Leg Press",
+				spring: 3,
+				comments: "Focus on form"
+			};
+
+		// Autofill function
+		function autofillForm() {
+		  for (const [key, value] of Object.entries(savedData)) {
+			const el = document.getElementById(key);
+			if (!el) continue;
+
+			if (el.type === "checkbox") {
+			  el.checked = value;
+			} else {
+			  el.value = value;
+			}
+		  }
+		}
+
+		// Attach to button
+		document.getElementById("autofillBtn").addEventListener("click", autofillForm);
 		</script>
 
 }

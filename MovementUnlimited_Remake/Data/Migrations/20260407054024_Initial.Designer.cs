@@ -11,7 +11,11 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
+<<<<<<<< HEAD:MovementUnlimited_Remake/Data/Migrations/20260407054024_Initial.Designer.cs
+    [Migration("20260407054024_Initial")]
+========
     [Migration("20260407053402_Initial")]
+>>>>>>>> 64efb8b353207c45425feb1a23c0e5472fb04444:MovementUnlimited_Remake/Data/Migrations/20260407053402_Initial.Designer.cs
     partial class Initial
     {
         /// <inheritdoc />
