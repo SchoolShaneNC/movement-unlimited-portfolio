@@ -12,12 +12,6 @@
 <h3>Create Staff</h3>
 <hr />
 
-@if (TempData["StaffCreated"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["StaffCreated"]
-    </div>
-}
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
@@ -91,7 +85,7 @@
                                     Cancel
                                 </button>
 
-                                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
+                                <button type="submit" id="confirmSubmit" class="btn btn-primary" data-bs-dismiss="modal">
                                     Yes, Create
                                 </button>
                             </div>
@@ -109,6 +103,9 @@
     <partial name="_ValidationScriptsPartial" />
 
     <script>
+        document.getElementById("confirmSubmit").addEventListener("click", function () {
+            sessionStorage.setItem("toastMessage", "Staff created successfully!");
+        });
         const firstName = document.getElementById('firstName');
         const lastName = document.getElementById('lastName');
         const department = document.getElementById('department');

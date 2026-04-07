@@ -11,6 +11,7 @@ using MovementUnlimited_Remake.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
@@ -220,7 +221,6 @@ namespace MovementUnlimited_Remake.Controllers
 
         }
 
-
         // GET: Staff/Create
         [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult Create()
@@ -280,7 +280,7 @@ namespace MovementUnlimited_Remake.Controllers
             _context.Update(staff);
             await _context.SaveChangesAsync();
 
-            TempData["StaffCreated"] = $"Staff {staff.FirstName} {staff.LastName} created successfully!";
+            TempData["ToastMessage"] = "&#10003; Staff created successfully!";
             return RedirectToAction(nameof(Index));
         }
 
@@ -293,55 +293,96 @@ namespace MovementUnlimited_Remake.Controllers
             var staff = await _context.Staffs.FindAsync(id);
             if (staff == null) return NotFound();
 
+            var vm = new StaffEditVM
+            {
+                ID = staff.ID,
+                FirstName = staff.FirstName,
+                LastName = staff.LastName,
+                DepartmentID = staff.DepartmentID,
+                NewPin = null // leave blank
+            };
+
             ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
-            return View(staff);
+            return View(vm);
         }
 
         // POST: Staff/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID,PIN")] Staff staff, string? NewPin)
+        public async Task<IActionResult> Edit(int id, StaffEditVM vm)
         {
-            if (id != staff.ID) return NotFound();
+            var staff = await _context.Staffs.FindAsync(id);
+            if (staff == null) return NotFound();
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(staff);
-                    await _context.SaveChangesAsync();
-
-                    if (!string.IsNullOrEmpty(NewPin))
-                    {
-                        var user = await _userManager.FindByNameAsync(staff.ID.ToString());
-                        if (user != null)
-                        {
-                            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                            var result = await _userManager.ResetPasswordAsync(user, token, NewPin);
-                            if (!result.Succeeded)
-                            {
-                                ModelState.AddModelError("", "Failed to reset PIN.");
-                                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
-                                return View(staff);
-                            }
-                        }
-                    }
-
-                    TempData["StaffUpdated"] = "Staff updated successfully.";
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!StaffExists(staff.ID)) return NotFound();
-                    throw;
-                }
-                return RedirectToAction(nameof(Index));
+                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
+                return View(vm);
             }
 
-            ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
-            return View(staff);
-        }
+            // Update staff info
+            staff.FirstName = vm.FirstName;
+            staff.LastName = vm.LastName;
+            staff.DepartmentID = vm.DepartmentID;
 
+            _context.Update(staff);
+            await _context.SaveChangesAsync();
+
+            // Reset PIN if provided
+            if (!string.IsNullOrWhiteSpace(vm.NewPin))
+            {
+                await EnsureIdentityUserForStaff(staff); // ensures Identity user exists
+
+                var user = await _userManager.FindByIdAsync(staff.IdentityUserId);
+                if (user != null)
+                {
+                    var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                    var result = await _userManager.ResetPasswordAsync(user, token, vm.NewPin);
+
+                    if (!result.Succeeded)
+                    {
+                        var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                        ModelState.AddModelError("", $"Failed to reset PIN: {errors}");
+                        return View(vm);
+                    }
+                }
+            }
+
+            TempData["ToastMessage"] = "&#10003; Staff updated successfully!";
+            return RedirectToAction(nameof(Index));
+        }
+        private async Task EnsureIdentityUserForStaff(Staff staff)
+        {
+            if (string.IsNullOrEmpty(staff.IdentityUserId) ||
+                await _userManager.FindByIdAsync(staff.IdentityUserId) == null)
+            {
+                // Create a new Identity user
+                var user = new IdentityUser
+                {
+                    UserName = staff.ID.ToString()
+                };
+
+                // Default temporary PIN (can reset later)
+                var result = await _userManager.CreateAsync(user, "1234");
+                if (!result.Succeeded)
+                    throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
+
+                // Assign role based on department
+                var role = GetRoleFromDepartment(staff.DepartmentID);
+                if (!await _roleManager.RoleExistsAsync(role))
+                    await _roleManager.CreateAsync(new IdentityRole(role));
+
+                await _userManager.AddToRoleAsync(user, role);
+
+                // Link Identity user to staff
+                staff.IdentityUserId = user.Id;
+                _context.Update(staff);
+                await _context.SaveChangesAsync();
+            }
+        }
         // GET: Staff/Delete/5
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)

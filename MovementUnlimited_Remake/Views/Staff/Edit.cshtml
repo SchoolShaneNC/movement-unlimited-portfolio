@@ -1,11 +1,7 @@
-﻿@model MovementUnlimited_Remake.Models.Staff
+﻿@model MovementUnlimited_Remake.ViewModels.StaffEditVM
 
 @{
     ViewData["Title"] = "Edit Staff";
-
-    ViewData["BreadcrumbParentText"] = "Staff List";
-    ViewData["BreadcrumbParentController"] = "Staff";
-    ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <h3>Edit Staff</h3>
@@ -13,101 +9,68 @@
 
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit" id="editForm">
+        <form asp-action="Edit" method="post" id="editForm">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ID" />
 
-            <!-- First Name -->
             <div class="form-group mb-3">
-                <label asp-for="FirstName" class="control-label required"
-                       data-bs-toggle="tooltip" title="This field is required"></label>
+                <label asp-for="FirstName" class="control-label required"></label>
                 <input asp-for="FirstName" class="form-control" id="firstName" />
                 <span asp-validation-for="FirstName" class="text-danger"></span>
             </div>
 
-            <!-- Last Name -->
             <div class="form-group mb-3">
-                <label asp-for="LastName" class="control-label required"
-                       data-bs-toggle="tooltip" title="This field is required"></label>
+                <label asp-for="LastName" class="control-label required"></label>
                 <input asp-for="LastName" class="form-control" id="lastName" />
                 <span asp-validation-for="LastName" class="text-danger"></span>
             </div>
 
-            <!-- Department -->
             <div class="form-group mb-3">
-                <label asp-for="DepartmentID" class="control-label required"
-                       data-bs-toggle="tooltip" title="This field is required"></label>
-                <select asp-for="DepartmentID"
-                        asp-items="ViewBag.DepartmentID"
-                        class="form-control"
-                        id="department">
+                <label asp-for="DepartmentID" class="control-label required"></label>
+                <select asp-for="DepartmentID" asp-items="ViewBag.DepartmentID" class="form-control" id="department">
                     <option value="">Select a department</option>
                 </select>
                 <span asp-validation-for="DepartmentID" class="text-danger"></span>
             </div>
 
-            <!-- New PIN -->
             <div class="form-group mb-3">
                 <label>New PIN</label>
-                <input name="NewPIN"
-                       class="form-control"
-                       maxlength="6"
-                       pattern="[0-9]*"
-                       inputmode="numeric"
-                       placeholder="Enter 6-digit PIN" />
-
-                <small class="text-muted">
-                    Leave blank to keep current PIN
-                </small>
+                <input asp-for="NewPin" type="password" inputmode="numeric" pattern="\d{4,6}" class="form-control" maxlength="6" placeholder="Enter 4-6 digit PIN" />
+                <small class="text-muted">Leave blank to keep current PIN</small>
             </div>
-            <!-- Buttons -->
+
             <div class="d-flex justify-content-between align-items-center mt-4">
-                <a href="#"
-                   class="btn-back"
-                   data-url="@Url.Action("Index", "Staff")">
-                    Back to Staff List
-                </a>
-
-                <button id="createBtn"
-                        type="button"
-                        class="btn-back ms-auto">
-                    Save Changes
-                </button>
-
-                <!-- Confirm Modal -->
-                <div class="modal fade" id="confirmCreateModal" tabindex="-1">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-
-                            <div class="modal-header">
-                                <h5 class="modal-title">Confirm Edit</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                Are you sure you want to save these changes?
-                            </div>
-
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                    Cancel
-                                </button>
-
-                                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">
-                                    Yes, Save
-                                </button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
+                <a href="@Url.Action("Index", "Staff")" class="btn-back">Back to Staff List</a>
+                <button id="saveBtn" type="submit" class="btn-back ms-auto">Save Changes</button>
             </div>
         </form>
+
+        <!-- Confirm Modal -->
+        <div class="modal fade" id="confirmModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Confirm Edit</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        Are you sure you want to save these changes?
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="confirmSaveBtn" class="btn btn-primary">Yes, Save</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>
 
-@await Html.PartialAsync("_ConfirmBackModal")
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 
@@ -115,31 +78,29 @@
         const firstName = document.getElementById('firstName');
         const lastName = document.getElementById('lastName');
         const department = document.getElementById('department');
-        const createBtn = document.getElementById('createBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const confirmSaveBtn = document.getElementById('confirmSaveBtn');
+        const form = document.getElementById('editForm');
 
         function validateForm() {
-            const firstValid = firstName.value.trim() !== '';
-            const lastValid = lastName.value.trim() !== '';
-            const deptValid = department.value !== '';
-
-            createBtn.disabled = !(firstValid && lastValid && deptValid);
+            saveBtn.disabled = !(firstName.value.trim() && lastName.value.trim() && department.value);
         }
 
         firstName.addEventListener('input', validateForm);
         lastName.addEventListener('input', validateForm);
         department.addEventListener('change', validateForm);
-
         validateForm();
 
-        createBtn.addEventListener('click', function () {
-            const form = this.closest('form');
-
+        // Show modal
+        saveBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Prevent default submit
             if ($(form).valid()) {
-                const modal = new bootstrap.Modal(
-                    document.getElementById('confirmCreateModal')
-                );
-                modal.show();
+                new bootstrap.Modal(document.getElementById('confirmModal')).show();
             }
+        });
+
+        confirmSaveBtn.addEventListener('click', () => {
+            form.submit(); // submit only after confirmation
         });
     </script>
 }
