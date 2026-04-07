@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.CustomControllers;
@@ -11,7 +12,7 @@ using System.Globalization;
 
 namespace MovementUnlimited_Remake.Controllers
 {
-
+    [Authorize]
     public class ReportController : ElephantController
     {
 
