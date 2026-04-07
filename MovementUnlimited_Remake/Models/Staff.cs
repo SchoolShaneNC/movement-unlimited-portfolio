@@ -11,6 +11,8 @@ namespace MovementUnlimited_Remake.Models
         }
         public int ID { get; set; }
 
+        public string? IdentityUserId { get; set; }
+
         [Display(Name = "First Name")]
         [Required(ErrorMessage = "First Name is required.")]
         [StringLength(50, ErrorMessage = "First name cannot be more than 100 characters long.")]
