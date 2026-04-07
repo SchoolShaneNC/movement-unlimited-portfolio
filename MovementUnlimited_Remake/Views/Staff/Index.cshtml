@@ -27,7 +27,7 @@
                             <div class="form-group">
                                 <label>Search by Staff Name:</label>
                                 @Html.TextBox("SearchFullName", Context.Request.Query["SearchFullName"],
-                                         new { @class = "form-control", style = "width:320px" })
+                                new { @class = "form-control", style = "width:320px" })
                             </div>
 
                             <!-- Filter by Department -->
@@ -35,7 +35,7 @@
                             <div class="form-group">
                                 <label>Filter by Department:</label>
                                 @Html.DropDownList("DepartmentID", null, "All Departments",
-                                         new { @class = "form-control", style = "width:220px" })
+                                                                new { @class = "form-control", style = "width:220px" })
                             </div>
 
                             <div>
@@ -89,7 +89,7 @@
                        asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
                        asp-route-SearchFullName="@ViewData["SearchFullName"]"
                        asp-route-DepartmentID="@ViewData["DepartmentID"]">
-						@Html.DisplayNameFor(model => model.Department.Name)
+                        @Html.DisplayNameFor(model => model.Department.Name)
                     </a>
                 </th>
 
@@ -105,7 +105,7 @@
                     </a>
                 </th>
 
-                <th class="visually-hidden" style="width: 240px;">Actions</th>
+                <th class="visually-hidden" style="width: 120px;">Actions</th>
             </tr>
         </thead>
 
@@ -121,23 +121,23 @@
 
 
                     <td tabindex="0">@item.Sessions.Count</td>
-                     
+
 
 
                     <!-- Actions -->
                     <td class="text-end pe-4">
-                        <a class="btn btn-list shadow"
+                        <a class="btn btn-list shadow me-2"
                            asp-action="Edit"
                            asp-route-id="@item.ID"
                            title="Edit Staff">
-                            <i class="bi bi-pencil-square"></i> Edit
+                            <i class="bi bi-pencil-square"></i>
                         </a>
 
                         <a class="btn btn-list shadow"
                            asp-action="Details"
                            asp-route-id="@item.ID"
                            title="View Staff Details">
-                            <i class="bi bi-person-square"></i> Details
+                            <i class="bi bi-person-square"></i>
                         </a>
                     </td>
                 </tr>
@@ -228,39 +228,36 @@
 </form>
 
 @section Scripts {
-
-	@* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> *@
-	<script>
-        @if (TempData["StaffCreated"] != null || TempData["StaffUpdated"] != null)
-		{
-				<text>
-				window.addEventListener('DOMContentLoaded', () => {
-					const toastEl = document.getElementById('successToast');
-					const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
-
-					if ('@TempData["StaffCreated"]' === 'True') {
-						toastEl.querySelector('.toast-body').innerHTML = '&#10003; Staff created successfully!';
-					} else if ('@TempData["StaffUpdated"]' === 'True') {
-						toastEl.querySelector('.toast-body').innerHTML = '&#10003; Staff updated successfully!';
-					}
-
-					toast.show();
-				});
-				</text>
-		}
-
-		const tooltipTriggerList = document.querySelectorAll('[title]');
-		tooltipTriggerList.forEach(el => {
-			new bootstrap.Tooltip(el);
-		});
-	</script>
-
-
-
     <script>
-        const tooltipTriggerList = document.querySelectorAll('[title]');
-        tooltipTriggerList.forEach(el => {
-            new bootstrap.Tooltip(el);
+        window.addEventListener('DOMContentLoaded', () => {
+            const toastEl = document.getElementById('successToast');
+            const toastBody = toastEl.querySelector('.toast-body');
+
+            @* Check if TempData has messages *@
+            @if (TempData["StaffCreated"] != null)
+            {
+                        <text>
+                                toastBody.innerHTML = '&#10003; @TempData["StaffCreated"]';
+                        </text>
+            }
+            else if (TempData["StaffUpdated"] != null)
+            {
+                        <text>
+                            toastBody.innerHTML = '&#10003; @TempData["StaffUpdated"]';
+                        </text>
+            }
+
+            // Only show toast if there is a message
+            if (toastBody.innerHTML.trim() !== '') {
+                const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+                toast.show();
+            }
+
+            // Initialize tooltips
+            const tooltipTriggerList = document.querySelectorAll('[title]');
+            tooltipTriggerList.forEach(el => {
+                new bootstrap.Tooltip(el);
+            });
         });
     </script>
 }

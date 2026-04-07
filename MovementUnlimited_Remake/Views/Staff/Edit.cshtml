@@ -9,7 +9,7 @@
 
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit" method="post" id="editForm">
+        <form asp-action="Edit" id="editForm">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ID" />
 
@@ -41,35 +41,36 @@
 
             <div class="d-flex justify-content-between align-items-center mt-4">
                 <a href="@Url.Action("Index", "Staff")" class="btn-back">Back to Staff List</a>
-                <button id="saveBtn" type="submit" class="btn-back ms-auto">Save Changes</button>
+                <button type="button" id="saveBtn" class="btn-back ms-auto">Save Changes</button>
             </div>
-        </form>
 
-        <!-- Confirm Modal -->
-        <div class="modal fade" id="confirmModal" tabindex="-1">
-            <div class="modal-dialog">
-                <div class="modal-content">
+            <!-- Confirm Save Modal -->
+            <div class="modal fade" id="confirmModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
 
-                    <div class="modal-header">
-                        <h5 class="modal-title">Confirm Edit</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <div class="modal-header">
+                            <h5 class="modal-title">Confirm Edit</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            Are you sure you want to save these changes?
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" id="confirmSaveBtn" class="btn btn-primary">Yes, Save</button>
+                        </div>
+
                     </div>
-
-                    <div class="modal-body">
-                        Are you sure you want to save these changes?
-                    </div>
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" id="confirmSaveBtn" class="btn btn-primary">Yes, Save</button>
-                    </div>
-
                 </div>
             </div>
-        </div>
-
+        </form>
     </div>
 </div>
+
+@await Html.PartialAsync("_ConfirmBackModal")
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
@@ -82,25 +83,57 @@
         const confirmSaveBtn = document.getElementById('confirmSaveBtn');
         const form = document.getElementById('editForm');
 
+        let isDirty = false;
+
+        // Enable/disable Save button based on required fields
         function validateForm() {
             saveBtn.disabled = !(firstName.value.trim() && lastName.value.trim() && department.value);
         }
 
-        firstName.addEventListener('input', validateForm);
-        lastName.addEventListener('input', validateForm);
-        department.addEventListener('change', validateForm);
+        // Mark form as dirty when a field changes
+        [firstName, lastName, department].forEach(el => {
+            el.addEventListener('input', () => { isDirty = true; validateForm(); });
+            el.addEventListener('change', () => { isDirty = true; validateForm(); });
+        });
+
         validateForm();
 
-        // Show modal
-        saveBtn.addEventListener('click', (e) => {
-            e.preventDefault(); // Prevent default submit
+        // Show confirmation modal on Save
+        saveBtn.addEventListener('click', () => {
             if ($(form).valid()) {
                 new bootstrap.Modal(document.getElementById('confirmModal')).show();
             }
         });
 
+        // Submit form after confirmation
         confirmSaveBtn.addEventListener('click', () => {
-            form.submit(); // submit only after confirmation
+            isDirty = false; // reset dirty flag before submit
+            form.submit();
+        });
+
+        // Warn user on page unload if there are unsaved changes
+        window.addEventListener('beforeunload', function (e) {
+            if (isDirty) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        // Handle back links with Bootstrap modal for unsaved changes
+        document.querySelectorAll('a.btn-back').forEach(link => {
+            link.addEventListener('click', function (e) {
+                if (isDirty) {
+                    e.preventDefault();
+                    const modal = new bootstrap.Modal(document.getElementById('confirmBackModal'));
+                    modal.show();
+
+                    // Confirm navigation
+                    document.getElementById('confirmBackBtn').onclick = () => {
+                        isDirty = false;
+                        window.location.href = link.href;
+                    }
+                }
+            });
         });
     </script>
 }

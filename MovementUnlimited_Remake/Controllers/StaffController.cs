@@ -280,7 +280,7 @@ namespace MovementUnlimited_Remake.Controllers
             _context.Update(staff);
             await _context.SaveChangesAsync();
 
-            TempData["ToastMessage"] = "&#10003; Staff created successfully!";
+            TempData["StaffCreated"] = "Staff created successfully!";
             return RedirectToAction(nameof(Index));
         }
 
@@ -351,7 +351,7 @@ namespace MovementUnlimited_Remake.Controllers
                 }
             }
 
-            TempData["ToastMessage"] = "&#10003; Staff updated successfully!";
+            TempData["StaffUpdated"] = "Staff updated successfully!";
             return RedirectToAction(nameof(Index));
         }
         private async Task EnsureIdentityUserForStaff(Staff staff)
