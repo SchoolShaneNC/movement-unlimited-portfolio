@@ -72,9 +72,9 @@ namespace MovementUnlimited_Remake.Data
                     {
                         context.Staffs.AddRange(
                            new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1},
-                           new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 3},
+                           new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 2},
                            new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2 },
-                           new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 3 },
+                           new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 1 },
                            new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2 },
                            new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1 },
                            new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2 },
