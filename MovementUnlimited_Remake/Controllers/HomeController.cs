@@ -1,52 +1,74 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.ViewModels;
 using System.Diagnostics;
+using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
     public class HomeController : Controller
     {
         private readonly MovementUnlimitedContext _context;
-
         private readonly ILogger<HomeController> _logger;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public HomeController(ILogger<HomeController> logger, MovementUnlimitedContext context)
+        public HomeController(ILogger<HomeController> logger, MovementUnlimitedContext context, UserManager<IdentityUser> userManager)
         {
             _logger = logger;
             _context = context;
-
+            _userManager = userManager;
         }
-        [Authorize(Roles = "Teacher, Admin, Supervisor")]
 
-        public IActionResult Index()
+        [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> Index()
         {
+            // Base query
+            var sessionsQuery = _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Where(s => s.SessionStatus == SessionStatus.Incomplete);
+
+            // Filter for Supervisor (non-admin) users
+            if (!User.IsInRole("Admin"))
+            {
+                var currentUser = await _userManager.GetUserAsync(User);
+                if (currentUser != null)
+                {
+                    var staff = await _context.Staffs.FirstOrDefaultAsync(s => s.ID.ToString() == currentUser.UserName);
+                    if (staff != null)
+                    {
+                        sessionsQuery = sessionsQuery.Where(s => s.StaffID == staff.ID);
+                    }
+                    else
+                    {
+                        // Safety: no staff linked = no sessions
+                        sessionsQuery = sessionsQuery.Where(s => false);
+                    }
+                }
+            }
+
             var model = new RecentSessionVM
             {
-                RecentSessions = _context.Sessions
-                 .Include(s => s.Client)
-                 .Include(s => s.SessionType)
-                 .Include(s => s.Staff)
-                 .Where(s => s.SessionStatus == Models.SessionStatus.Incomplete)
-                 .OrderByDescending(s => s.SessionDate)
-                 .Take(5)
-                 .ToList(),
-                 
-                TotalClients = _context.Clients.Count(),
-                TotalSessions = _context.Sessions.Count(),
+                RecentSessions = await sessionsQuery
+                    .OrderByDescending(s => s.SessionDate)
+                    .Take(5)
+                    .ToListAsync(),
 
-                CompletedSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Completed),
-                IncompleteSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Incomplete),
-                ArchivedSessions = _context.Sessions.Count(s => s.SessionStatus == SessionStatus.Archived)
+                TotalClients = await _context.Clients.CountAsync(),
+                TotalSessions = await _context.Sessions.CountAsync(),
+                CompletedSessions = await _context.Sessions.CountAsync(s => s.SessionStatus == SessionStatus.Completed),
+                IncompleteSessions = await _context.Sessions.CountAsync(s => s.SessionStatus == SessionStatus.Incomplete),
+                ArchivedSessions = await _context.Sessions.CountAsync(s => s.SessionStatus == SessionStatus.Archived)
             };
 
-
             return View(model);
-
         }
+
         public IActionResult Privacy()
         {
             return View();
@@ -62,6 +84,5 @@ namespace MovementUnlimited_Remake.Controllers
         {
             return View();
         }
-
     }
 }

@@ -13,30 +13,32 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-
-
 namespace MovementUnlimited_Remake.Controllers
 {
     public class StaffController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
 
         public StaffController(MovementUnlimitedContext context,
-                               UserManager<IdentityUser> userManager)
+                               UserManager<IdentityUser> userManager,
+                               RoleManager<IdentityRole> roleManager)
         {
             _context = context;
             _userManager = userManager;
+            _roleManager = roleManager;
         }
+
         private string GetRoleFromDepartment(int departmentId)
         {
             var dept = _context.Departments.Find(departmentId);
-            if (dept == null) return "Staff"; // fallback role
+            if (dept == null) return "Staff";
 
             return dept.Name switch
             {
-                "Teaching" => "Teacher",
-                "Physiotherapy" => "Physiotherapist",
+                "Teacher" => "Supervisor",
+                "Physiotherapist" => "Supervisor",
                 "Admin" => "Admin",
                 _ => "Staff"
             };
@@ -49,16 +51,12 @@ namespace MovementUnlimited_Remake.Controllers
         {
             string[] sortOptions = new[] { "FormalName", "Department", "SessionTotal" };
 
-
             var employees = _context.Staffs
                 .Include(s => s.Department)
                 .Include(s => s.Sessions)
                 .AsNoTracking();
 
-
-
             PopulateDropDownLists();
-
             ViewData["Filtering"] = "btn-outline-secondary";
             int numberFilters = 0;
 
@@ -68,149 +66,79 @@ namespace MovementUnlimited_Remake.Controllers
                 numberFilters++;
             }
 
-
-
             if (!string.IsNullOrEmpty(SearchFullName))
             {
                 var parts = SearchFullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
                 if (parts.Length == 1)
                 {
                     string term = parts[0].Trim().ToLower();
-
                     if (term.Length == 1)
-                    {
-                        //Initial search
-                        employees = employees.Where(c =>
-                            c.FirstName.ToLower().StartsWith(term) ||
-                            c.LastName.ToLower().StartsWith(term)
-                        );
-                    }
+                        employees = employees.Where(c => c.FirstName.ToLower().StartsWith(term) || c.LastName.ToLower().StartsWith(term));
                     else
-                    {
-                        //Full name search
-                        employees = employees.Where(c =>
-                            c.FirstName.ToLower().Contains(term) ||
-                            c.LastName.ToLower().Contains(term)
-                        );
-                    }
+                        employees = employees.Where(c => c.FirstName.ToLower().Contains(term) || c.LastName.ToLower().Contains(term));
                 }
-                else if (parts.Length >= 2)
+                else
                 {
                     string firstPart = parts[0].Trim().ToLower();
                     string lastPart = parts[1].Trim().ToLower();
-
                     employees = employees.Where(c =>
-                        //First name: full or initial
-                        (firstPart.Length == 1
-                            ? c.FirstName.ToLower().StartsWith(firstPart)
-                            : c.FirstName.ToLower().Contains(firstPart)
-                        )
-                        &&
-                        //Last name: full or initial
-                        (lastPart.Length == 1
-                            ? c.LastName.ToLower().StartsWith(lastPart)
-                            : c.LastName.ToLower().Contains(lastPart)
-                        )
+                        (firstPart.Length == 1 ? c.FirstName.ToLower().StartsWith(firstPart) : c.FirstName.ToLower().Contains(firstPart)) &&
+                        (lastPart.Length == 1 ? c.LastName.ToLower().StartsWith(lastPart) : c.LastName.ToLower().Contains(lastPart))
                     );
                 }
-
                 numberFilters++;
             }
+
             ViewData["SearchFullName"] = SearchFullName;
             ViewData["SearchDepartment"] = SearchFullName;
-            //Give feedback about the state of the filters
+
             if (numberFilters != 0)
             {
-                //Toggle the Open/Closed state of the collapse depending on if we are filtering
                 ViewData["Filtering"] = " btn-danger";
-                //Show how many filters have been applied
-                ViewData["numberFilters"] = "(" + numberFilters.ToString()
-                    + " Filter" + (numberFilters > 1 ? "s" : "") + " Applied)";
-                //Keep the Bootstrap collapse open
+                ViewData["numberFilters"] = $"({numberFilters} Filter{(numberFilters > 1 ? "s" : "")} Applied)";
                 @ViewData["ShowFilter"] = " show";
-
             }
-            //Before we sort, see if we have called for a change of filtering or sorting
-            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted so lets sort!
-            {
-                page = 1;//Reset back to first page when sorting or filtering
 
-                if (sortOptions.Contains(actionButton))//Change of sort is requested
+            if (!string.IsNullOrEmpty(actionButton))
+            {
+                page = 1;
+                if (sortOptions.Contains(actionButton))
                 {
-                    if (actionButton == sortField) //Reverse order on same field
-                    {
+                    if (actionButton == sortField)
                         sortDirection = sortDirection == "asc" ? "desc" : "asc";
-                    }
-                    sortField = actionButton;//Sort by the button clicked
+
+                    sortField = actionButton;
                 }
             }
 
-            //Now we know which field and direction to sort by.
-            if (sortField == "FormalName")
+            // Sorting logic
+            employees = sortField switch
             {
-                if (sortDirection == "asc")
-                {
-                    employees = employees
-                        .OrderBy(w => w.FirstName)
-                        .ThenBy(w => w.LastName);
-                }
-                else
-                {
-                    employees = employees
-                        .OrderByDescending(w => w.FirstName)
-                        .ThenByDescending(w => w.LastName);
-                }
-            }
-            if (sortField == "Department")
-            {
-                if (sortDirection == "asc")
-                {
-                    employees = employees
-                        .OrderBy(w => w.Department.Name);
-                }
-                else
-                {
-                    employees = employees
-                        .OrderByDescending(w => w.Department.Name);
-                }
-            }
-            if (sortField == "SessionTotal")
-            {
-                if (sortDirection == "asc")
-                {
-                    employees = employees
-                        .OrderBy(w => w.Sessions.Count)
-                        .ThenBy(w => w.FirstName)
-                        .ThenBy(w => w.LastName);
-                }
-                else
-                {
-                    employees = employees
-                        .OrderByDescending(w => w.Sessions.Count)
-                          .ThenBy(w => w.FirstName)
-                        .ThenBy(w => w.LastName); ;
-                }
-            }
+                "FormalName" => sortDirection == "asc"
+                    ? employees.OrderBy(w => w.FirstName).ThenBy(w => w.LastName)
+                    : employees.OrderByDescending(w => w.FirstName).ThenByDescending(w => w.LastName),
+                "Department" => sortDirection == "asc"
+                    ? employees.OrderBy(w => w.Department.Name)
+                    : employees.OrderByDescending(w => w.Department.Name),
+                "SessionTotal" => sortDirection == "asc"
+                    ? employees.OrderBy(w => w.Sessions.Count).ThenBy(w => w.FirstName).ThenBy(w => w.LastName)
+                    : employees.OrderByDescending(w => w.Sessions.Count).ThenBy(w => w.FirstName).ThenBy(w => w.LastName),
+                _ => employees
+            };
 
-
-            //Set sort for next time
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
-            //return View(await movementUnlimitedContext.ToListAsync());
-
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
-            var pagedData = await PaginatedList<Staff>.CreateAsync(employees.AsNoTracking(), page ?? 1, pageSize);
 
+            var pagedData = await PaginatedList<Staff>.CreateAsync(employees.AsNoTracking(), page ?? 1, pageSize);
             return View(pagedData);
         }
 
-
         [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Details(int? id, int? page, int? pageSizeID,
-        string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
+                    string actionButton, string sortDirection = "desc", string sortField = "SessionDate")
         {
             if (id == null)
             {
@@ -292,6 +220,7 @@ namespace MovementUnlimited_Remake.Controllers
 
         }
 
+
         // GET: Staff/Create
         [Authorize(Roles = "Admin, Supervisor")]
         public IActionResult Create()
@@ -301,8 +230,6 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
         // POST: Staff/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
@@ -314,17 +241,16 @@ namespace MovementUnlimited_Remake.Controllers
                 return View(vm);
             }
 
-            // Add Staff entity
             var staff = new Staff
             {
                 FirstName = vm.FirstName,
                 LastName = vm.LastName,
                 DepartmentID = vm.DepartmentID,
-                DOB = vm.DOB
             };
             _context.Add(staff);
             await _context.SaveChangesAsync();
 
+            // Create Identity user
             var user = new IdentityUser
             {
                 UserName = staff.ID.ToString()
@@ -333,67 +259,51 @@ namespace MovementUnlimited_Remake.Controllers
             var result = await _userManager.CreateAsync(user, vm.PIN);
             if (!result.Succeeded)
             {
-                _context.Staffs.Remove(staff); // rollback
+                _context.Staffs.Remove(staff);
                 await _context.SaveChangesAsync();
-
                 ModelState.AddModelError("", string.Join(", ", result.Errors.Select(e => e.Description)));
                 ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
                 return View(vm);
             }
 
-            // Assign role based on department
+            // Assign proper role
             var role = GetRoleFromDepartment(vm.DepartmentID);
+            if (!await _roleManager.RoleExistsAsync(role))
+            {
+                await _roleManager.CreateAsync(new IdentityRole(role));
+            }
+
             await _userManager.AddToRoleAsync(user, role);
+
+            // Link Identity user to Staff
+            staff.IdentityUserId = user.Id;
+            _context.Update(staff);
+            await _context.SaveChangesAsync();
 
             TempData["StaffCreated"] = $"Staff {staff.FirstName} {staff.LastName} created successfully!";
             return RedirectToAction(nameof(Index));
-        }
-
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> ResetPin(int id)
-        {
-            var staff = await _context.Staffs.FindAsync(id);
-            if (staff == null) return NotFound();
-
-            var vm = new ResetPinVM
-            {
-                StaffID = staff.ID,
-                StaffName = $"{staff.FirstName} {staff.LastName}"
-            };
-
-            return View(vm);
         }
 
         // GET: Staff/Edit/5
         [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var staff = await _context.Staffs.FindAsync(id);
-            if (staff == null)
-            {
-                return NotFound();
-            }
+            if (staff == null) return NotFound();
+
             ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
             return View(staff);
         }
 
         // POST: Staff/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID")] Staff staff, string? NewPin)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,FirstName,LastName,DepartmentID,PIN")] Staff staff, string? NewPin)
         {
-            if (id != staff.ID)
-            {
-                return NotFound();
-            }
+            if (id != staff.ID) return NotFound();
 
             if (ModelState.IsValid)
             {
@@ -405,12 +315,10 @@ namespace MovementUnlimited_Remake.Controllers
                     if (!string.IsNullOrEmpty(NewPin))
                     {
                         var user = await _userManager.FindByNameAsync(staff.ID.ToString());
-
                         if (user != null)
                         {
                             var token = await _userManager.GeneratePasswordResetTokenAsync(user);
                             var result = await _userManager.ResetPasswordAsync(user, token, NewPin);
-
                             if (!result.Succeeded)
                             {
                                 ModelState.AddModelError("", "Failed to reset PIN.");
@@ -424,16 +332,9 @@ namespace MovementUnlimited_Remake.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!StaffExists(staff.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    if (!StaffExists(staff.ID)) return NotFound();
+                    throw;
                 }
-
                 return RedirectToAction(nameof(Index));
             }
 
@@ -445,18 +346,12 @@ namespace MovementUnlimited_Remake.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var staff = await _context.Staffs
                 .Include(s => s.Department)
                 .FirstOrDefaultAsync(m => m.ID == id);
-            if (staff == null)
-            {
-                return NotFound();
-            }
+            if (staff == null) return NotFound();
 
             return View(staff);
         }
@@ -477,25 +372,16 @@ namespace MovementUnlimited_Remake.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
-
         private SelectList DepartmentList(int? selectedId)
         {
-            return new SelectList(_context.Departments
-                .OrderBy(d => d.Name), "ID", "Name", selectedId);
+            return new SelectList(_context.Departments.OrderBy(d => d.Name), "ID", "Name", selectedId);
         }
-
 
         private void PopulateDropDownLists(Staff? staff = null)
         {
             ViewData["DepartmentID"] = DepartmentList(staff?.DepartmentID);
         }
 
-
-
-        private bool StaffExists(int id)
-        {
-            return _context.Staffs.Any(e => e.ID == id);
-        }
+        private bool StaffExists(int id) => _context.Staffs.Any(e => e.ID == id);
     }
 }

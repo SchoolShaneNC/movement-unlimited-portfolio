@@ -33,14 +33,6 @@
                 <span asp-validation-for="LastName" class="text-danger"></span>
             </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="DOB" class="control-label required"
-                       data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
-                <input asp-for="DOB" class="form-control" type="date" id="DOB" min="@DateTime.Today.AddYears(-80).ToString("yyyy-MM-dd")"
-                       max="@DateTime.Today.AddYears(-18).ToString("yyyy-MM-dd")" />
-                <span asp-validation-for="DOB" class="text-danger"></span>
-            </div>
-
             <!-- Department -->
             <div class="form-group mb-3">
                 <label asp-for="DepartmentID" class="control-label required"
@@ -122,17 +114,15 @@
     <script>
         const firstName = document.getElementById('firstName');
         const lastName = document.getElementById('lastName');
-        const dob = document.getElementById('DOB');
         const department = document.getElementById('department');
         const createBtn = document.getElementById('createBtn');
 
         function validateForm() {
             const firstValid = firstName.value.trim() !== '';
             const lastValid = lastName.value.trim() !== '';
-            const dobValid = dob.value !== '';
             const deptValid = department.value !== '';
 
-            createBtn.disabled = !(firstValid && lastValid && deptValid && dobValid);
+            createBtn.disabled = !(firstValid && lastValid && deptValid);
         }
 
         firstName.addEventListener('input', validateForm);

@@ -339,15 +339,15 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateOnly>("DOB")
-                        .HasColumnType("TEXT");
-
                     b.Property<int>("DepartmentID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IdentityUserId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("LastName")

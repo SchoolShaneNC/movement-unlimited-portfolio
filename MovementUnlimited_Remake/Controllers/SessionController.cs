@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -23,14 +24,16 @@ using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin, Supervisor")]
     public class SessionController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public SessionController(MovementUnlimitedContext context)
+        public SessionController(MovementUnlimitedContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Session
@@ -55,20 +58,21 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Staff)
                 .AsNoTracking();
 
-
-            //Login has no connection to staff name
-            //if (User.IsInRole("Staff"))
-            //{
-            //    var currentUserName = User.Identity.Name;
-
-            //    var staff = _context.Staffs
-            //        .FirstOrDefault(s => s.StaffName == currentUserName);
-
-                //if (staff != null)
-                //{
-                  //  sessions = sessions.Where(s => s.StaffID == staff.StaffID);
-                //}
-            //}
+            // Only show sessions for non-Admin users
+            if (!User.IsInRole("Admin"))
+            {
+                // Get the current user's ID via UserManager
+                var currentUser = await _userManager.GetUserAsync(User);
+                if (currentUser != null)
+                {
+                    // Find the staff record linked to this user
+                    var staff = await _context.Staffs.FirstOrDefaultAsync(s => s.ID.ToString() == currentUser.UserName);
+                    if (staff != null)
+                    {
+                        sessions = sessions.Where(s => s.StaffID == staff.ID);
+                    }
+                }
+            }
 
             // Hide cancelled sessions from non-admins
             if (!User.IsInRole("Admin"))
@@ -127,7 +131,12 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["startDate"] = startDate?.ToString("yyyy-MM-dd");
             ViewData["endDate"] = endDate?.ToString("yyyy-MM-dd");
             ViewData["ClientID"] = clientID;
-            if (StaffID.HasValue)
+            //if (StaffID.HasValue)
+            //{
+            //    sessions = sessions.Where(p => p.StaffID == StaffID);
+            //    numberFilters++;
+            //}
+            if (StaffID.HasValue && User.IsInRole("Admin"))
             {
                 sessions = sessions.Where(p => p.StaffID == StaffID);
                 numberFilters++;
@@ -645,6 +654,7 @@ namespace MovementUnlimited_Remake.Controllers
         {
             return _context.Sessions.Any(e => e.ID == id);
         }
+
 
         public IActionResult ExportSessionPDF(int sessionId)
         {
