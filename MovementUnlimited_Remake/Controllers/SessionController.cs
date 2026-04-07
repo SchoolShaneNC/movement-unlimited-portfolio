@@ -655,6 +655,7 @@ namespace MovementUnlimited_Remake.Controllers
             return _context.Sessions.Any(e => e.ID == id);
         }
 
+
         public IActionResult ExportSessionPDF(int sessionId)
         {
             var session = _context.Sessions
