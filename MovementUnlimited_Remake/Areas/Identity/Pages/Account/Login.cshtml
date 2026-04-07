@@ -110,6 +110,36 @@
     .navbar {
         display: none !important;
     }
+
+    @@media (min-width: 1200px) {
+        .login-container {
+            display: flex;
+            flex-direction: row; 
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .logo {
+            flex: 1;
+        }
+
+        .logo img {
+            max-width: 70%;
+        }
+
+        .pin-pad-area {
+            flex: 1;
+        }
+
+        .pin-login-container {
+            max-width: 350px;
+        }
+
+        .pin-btn {
+            padding: 16px;
+            font-size: 1.3rem;
+        }
+    }
 </style>
 
 <div class="login-container">
