@@ -8,8 +8,8 @@ namespace MovementUnlimited_Remake.ViewModels
 
         public string StaffName { get; set; }
 
-        [Required]
-        [StringLength(6, MinimumLength = 6)]
+        [RegularExpression(@"^\d{4}$|^\d{6}$", ErrorMessage = "PIN must be exactly 4 or 6 digits.")]
+        [DataType(DataType.Password)]
         public string NewPIN { get; set; }
     }
 }

@@ -35,7 +35,7 @@
 
             <div class="form-group mb-3">
                 <label>New PIN</label>
-                <input asp-for="NewPin" type="password" inputmode="numeric" pattern="\d{4,6}" class="form-control" maxlength="6" placeholder="Enter 4-6 digit PIN" />
+                <input asp-for="NewPin" type="password" inputmode="numeric" pattern="^\d{4}$|^\d{6}$" class="form-control" maxlength="6" placeholder="Enter 4 or 6 digit PIN" />
                 <div><span asp-validation-for="NewPin" class="text-danger"></span></div>
                 <small class="text-muted">Leave blank to keep current PIN</small>
                 

@@ -32,6 +32,8 @@ builder.Services.Configure<IdentityOptions>(options =>
     options.Password.RequireLowercase = false;
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequireUppercase = false;
+
+    // For 4-digit PIN
     options.Password.RequiredLength = 4;
 
     // Lockout settings.
