@@ -84,7 +84,10 @@ namespace MovementUnlimited_Remake.Data
                 .WithOne(p => p.Prop)
                 .HasForeignKey(e => e.PropID)
                 .OnDelete(DeleteBehavior.Restrict);
-
+            //Unique PIN
+            modelBuilder.Entity<Staff>()
+                .HasIndex(s => s.PIN)
+                .IsUnique();
         }
     }
 }

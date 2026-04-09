@@ -85,7 +85,7 @@
                                     Cancel
                                 </button>
 
-                                <button type="submit" id="confirmSubmit" class="btn btn-primary" data-bs-dismiss="modal">
+                                <button type="submit" id="confirmSubmit" class="btn btn-primary" >
                                     Yes, Create
                                 </button>
                             </div>
@@ -103,9 +103,9 @@
     <partial name="_ValidationScriptsPartial" />
 
     <script>
-        document.getElementById("confirmSubmit").addEventListener("click", function () {
-            sessionStorage.setItem("toastMessage", "Staff created successfully!");
-        });
+        // document.getElementById("confirmSubmit").addEventListener("click", function () {
+        //     sessionStorage.setItem("toastMessage", "Staff created successfully!");
+        // });
         const firstName = document.getElementById('firstName');
         const lastName = document.getElementById('lastName');
         const department = document.getElementById('department');

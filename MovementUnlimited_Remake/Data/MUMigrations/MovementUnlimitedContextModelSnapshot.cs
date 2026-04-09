@@ -363,6 +363,9 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
 
                     b.HasIndex("DepartmentID");
 
+                    b.HasIndex("PIN")
+                        .IsUnique();
+
                     b.ToTable("Staffs");
                 });
 

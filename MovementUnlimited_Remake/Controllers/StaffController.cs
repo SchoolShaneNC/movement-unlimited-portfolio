@@ -207,8 +207,17 @@ namespace MovementUnlimited_Remake.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(StaffCreateVM vm)
         {
+            // basic validation
             if (!ModelState.IsValid)
             {
+                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
+                return View(vm);
+            }
+
+            // duplicate PIN check
+            if (await _context.Staffs.AnyAsync(s => s.PIN == vm.PIN))
+            {
+                ModelState.AddModelError("PIN", "PIN already exists. Please choose a different one.");
                 ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
                 return View(vm);
             }
@@ -218,42 +227,53 @@ namespace MovementUnlimited_Remake.Controllers
                 FirstName = vm.FirstName,
                 LastName = vm.LastName,
                 DepartmentID = vm.DepartmentID,
-            };
-            _context.Add(staff);
-            await _context.SaveChangesAsync();
-
-            // Create Identity user
-            var user = new IdentityUser
-            {
-                UserName = staff.ID.ToString()
+                PIN = vm.PIN
             };
 
-            var result = await _userManager.CreateAsync(user, vm.PIN);
-            if (!result.Succeeded)
+            try
             {
-                _context.Staffs.Remove(staff);
+                _context.Add(staff);
                 await _context.SaveChangesAsync();
-                ModelState.AddModelError("", string.Join(", ", result.Errors.Select(e => e.Description)));
+
+                var user = new IdentityUser
+                {
+                    UserName = staff.ID.ToString()
+                };
+
+                var result = await _userManager.CreateAsync(user, vm.PIN);
+
+                if (!result.Succeeded)
+                {
+                    _context.Staffs.Remove(staff);
+                    await _context.SaveChangesAsync();
+
+                    ModelState.AddModelError("", string.Join(", ", result.Errors.Select(e => e.Description)));
+                    ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
+                    return View(vm);
+                }
+
+                var role = GetRoleFromDepartment(vm.DepartmentID);
+
+                if (!await _roleManager.RoleExistsAsync(role))
+                {
+                    await _roleManager.CreateAsync(new IdentityRole(role));
+                }
+
+                await _userManager.AddToRoleAsync(user, role);
+
+                staff.IdentityUserId = user.Id;
+                _context.Update(staff);
+                await _context.SaveChangesAsync();
+
+                TempData["StaffCreated"] = "Staff created successfully!";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError("PIN", "PIN already exists.");
                 ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
                 return View(vm);
             }
-
-            // Assign proper role
-            var role = GetRoleFromDepartment(vm.DepartmentID);
-            if (!await _roleManager.RoleExistsAsync(role))
-            {
-                await _roleManager.CreateAsync(new IdentityRole(role));
-            }
-
-            await _userManager.AddToRoleAsync(user, role);
-
-            // Link Identity user to Staff
-            staff.IdentityUserId = user.Id;
-            _context.Update(staff);
-            await _context.SaveChangesAsync();
-
-            TempData["StaffCreated"] = "Staff created successfully!";
-            return RedirectToAction(nameof(Index));
         }
 
         // GET: Staff/Edit/5
@@ -283,30 +303,42 @@ namespace MovementUnlimited_Remake.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Edit(int id, StaffEditVM vm)
         {
+            if (id != vm.ID)
+                return NotFound();
+
             var staff = await _context.Staffs.FindAsync(id);
-            if (staff == null) return NotFound();
+            if (staff == null)
+                return NotFound();
+
+            // Check duplicate PIN (exclude current staff)
+            if (!string.IsNullOrEmpty(vm.NewPin))
+            {
+                bool pinExists = await _context.Staffs
+                    .AnyAsync(s => s.PIN == vm.NewPin && s.ID != vm.ID);
+
+                if (pinExists)
+                {
+                    ModelState.AddModelError("NewPin", "*PIN already exists. Choose another one.");
+                }
+            }
 
             if (!ModelState.IsValid)
             {
-                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", staff.DepartmentID);
+                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
                 return View(vm);
             }
 
-            // Update staff info
+            // Update basic fields
             staff.FirstName = vm.FirstName;
             staff.LastName = vm.LastName;
             staff.DepartmentID = vm.DepartmentID;
 
-            _context.Update(staff);
-            await _context.SaveChangesAsync();
-
-            // Reset PIN if provided
-            if (!string.IsNullOrWhiteSpace(vm.NewPin))
+            //Update PIN + Identity password
+            if (!string.IsNullOrEmpty(vm.NewPin))
             {
-                await EnsureIdentityUserForStaff(staff); // ensures Identity user exists
+                staff.PIN = vm.NewPin;
 
                 var user = await _userManager.FindByIdAsync(staff.IdentityUserId);
                 if (user != null)
@@ -316,15 +348,43 @@ namespace MovementUnlimited_Remake.Controllers
 
                     if (!result.Succeeded)
                     {
-                        var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-                        ModelState.AddModelError("", $"Failed to reset PIN: {errors}");
+                        ModelState.AddModelError("NewPin", string.Join(", ", result.Errors.Select(e => e.Description)));
+                        ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
                         return View(vm);
                     }
                 }
             }
+            // Update Identity role if department changed
+            var identityUser = await _userManager.FindByIdAsync(staff.IdentityUserId);
+            if (identityUser != null)
+            {
+                var newRole = GetRoleFromDepartment(vm.DepartmentID);
 
-            TempData["StaffUpdated"] = "Staff updated successfully!";
-            return RedirectToAction(nameof(Index));
+                var currentRoles = await _userManager.GetRolesAsync(identityUser);
+                if (!currentRoles.Contains(newRole))
+                {
+                    await _userManager.RemoveFromRolesAsync(identityUser, currentRoles);
+
+                    if (!await _roleManager.RoleExistsAsync(newRole))
+                        await _roleManager.CreateAsync(new IdentityRole(newRole));
+
+                    await _userManager.AddToRoleAsync(identityUser, newRole);
+                }
+            }
+            try
+            {
+                _context.Update(staff);
+                await _context.SaveChangesAsync();
+
+                TempData["StaffUpdated"] = "Staff updated successfully!";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError("NewPin", "PIN already exists.");
+                ViewData["DepartmentID"] = new SelectList(_context.Departments, "ID", "Name", vm.DepartmentID);
+                return View(vm);
+            }
         }
         private async Task EnsureIdentityUserForStaff(Staff staff)
         {

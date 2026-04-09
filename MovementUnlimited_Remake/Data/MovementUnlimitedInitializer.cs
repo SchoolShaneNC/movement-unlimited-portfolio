@@ -71,15 +71,15 @@ namespace MovementUnlimited_Remake.Data
                     if (!context.Staffs.Any())
                     {
                         context.Staffs.AddRange(
-                           new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1},
-                           new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 2},
-                           new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2 },
-                           new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 1 },
-                           new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2 },
-                           new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1 },
-                           new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2 },
-                           new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = 1  }
-                           );
+                            new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1, PIN = "1001" },
+                            new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 2, PIN = "1002" },
+                            new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2, PIN = "1003" },
+                            new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 1, PIN = "1004" },
+                            new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2, PIN = "1005" },
+                            new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1, PIN = "1006" },
+                            new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2, PIN = "1007" },
+                            new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = 1, PIN = "1008" }
+                        );
                         context.SaveChanges();
                     }
                     if (!context.Clients.Any())

@@ -293,6 +293,12 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 name: "IX_Staffs_DepartmentID",
                 table: "Staffs",
                 column: "DepartmentID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Staffs_PIN",
+                table: "Staffs",
+                column: "PIN",
+                unique: true);
         }
 
         /// <inheritdoc />
