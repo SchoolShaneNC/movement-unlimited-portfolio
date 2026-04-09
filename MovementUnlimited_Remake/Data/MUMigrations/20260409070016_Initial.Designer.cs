@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260409051416_Initial")]
+    [Migration("20260409070016_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
