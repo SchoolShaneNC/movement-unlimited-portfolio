@@ -138,7 +138,7 @@
 
                     <!-- Actions -->
                     <td class="text-end pe-4">
-                        <a class="btn btn-list shadow me-2"
+                        <a class="btn btn-list shadow"
                            asp-action="Edit"
                            asp-route-id="@item.ID"
                            title="Edit Staff">
@@ -196,14 +196,14 @@
                         <li>
                             Click
                             <span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-                                <i class="bi bi-pencil-square"></i>
+                                <i class="bi bi-pencil-square"></i> Edit
                             </span>
                             to edit staff information.
                         </li>
                         <li>
                             Click
                             <span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-                                <i class="bi bi-person-square"></i>
+                                <i class="bi bi-person-square"></i> View
                             </span>
                             to view staff details.
                         </li>
@@ -228,7 +228,7 @@
                 <div class="modal-footer">
                     <small>
                         Need more help?
-                        <a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+                        <a class="fw-semibold" asp-controller="Help" asp-action="Index">Visit the help page</a>
                     </small>
                     <button class="btn btn-secondary" data-bs-dismiss="modal">
                         Close

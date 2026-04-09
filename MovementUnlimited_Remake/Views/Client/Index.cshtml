@@ -125,6 +125,7 @@
 			}
 		</tbody>
 	</table>
+			
 	<partial name="_PagingNavBar" />
 	<!-- Success toast -->
 	<div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
@@ -167,7 +168,7 @@
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								<i class="bi bi-pencil-square"></i>
+								<i class="bi bi-pencil-square"></i> Edit
 							</span>
 							to modify client information.
 						</li>
@@ -175,7 +176,7 @@
 						<li>
 							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-								<i class="bi bi-person-square"></i>
+								<i class="bi bi-person-square"></i> View
 							</span>
 							to view the client's profile information.
 						</li>
@@ -200,7 +201,7 @@
 				<div class="modal-footer">
 					<small class="ms-1">
 						Need more help?
-						<a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+						<a class="fw-semibold" asp-controller="Help" asp-action="Index">Visit the help page</a>
 					</small>
 					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
 						Close
