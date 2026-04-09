@@ -26,62 +26,60 @@ namespace MovementUnlimited_Remake.Data
 
                 try
                 {
-                    //Note: .CanConnect() will return false if the database is not there!
+                    // ====== Prepare the Database ======
                     if (DeleteDatabase || !context.Database.CanConnect())
                     {
-                        context.Database.EnsureDeleted(); //Delete the existing version 
+                        context.Database.EnsureDeleted();
+
                         if (UseMigrations)
-                        {
-                            context.Database.Migrate(); //Create the Database and apply all migrations
-                        }
+                            context.Database.Migrate();
                         else
-                        {
-                            context.Database.EnsureCreated(); //Create and update the database as per the Model
-                        }
-                        //Here is a good place to create any additional database objects such as Triggers or Views
-                        //----------------------------------------------------------------------------------------
+                            context.Database.EnsureCreated();
                     }
-                    else //The database is already created
+                    else if (UseMigrations)
                     {
-                        if (UseMigrations)
-                        {
-                            context.Database.Migrate(); //Apply all migrations
-                        }
+                        context.Database.Migrate();
                     }
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine(ex.GetBaseException().Message);
+                    Debug.WriteLine("Database initialization failed: " + ex.GetBaseException().Message);
+                    throw;
                 }
-                #endregion
 
-                //Seed required Data
-                #region Seed Required Data
                 try
                 {
+                    // ====== Seed Departments ======
                     if (!context.Departments.Any())
                     {
                         context.Departments.AddRange(
                             new Department { Name = "Teacher" },
                             new Department { Name = "Physiotherapist" },
                             new Department { Name = "Admin" }
-                            );
-                        context.SaveChanges();
-                    }
-                    if (!context.Staffs.Any())
-                    {
-                        context.Staffs.AddRange(
-                            new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = 1, PIN = "1001" },
-                            new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = 2, PIN = "1002" },
-                            new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = 2, PIN = "1003" },
-                            new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = 1, PIN = "1004" },
-                            new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = 2, PIN = "1005" },
-                            new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = 1, PIN = "1006" },
-                            new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = 2, PIN = "1007" },
-                            new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = 1, PIN = "1008" }
                         );
                         context.SaveChanges();
                     }
+
+                    var teacherDept = context.Departments.First(d => d.Name == "Teacher");
+                    var physioDept = context.Departments.First(d => d.Name == "Physiotherapist");
+
+                    // ====== Seed Staffs ======
+                    if (!context.Staffs.Any())
+                    {
+                        context.Staffs.AddRange(
+                            new Staff { FirstName = "Allison", LastName = "Kares", DepartmentID = teacherDept.ID, PIN = "1001" },
+                            new Staff { FirstName = "Keith", LastName = "Pale", DepartmentID = physioDept.ID, PIN = "1002" },
+                            new Staff { FirstName = "Victoria", LastName = "Ramoso", DepartmentID = physioDept.ID, PIN = "1003" },
+                            new Staff { FirstName = "Morshy", LastName = "Laganas", DepartmentID = teacherDept.ID, PIN = "1004" },
+                            new Staff { FirstName = "Shane", LastName = "Milton", DepartmentID = physioDept.ID, PIN = "1005" },
+                            new Staff { FirstName = "William", LastName = "Anwar", DepartmentID = teacherDept.ID, PIN = "1006" },
+                            new Staff { FirstName = "Ghassan", LastName = "Abulaila", DepartmentID = physioDept.ID, PIN = "1007" },
+                            new Staff { FirstName = "Brayden", LastName = "Kallaumbah", DepartmentID = teacherDept.ID, PIN = "1008" }
+                        );
+                        context.SaveChanges();
+                    }
+
+                    // ====== Seed Clients ======
                     if (!context.Clients.Any())
                     {
                         context.Clients.AddRange(
@@ -115,32 +113,19 @@ namespace MovementUnlimited_Remake.Data
                             new Client { FirstName = "Andrew", LastName = "Gonzalez", DOB = new DateOnly(1986, 7, 29) },
                             new Client { FirstName = "Grace", LastName = "Nelson", DOB = new DateOnly(1992, 4, 20) },
                             new Client { FirstName = "Joshua", LastName = "Carter", DOB = new DateOnly(1983, 12, 8) }
-                         );
+                        );
                         context.SaveChanges();
                     }
+
+                    // ====== Seed Helps ======
                     if (!context.Helps.Any())
                     {
                         context.Helps.AddRange(
-                            new Help
-                            {
-                                Title = "How do I filter sessions?",
-                                Description = "Use the Filter/Search button to filter by instructor, client name, or date range."
-                            },
-                             new Help
-                             {
-                                 Title = "What if I enter incorrect information?",
-                                 Description = "You can edit or update records at any time using the edit button."
-
-                             },
-                              new Help
-                              {
-                                  Title = "Is my data saved automatically?",
-                                  Description = "Data is saved when you submit forms or create/update records."
-
-                              }
+                            new Help { Title = "How do I filter sessions?", Description = "Use the Filter/Search button to filter by instructor, client name, or date range." },
+                            new Help { Title = "What if I enter incorrect information?", Description = "You can edit or update records at any time using the edit button." },
+                            new Help { Title = "Is my data saved automatically?", Description = "Data is saved when you submit forms or create/update records." }
                         );
                         context.SaveChanges();
-
                     }
                 }
                 catch (Exception ex)
