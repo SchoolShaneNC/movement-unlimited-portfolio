@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -21,10 +22,13 @@ namespace MovementUnlimited_Remake.Controllers
     public class ClientController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public ClientController(MovementUnlimitedContext context)
+
+        public ClientController(MovementUnlimitedContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Client
@@ -48,7 +52,19 @@ namespace MovementUnlimited_Remake.Controllers
 
             var clients = _context.Clients
                  .Include(c => c.Sessions)
+                 .ThenInclude(s => s.Staff)
                  .AsNoTracking();
+
+            if (!User.IsInRole("Admin"))
+            {
+                var currentUser = await _userManager.GetUserAsync(User);
+
+                if (currentUser != null)
+                {
+                    clients = clients.Where(c =>
+                        c.Sessions.Any(s => s.Staff.IdentityUserId == currentUser.Id));
+                }
+            }
 
             if (!string.IsNullOrEmpty(SearchFullName))
             {
