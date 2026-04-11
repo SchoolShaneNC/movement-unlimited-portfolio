@@ -136,6 +136,11 @@
                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
                                 <i class="bi bi-pencil-square"></i> Edit
                             </a>
+                            <button class="btn btn-list shadow" asp-controller="SessionSemiPrivate" 
+                            asp-action="Details" asp-route-id="@sessionsInGroup[0].GroupID" disabled
+								data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+								<i class="bi bi-layout-text-sidebar-reverse"></i> View
+							</button>
                         </td>
                     </tr>
                 }

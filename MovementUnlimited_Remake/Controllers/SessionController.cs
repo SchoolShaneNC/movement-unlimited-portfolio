@@ -38,7 +38,7 @@ namespace MovementUnlimited_Remake.Controllers
 
         // GET: Session
         public async Task<IActionResult> Index(string? SearchFullName, DateTime? startDate, DateTime? endDate, int? clientID,
-            int? StaffID, int? page, int? pageSizeID, string? actionButton,string? sessionType,
+            int? StaffID, int? page, int? pageSizeID, string? actionButton, string? sessionType,
             string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
         {
             //List of sort options.
@@ -252,7 +252,7 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), page ?? 1, pageSize);
 
-            
+
             ViewBag.SemiPrivateGroups = pagedData
                 .Where(s => s.SessionType.Name == "Semi-Private")
                 .GroupBy(s => s.GroupID)
@@ -531,8 +531,8 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 SessionStatus = SessionStatus.Completed,
                 Session = session,
-                SessionSOAP = session.SessionSOAP,
-                SessionExercises = exercises
+                SessionSOAP = session.SessionSOAP
+                //SessionExercises = exercises
             };
 
             ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB", session.ClientID);
@@ -566,6 +566,16 @@ namespace MovementUnlimited_Remake.Controllers
 
             if (!ModelState.IsValid)
                 return View(vm);
+
+            //vm.SessionExercises = vm.SessionExercises?
+            //    .Where(e =>
+            //        !string.IsNullOrWhiteSpace(e.Exercise) ||
+            //        !string.IsNullOrWhiteSpace(e.Spring) ||
+            //        !string.IsNullOrWhiteSpace(e.Comments) ||
+            //        e.ApparatusID != null ||
+            //        e.PropID != null
+            //    ).ToList();
+
 
             var existingExercises = await _context.SessionExercises
                 .Where(e => e.SessionID == vm.Session.ID)
@@ -801,7 +811,7 @@ namespace MovementUnlimited_Remake.Controllers
                         });
                     });
 
-  
+
                     page.Footer().Row(row =>
                     {
                         row.RelativeItem().Text($"Created: {DateTime.Now:yyyy-MM-dd HH:mm}").FontSize(10).FontColor("#808080");
