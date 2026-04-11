@@ -68,7 +68,10 @@
                 <th style="width: 140px;">Date</th>
                 <th style="width: 140px;">Client(s)</th>
                 <th style="width: 140px;">Session Type</th>
-                <th style="width: 140px;">Staff</th>
+                @if (User.IsInRole("Admin"))
+                {
+                    <th style="width: 140px;">Staff</th>
+                }
                 <th style="width: 200px;">Status</th>
                 <th style="width: 240px;"></th>
             </tr>
@@ -91,7 +94,10 @@
                         <td>@session.SessionDate.ToString("yyyy/MM/dd")</td>
                         <td>@session.Client.SummaryName</td>
                         <td>@session.SessionType.Name</td>
+                        @if (User.IsInRole("Admin"))
+                        {
                         <td>@session.Staff.FormalName</td>
+                        }
                         <td>@Html.DisplayFor(modelItem => session.SessionStatus)</td>
                         <td class="text-end pe-4">
                             @if (session.SessionStatus != SessionStatus.Archived)
@@ -128,7 +134,10 @@
                             }
                         </td>
                         <td>@sessionsInGroup[0].SessionType.Name</td>
+                        @if (User.IsInRole("Admin"))
+                        {
                         <td>@sessionsInGroup[0].Staff.FormalName</td>
+                        }
                         <td>@Html.DisplayFor(modelItem => sessionsInGroup[0].SessionStatus)</td>
                         <td class="text-end pe-4">
                             <a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" 

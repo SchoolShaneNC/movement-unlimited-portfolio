@@ -1,8 +1,9 @@
 ﻿@model IEnumerable<MovementUnlimited_Remake.Models.Session>
 
 @{
-	MovementUnlimited_Remake.Models.Client client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
+    var client = (MovementUnlimited_Remake.Models.Client)ViewBag.Client;
 }
+
 <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 <input type="hidden" name="sessionType" value="@ViewData["CurrentSessionType"]" />
@@ -11,65 +12,109 @@
 <input type="hidden" name="clientID" value="@client.ID" />
 
 <table class="table table-striped mt-2 rounded overflow-hidden">
-	<thead class="border-2 border-opacity-75">
-		<tr>
-			<th style="width:140px;">
-				<a asp-action="Index"
-				   asp-route-sortField="SessionDate"
-				   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
-				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
-				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
-				   asp-route-startDate="@Context.Request.Query["startDate"]"
-				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-sessionType="@Context.Request.Query["sessionType"]"
-				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
-				   asp-route-status="@ViewData["CurrentStatus"]"
-				   asp-route-clientID="@client.ID">
-					@Html.DisplayNameFor(model => model.SessionDate)
-				</a>
-			</th>
-			<th style="width:140px;">
-				@Html.DisplayNameFor(model => model.SessionType.Name)
-			</th>
-			<th style="width:140px;">
-				@Html.DisplayNameFor(model => model.Staff)
-			</th>
-			<th style="width:200px;">
-				@Html.DisplayNameFor(model => model.SessionStatus)
-			</th>
-			<th style="width:200px;"></th>
-		</tr>
-	</thead>
-	<tbody>
+    <thead class="border-2 border-opacity-75">
+        <tr>
+            <th style="width:140px;">
+                <a asp-action="Index"
+                   asp-route-sortField="SessionDate"
+                   asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")"
+                   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+                   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+                   asp-route-startDate="@Context.Request.Query["startDate"]"
+                   asp-route-endDate="@Context.Request.Query["endDate"]"
+                   asp-route-sessionType="@Context.Request.Query["sessionType"]"
+                   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+                   asp-route-status="@ViewData["CurrentStatus"]"
+                   asp-route-clientID="@client.ID">
+                    @Html.DisplayNameFor(m => m.First().SessionDate)
+                </a>
+            </th>
 
-		@foreach (var item in Model)
-		{
-			<tr class="table-row-focus">
-				<td>
-					@Html.DisplayFor(modelItem => item.SessionDate)
-				</td>
-				<td>
-					@Html.DisplayFor(modelItem => item.SessionType.Name)
-				</td>
-				<td>
-					@Html.DisplayFor(modelItem => item.Staff.FormalName)
-				</td>
-				<td>
-					@Html.DisplayFor(modelItem => item.SessionStatus)
-				</td>
-				<td class="text-end pe-4">
-					<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
-						data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-						<i class="bi bi-pencil-square"></i> Edit
-					</a>
-					<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-						data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-						<i class="bi bi-layout-text-sidebar-reverse"></i> View
-					</a>
-					@* 						<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-		 *@
-				</td>
-			</tr>
-		}
-	</tbody>
+            <th style="width:140px;">Client(s)</th>
+            <th style="width:140px;">
+                @Html.DisplayNameFor(m => m.First().SessionType.Name)
+            </th>
+
+            @if (User.IsInRole("Admin"))
+            {
+            <th style="width:140px;">
+                    @Html.DisplayNameFor(m => m.First().Staff.FormalName)
+            </th>
+            }
+
+            <th style="width:200px;">
+                @Html.DisplayNameFor(m => m.First().SessionStatus)
+            </th>
+
+            <th style="width:200px;"></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @{
+            var grouped = Model.GroupBy(s => s.GroupID).ToList();
+        }
+
+        @foreach (var group in grouped)
+        {
+            var sessionsInGroup = group.ToList();
+            bool isSemiPrivate = sessionsInGroup.Any(s => s.SessionType.Name == "Semi-Private");
+            bool anyIncomplete = sessionsInGroup.Any(s => s.SessionStatus == SessionStatus.Incomplete);
+
+            if (isSemiPrivate && sessionsInGroup.Count == 2)
+            {
+                <tr class="table-row-focus">
+                    <td>@sessionsInGroup[0].SessionDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @foreach (var s in sessionsInGroup)
+                        {
+                            @s.Client.SummaryName <br />
+                        }
+                    </td>
+                    <td>@sessionsInGroup[0].SessionType.Name</td>
+                     @if (User.IsInRole("Admin"))
+                    {
+                    <td>@sessionsInGroup[0].Staff.FormalName</td>
+                    }
+                    <td>@sessionsInGroup[0].SessionStatus</td>
+                    <td class="text-end pe-4">
+                        <a class="btn btn-list shadow"
+                            asp-controller="SessionSemiPrivate"
+                            asp-action="Edit"
+                            asp-route-id="@sessionsInGroup[0].GroupID">
+                            <i class="bi bi-pencil-square"></i> Edit
+                        </a>
+                    </td>
+                </tr>
+            }
+            else
+            {
+                foreach (var s in sessionsInGroup.Where(s => s.ClientID == client.ID))
+                {
+                    <tr class="table-row-focus">
+                        <td>@s.SessionDate.ToString("yyyy-MM-dd")</td>
+                        <td>@s.Client.SummaryName</td>
+                        <td>@s.SessionType.Name</td>
+                        @if (User.IsInRole("Admin"))
+                        {
+                        <td>@s.Staff.FormalName</td>
+                        }
+                        <td>@s.SessionStatus</td>
+                        <td class="text-end pe-4">
+                            <a class="btn btn-list shadow @(s.SessionStatus == SessionStatus.Archived ? "disabled" : "")"
+                                asp-action="Edit"
+                                asp-route-id="@s.ID">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                                <a class="btn btn-list shadow"
+                                    asp-action="Details"
+                                    asp-route-id="@s.ID">
+                                    <i class="bi bi-layout-text-sidebar-reverse"></i> View
+                                </a>
+                        </td>
+                    </tr>
+                }
+            }
+        }
+    </tbody>
 </table>
