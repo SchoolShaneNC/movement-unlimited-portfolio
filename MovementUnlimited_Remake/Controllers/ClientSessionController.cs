@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -25,15 +26,18 @@ namespace MovementUnlimited_Remake.Controllers
     public class ClientSessionController : ElephantController
     {
         private readonly MovementUnlimitedContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public ClientSessionController(MovementUnlimitedContext context)
+
+        public ClientSessionController(MovementUnlimitedContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: ClientSession
         public async Task<IActionResult> Index(int? clientID, DateTime? startDate, DateTime? endDate, int? StaffID, int? page, int? pageSizeID, string? actionButton,
-            string? sessionType, string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false, bool showSemiPrivate = false)
+            string? sessionType, string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
         {
             // Get all semi-private group IDs for this client
             var semiPrivateGroupIDs = await _context.Sessions
@@ -47,9 +51,27 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Client)
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
-                .Where(s => s.ClientID == clientID)
+                .Where(s =>
+                    s.ClientID == clientID ||
+                    (semiPrivateGroupIDs.Contains(s.GroupID)))
                 .AsNoTracking();
 
+
+            // Only show sessions for non-Admin users
+            if (!User.IsInRole("Admin"))
+            {
+                // Get the current user's ID via UserManager
+                var currentUser = await _userManager.GetUserAsync(User);
+                if (currentUser != null)
+                {
+                    // Find the staff record linked to this user
+                    var staff = await _context.Staffs.FirstOrDefaultAsync(s => s.ID.ToString() == currentUser.UserName);
+                    if (staff != null)
+                    {
+                        sessions = sessions.Where(s => s.StaffID == staff.ID);
+                    }
+                }
+            }
 
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
@@ -173,15 +195,6 @@ namespace MovementUnlimited_Remake.Controllers
             }
             ViewData["CurrentStatus"] = status;
 
-
-            //For sessiontable
-            if (!showSemiPrivate)
-            {
-                sessions = sessions.Where(s => !(s.SessionStatus == SessionStatus.Incomplete
-                                 && s.SessionType.Name == "Semi-Private"));
-            }
-
-            ViewData["SemiPrivateSolo"] = showSemiPrivate;
 
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
