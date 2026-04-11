@@ -1,4 +1,5 @@
 ﻿@model MovementUnlimited_Remake.Models.Session
+@using MovementUnlimited_Remake.Helpers
 
 @{
 	ViewData["Title"] = "Session Details";
@@ -53,7 +54,7 @@
 				<dl class="row">
 					<dt class="col-sm-3">Admin</dt>
 					<dd class="col-sm-9">
-						@Html.DisplayFor(model => model.AdminInitial) -
+						@ViewHelpers.DisplayOrDash(Model.AdminInitial)
 						@Html.DisplayFor(model => model.AdminNote)
 					</dd>
 					<dt class="col-sm-3">Payment</dt>
@@ -121,30 +122,30 @@
 		<div class="card-body">
 			<div class="row">
 				<div class="col-4">
-					<dl class="row">
+					<dl class="row details">
 						<dt class="col-sm-7">
 							@Html.DisplayNameFor(model => model.OngoingAmountUsed)
 						</dt>
 						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.OngoingAmountUsed)
+							@ViewHelpers.DisplayOrDash(Model.OngoingAmountUsed)
 						</dd>
 						<dt class="col-sm-7">
 							@Html.DisplayNameFor(model => model.InsuranceCompany)
 						</dt>
 						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.InsuranceCompany)
+							@ViewHelpers.DisplayOrDash(Model.InsuranceCompany)
 						</dd>
 						<dt class="col-sm-7">
 							@Html.DisplayNameFor(model => model.CoverageAmountPerYear)
 						</dt>
 						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.CoverageAmountPerYear)
+							@ViewHelpers.DisplayOrDash(Model.CoverageAmountPerYear)
 						</dd>
 						<dt class="col-sm-7">
 							@Html.DisplayNameFor(model => model.PhysioTherapist)
 						</dt>
 						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.PhysioTherapist)
+							@ViewHelpers.DisplayOrDash(Model.PhysioTherapist)
 						</dd>
 					</dl>
 				</div>
@@ -154,19 +155,19 @@
 							@Html.DisplayNameFor(model => model.CoverageResets)
 						</dt>
 						<dd class="col-sm-5">
-							@Model.CoverageResets.ToString("MMMM dd, yyyy")
+							 @(Model.CoverageResets.HasValue  ? Model.CoverageResets.Value.ToString("MMMM dd, yyyy") : "-")
 						</dd>
 						<dt class="col-sm-7">
 							@Html.DisplayNameFor(model => model.CoverageShared)
 						</dt>
 						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.CoverageShared)
+							@ViewHelpers.DisplayOrDash(Model.CoverageShared)
 						</dd>
 						<dt class="col-sm-7">
 							@Html.DisplayNameFor(model => model.CommWithPhysio)
 						</dt>
 						<dd class="col-sm-5">
-							@Html.DisplayFor(model => model.CommWithPhysio)
+							@ViewHelpers.DisplayOrDash(Model.CommWithPhysio)
 						</dd>
 					</dl>
 				</div>
@@ -182,42 +183,42 @@
 		</h5>
 	</div>
 	<div class="card-body">
-		<dl class="row">
+		<dl class="row details">
 			<dt class="col-sm-2">
 				@Html.DisplayNameFor(model => model.SessionSOAP.Goals)
 			</dt>
 			<dd class="col-sm-10">
-				@Html.DisplayFor(model => model.SessionSOAP.Goals)
+				@ViewHelpers.DisplayOrDash(Model.SessionSOAP.Goals)
 			</dd>
 			<dt class="col-sm-2">
 				@Html.DisplayNameFor(model => model.SessionSOAP.HealthHistory)
 			</dt>
 			<dd class="col-sm-10">
-				@Html.DisplayFor(model => model.SessionSOAP.HealthHistory)
+				@ViewHelpers.DisplayOrDash(Model.SessionSOAP.HealthHistory)
 			</dd>
 			<dt class="col-sm-2">
 				@Html.DisplayNameFor(model => model.SessionSOAP.SubjectiveReports)
 			</dt>
 			<dd class="col-sm-10">
-				@Html.DisplayFor(model => model.SessionSOAP.SubjectiveReports)
+				@ViewHelpers.DisplayOrDash(Model.SessionSOAP.SubjectiveReports)
 			</dd>
 			<dt class="col-sm-2">
 				@Html.DisplayNameFor(model => model.SessionSOAP.ObjectiveFindings)
 			</dt>
 			<dd class="col-sm-10">
-				@Html.DisplayFor(model => model.SessionSOAP.ObjectiveFindings)
+				@ViewHelpers.DisplayOrDash(Model.SessionSOAP.ObjectiveFindings)
 			</dd>
 			<dt class="col-sm-2">
 				@Html.DisplayNameFor(model => model.SessionSOAP.Plan)
 			</dt>
 			<dd class="col-sm-10">
-				@Html.DisplayFor(model => model.SessionSOAP.Plan)
+				@ViewHelpers.DisplayOrDash(Model.SessionSOAP.Plan)
 			</dd>
 			<dt class="col-sm-2">
 				@Html.DisplayNameFor(model => model.SessionSOAP.GeneralComments)
 			</dt>
 			<dd class="col-sm-10">
-				@Html.DisplayFor(model => model.SessionSOAP.GeneralComments)
+				@ViewHelpers.DisplayOrDash(Model.SessionSOAP.GeneralComments)
 			</dd>
 		</dl>
 	</div>
@@ -232,30 +233,30 @@
 	<div class="card-body">
 		<div class="row">
 			<div class="col-md-4">
-				<dl class="row">
+				<dl class="row details">
 					<dt class="col-sm-5">
 						@Html.DisplayNameFor(model => model.GearBar)
 					</dt>
 					<dd class="col-sm-7">
-						@Html.DisplayFor(model => model.GearBar)
+						@ViewHelpers.DisplayOrDash(Model.GearBar)
 					</dd>
 					<dt class="col-sm-5">
 						@Html.DisplayNameFor(model => model.StopperSetting)
 					</dt>
 					<dd class="col-sm-7">
-						@Html.DisplayFor(model => model.StopperSetting)
+						@ViewHelpers.DisplayOrDash(Model.StopperSetting)
 					</dd>
 					<dt class="col-sm-5">
 						@Html.DisplayNameFor(model => model.HeadRest)
 					</dt>
 					<dd class="col-sm-7">
-						@Html.DisplayFor(model => model.HeadRest)
+						@ViewHelpers.DisplayOrDash(Model.HeadRest)
 					</dd>
 					<dt class="col-sm-5">
 						@Html.DisplayNameFor(model => model.StrapHandle)
 					</dt>
 					<dd class="col-sm-7">
-						@Html.DisplayFor(model => model.StrapHandle)
+						@ViewHelpers.DisplayOrDash(Model.StrapHandle)
 					</dd>
 				</dl>
 			</div>

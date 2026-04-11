@@ -564,6 +564,9 @@ table tbody tr {
     margin-right: 0.5rem;
 }
 
+.details dd {
+    min-height: 1.5rem; 
+}
 
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
 @media (max-width: 576px) {

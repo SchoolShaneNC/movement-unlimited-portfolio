@@ -11,7 +11,7 @@ using MovementUnlimited_Remake.Data;
 namespace MovementUnlimited_Remake.Data.MUMigrations
 {
     [DbContext(typeof(MovementUnlimitedContext))]
-    [Migration("20260409070016_Initial")]
+    [Migration("20260411003418_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -140,7 +140,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<double?>("CoverageAmountPerYear")
                         .HasColumnType("REAL");
 
-                    b.Property<DateTime>("CoverageResets")
+                    b.Property<DateTime?>("CoverageResets")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("CoverageShared")

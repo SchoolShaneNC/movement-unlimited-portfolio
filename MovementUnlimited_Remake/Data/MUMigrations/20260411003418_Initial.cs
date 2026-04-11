@@ -148,7 +148,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     InsuranceCompany = table.Column<string>(type: "TEXT", nullable: true),
                     CoverageAmountPerYear = table.Column<double>(type: "REAL", nullable: true),
                     PhysioTherapist = table.Column<string>(type: "TEXT", nullable: true),
-                    CoverageResets = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    CoverageResets = table.Column<DateTime>(type: "TEXT", nullable: true),
                     CoverageShared = table.Column<string>(type: "TEXT", nullable: true),
                     HasCommWithPhysio = table.Column<bool>(type: "INTEGER", nullable: false),
                     CommWithPhysio = table.Column<int>(type: "INTEGER", nullable: false),

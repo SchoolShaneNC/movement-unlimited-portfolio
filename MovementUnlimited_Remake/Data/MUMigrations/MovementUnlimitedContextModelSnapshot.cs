@@ -137,7 +137,7 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     b.Property<double?>("CoverageAmountPerYear")
                         .HasColumnType("REAL");
 
-                    b.Property<DateTime>("CoverageResets")
+                    b.Property<DateTime?>("CoverageResets")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("CoverageShared")

@@ -71,20 +71,14 @@
 					@Html.DisplayFor(modelItem => item.SessionStatus)
 				</td>
 				<td class="text-end pe-4">
-					@if (item.SessionStatus != SessionStatus.Archived)
-					{
-						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
-						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-							<i class="bi bi-pencil-square"></i> Edit
-						</a>
-					}
-					@if (item.SessionStatus != SessionStatus.Incomplete)
-					{
-						<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
-						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-								<i class="bi bi-layout-text-sidebar-reverse"></i> View
-						</a>
-					}
+					<a class="btn btn-list shadow  @(item.SessionStatus == SessionStatus.Archived ? "disabled" : "")"
+					asp-action="Edit" asp-route-id="@item.ID" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+						<i class="bi bi-pencil-square"></i> Edit
+					</a>
+					<a class="btn btn-list shadow" asp-action="Details" asp-route-id="@item.ID"
+						data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+							<i class="bi bi-layout-text-sidebar-reverse"></i> View
+					</a>
 				</td>
 			</tr>
 			}
