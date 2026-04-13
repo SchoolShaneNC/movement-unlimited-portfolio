@@ -2,7 +2,7 @@
 
 namespace MovementUnlimited_Remake.Models
 {
-    public class Client : IValidatableObject
+    public class Client : Auditable, IValidatableObject
     {
         #region Summary
 

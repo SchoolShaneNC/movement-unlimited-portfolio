@@ -2,7 +2,7 @@
 
 namespace MovementUnlimited_Remake.Models
 {
-    public class Department
+    public class Department : Auditable
     {
         public int ID { get; set; }
 
