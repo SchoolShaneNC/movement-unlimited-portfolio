@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MovementUnlimited_Remake.Models
 {
-    public class Session
+    public class Session : Auditable
     {
         public int ID { get; set; }
 

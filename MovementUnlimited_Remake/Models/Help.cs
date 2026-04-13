@@ -1,6 +1,6 @@
 ﻿namespace MovementUnlimited_Remake.Models
 {
-    public class Help
+    public class Help : Auditable
     {
         public int Id { get; set; }
         public string Title { get; set; }

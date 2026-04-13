@@ -2,7 +2,7 @@
 
 namespace MovementUnlimited_Remake.Models
 {
-    public class SessionType
+    public class SessionType : Auditable
     {
         public int ID { get; set; }
 

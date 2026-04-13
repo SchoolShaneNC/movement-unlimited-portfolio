@@ -2,7 +2,7 @@
 
 namespace MovementUnlimited_Remake.Models
 {
-    public class Staff
+    public class Staff : Auditable
     {
         [Display(Name = "Teacher Name")]
         public string FormalName
