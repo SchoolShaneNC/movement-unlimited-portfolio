@@ -51,9 +51,7 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Client)
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
-                .Where(s =>
-                    s.ClientID == clientID ||
-                    (semiPrivateGroupIDs.Contains(s.GroupID)))
+                .Where(s => s.ClientID == clientID || (semiPrivateGroupIDs.Contains(s.GroupID)))
                 .AsNoTracking();
 
 
@@ -144,11 +142,6 @@ namespace MovementUnlimited_Remake.Controllers
                 }
             }
 
-            if (!string.IsNullOrEmpty(sessionType) && sessionType != "All")
-            {
-                sessions = sessions.Where(s => s.SessionType.Name == sessionType);
-                numberFilters++;
-            }
             //Set sort for next time
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
@@ -201,11 +194,11 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), page ?? 1, pageSize);
 
-            //ViewBag.SemiPrivateGroups = pagedData
-            //    .Where(s => s.SessionType.Name == "Semi-Private")
-            //    .GroupBy(s => s.GroupID)
-            //    .Select(g => g.ToList())
-            //    .ToList();
+            ViewBag.SemiPrivateGroups = pagedData
+                .Where(s => s.SessionType.Name == "Semi-Private")
+                .GroupBy(s => s.GroupID)
+                .Select(g => g.ToList())
+                .ToList();
 
             return View(pagedData);
 
