@@ -10,8 +10,8 @@ namespace MovementUnlimited_Remake.Models
 
         [DataType(DataType.Date)]
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
-        [Required(ErrorMessage = "Date created is required.")]
-        [Display(Name = "Date Created")]
+        [Required(ErrorMessage = "Session date is required.")]
+        [Display(Name = "Session Date")]
         public DateTime SessionDate { get; set; }
 
         [Required(ErrorMessage = "Status is required.")]
