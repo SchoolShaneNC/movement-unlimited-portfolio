@@ -184,21 +184,24 @@
     </div>
 </div>
 <!--FAQS-->
-@if (User.IsInRole("Admin"))
+@{
+    var isAdmin = User.IsInRole("Admin");
+}
+@if (isAdmin)
 {
     <a asp-action="Create" class="btn btn-success ms-2">+ Add FAQs</a>
 }
 <div class="accordion shadow-sm my-3" id="accordionFAQ">
     <div class="accordion-item">
         <h2 class="accordion-header">
-            <button class="accordion-button help-header collapsed"
+            <button class="accordion-button help-header @(isAdmin ? "" : "collapsed")"
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#collapseFAQ">
                 <i class="bi bi-question-lg me-2"></i> FAQs
             </button>
         </h2>
-        <div id="collapseFAQ" class="accordion-collapse collapse show">
+        <div id="collapseFAQ" class="accordion-collapse collapse @(isAdmin ? "show" : "")">
             <div class="accordion-body p-0">
                 <div class="accordion" id="accordionFAQItems">
                     @foreach (var help in Model)
