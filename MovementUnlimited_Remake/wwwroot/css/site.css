@@ -126,6 +126,12 @@ img {
     color: white;
 }
 
+.navbar-collapse {
+    /* flex-basis: 100%; */
+    flex-grow: 1;
+    /* align-items: center; */
+}
+
 .container-fluid {
     gap: 2px;
     margin: 0px;
@@ -527,6 +533,9 @@ table tbody tr {
     font-size: 0.95rem; 
 }*/
 
+.form-nav {
+    margin:0;
+}
 .custom-tabs-help {
     border-bottom: none;
     gap: 8px;
