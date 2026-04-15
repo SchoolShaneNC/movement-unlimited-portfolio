@@ -67,7 +67,7 @@
 					<button class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
 							data-bs-toggle="dropdown" data-bs-placement="top"
 							title="Add a new session">
-						<strong>&#x271A; Create</strong>
+						&#x271A; Create
 					</button>
 					<div class="dropdown-menu">
 						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private">
@@ -242,6 +242,13 @@
 					<ul>
 						<li>
 							Click
+							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+								&#x271A; Create
+							</span>
+							to add a new session.
+						</li>
+						<li>
+							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
 								<i class="bi bi-pencil-square"></i> Edit
 							</span>
@@ -321,20 +328,15 @@
 											<p class="mb-0">Sessions are archived once they reach 10 years old.</p> 
 										</div>
 									</div>
+									<div class="btn-group mt-2" role="group">
+										<p class="mb-0"><i class="small">Note: All and Incomplete are the default filters for the tables.</i></p>
+									</div>
 								</div>
 							</div>
 						</li>
-						@* <li>
-							Click
-							<span class="btn btn-back btn-sm px-2 py-1" style="pointer-events:none;">
-								Back to Client List
-							</span>
-							to navigate back to the client list page.
-						</li>
- *@
 					</ul>
 					<p><strong>Importing Excel Data:</strong></p>
-					<ul>
+					<ol>
 						<li>
 							Click
 							<span class="btn btn-outline-dark btn-light btn-sm" style="pointer-events:none;">
@@ -349,7 +351,7 @@
 							</span>
 							to upload the data in the system.
 						</li>
-					</ul>
+					</ol>
 					<p><strong>Filtering/Searching:</strong></p>
 					<ul>
 						<li>
