@@ -40,18 +40,17 @@ namespace MovementUnlimited_Remake.Controllers
             string? sessionType, string? status, string sortDirection = "desc", string sortField = "SessionDate", bool showArchived = false)
         {
             // Get all semi-private group IDs for this client
-            var semiPrivateGroupIDs = await _context.Sessions
+            var clientGroupIDs = await _context.Sessions
                 .Where(s => s.ClientID == clientID && s.SessionType.Name == "Semi-Private")
                 .Select(s => s.GroupID)
-                .Distinct()
                 .ToListAsync();
 
-            // Get all sessions for this client OR any sessions in the same semi-private groups
             var sessions = _context.Sessions
                 .Include(s => s.Client)
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
-                .Where(s => s.ClientID == clientID || (semiPrivateGroupIDs.Contains(s.GroupID)))
+                .Where(s => s.ClientID == clientID
+                         || (s.SessionType.Name == "Semi-Private" && clientGroupIDs.Contains(s.GroupID)))
                 .AsNoTracking();
 
 

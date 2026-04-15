@@ -43,17 +43,16 @@
 					@Html.DisplayNameFor(model => model.Client)<text>(s)</text>
 				</a>
 			</th>
-
-			<th style="width: 140px;">
-				@Html.DisplayNameFor(model => model.SessionType.Name)
-			</th>
-
 			@if (User.IsInRole("Admin"))
 			{
 				<th style="width: 140px;">
 					@Html.DisplayNameFor(model => model.Staff)
 				</th>
 			}
+			<th style="width: 140px;">
+				@Html.DisplayNameFor(model => model.SessionType.Name)
+			</th>
+
 			<th style="width: 200px;">
 				@Html.DisplayNameFor(model => model.SessionStatus)
 			</th>
@@ -72,10 +71,10 @@
 			var sessionsInGroup = group.ToList();
 
 			// Check if semi-private AND any session is incomplete
-			bool anyIncomplete = sessionsInGroup.Any(s => s.SessionStatus == SessionStatus.Incomplete);
+			bool allIncomplete = sessionsInGroup.All(s => s.SessionStatus == SessionStatus.Incomplete); 
 			bool isSemiPrivate = sessionsInGroup[0].SessionType.Name == "Semi-Private";
 
-			if (isSemiPrivate && anyIncomplete && sessionsInGroup.Count > 1)
+			if (isSemiPrivate && allIncomplete && sessionsInGroup.Count > 1)
 			{
 				// Show both clients in one row
 				var s1 = sessionsInGroup[0];
@@ -86,8 +85,11 @@
 						@s1.Client.SummaryName <br />
 						@s2.Client.SummaryName
 					</td>
+					@if (User.IsInRole("Admin"))
+					{
+						<td>@s1.Staff.FormalName</td>
+					}
 					<td>@s1.SessionType.Name</td>
-					<td>@s1.Staff.FormalName</td>
 					<td>@Html.DisplayFor(m => s1.SessionStatus)</td>
 					<td class="text-end pe-4">
 						<a class="btn btn-list shadow @(s1.SessionStatus == SessionStatus.Archived ? "disabled" : "")"
@@ -113,7 +115,10 @@
 						<tr>
 							<td>@s.SessionDate.ToString("yyyy-MM-dd")</td>
 							<td>@s.Client.SummaryName</td>
+							@if (User.IsInRole("Admin"))
+							{
 							<td>@s.Staff.FormalName</td>
+							}
 							<td>@s.SessionType.Name</td>
 							<td>@s.SessionStatus</td>
 							<td class="text-end pe-4">
