@@ -216,7 +216,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 sessions = sessions.Where(s => s.SessionType.Name == sessionType);
             }
-            ViewData["CurrentSessionType"] = sessionType ?? "All";
+            ViewData["CurrentSessionType"] = sessionType;
 
             //For Archives
             if (showArchived)
@@ -245,7 +245,21 @@ namespace MovementUnlimited_Remake.Controllers
                     numberFilters++;
                 }
             }
-            ViewData["CurrentStatus"] = status ?? "Incomplete";
+            ViewData["CurrentStatus"] = status;
+
+            if (string.IsNullOrEmpty(sessionType) || string.IsNullOrEmpty(status))
+            {
+                return RedirectToAction("Index", new
+                {
+                    clientID,
+                    sessionType = sessionType ?? "All",
+                    status = status ?? "Incomplete",
+                    startDate,
+                    endDate,
+                    StaffID,
+                    showArchived
+                });
+            }
 
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
