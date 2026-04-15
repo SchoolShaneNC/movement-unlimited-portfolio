@@ -185,7 +185,7 @@ namespace MovementUnlimited_Remake.Controllers
                     numberFilters++;
                 }
             }
-            ViewData["CurrentStatus"] = status;
+            ViewData["CurrentStatus"] = status ?? "Incomplete";
 
 
             //Handle Paging

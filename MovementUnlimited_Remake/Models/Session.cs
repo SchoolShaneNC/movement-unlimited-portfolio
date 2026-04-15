@@ -147,7 +147,6 @@ namespace MovementUnlimited_Remake.Models
     public enum SessionStatus
     {
         Completed,
-        [Display(Name = "Incomplete - Staff Section")]
         Incomplete,
         Cancelled,
         Archived
