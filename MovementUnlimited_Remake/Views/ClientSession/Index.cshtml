@@ -144,20 +144,6 @@
 		<div class="col-auto d-flex align-items-start justify-content-end">
 			<!--For complete/incomplete filter-->
 			<div class="btn-group me-2" role="group">
-				<a id="btn-complete"
-				   asp-action="Index"
-				   asp-route-status="Complete"
-				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
-				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
-				   asp-route-startDate="@Context.Request.Query["startDate"]"
-				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
-				   asp-route-status="@ViewData["CurrentStatus"]"
-				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
-				   asp-route-clientID="@client.ID"
-				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
-					Complete
-				</a>
 				<a id="btn-incomplete"
 				   asp-action="Index"
 				   asp-route-status="Incomplete"
@@ -171,6 +157,20 @@
 				   asp-route-clientID="@client.ID"
 				   class="btn btn-outline-danger px-4 @(ViewData["CurrentStatus"]?.ToString() == "Incomplete" ? "active" : "")">
 					Incomplete
+				</a>
+				<a id="btn-complete"
+				   asp-action="Index"
+				   asp-route-status="Complete"
+				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
+				   asp-route-clientID="@client.ID"
+				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
+					Complete
 				</a>
 			</div>
 			<input type="checkbox" class="btn-check" id="btn-check-archived" autocomplete="off"

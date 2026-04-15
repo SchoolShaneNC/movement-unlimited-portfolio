@@ -154,18 +154,6 @@
 		<div class="col-auto d-flex align-items-start justify-content-end">
 			<!--For complete/incomplete filter-->
 			<div class="btn-group me-2" role="group">
-				<a id="btn-complete"
-					asp-action="Index"
-				   asp-route-status="Complete"
-				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
-				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
-				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
-				   asp-route-startDate="@Context.Request.Query["startDate"]"
-				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
-				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
-					Complete
-				</a>
 				<a id="btn-incomplete"
 				   asp-action="Index"
 				   asp-route-status="Incomplete"
@@ -177,6 +165,18 @@
 				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
 				   class="btn btn-outline-danger px-4 @(ViewData["CurrentStatus"]?.ToString() == "Incomplete" ? "active" : "")">
 					Incomplete
+				</a>
+				<a id="btn-complete"
+					asp-action="Index"
+				   asp-route-status="Complete"
+				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
+				   asp-route-SearchFullName="@Context.Request.Query["SearchFullName"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
+					Complete
 				</a>
 			</div>
 
