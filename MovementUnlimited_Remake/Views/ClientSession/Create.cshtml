@@ -481,15 +481,14 @@
 			</div>
 		</div>
 	</div>
-
-
+	<!--BACK BUTTON-->
 	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a class="btn-back" asp-action="Index" asp-route-clientID="@Model.Session.ClientID">Back to Client Profile</a>
+		<a class="btn-back" asp-action="Index" asp-route-clientID="@Model.Session.ClientID"
+		   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to Profile">Back</a>
 
 		<button id="createBtn"
 				type="button"
-				class="btn-back ms-auto">
-			Create
+				class="btn-back ms-auto"> Create
 		</button>
 		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
 			<div class="modal-dialog modal-lg modal-dialog-scrollable">

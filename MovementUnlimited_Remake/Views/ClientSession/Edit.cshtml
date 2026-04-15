@@ -507,15 +507,15 @@
 		<a href="#"
 		   id="backBtn"
 		   class="btn-back"
-		   data-url="@Url.Action("Index", "ClientSession", new { clientID = Model.Session.ClientID, SessionType = Model.Session.Template })">
-			Back to Client Profile
+		   data-url="@Url.Action("Index", "ClientSession", new { clientID = Model.Session.ClientID, SessionType = Model.Session.Template })"
+		   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to List">
+			Back
 		</a>
 		<div class="d-flex gap-2">
 			<button type="button" id="autofillSession" class="btn-back">Autofill</button>
-			<button id="editBtn"
-					type="button"
-					class="btn-back ms-auto">
-				Save Changes
+			<button id="editBtn" type="button" class="btn-back ms-auto" data-bs-toggle="tooltip"
+					data-bs-placement="bottom" title="Save form changes">
+				Save
 			</button>
 		</div>
 		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
