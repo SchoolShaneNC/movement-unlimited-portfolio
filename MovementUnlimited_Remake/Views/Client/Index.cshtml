@@ -57,8 +57,6 @@
 
 		<div class="col-auto d-flex align-items-start justify-content-end">
 
-
-
 			<!--Create Button-->
 			@if (User.IsInRole("Admin"))
 			{
@@ -66,7 +64,7 @@
 				<a asp-action="Create"
 				   class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
 				   data-bs-toggle="tooltip" data-bs-placement="top" title="Add a new client">
-					<strong>&#x271A; Create</strong>
+					&#x271A; Create
 				</a>
 			</div>
 			}	
@@ -161,7 +159,7 @@
 						<li>
 							Click
 							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
-								<strong>+ Create</strong>
+								&#x271A; Create
 							</span>
 							to add a new client record.
 						</li>

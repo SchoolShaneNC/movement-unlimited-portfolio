@@ -74,4 +74,6 @@
         </tbody>
     </table>
 </form>
-<a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>
+<!--BACK BUTTON-->
+<a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index"
+   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to List">Back</a>

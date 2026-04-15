@@ -500,6 +500,10 @@ table tbody tr {
     max-height: 40px;
 }
 
+.modal-header .btn-close {
+    color: white !important;
+}
+
 .help-header {
     font-size: 1.1rem; 
     font-weight: 600;
