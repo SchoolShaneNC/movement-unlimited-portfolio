@@ -31,6 +31,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" data-bs-toggle="tooltip" data-bs-placement="bottom"
+       title="Edit help">Edit</a> |
+    <a asp-action="Index" data-bs-toggle="tooltip" data-bs-placement="bottom"
+       title="Return to List">Back</a>
 </div>
