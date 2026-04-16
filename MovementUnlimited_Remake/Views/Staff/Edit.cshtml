@@ -45,8 +45,11 @@
                 
             </div>
             <div class="d-flex justify-content-between align-items-center mt-4">
-                <a href="@Url.Action("Index", "Staff")" class="btn-back">Back to Staff List</a>
-                <button type="button" id="saveBtn" class="btn-back ms-auto">Save Changes</button>
+                <a href="@Url.Action("Index", "Staff")" class="btn-back" data-bs-toggle="tooltip" 
+                   data-bs-placement="bottom" title="Return to List">Back</a>
+                <button type="button" id="saveBtn" class="btn-back ms-auto" data-bs-toggle="tooltip" 
+                        data-bs-placement="bottom" title="Save changes">Save
+                </button>
             </div>
 
             <!-- Confirm Save Modal -->
