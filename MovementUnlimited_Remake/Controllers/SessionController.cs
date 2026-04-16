@@ -216,7 +216,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 sessions = sessions.Where(s => s.SessionType.Name == sessionType);
             }
-            ViewData["CurrentSessionType"] = sessionType;
+            ViewData["CurrentSessionType"] = sessionType ?? "All";
 
             //For Archives
             if (showArchived)
@@ -232,34 +232,22 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["ShowArchived"] = showArchived;
 
             //For incomplete/complete
-            if (!string.IsNullOrEmpty(status))
+            if (!showArchived && string.IsNullOrEmpty(status))
             {
-                if (status == "Complete")
-                {
-                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Completed);
-                    numberFilters++;
-                }
-                else if (status == "Incomplete")
-                {
-                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Incomplete);
-                    numberFilters++;
-                }
+                status = "Incomplete";
             }
+            if (status == "Complete")
+            {
+                sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Completed);
+                numberFilters++;
+            }
+            else if (status == "Incomplete")
+            {
+                sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Incomplete);
+                numberFilters++;
+            }
+            
             ViewData["CurrentStatus"] = status;
-
-            if (string.IsNullOrEmpty(sessionType) || string.IsNullOrEmpty(status))
-            {
-                return RedirectToAction("Index", new
-                {
-                    clientID,
-                    sessionType = sessionType ?? "All",
-                    status = status ?? "Incomplete",
-                    startDate,
-                    endDate,
-                    StaffID,
-                    showArchived
-                });
-            }
 
             //Handle Paging
             int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
