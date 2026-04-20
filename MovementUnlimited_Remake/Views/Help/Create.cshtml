@@ -40,7 +40,8 @@
                 <button id="createBtn"
                         type="button"
                         class="btn-back ms-auto"
-                        data-bs-toggle="tooltip"
+                        data-bs-toggle="modal"
+                        data-bs-target="#confirmCreateModal"
                         data-bs-placement="bottom"
                         title="Create form">
                     Create
@@ -94,9 +95,9 @@
             }
 
             //tooltip
-            document.addEventListener("DOMContentLoaded", function () {
-            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-            tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el));
+            document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('[title]')
+            .forEach(el => new bootstrap.Tooltip(el));
             });
         </script>
     }

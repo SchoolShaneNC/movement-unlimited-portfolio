@@ -12,6 +12,14 @@
 	// ViewData["CurrentSessionType"] = sessionType;
 }
 
+
+@* @if (TempData["Feedback"] != null)
+{
+	<div class="alert alert-warning">
+		@Html.Raw(TempData["Feedback"])
+	</div>
+}
+ *@
 <form asp-action="Index" method="get">
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
@@ -181,7 +189,7 @@
 		</div>
 		<div class="tab-content mt-3">
 			<div class="tab-pane show active">
-					@Html.Partial("_SessionTable", Model)
+				@Html.Partial("_SessionTable", Model)
 			</div>
 		</div>
 	</div>
@@ -222,8 +230,7 @@
 		</div>
 	</div>
 	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index" 
-		data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to List">Back</a>
+		<a href='@ViewData["returnURL"]' class="btn-back" asp-controller="Client" asp-action="Index">Back to Client List</a>
 	</div>
 	<!--help modal-->
 	<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
@@ -263,7 +270,7 @@
 							</span>
 							to view all session information.
 						</li>
-@* 
+						@* 
 						<li>
 							Click
 							<span class="btn btn-filter btn-sm px-2 py-1" style="pointer-events:none;">
@@ -326,7 +333,7 @@
 
 										<div class="filter-item d-none" data-type="archives">
 											<strong>Show Archives</strong>
-											<p class="mb-0">Sessions are archived once they reach 10 years old.</p> 
+											<p class="mb-0">Sessions are archived once they reach 10 years old.</p>
 										</div>
 									</div>
 									<div class="btn-group mt-2" role="group">
@@ -423,17 +430,26 @@
 			})
 			.catch(err => console.error(err));
 		});
+
 		document.addEventListener("DOMContentLoaded", function () {
-			var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
-			var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
+			var message = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ToastMessage"]?.ToString()));
+			var feedback = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Feedback"]?.ToString()));
 
-			const finalMessage = message || feedback;
+			if (message) {
+				document.getElementById("toastMessage").innerHTML = message;
 
-			if (finalMessage) {
-				document.getElementById("toastMessage").innerHTML = finalMessage;
+				const successToast = document.getElementById("successToast");
+				const toast = new bootstrap.Toast(successToast, { delay: 5000 });
+				toast.show();
+			}
 
-				const toastEl = document.getElementById("successToast");
-				const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+			if (feedback) {
+				const errorToast = document.getElementById("errorToast");
+				const errorToastBody = errorToast.querySelector(".toast-body");
+
+				errorToastBody.innerHTML = feedback;
+
+				const toast = new bootstrap.Toast(errorToast, { delay: 5000 });
 				toast.show();
 			}
 		});

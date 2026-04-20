@@ -108,21 +108,28 @@
 						<tr>
 							<td>@s.SessionDate.ToString("yyyy-MM-dd")</td>
 							<td>@s.Client.SummaryName</td>
-							@if (User.IsInRole("Admin"))
-							{
+						@if (User.IsInRole("Admin"))
+						{
 							<td>@s.Staff.FormalName</td>
-							}
+						}
 							<td>@s.SessionType.Name</td>
 							<td>@s.SessionStatus</td>
 							<td class="text-end pe-4">
+						@if (s.SessionStatus != SessionStatus.Archived)
+						{
 								<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@s.ID"
 								   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
 									<i class="bi bi-pencil-square"></i> Edit
 								</a>
-								<a class="btn btn-list shadow @(s.SessionStatus == SessionStatus.Incomplete ? "disabled" : "") @(s.SessionType.Name != "Semi-Private" ? "disabled" : "")"
-								   asp-action="Details" asp-route-id="@s.ID" data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-									<i class="bi bi-layout-text-sidebar-reverse"></i> View
-								</a>
+						}
+							<a class="btn btn-list shadow @(s.SessionStatus == SessionStatus.Incomplete ? "disabled pe-none opacity-50" : "")"
+							   asp-action="Details"
+							   asp-route-id="@s.ID"
+							   data-bs-toggle="tooltip"
+							   data-bs-placement="bottom"
+							   title="See Session Details">
+								<i class="bi bi-layout-text-sidebar-reverse"></i> View
+							</a>
 							</td>
 						</tr>
 				}

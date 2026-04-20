@@ -661,10 +661,31 @@ table tbody tr {
         max-height: 4rem;
     }
 
-/*    .btn-list {
+ /**for file upload excel*/
+
+    .file-container {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+
+    .file-header {
+        padding: 8px 12px;
+        cursor: pointer;
+        background-color: #f8f9fa;
+        font-weight: 500;
+    }
+
+        .file-header:hover {
+            background-color: #e9ecef;
+        }
+
+    .file-list {
+        max-height: 150px;
+        o
+        /*    .btn-list {
         width: 120px;
     }*/
-}
+    }
 
 
 

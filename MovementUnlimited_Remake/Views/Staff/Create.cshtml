@@ -47,7 +47,21 @@
 			</div>
 			<div class="form-group mb-3">
 				<label asp-for="PIN" class="control-label required"></label>
-				<input asp-for="PIN" placeholder="Enter 4 or 6 digit PIN" type="password" class="form-control" id="pin" />
+
+				<div class="input-group">
+					<input asp-for="PIN"
+						   type="password"
+						   class="form-control"
+						   id="pin"
+						   placeholder="Enter 4 or 6 digit PIN" />
+
+					<button type="button"
+							class="btn btn-outline-secondary"
+							onclick="togglePin('pin','pinEyeIcon')">
+						<i id="pinEyeIcon" class="bi bi-eye"></i>
+					</button>
+				</div>
+
 				<span asp-validation-for="PIN" class="text-danger"></span>
 			</div>
 
@@ -58,16 +72,12 @@
 			</div>
 			<!-- Buttons -->
 			<div class="d-flex justify-content-between align-items-center mt-4">
-				<a class="btn-back" asp-action="Index" data-bs-toggle="tooltip" data-bs-placement="bottom"
-				   title="Return to List">Back</a>
+				<a class="btn-back" asp-action="Index">Back</a>
 				<div class="d-flex gap-2">
 					<button type="button" id="autofillBtn" class="btn-back">Fill</button>
 					<button id="createBtn"
 							type="button"
-							class="btn-back ms-auto"
-							data-bs-toggle="tooltip" 
-							data-bs-placement="bottom"
-							title="Create form">
+							class="btn-back ms-auto">
 						Create
 					</button>
 				</div>
@@ -141,6 +151,23 @@
 				modal.show();
 			}
 		});
+
+		function togglePin() {
+			const input = document.getElementById("pin");
+			const icon = document.getElementById("pinEyeIcon");
+
+			if (!input) return;
+
+			if (input.type === "password") {
+				input.type = "text";
+				icon.classList.remove("bi-eye");
+				icon.classList.add("bi-eye-slash");
+			} else {
+				input.type = "password";
+				icon.classList.remove("bi-eye-slash");
+				icon.classList.add("bi-eye");
+			}
+		}
 
 		//Autofill
 		const autofillBtn = document.getElementById('autofillBtn');

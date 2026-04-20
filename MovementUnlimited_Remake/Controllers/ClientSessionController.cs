@@ -502,8 +502,13 @@ namespace MovementUnlimited_Remake.Controllers
 
         // Insert to database from multiple Excel files
         [HttpPost]
-        public async Task<IActionResult> InsertFromExcel(List<IFormFile> theExcel, int clientID)
+        public async Task<IActionResult> InsertFromExcel(List<IFormFile> theExcel, int clientID, int sessionTypeID)
         {
+            Debug.WriteLine($"sessionTypeID = {sessionTypeID}");
+            Debug.WriteLine("HIT InsertFromExcel");
+            Debug.WriteLine($"sessionTypeID = {sessionTypeID}");
+
+
             string feedBack = string.Empty;
             int successCount = 0;
             int errorCount = 0;
@@ -511,22 +516,19 @@ namespace MovementUnlimited_Remake.Controllers
             if (theExcel == null || theExcel.Count == 0)
             {
                 TempData["Feedback"] = "No files uploaded. Nothing to import.";
-                return RedirectToAction(nameof(Index), new { clientID });
+                return RedirectToAction(nameof(Index), new
+                {
+                    clientID,
+                    sessionType = "All",
+                    status = "Incomplete",
+                    showArchived = false
+                });
             }
 
             foreach (var file in theExcel)
             {
                 if (file == null || file.Length == 0)
                 {
-                    errorCount++;
-                    continue;
-                }
-
-                string mimeType = file.ContentType;
-
-                if (!(mimeType.Contains("excel") || mimeType.Contains("spreadsheet")))
-                {
-                    feedBack += "Error: One file was not an Excel spreadsheet.<br />";
                     errorCount++;
                     continue;
                 }
@@ -543,56 +545,61 @@ namespace MovementUnlimited_Remake.Controllers
                     var workSheet = excel.Workbook.Worksheets[0];
                     var end = workSheet.Dimension.End;
 
-                    // Check header
-                    if (workSheet.Cells[1, 1].Text.Trim().ToLower() != "admin notes")
+                    // safer header check
+                    if (!workSheet.Cells[1, 1].Text.ToLower().Contains("admin"))
                     {
-                        feedBack += "Error: One file has incorrect format (missing 'Admin Notes').<br />";
+                        feedBack += "Error: Incorrect template format.<br />";
                         errorCount++;
                         continue;
                     }
 
-                    Session session = new Session
+                    var session = new Session
                     {
                         ClientID = clientID,
-                        SessionTypeID = 1,
+                        SessionTypeID = sessionTypeID,
                         SessionSOAP = new SessionSOAP(),
-                        SessionExercises = new List<SessionExercise>()
+                        SessionExercises = new List<SessionExercise>(),
+
+                        //fix not apearing bug
+                        SessionStatus = SessionStatus.Completed
                     };
 
+                    var sessionType = _context.SessionTypes
+                        .FirstOrDefault(st => st.ID == sessionTypeID);
+
+                    if (sessionType != null)
+                    {
+                        session.Template = sessionType.Name switch
+                        {
+                            "Physio" => Template.Physio,
+                            "Semi-Private" => Template.SemiPrivate,
+                            _ => Template.Private
+                        };
+                    }
+
+                    // staff lookup
                     string fullName = workSheet.Cells[8, 2].Text.Trim();
 
                     var staff = _context.Staffs
                         .FirstOrDefault(s => fullName.Contains(s.FirstName) && fullName.Contains(s.LastName));
 
                     if (staff == null)
-                        throw new Exception("Staff not found in database.");
+                    {
+                        feedBack += "Error: Staff not found.<br />";
+                        errorCount++;
+                        continue;
+                    }
 
                     session.StaffID = staff.ID;
 
-                    // ----------- MAP FIELDS -----------
+                    // --- BASIC FIELDS ---
                     session.AdminNote = workSheet.Cells[1, 2].Text;
-                    session.IsPaid = workSheet.Cells[1, 5].Text.ToLower() == "true";
                     session.AdminInitial = workSheet.Cells[2, 2].Text;
-
-                    session.HasNextAppointment = workSheet.Cells[4, 1].Text.ToLower() == "true";
-                    session.HasCommProgress = workSheet.Cells[5, 1].Text.ToLower() == "true";
-                    session.IsReferredExternally = workSheet.Cells[6, 1].Text.ToLower() == "true";
-
-                    session.IsReadyToProgress = workSheet.Cells[4, 3].Text.ToLower() == "true";
-                    session.IsCourseCorrectionNeed = workSheet.Cells[5, 3].Text.ToLower() == "true";
-                    session.IsTeamConsult = workSheet.Cells[6, 3].Text.ToLower() == "true";
-
-                    session.ReferredBy = workSheet.Cells[7, 2].Text;
-                    session.HasCommWithPhysio = workSheet.Cells[8, 3].Text.ToLower() == "true";
-
-                    if (Enum.TryParse(workSheet.Cells[8, 5].Text, true, out CommWithPhysio comm))
-                        session.CommWithPhysio = comm;
+                    session.IsPaid = workSheet.Cells[1, 5].Text.ToLower() == "true";
 
                     session.SessionDate = workSheet.Cells[9, 2].GetValue<DateTime>();
 
-                    if (int.TryParse(workSheet.Cells[9, 4].Text, out int spw))
-                        session.SessionPerWeek = spw;
-
+                    // SOAP
                     session.SessionSOAP.Goals = workSheet.Cells[10, 2].Text;
                     session.SessionSOAP.HealthHistory = workSheet.Cells[12, 2].Text;
                     session.SessionSOAP.GeneralComments = workSheet.Cells[14, 2].Text;
@@ -600,51 +607,46 @@ namespace MovementUnlimited_Remake.Controllers
                     session.SessionSOAP.ObjectiveFindings = workSheet.Cells[21, 2].Text;
                     session.SessionSOAP.Plan = workSheet.Cells[24, 2].Text;
 
-                    if (int.TryParse(workSheet.Cells[27, 1].Text, out int gearBar))
-                        session.GearBar = gearBar;
+                    // --- EXERCISES ---
+                    string lastApparatus = "";
 
-                    if (int.TryParse(workSheet.Cells[27, 3].Text, out int stopper))
-                        session.StopperSetting = stopper;
-
-                    session.HeadRest = workSheet.Cells[24, 5].Text;
-
-                    if (Enum.TryParse(workSheet.Cells[24, 7].Text, true, out StrapHandle strap))
-                        session.StrapHandle = strap;
-
-                    session.HasTowel = workSheet.Cells[28, 1].Text.ToLower() == "true";
-                    session.HasPosturePillow = workSheet.Cells[28, 3].Text.ToLower() == "true";
-                    session.HasHeadPad = workSheet.Cells[28, 5].Text.ToLower() == "true";
-                    session.HasRubberPads = workSheet.Cells[28, 7].Text.ToLower() == "true";
-
-                    // ----------- EXERCISES LOOP -----------
                     for (int row = 30; row <= end.Row; row++)
                     {
-                        if (string.IsNullOrWhiteSpace(workSheet.Cells[row, 1].Text))
+                        string apparatusName = workSheet.Cells[row, 1].Text.Trim();
+                        string propName = workSheet.Cells[row, 2].Text.Trim();
+                        string exerciseName = workSheet.Cells[row, 3].Text.Trim();
+
+                        if (string.IsNullOrWhiteSpace(exerciseName))
                             continue;
 
-                        string apparatusName = workSheet.Cells[row, 1].Text;
-                        string propName = workSheet.Cells[row, 2].Text;
+                        if (!string.IsNullOrWhiteSpace(apparatusName))
+                            lastApparatus = apparatusName;
 
-                        var apparatus = _context.Apparatuses.FirstOrDefault(a => a.Name == apparatusName)
-                                        ?? new Apparatus { Name = apparatusName };
+                        if (string.IsNullOrWhiteSpace(lastApparatus))
+                            continue;
 
-                        if (apparatus.ID == 0) _context.Apparatuses.Add(apparatus);
+                        var apparatus = _context.Apparatuses
+                            .FirstOrDefault(a => a.Name == lastApparatus)
+                            ?? new Apparatus { Name = lastApparatus };
 
-                        var prop = _context.Props.FirstOrDefault(p => p.Name == propName)
-                                   ?? new Prop { Name = propName };
+                        if (apparatus.ID == 0)
+                            _context.Apparatuses.Add(apparatus);
 
-                        if (prop.ID == 0) _context.Props.Add(prop);
+                        var prop = _context.Props
+                            .FirstOrDefault(p => p.Name == propName)
+                            ?? new Prop { Name = propName };
 
-                        SessionExercise exercise = new SessionExercise
+                        if (prop.ID == 0)
+                            _context.Props.Add(prop);
+
+                        session.SessionExercises.Add(new SessionExercise
                         {
                             Apparatus = apparatus,
                             Prop = prop,
-                            Exercise = workSheet.Cells[row, 3].Text,
+                            Exercise = exerciseName,
                             Spring = workSheet.Cells[row, 4].Text,
                             Comments = workSheet.Cells[row, 5].Text
-                        };
-
-                        session.SessionExercises.Add(exercise);
+                        });
                     }
 
                     _context.Sessions.Add(session);
@@ -653,21 +655,33 @@ namespace MovementUnlimited_Remake.Controllers
                 catch (Exception ex)
                 {
                     errorCount++;
-                    feedBack += $"Error processing file: {ex.Message}<br />";
+                    feedBack += $"Error: {ex.Message}<br />";
                 }
             }
 
-            // Save EVERYTHING once
             await _context.SaveChangesAsync();
 
-            feedBack += $"✔ Successfully imported {successCount} file(s).<br />";
+            feedBack += $"✔ Imported {successCount} file(s).<br />";
             if (errorCount > 0)
-                feedBack += $"⚠ {errorCount} file(s) failed.<br />";
+                feedBack += $"✖ {errorCount} failed.<br />";
 
-            TempData["Feedback"] = feedBack;
-            TempData["ToastMessage"] = "✔ Excel files uploaded successfully!";
+            if (successCount > 0)
+            {
+                TempData["ToastMessage"] = $"✔ Imported {successCount} file(s).";
+            }
 
-            return RedirectToAction(nameof(Index), new { clientID });
+            if (errorCount > 0)
+            {
+                TempData["Feedback"] = $"✖ {errorCount} failed.<br />" + feedBack;
+            }
+
+            return RedirectToAction(nameof(Index), new
+            {
+                clientID,
+                sessionType = "All",
+                status = "Complete",
+                showArchived = false
+            });
         }
 
         public IActionResult ExportSessionPDF(int sessionId)

@@ -30,7 +30,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false)
+                    Name = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -44,7 +48,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     Title = table.Column<string>(type: "TEXT", nullable: false),
-                    Description = table.Column<string>(type: "TEXT", nullable: false)
+                    Description = table.Column<string>(type: "TEXT", nullable: false),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -70,7 +78,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Name = table.Column<string>(type: "TEXT", nullable: false)
+                    Name = table.Column<string>(type: "TEXT", nullable: false),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -87,7 +99,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     FirstName = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
                     LastName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
                     PIN = table.Column<string>(type: "TEXT", nullable: false),
-                    DepartmentID = table.Column<int>(type: "INTEGER", nullable: false)
+                    DepartmentID = table.Column<int>(type: "INTEGER", nullable: false),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -110,7 +126,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     LastName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
                     DOB = table.Column<DateOnly>(type: "TEXT", nullable: false),
                     MedicalHistoryURL = table.Column<string>(type: "TEXT", maxLength: 100, nullable: true),
-                    StaffID = table.Column<int>(type: "INTEGER", nullable: true)
+                    StaffID = table.Column<int>(type: "INTEGER", nullable: true),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -162,7 +182,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     HasRubberPads = table.Column<bool>(type: "INTEGER", nullable: false),
                     ClientID = table.Column<int>(type: "INTEGER", nullable: false),
                     StaffID = table.Column<int>(type: "INTEGER", nullable: false),
-                    GroupID = table.Column<int>(type: "INTEGER", nullable: true)
+                    GroupID = table.Column<int>(type: "INTEGER", nullable: true),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -198,7 +222,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     Comments = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
                     SessionID = table.Column<int>(type: "INTEGER", nullable: false),
                     ApparatusID = table.Column<int>(type: "INTEGER", nullable: true),
-                    PropID = table.Column<int>(type: "INTEGER", nullable: true)
+                    PropID = table.Column<int>(type: "INTEGER", nullable: true),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -235,7 +263,11 @@ namespace MovementUnlimited_Remake.Data.MUMigrations
                     SubjectiveReports = table.Column<string>(type: "TEXT", maxLength: 255, nullable: false),
                     ObjectiveFindings = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
                     Plan = table.Column<string>(type: "TEXT", maxLength: 255, nullable: true),
-                    SessionID = table.Column<int>(type: "INTEGER", nullable: false)
+                    SessionID = table.Column<int>(type: "INTEGER", nullable: false),
+                    CreatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    CreatedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                    UpdatedOn = table.Column<DateTime>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {

@@ -248,7 +248,7 @@
 </div>
 
 <!-- Collapsible Session Table -->
-@* <div class="recent-section">
+<div class="recent-section">
 	<h2>Sessions</h2>
 
 	<div class="d-flex align-items-start mb-3">
@@ -296,19 +296,6 @@
 								<td>@session.SessionType.Name</td>
 								<td>@session.Staff.FormalName</td>
 								<td>@session.SessionStatus</td>
-								<td class="text-end">
-									@if (session.SessionStatus != SessionStatus.Archived)
-									{
-										<a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
-										   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-											<i class="bi bi-pencil-square"></i> Edit
-										</a>
-									}
-									<a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
-									   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-										<i class="bi bi-layout-text-sidebar-reverse"></i> Details
-									</a>
-								</td>
 							</tr>
 						}
 					}
@@ -337,7 +324,7 @@
 			</ul>
 		</nav>
 	</div>
-</div> *@
+</div>
 <!--help modal-->
 <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
 	<div class="modal-dialog custom-modal">

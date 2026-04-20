@@ -144,7 +144,7 @@
                            title="Edit Staff">
                             <i class="bi bi-pencil-square"></i> Edit
                         </a>
-                         
+
                         <a class="btn btn-list shadow"
                            asp-action="Details"
                            asp-route-id="@item.ID"
@@ -249,17 +249,26 @@
             const toastBody = toastEl.querySelector('.toast-body');
 
             @* Check if TempData has messages *@
-            @if (TempData["StaffCreated"] != null)
+            @if (TempData["StaffDuplicateWarning"] != null)
             {
-                        <text>
-                                toastBody.innerHTML = '&#10003; @TempData["StaffCreated"]';
-                        </text>
+                            <text>
+                                toastBody.innerHTML = '&#9888; @TempData["StaffDuplicateWarning"]';
+                                toastEl.style.backgroundColor = '#fff3cd';
+                                toastEl.style.color = '#664d03';
+                                toastEl.style.border = '1px solid #ffecb5';
+                            </text>
+             }
+            else if (TempData["StaffCreated"] != null)
+            {
+                            <text>
+                                    toastBody.innerHTML = '&#10003; @TempData["StaffCreated"]';
+                            </text>
             }
             else if (TempData["StaffUpdated"] != null)
             {
-                        <text>
-                            toastBody.innerHTML = '&#10003; @TempData["StaffUpdated"]';
-                        </text>
+                            <text>
+                                toastBody.innerHTML = '&#10003; @TempData["StaffUpdated"]';
+                            </text>
             }
 
             // Only show toast if there is a message
