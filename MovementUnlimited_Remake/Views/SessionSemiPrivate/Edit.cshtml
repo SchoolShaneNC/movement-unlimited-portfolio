@@ -41,8 +41,11 @@
 		</div>
 	</div>
 	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a class="btn-back" asp-controller="Session" asp-action="Index" data-bs-toggle="tooltip"
-		   data-bs-placement="bottom" title="Return to List">Back</a>
+		<a class="btn-back"
+		   href="@ViewData["returnURL"]"
+		   data-bs-toggle="tooltip"
+		   data-bs-placement="bottom"
+		   title="Return to list">Back</a>
 		<button type="button" id="editBtn" class="btn-back ms-auto" data-bs-toggle="tooltip"
 		   data-bs-placement="bottom" title="Save changes">Save</button>
 	</div>

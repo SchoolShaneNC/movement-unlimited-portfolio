@@ -1,459 +1,283 @@
 ﻿@model MovementUnlimited_Remake.ViewModels.SessionReportVM
 @{
-	ViewData["HideBreadcrumb"] = false;
-	ViewData["Title"] = "Reports";
+    ViewData["HideBreadcrumb"] = false;
+    ViewData["Title"] = "Reports";
 
-	ViewData["BreadcrumbGrandParentText"] = null;
-	ViewData["BreadcrumbGrandParentController"] = null;
-	ViewData["BreadcrumbGrandParentAction"] = null;
-	ViewData["BreadcrumbParentText"] = null;
-	ViewData["BreadcrumbParentController"] = null;
-	ViewData["BreadcrumbParentAction"] = null;
+    ViewData["BreadcrumbGrandParentText"] = null;
+    ViewData["BreadcrumbGrandParentController"] = null;
+    ViewData["BreadcrumbGrandParentAction"] = null;
+    ViewData["BreadcrumbParentText"] = null;
+    ViewData["BreadcrumbParentController"] = null;
+    ViewData["BreadcrumbParentAction"] = null;
 }
 
-
-<h1 class="text-center fw-bold">Reports</h1> 
-	<!-- Export PDF Button -->
-<div class="col-auto d-flex align-items-start justify-content-end">
-	<form method="get" asp-action="ExportReportPDF" class="m-0 p-0">
-		<input type="hidden" name="StaffID" value="@Model.StaffID" />
-		<input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
-		<input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
-		<input type="hidden" name="sessionType" value="@Model.SessionType" />
-		<input type="hidden" name="searchClient" value="@Model.SearchClient" />
-		<button type="submit" class="btn btn-success">Export PDF</button>
-	</form>
-</div>
 <div class="report-container">
-	<div class="row">
-		<div class="col">
-			<div class="form-horizontal mb-3">
-				@*                 <button class="btn @(ViewData["Filtering"] ?? "btn-outline-secondary")" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseFilter" aria-expanded="false">
-                    Filter/Search @(ViewData["numberFilters"] ?? "")
-                </button>
-                <div class="collapse @(ViewData["ShowFilter"] ?? "")" id="collapseFilter"> *@
-				<div class="card card-body bg-light mt-2">
-					<form method="get" asp-action="Index">
-						<div class="row g-2">
-							<div class="form-group col-md-3">
-								<label>Instructor:</label>
-								@Html.DropDownList("StaffID", null, "All Teachers", htmlAttributes: new { @class = "form-control" })
-							</div>
 
-							<div class="col-md-2">
-								<label>Start Date</label>
-								<input type="date" class="form-control" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")">
-							</div>
+    <!-- Filters -->
+    <div class="filters mb-4">
+        <form method="get" asp-action="Index">
+            <div class="row g-2">
+                <div class="form-group col-md-3">
+                    <label>Instructor:</label>
+                    @Html.DropDownList("StaffID", null, "All Teachers", htmlAttributes: new { @class = "form-control" })
+                </div>
 
-							<div class="col-md-2">
-								<label>End Date</label>
-								<input type="date" class="form-control" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")">
-							</div>
+                <div class="col-md-2">
+                    <label>Start Date</label>
+                    <input type="date" class="form-control" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")">
+                </div>
 
-							<div class="col-md-2">
-								<label>Session Type</label>
-								<select class="form-select" name="sessionType">
-									<option value="All">All</option>
-									@foreach (var type in Model.AllSessionTypes)
-									{
-										if (Model.SessionType == type)
-										{
-											<option value="@type" selected>@type</option>
-										}
-										else
-										{
-											<option value="@type">@type</option>
-										}
-									}
-								</select>
-							</div>
+                <div class="col-md-2">
+                    <label>End Date</label>
+                    <input type="date" class="form-control" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")">
+                </div>
 
-							<div class="col-md-3">
-								<label>Client Name</label>
-								<input type="text" class="form-control" name="searchClient" value="@Model.SearchClient">
-							</div>
+                <div class="col-md-2">
+                    <label>Session Type</label>
+                    <select class="form-select" name="sessionType">
+                        <option value="All">All</option>
+                        @foreach (var type in Model.AllSessionTypes)
+                        {
+                            if (Model.SessionType == type)
+                            {
+                                <option value="@type" selected>@type</option>
+                            }
+                            else
+                            {
+                                <option value="@type">@type</option>
+                            }
+                        }
+                    </select>
+                </div>
 
-							<div class="form-group col-md-12 mt-2 text-end">
-								<input type="submit" name="actionButton" value="Filter" class="btn btn-outline-primary" />
-								<a asp-action="Index" class="btn btn-outline-dark">Clear</a>
-							</div>
-						</div>
-					</form>
-					@*                 </div>
- *@            </div>
-			</div>
-			<div class="col-auto d-flex align-items-start justify-content-end">
-				<!--Help Button-->
-				@* <button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
-                    data-bs-toggle="modal" data-bs-target="#helpModal">
-                <i class="bi bi-question-circle-fill"></i> Help
-            </button> *@
-			</div>
-		</div>
-		<div class="row mb-4">
+                <div class="col-md-3">
+                    <label>Client Name</label>
+                    <input type="text" class="form-control" name="searchClient" value="@Model.SearchClient">
+                </div>
 
-			<!-- Big Total Sessions Card -->
-			<div class="col-md-5">
-				<div class="summary-card h-100 d-flex flex-column">
-					<h2>Total Sessions: @Model.TotalSessions</h2>
-					<div class="mt-auto">
-						<h5>Breakdown:</h5>
-						@foreach (var kvp in Model.SessionTypeCounts)
-						{
-							<span class="badge bg-success me-1 mb-1">@kvp.Key: @kvp.Value</span>
-						}
+                <div class="form-group col-md-12 mt-2 text-end">
+                    <input type="submit" name="actionButton" value="Filter" class="btn btn-outline-primary" />
+                    <a asp-action="Index" class="btn btn-outline-dark">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
 
-					</div>
-				</div>
-			</div>
+    <div class="row mb-4">
 
-			<!-- Smaller 2x2 Cards -->
-			<div class="col-md-7">
-				<div class="row g-3">
+        <!-- Big Total Sessions Card -->
+        <div class="col-md-6">
+            <div class="summary-card h-100 d-flex flex-column">
+                <h2>Total Sessions</h2>
+                <p class="display-3">@Model.TotalSessions</p>
 
-					<!-- Top Days -->
-					<div class="col-md-6">
-						<div class="summary-card d-flex flex-column h-100">
-							<h3>Top Days</h3>
-							<div class="flex-grow-1">
-								@foreach (var day in Model.TopDays)
-								{
-									<div class="status-row">
-										<span>@day.Day</span>: <span>@day.Count</span>
-									</div>
-								}
-							</div>
-							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-									data-bs-toggle="collapse" data-bs-target="#allDays">
-								View All
-							</button>
-							<div class="collapse mt-2" id="allDays">
-								@foreach (var day in Model.AllTopDays)
-								{
-									<div class="status-row">
-										<span>@day.Day</span>: <span>@day.Count</span>
-									</div>
-								}
-							</div>
-						</div>
-					</div>
+                <div class="mt-auto">
+                    <h5>Breakdown:</h5>
+                    @foreach (var kvp in Model.SessionTypeCounts)
+                    {
+                        <span class="badge bg-secondary me-1 mb-1">@kvp.Key: @kvp.Value</span>
+                    }
 
-					<!-- Top Months -->
-					<div class="col-md-6">
-						<div class="summary-card d-flex flex-column h-100">
-							<h3>Top Months</h3>
-							<div class="flex-grow-1">
-								@foreach (var month in Model.TopMonths)
-								{
-									<div class="status-row">
-										<span>@month.Month</span>: <span>@month.Count</span>
-									</div>
-								}
-							</div>
-							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-									data-bs-toggle="collapse" data-bs-target="#allMonths">
-								View All
-							</button>
-							<div class="collapse mt-2" id="allMonths">
-								@{
-									var months = Model.AllTopMonths.ToList();
-									int half = (int)Math.Ceiling(months.Count / 2.0);
-								}
+                </div>
+            </div>
+        </div>
 
-								<div class="row">
-									<!-- Left Column -->
-									<div class="col-6">
-										@for (int i = 0; i < half; i++)
-										{
-											<div class="status-row">
-												<span>@months[i].Month</span>: <span>@months[i].Count</span>
-											</div>
-										}
-									</div>
+        <!-- Smaller 2x2 Cards -->
+        <div class="col-md-6">
+            <div class="row g-3">
 
-									<!-- Right Column -->
-									<div class="col-6">
-										@for (int i = half; i < months.Count; i++)
-										{
-											<div class="status-row">
-												<span>@months[i].Month</span>: <span>@months[i].Count</span>
-											</div>
-										}
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+                <!-- Top Days -->
+                <div class="col-md-6">
+                    <div class="summary-card d-flex flex-column h-100">
+                        <h3>Top Days</h3>
+                        <div class="flex-grow-1">
+                            @foreach (var day in Model.TopDays)
+                            {
+                                <div class="status-row">
+                                    <span>@day.Day</span>: <span>@day.Count</span>
+                                </div>
+                            }
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary mt-2" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#allDays">
+                            View All
+                        </button>
+                        <div class="collapse mt-2" id="allDays">
+                            @foreach (var day in Model.AllTopDays)
+                            {
+                                <div class="status-row">
+                                    <span>@day.Day</span>: <span>@day.Count</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
 
-					<!-- Top Equipment -->
-					<div class="col-md-6">
-						<div class="summary-card d-flex flex-column h-100">
-							<h3>Top Equipment</h3>
-							<div class="flex-grow-1">
-								@foreach (var e in Model.TopEquipment.Take(5))
-								{
-									<div class="status-row">
-										<span>@e.Equipment</span>: <span>@e.Count</span>
-									</div>
-								}
-							</div>
-							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-									data-bs-toggle="collapse" data-bs-target="#allEquipment">
-								View All
-							</button>
-							<div class="collapse mt-2" id="allEquipment">
-								@foreach (var e in Model.AllEquipment)
-								{
-									<div class="status-row">
-										<span>@e.Equipment</span>: <span>@e.Count</span>
-									</div>
-								}
-							</div>
-						</div>
-					</div>
+                <!-- Top Months -->
+                <div class="col-md-6">
+                    <div class="summary-card d-flex flex-column h-100">
+                        <h3>Top Months</h3>
+                        <div class="flex-grow-1">
+                            @foreach (var month in Model.TopMonths)
+                            {
+                                <div class="status-row">
+                                    <span>@month.Month</span>: <span>@month.Count</span>
+                                </div>
+                            }
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary mt-2" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#allMonths">
+                            View All
+                        </button>
+                        <div class="collapse mt-2" id="allMonths">
+                            @foreach (var month in Model.AllTopMonths)
+                            {
+                                <div class="status-row">
+                                    <span>@month.Month</span>: <span>@month.Count</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
 
-					<!-- Session Types -->
-					<div class="col-md-6">
-						<div class="summary-card d-flex flex-column h-100">
-							<h3>Session Types</h3>
-							<div class="flex-grow-1">
-								@foreach (var kvp in Model.SessionTypePercentages.Take(3))
-								{
-									<div class="status-row">
-										<span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
-									</div>
-								}
-							</div>
-							<button class="btn btn-sm btn-outline-primary mt-2" type="button"
-									data-bs-toggle="collapse" data-bs-target="#allSessionTypes">
-								View All
-							</button>
-							<div class="collapse mt-2" id="allSessionTypes">
-								@foreach (var kvp in Model.SessionTypePercentages)
-								{
-									<div class="status-row">
-										<span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
-									</div>
-								}
-							</div>
-						</div>
-					</div>
+                <!-- Top Equipment -->
+                <div class="col-md-6">
+                    <div class="summary-card d-flex flex-column h-100">
+                        <h3>Top Equipment</h3>
+                        <div class="flex-grow-1">
+                            @foreach (var e in Model.TopEquipment.Take(5))
+                            {
+                                <div class="status-row">
+                                    <span>@e.Equipment</span>: <span>@e.Count</span>
+                                </div>
+                            }
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary mt-2" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#allEquipment">
+                            View All
+                        </button>
+                        <div class="collapse mt-2" id="allEquipment">
+                            @foreach (var e in Model.AllEquipment)
+                            {
+                                <div class="status-row">
+                                    <span>@e.Equipment</span>: <span>@e.Count</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
 
-				</div>
-			</div>
+                <!-- Session Types -->
+                <div class="col-md-6">
+                    <div class="summary-card d-flex flex-column h-100">
+                        <h3>Session Types</h3>
+                        <div class="flex-grow-1">
+                            @foreach (var kvp in Model.SessionTypePercentages.Take(3))
+                            {
+                                <div class="status-row">
+                                    <span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
+                                </div>
+                            }
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary mt-2" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#allSessionTypes">
+                            View All
+                        </button>
+                        <div class="collapse mt-2" id="allSessionTypes">
+                            @foreach (var kvp in Model.SessionTypePercentages)
+                            {
+                                <div class="status-row">
+                                    <span>@kvp.Key</span>: <span>@kvp.Value.ToString("0.0") %</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
 
-		</div>
-	</div>
+            </div>
+        </div>
+
+    </div>
+
 </div>
 
 <!-- Collapsible Session Table -->
 <div class="recent-section">
-	<h2>Sessions</h2>
+    <h2>Sessions</h2>
 
-	<div class="d-flex align-items-start mb-3">
-		<button class="btn btn-secondary me-2" type="button" data-bs-toggle="collapse" data-bs-target="#sessionsTable" aria-expanded="false" aria-controls="sessionsTable">
-			Toggle Session Table
-		</button>
+    <div class="d-flex align-items-start mb-3">
+
+        <!-- Toggle -->
+        <button class="btn btn-outline-secondary me-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#sessionsTable">
+            Toggle Table
+        </button>
 
 
-	</div>
+        <!-- Export -->
+        <form method="get" asp-action="ExportReportPDF" id="exportForm" class="m-0 p-0">
+            <input type="hidden" name="StaffID" value="@Model.StaffID" />
+            <input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+            <input type="hidden" name="sessionType" value="@Model.SessionType" />
+            <input type="hidden" name="searchClient" value="@Model.SearchClient" />
 
-	<!-- Table -->
-	<div class="collapse show" id="sessionsTable">
-		<div class="table-responsive">
-			<table class="table table-striped table-hover rounded overflow-hidden mb-0">
-				<thead class="table-light">
-					<tr>
-						@if (Model.Sessions.Any())
-						{
-							<th>@Html.DisplayNameFor(model => model.Sessions.First().SessionDate)</th>
-							<th>@Html.DisplayNameFor(model => model.Sessions.First().Client)</th>
-							<th>@Html.DisplayNameFor(model => model.Sessions.First().SessionType)</th>
-							<th>@Html.DisplayNameFor(model => model.Sessions.First().Staff)</th>
-							<th>@Html.DisplayNameFor(model => model.Sessions.First().SessionStatus)</th>
-							<th class="text-end"></th>
-						}
-						else
-						{
-							<th>Client</th>
-							<th>Session Type</th>
-							<th>Staff</th>
-							<th>Status</th>
-							<th></th>
-						}
-					</tr>
-				</thead>
+            <button type="submit" class="btn btn-outline-success">Export PDF</button>
+        </form>
+    </div>
 
-				<tbody>
-					@if (Model.Sessions.Any())
-					{
-						foreach (var session in Model.Sessions)
-						{
-							<tr>
-								<td>@session.SessionDate.ToString("yyyy-MM-dd")</td>
-								<td>@session.Client.SummaryName</td>
-								<td>@session.SessionType.Name</td>
-								<td>@session.Staff.FormalName</td>
-								<td>@session.SessionStatus</td>
-							</tr>
-						}
-					}
-					else
-					{
-						<tr>
-							<td colspan="6" class="text-center">No sessions found.</td>
-						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
+    <div class="collapse show" id="sessionsTable">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover rounded overflow-hidden mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Session Type</th>
+                        <th>Staff</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
 
-		<!-- Pagination -->
-		<nav class="mt-3">
-			<ul class="pagination justify-content-center">
-				<form method="get" asp-action="Report">
-					<input type="hidden" name="StaffID" value="@Model.StaffID" />
-					<input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
-					<input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
-					<input type="hidden" name="sessionType" value="@Model.SessionType" />
-					<input type="hidden" name="searchClient" value="@Model.SearchClient" />
+                <tbody>
+                    @foreach (var session in Model.Sessions)
+                    {
+                        <tr>
+                            <td>@session.SessionDate.ToString("yyyy-MM-dd")</td>
+                            <td>@session.Client.SummaryName</td>
+                            <td>@session.SessionType.Name</td>
+                            <td>@session.Staff.FormalName</td>
+                            <td>@session.SessionStatus</td>
 
-					<partial name="_PagingNavBar" model="Model" />
-				</form>
-			</ul>
-		</nav>
-	</div>
+                            <td class="text-end">
+                                <a class="btn btn-list shadow"
+                                   asp-controller="Report"
+                                   asp-action="ExportSessionPDF"
+                                   asp-route-sessionId="@session.ID"
+                                   title="Export PDF">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+                <form method="get" asp-action="Index" asp-controller="Report">
+                    <input type="hidden" name="StaffID" value="@Model.StaffID" />
+                    <input type="hidden" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+                    <input type="hidden" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+                    <input type="hidden" name="sessionType" value="@Model.SessionType" />
+                    <input type="hidden" name="searchClient" value="@Model.SearchClient" />
+
+                    <partial name="_PagingNavBar" model="Model" />
+                </form>
+            </ul>
+        </nav>
+    </div>
 </div>
-<!--help modal-->
-<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-	<div class="modal-dialog custom-modal">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="helpModalLabel">
-					<i class="bi bi-question-circle-fill"></i> Help
-				</h5>
-				<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
-			</div>
-			<div class="modal-body ms-2">
-				<p><strong>Managing Reports:</strong></p>
-				<ul>
-					<li>
-						Click
-						<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
-							<i class="bi bi-download text-white" style="background:transparent;"></i>
-							 Download
-						</span>
-						to download session summary.
-					</li>
-					<li>
-						Click
-						<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
-							&#x271A; Create
-						</span>
-						to add a new session.
-					</li>
-					<li>
-						Click
-						<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-							<i class="bi bi-pencil-square"></i> Edit
-						</span>
-						to modify session information.
-					</li>
-					<li>
-						Click
-						<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
-							<i class="bi bi-layout-text-sidebar-reverse"></i> View
-						</span>
-						to view all session information.
-					</li>
-					<li>
-						Click the filter buttons to filter through the session table:
-						<div class="col mt-2">
-							<!-- Button group for filter session types-->
-							<div role="group">
-								<div class="btn-group mt-2" role="group">
-									<button type="button" class="btn btn-outline-primary btn-sm active" data-filter="all">All</button>
-									<button type="button" class="btn btn-outline-primary btn-sm" data-filter="physio">Physio</button>
-									<button type="button" class="btn btn-outline-primary btn-sm" data-filter="private">Private</button>
-									<button type="button" class="btn btn-outline-primary btn-sm" data-filter="semi">Semi-Private</button>
-								</div>
-								<div class="btn-group mt-2" role="group">
-									<button type="button" class="btn btn-outline-success btn-sm" data-filter="complete">Complete</button>
-									<button type="button" class="btn btn-outline-danger btn-sm" data-filter="incomplete">Incomplete</button>
-								</div>
-								<div class="btn-group mt-2" role="group">
-									<button type="button" class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill btn-sm"
-											id="archive-label" data-filter="archives">
-										Show Archives
-									</button>
-								</div>
-								<div class="mt-3 me-5 p-3 border rounded bg-light" id="filterContent">
-									<div class="filter-item" data-type="all">
-										<strong>All Sessions</strong>
-										<p class="mb-0">Shows all available session types.</p>
-									</div>
 
-									<div class="filter-item d-none" data-type="physio">
-										<strong>Physio Sessions</strong>
-										<p class="mb-0">Displays physiotherapy-related sessions only.</p>
-									</div>
-
-									<div class="filter-item d-none" data-type="private">
-										<strong>Private Sessions</strong>
-										<p class="mb-0">One-on-one personal training sessions.</p>
-									</div>
-
-									<div class="filter-item d-none" data-type="semi">
-										<strong>Semi-Private Sessions</strong>
-										<p class="mb-0">A grouped session with two clients.</p>
-									</div>
-
-									<div class="filter-item d-none" data-type="complete">
-										<strong>Completed Sessions</strong>
-										<p class="mb-0">Sessions that are complete.</p>
-									</div>
-
-									<div class="filter-item d-none" data-type="incomplete">
-										<strong>Incomplete Sessions</strong>
-										<p class="mb-0">Sessions that pending for completion.</p>
-									</div>
-
-									<div class="filter-item d-none" data-type="archives">
-										<strong>Show Archives</strong>
-										<p class="mb-0">Sessions are archived once they reach 10 years old.</p>
-									</div>
-								</div>
-							</div>
-						</div>
-					</li>
-				</ul>
-				<p><strong>Filtering/Searching:</strong></p>
-				<ul>
-					<li>
-						Use the
-						<span class="btn btn-outline-secondary btn-sm" style="pointer-events:none;">
-							Filter/Search
-						</span>
-						button to:
-						<p>- filter by instructor, search by client name, and filter by date ranges.</p>
-					</li>
-				</ul>
-				<p><strong>Sorting:</strong></p>
-				<ul>
-					<li>Click the <span class="text-primary text-decoration-underline fw-bold">column headers</span>  to sort the list.</li>
-				</ul>
-			</div>
-
-			<div class="modal-footer">
-				<small class="ms-1">
-					Need more help?
-					<a class="fw-semibold" asp-controller="Help" asp-action="Index">Visit the help page</a>
-				</small>
-				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-					Close
-				</button>
-			</div>
-		</div>
-	</div>
-</div>
