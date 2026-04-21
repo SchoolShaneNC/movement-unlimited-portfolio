@@ -292,7 +292,7 @@ namespace MovementUnlimited_Remake.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Create(SessionExerciseVM vm, int clientID)
+        public async Task<IActionResult> Create(SessionExerciseVM vm, int clientID, string? returnURL = null)
         {
 
             try
@@ -317,11 +317,11 @@ namespace MovementUnlimited_Remake.Controllers
                         _context.Add(ex);
 
                     }
-
+                    if (!string.IsNullOrEmpty(returnURL))
+                        return Redirect(returnURL);
                     await _context.SaveChangesAsync();
                     TempData["ToastMessage"] = "&#10003; Session created successfully!";
-                    return RedirectToAction("Index", "ClientSession", new { clientId = clientID });
-
+                    return RedirectToAction("Index", "ClientSession", new { clientID = clientID });
                 }
             }
             catch (Exception ex)
@@ -330,6 +330,7 @@ namespace MovementUnlimited_Remake.Controllers
                 throw;
             }
 
+            ViewData["returnURL"] = returnURL;
 
 
             foreach (var error in ModelState)

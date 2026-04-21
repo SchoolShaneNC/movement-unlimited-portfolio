@@ -8,6 +8,7 @@ namespace MovementUnlimited_Remake.ViewModels
 
         public PaginatedList<Session> Sessions { get; set; }
 
+        public int? ClientID { get; set; }
         public int? StaffID { get; set; }
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
