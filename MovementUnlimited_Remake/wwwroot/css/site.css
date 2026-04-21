@@ -185,10 +185,10 @@ label.required::after {
     width: 95px;
 }
 
-    .btn-list:hover {
-        background-color: #ffffff;
-        border: 1.5px solid #000000;
-    }
+.btn-list:hover {
+    background-color: #ffffff;
+    border: 1.5px solid #000000;
+}
 
 .btn-filter,
 .btn-back,
@@ -337,6 +337,7 @@ table tbody tr {
 .select2-container--default .select2-selection__arrow {
     top: 5px !important;
     right: 10px;
+
 }
 
 /* Focus (Bootstrap-like) */
@@ -385,10 +386,10 @@ table tbody tr {
             box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
         }
 
-    /* Optional: Make tabs look clickable */
-    .custom-tabs .nav-link-semi {
-        cursor: pointer;
-    }
+/* Optional: Make tabs look clickable */
+.custom-tabs .nav-link-semi {
+    cursor: pointer;
+}
 
 /* Action cards */
 
@@ -397,14 +398,14 @@ table tbody tr {
     grid-template-columns: repeat(2,1fr);
     gap: 25px;
     margin-bottom: 30px;
-    margin-top: 30px;
+    margin-top: 30px;   
 }
 
 .dashboard-card {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 15px;
+    gap:15px;
     justify-content: center;
     padding: 20px;
     text-align: left;
@@ -416,14 +417,14 @@ table tbody tr {
     transition: all .2s ease;
 }
 
-    .dashboard-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
 
-    .dashboard-card img {
-        width: 65px;
-    }
+.dashboard-card img {
+    width: 65px;
+}
 
 .dashboard-summary {
     display: flex;
@@ -432,13 +433,13 @@ table tbody tr {
 }
 
 .dashboard-card h2 {
-    font-size: 1.4rem;
-    margin: 0;
+    font-size:1.4rem;
+    margin:0;
 }
 
 .dashboard-card p {
     font-size: 0.9rem;
-    margin: 0;
+    margin:0;
 }
 
 .help-modal-li {
@@ -460,7 +461,7 @@ table tbody tr {
 }
 
 .recent-section h2 {
-    font-size: 1.5rem;
+    font-size:1.5rem;
 }
 
 .summary-card {
@@ -472,30 +473,30 @@ table tbody tr {
     background: #f8f9fa;
     border-radius: 10px;
     border: 1px solid #624b78;
-    /*box-shadow: 0 2px 6px rgba(0,0,0,0.1);*/ /*
+    /*box-shadow: 0 2px 6px rgba(0,0,0,0.1);*//*
     box-shadow: 0 2px 6px #624b78;*/
 }
 
-    .summary-card h3 {
-        margin: 0;
-        line-height: 1.2;
-        min-height: 1.1em;
-        font-size: 1.1rem;
-    }
+.summary-card h3 {
+    margin: 0;
+    line-height: 1.2;
+    min-height: 1.1em;
+    font-size: 1.1rem;
+}
 
-    .summary-card p {
-        margin: 0;
-        align-self: end;
-        justify-self: start;
-    }
+.summary-card p {
+    margin: 0;
+    align-self: end;
+    justify-self: start;
+}
 
-    .summary-card p {
-        font-size: 1.5rem;
-        font-weight: bold;
-    }
+.summary-card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
 
 .btn-top {
-    min-width: 100px;
+    min-width: 100px; 
     max-height: 40px;
 }
 
@@ -504,10 +505,10 @@ table tbody tr {
 }
 
 .help-header {
-    font-size: 1.1rem;
+    font-size: 1.1rem; 
     font-weight: 600;
-    padding: 0.5rem 1rem;
-    background-color: #f8f9fa;
+    padding: 0.5rem 1rem; 
+    background-color: #f8f9fa; 
 }
 
 .accordion-button.help-header {
@@ -527,7 +528,7 @@ table tbody tr {
 }
 
 .btn-check:checked + .btn-archive {
-    background-color: #28a745;
+    background-color: #28a745; 
     color: #fff;
     border-color: #28a745;
 }
@@ -537,9 +538,8 @@ table tbody tr {
 }*/
 
 .form-nav {
-    margin: 0;
+    margin:0;
 }
-
 .custom-tabs-help {
     border-bottom: none;
     gap: 8px;
@@ -552,7 +552,7 @@ table tbody tr {
         border: none;
         background: #dee2e6;
         color: black;
-        /*        padding: 10px 20px;*/
+/*        padding: 10px 20px;*/
         border-radius: 8px 8px 0 0;
         font-weight: 500;
         transition: all 0.25s ease;
@@ -578,40 +578,14 @@ table tbody tr {
 }
 
 .details dd {
-    min-height: 1.5rem;
+    min-height: 1.5rem; 
 }
 
 /*RESPONSIVE DESIGN - default screen size is 1220px*/
-@media (min-width: 340px) {
-    .dashboard-summary {
-        display: block;
-        gap: 10px;
-        margin: 20px 0;
-    }
-
-    .summary-card {
-        margin-bottom: 10px;
-    }
-}
-
-@media (min-width: 576px) {
+@media (max-width: 576px) {
     .custom-modal {
-        max-width: 95%;
-        margin: 5px;
-        padding: 0px;
-    }
-
-    .container {
-        max-width: 95%;
-    }
-
-    .dashboard-summary {
-        display: block;
-        margin: 20px 0;
-    }
-
-    .summary-card {
-        margin-bottom: 10px;
+        max-width: 75%;
+        margin: auto;
     }
 }
 
@@ -622,16 +596,10 @@ table tbody tr {
 
     .container {
         max-width: 95%;
-        padding: 0px;
     }
 
     .actions {
         width: 150px;
-    }
-
-    .dashboard-summary {
-        display: flex;
-        margin: 20px 0;
     }
 }
 
@@ -647,13 +615,7 @@ table tbody tr {
     .actions {
         width: 200px;
     }
-
-    .dashboard-summary {
-        display: flex;
-        margin: 20px 0;
-    }
 }
-
 
 @media (min-width: 1200px) {
     html {
@@ -699,29 +661,31 @@ table tbody tr {
         max-height: 4rem;
     }
 }
+ /**for file upload excel*/
 
-/**for file upload excel*/
-
-.file-container {
-    border: 1px solid #ddd;
-    border-radius: 6px;
-}
-
-.file-header {
-    padding: 8px 12px;
-    cursor: pointer;
-    background-color: #f8f9fa;
-    font-weight: 500;
-}
-
-    .file-header:hover {
-        background-color: #e9ecef;
+    .file-container {
+        border: 1px solid #ddd;
+        border-radius: 6px;
     }
 
-.file-list {
-    max-height: 150px;
-    o
-    /*    .btn-list {
-    width: 120px;
-}*/
-}
+    .file-header {
+        padding: 8px 12px;
+        cursor: pointer;
+        background-color: #f8f9fa;
+        font-weight: 500;
+    }
+
+        .file-header:hover {
+            background-color: #e9ecef;
+        }
+
+    .file-list {
+        max-height: 150px;
+        o
+        /*    .btn-list {
+        width: 120px;
+    }*/
+    }
+
+
+
