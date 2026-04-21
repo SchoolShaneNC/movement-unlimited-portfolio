@@ -178,16 +178,31 @@ label.required::after {
     font-weight: bold;
 }
 
-.btn-list {
+.btn-list, 
+.btn-list-cancel,
+.btn-list-archive{
     text-decoration: none;
-    border: 1.5px solid #a2d45e;
     background-color: #ffffff;
-    width: 95px;
+    width: 60px;
 }
 
-.btn-list:hover {
+.btn-list:hover,
+.btn-list-archive:hover,
+.btn-list-cancel:hover{
     background-color: #ffffff;
     border: 1.5px solid #000000;
+}
+
+.btn-list {
+    border: 1.5px solid #28a745;
+}
+
+.btn-list-archive {
+    border: 1.5px solid #ffc107;
+}
+
+.btn-list-cancel {
+    border: 1.5px solid #dc3545;
 }
 
 .btn-filter,
@@ -587,6 +602,16 @@ table tbody tr {
         max-width: 75%;
         margin: auto;
     }
+
+    .container {
+        max-width: 98%;
+    }
+
+    .btn-list,
+    .btn-list-archive,
+    .btn-list-cancel {
+        width: 50px;
+    }
 }
 
 @media (min-width: 768px) {
@@ -601,6 +626,7 @@ table tbody tr {
     .actions {
         width: 150px;
     }
+
 }
 
 @media (min-width: 1024px) {
@@ -609,11 +635,17 @@ table tbody tr {
     }
 
     .container {
-        max-width: 92%;
+        max-width: 95%;
     }
 
     .actions {
         width: 200px;
+    }
+
+    .btn-list,
+    .btn-list-archive,
+    .btn-list-cancel {
+        width: 50px;
     }
 }
 
@@ -633,6 +665,12 @@ table tbody tr {
     .btn-top {
         min-width: 3rem;
         max-height: 3rem;
+    }
+
+    .btn-list,
+    .btn-list-archive,
+    .btn-list-cancel {
+        width: 60px;
     }
 }
 
@@ -659,6 +697,12 @@ table tbody tr {
     .btn-top {
         min-width: 4rem;
         max-height: 4rem;
+    }
+
+    .btn-list,
+    .btn-list-archive,
+    .btn-list-cancel {
+        width: 70px;
     }
 }
  /**for file upload excel*/

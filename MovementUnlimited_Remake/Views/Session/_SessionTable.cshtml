@@ -47,7 +47,7 @@
 				@Html.DisplayNameFor(model => model.SessionType.Name)
 			</th>
 
-			<th style="width: 150px;">
+			<th style="width: 120px;">
 				@Html.DisplayNameFor(model => model.SessionStatus)
 			</th>
 
@@ -114,20 +114,20 @@
 						}
 							<td>@s.SessionType.Name</td>
 							<td>@s.SessionStatus</td>
-							<td class="text-end pe-4">
-							<a class="btn btn-list shadow" asp-action="Cancel" asp-route-id="@s.ID"
+							<td class="text-end">
+							<a class="btn btn-list-cancel shadow" asp-action="Cancel" asp-route-id="@s.ID"
 							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cancel Session">
-								<i class="bi bi-ban"></i>
+								<i class="bi bi-ban text-danger"></i>
 							</a>
-							<a class="btn btn-list shadow" asp-action="Archive" asp-route-id="@s.ID"
+							<a class="btn btn-list-archive shadow" asp-action="Archive" asp-route-id="@s.ID"
 							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Archive Session">
-								<i class="bi bi-archive-fill"></i> 
+								<i class="bi bi-archive-fill text-warning"></i> 
 							</a>
 						@if (s.SessionStatus != SessionStatus.Archived)
 						{
 								<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@s.ID"
 								   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-									<i class="bi bi-pencil-square"></i>
+									<i class="bi bi-pencil-square text-success"></i>
 								</a>
 						}
 							<a class="btn btn-list shadow @(s.SessionStatus == SessionStatus.Incomplete ? "disabled pe-none opacity-50" : "")"
