@@ -350,7 +350,7 @@
 		<form asp-action="Archive" method="post">
 			<input type="hidden" name="id" value="@Model.ID" />
 
-			<a href='@ViewData["returnURL"]' class="btn btn-secondary ms-2">
+			<a asp-action="Index" asp-route-clientID="@Model.ClientID" class="btn btn-secondary ms-2">
 				Cancel
 			</a>
 

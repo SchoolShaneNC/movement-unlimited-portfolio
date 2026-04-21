@@ -24,9 +24,8 @@
 		</div>
 
 		<!--Help Button-->
-		<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none"
-				style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
-				data-bs-target="#helpModal">
+		<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
+				data-bs-toggle="modal" data-bs-target="#helpModal">
 			<i class="bi bi-question-circle-fill"></i> Help
 		</button>
 	</div>
@@ -792,6 +791,71 @@
 		</div>
 	</div>
 </form>
+<!--help modal-->
+<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+	<div class="modal-dialog custom-modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="helpModalLabel">
+					<i class="bi bi-question-circle-fill"></i> Help
+				</h5>
+				<button type="button" class="btn-close text-light" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body ms-2">
+				<p><strong>Managing Session Edit:</strong></p>
+				<ul>
+					<li>
+						Click the
+						<span class="btn btn-back rounded btn-sm px-2 py-1" style="pointer-events:none;">
+							Save
+						</span>
+						to save your changes.
+					</li>
+					
+				</ul>
+				<p class="fw-bold mt-3">Section Descriptions:</p>
+				<ul>
+					<li>
+						<p>
+							<b>Admin Section</b> - This section is filled up by the admin.
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Session Checklist</b> - This section contains all the checklist needed for each client session.
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Client Notes</b> - This section contains the session SOAP (Subjective, Objective, Action, and Plan).
+
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Equipment Settings</b> - This section contains all details about the equipments to be used in every session.
+						</p>
+					</li>
+					<li>
+						<p>
+							<b>Exercise Table</b> - This section includes a separate table for adding, editing, viewing, and deleting session exercises.
+
+						</p>
+					</li>
+				</ul>
+			</div>
+			<div class="modal-footer">
+				<small class="ms-1">
+					Need more help?
+					<a class="fw-semibold" asp-controller="Help" asp-action="Index">Visit the help page</a>
+				</small>
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+					Close
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
 
 @await Html.PartialAsync("_ConfirmBackModal")
 @section Scripts {

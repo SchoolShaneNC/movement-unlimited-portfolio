@@ -357,8 +357,11 @@
 		   id="backBtn" class="btn-back" data-bs-toggle="tooltip" data-bs-placement="bottom" 
 		   title="Return to List"> Back
 		</a>
+		@if (Model.SessionStatus != SessionStatus.Archived) 
+		{ 
 		<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID"
 		   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Profile">Edit</a>
+		}
 	</div>
 </div>
 <!--help modal-->

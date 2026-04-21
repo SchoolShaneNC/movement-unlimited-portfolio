@@ -64,14 +64,17 @@
                         <td>@session.Staff.FormalName</td>
                         <td>@Html.DisplayFor(modelItem => session.SessionStatus)</td>                        
                         <td class="text-end pe-4">
-                            <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
-                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-                                <i class="bi bi-pencil-square"></i> 
-                            </a>
-                            <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
-                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-                                <i class="bi bi-person-square"></i> 
-                            </a>
+                            @if (session.SessionStatus != SessionStatus.Cancelled)
+                            {
+                                <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
+                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+                                    <i class="bi bi-pencil-square"></i> 
+                                </a>
+                                <a class="btn btn-list shadow" asp-controller="Session" asp-action="Details" asp-route-id="@session.ID"
+                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
+                                    <i class="bi bi-person-square"></i> 
+                                </a>
+                            }
                         </td>
                     </tr>
                 }
@@ -102,11 +105,14 @@
                             }
                         </td>
                         <td class="text-end pe-4">
-                            <a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" 
-                               asp-action="Edit" asp-route-id="@sessionsInGroup[0].GroupID"
-                               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-                                <i class="bi bi-pencil-square"></i> Edit
-                            </a>
+                            @if (@sessionsInGroup[0].SessionStatus != SessionStatus.Cancelled)
+                            {
+                                <a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" 
+                                asp-action="Edit" asp-route-id="@sessionsInGroup[0].GroupID"
+                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            }
                         </td>
                     </tr>
                 }

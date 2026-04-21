@@ -54,8 +54,8 @@
 
 <form asp-action="Cancel" method="post">
 	<input type="hidden" name="id" value="@Model.ID" />
-	<a href='@ViewData["returnURL"]' class="btn btn-secondary ms-2">
-		Go Back
+	<a asp-action="Index" asp-route-clientID="@Model.ClientID" class="btn btn-secondary ms-2">
+		Cancel
 	</a>
 	<button type="submit" class="btn btn-danger" asp-route-clientID="@Model.ClientID">
 		<i class="bi bi-trash"></i> Confirm Cancel

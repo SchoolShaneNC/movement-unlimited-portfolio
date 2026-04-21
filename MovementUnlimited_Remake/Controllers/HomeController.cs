@@ -79,7 +79,7 @@ namespace MovementUnlimited_Remake.Controllers
             {
                 RecentSessions = await sessionsQuery
                     .OrderByDescending(s => s.SessionDate)
-                    .Take(5)
+                    .Take(15)
                     .ToListAsync(),
 
                 TotalClients = totalClients,

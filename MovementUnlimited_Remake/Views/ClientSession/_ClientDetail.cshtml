@@ -15,6 +15,10 @@
 		<div class="col">
 			<h3 class="mb-0">
 				@Model.FormalName | Age: @(Model.Age ?? "Unknown")
+				<a href="@url" class="btn btn-filter rounded px-3 py-2 text-decoration-none mb-3 ms-3"
+				   data-bs-toggle="tooltip" data-bs-placement="bottom" title="View Medical Record" target="_blank">
+					<i class="bi bi-clipboard2-pulse-fill"></i>
+				</a>
 			</h3>
 		</div>
 
@@ -26,7 +30,7 @@
 					<div class="d-flex justify-content-end">
 						<button class="btn btn-primary ms-auto" type="button" data-bs-toggle="collapse"
 								data-bs-target="#collapseImport" aria-expanded="false">
-							Import
+							Import Excel
 						</button>
 					</div>
 					<div class="collapse" id="collapseImport">

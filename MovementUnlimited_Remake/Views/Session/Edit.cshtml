@@ -20,9 +20,8 @@
 		</div>
 
 		<!--Help Button-->
-		<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none"
-				style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
-				data-bs-target="#helpModal">
+		<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
+				data-bs-toggle="modal" data-bs-target="#helpModal">
 			<i class="bi bi-question-circle-fill"></i> Help
 		</button>
 	</div>
@@ -876,7 +875,7 @@
 			<div class="modal-footer">
 				<small class="ms-1">
 					Need more help?
-					<a class="fw-semibold" asp-controller="Home" asp-action="Help">Visit the help page</a>
+					<a class="fw-semibold" asp-controller="Help" asp-action="Index">Visit the help page</a>
 				</small>
 				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
 					Close
