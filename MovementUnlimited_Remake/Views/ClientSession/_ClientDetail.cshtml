@@ -21,33 +21,42 @@
 		<div class="col-auto d-flex align-items-start justify-content-end">
 			<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data">
 				<input type="hidden" name="clientID" value="@Model.ID" />
+				<div class="form-horizontal mb-3">
+					<button class="btn btn-primary justify-content-end" type="button" data-bs-toggle="collapse"
+							data-bs-target="#collapseImport" aria-expanded="false">
+						Import
+					</button>
+					<div class="collapse" id="collapseImport">
+						<div class="card card-body bg-light mt-2">
+							<div class="row">
+								<div class="form-group col-md-6">
+									<label class="form-label">Upload Excel Files</label>
+									<input type="file" id="excelUpload" name="theExcel" class="form-control" multiple />
 
-				<div class="row g-2 align-items-end">
-					<div class="col-md-6">
-						<label class="form-label">Upload Excel Files</label>
-						<input type="file" id="excelUpload" name="theExcel" class="form-control" multiple />
-
-						<div class="file-container mt-2">
-							<div id="fileHeader" class="file-header">
-								No files selected
+									<div class="file-container mt-2">
+										<div id="fileHeader" class="file-header">
+											No files selected
+										</div>
+										<ul id="fileList" class="list-group file-list d-none"></ul>
+									</div>
+								</div>
+								<div class="form-group col-md-3">
+									<label class="form-label">Session Type</label>
+									<select name="sessionTypeID" class="form-select">
+										<option value="1">Private</option>
+										<option value="2">Physio</option>
+										<option value="3">Semi Private</option>
+									</select>
+								</div>
+								<div class="col d-flex align-items-end justify-content-end">
+									<div>
+										<button type="submit" id="uploadExcelBtn" class="btn btn-primary w-100">
+											Import Excel
+										</button>
+									</div>
+								</div>
 							</div>
-							<ul id="fileList" class="list-group file-list d-none"></ul>
 						</div>
-					</div>
-
-					<div class="col-md-3">
-						<label class="form-label">Session Type</label>
-						<select name="sessionTypeID" class="form-select">
-							<option value="1">Private</option>
-							<option value="2">Physio</option>
-							<option value="3">Semi Private</option>
-						</select>
-					</div>
-
-					<div class="col-md-3">
-						<button type="submit" id="uploadExcelBtn" class="btn btn-primary w-100">
-							Import Excel
-						</button>
 					</div>
 				</div>
 			</form>
@@ -80,35 +89,35 @@
 			list.classList.toggle("d-none", !expanded);
 		});
 
-	// 	function renderList() {
-	// 		list.innerHTML = "";
+		function renderList() {
+			list.innerHTML = "";
 
-	// 		if (allFiles.length === 0) {
-	// 			header.textContent = "No files selected";
-	// 			list.classList.add("d-none");
-	// 			return;
-	// 		}
+			if (allFiles.length === 0) {
+				header.textContent = "No files selected";
+				list.classList.add("d-none");
+				return;
+			}
 
-	// 		header.textContent = `${allFiles.length} file(s) selected (click to expand)`;
+			header.textContent = `${allFiles.length} file(s) selected (click to expand)`;
 
-	// 		allFiles.forEach((file, index) => {
-	// 			const li = document.createElement("li");
-	// 			li.className = "list-group-item d-flex justify-content-between align-items-center py-1 px-2";
+			allFiles.forEach((file, index) => {
+				const li = document.createElement("li");
+				li.className = "list-group-item d-flex justify-content-between align-items-center py-1 px-2";
 
-	// 			li.innerHTML = `
-	// 				<small>${file.name}</small>
-	// 				<button type="button" class="btn btn-sm btn-danger">✕</button>
-	// 			`;
+				li.innerHTML = `
+					<small>${file.name}</small>
+					<button type="button" class="btn btn-sm btn-danger">✕</button>
+				`;
 
-	// 			li.querySelector("button").addEventListener("click", () => {
-	// 				allFiles.splice(index, 1);
-	// 				renderList();
-	// 			});
+				li.querySelector("button").addEventListener("click", () => {
+					allFiles.splice(index, 1);
+					renderList();
+				});
 
-	// 			list.appendChild(li);
-	// 		});
+				list.appendChild(li);
+			});
 
-	// 		list.classList.toggle("d-none", !expanded);
-	// 	}
-	// });
+			list.classList.toggle("d-none", !expanded);
+		}
+	});
 </script>

@@ -504,10 +504,9 @@
 	</div>
 
 	<div class="d-flex justify-content-between align-items-center mt-4">
-		<a href="#"
+		<a href='@ViewData["returnURL"]'
 		   id="backBtn"
 		   class="btn-back"
-		   data-url="@Url.Action("Index", "ClientSession", new { clientID = Model.Session.ClientID, SessionType = Model.Session.Template })"
 		   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to List">
 			Back
 		</a>

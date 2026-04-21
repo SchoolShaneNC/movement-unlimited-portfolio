@@ -98,12 +98,12 @@
 						   asp-controller="SessionSemiPrivate"
 						   asp-action="Edit"
 						   asp-route-id="@s1.GroupID">
-							<i class="bi bi-pencil-square"></i> Edit
+							<i class="bi bi-pencil-square"></i> 
 						</a>
 						<button class="btn btn-list shadow" asp-controller="SessionSemiPrivate"
 								asp-action="Details" asp-route-id="@sessionsInGroup[0].GroupID" disabled
 								data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-							<i class="bi bi-layout-text-sidebar-reverse"></i> View
+							<i class="bi bi-layout-text-sidebar-reverse"></i> 
 						</button>
 					</td>
 				</tr>
@@ -124,11 +124,19 @@
 							<td>@s.SessionType.Name</td>
 							<td>@s.SessionStatus</td>
 							<td class="text-end pe-4">
+								<a class="btn btn-list shadow" asp-action="Cancel" asp-route-id="@s.ID"
+								   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cancel Session">
+									<i class="bi bi-ban"></i>
+								</a>
+								<a class="btn btn-list shadow" asp-action="Archive" asp-route-id="@s.ID"
+								   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Archive Session">
+									<i class="bi bi-archive-fill"></i>
+								</a>
 						@if (s.SessionStatus != SessionStatus.Archived)
 						{
 								<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@s.ID"
 								   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-									<i class="bi bi-pencil-square"></i> Edit
+									<i class="bi bi-pencil-square"></i> 
 								</a>
 						}
 								<a class="btn btn-list shadow @(s.SessionStatus == SessionStatus.Incomplete ? "disabled pe-none opacity-50" : "")"
@@ -137,7 +145,7 @@
 								   data-bs-toggle="tooltip"
 								   data-bs-placement="bottom"
 								   title="See Session Details">
-									<i class="bi bi-layout-text-sidebar-reverse"></i> View
+									<i class="bi bi-layout-text-sidebar-reverse"></i> 
 								</a>
 							</td>
 						</tr>

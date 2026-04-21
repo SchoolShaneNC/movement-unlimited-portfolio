@@ -445,6 +445,123 @@ namespace MovementUnlimited_Remake.Controllers
 
         }
 
+
+        // GET: Sessions/Archive/5
+        [HttpGet]
+        [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> Archive(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var session = await _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Include(s => s.SessionSOAP)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(se => se.Apparatus)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(se => se.Prop)
+                .FirstOrDefaultAsync(s => s.ID == id);
+
+            if (session == null)
+            {
+                return NotFound();
+            }
+
+            return View(session);
+        }
+
+        // POST: Sessions/Archive/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Archive(int id, int? clientID, string? sessionType, string? status,
+            DateTime? startDate, DateTime? endDate, int? StaffID, bool showArchived = false)
+        {
+            var session = await _context.Sessions.FindAsync(id);
+
+            if (session == null)
+            {
+                return NotFound();
+            }
+
+            session.SessionStatus = SessionStatus.Archived;
+            _context.Update(session);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Session archived successfully.";
+
+            return RedirectToAction("Index", new
+            {
+                clientID,
+                sessionType,
+                status,
+                startDate,
+                endDate,
+                StaffID,
+                showArchived
+            });
+        }
+
+        // GET: Sessions/Cancel/5
+        [HttpGet]
+        [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> Cancel(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var session = await _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .FirstOrDefaultAsync(s => s.ID == id);
+
+            if (session == null)
+            {
+                return NotFound();
+            }
+
+            return View(session);
+        }
+
+        // POST: Sessions/Cancel/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Cancel(int id, int? clientID, string? sessionType, string? status,
+            DateTime? startDate, DateTime? endDate, int? StaffID, bool showArchived = false)
+        {
+            var session = await _context.Sessions.FindAsync(id);
+
+            if (session == null)
+            {
+                return NotFound();
+            }
+
+            session.SessionStatus = SessionStatus.Cancelled;
+            session.IsCancelled = true; // only if you have this field
+            _context.Update(session);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Session cancelled successfully.";
+
+            return RedirectToAction("Index", new
+            {
+                clientID,
+                sessionType,
+                status,
+                startDate,
+                endDate,
+                StaffID,
+                showArchived
+            });
+        }
+
         // GET: ClientSession/Delete/5
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
