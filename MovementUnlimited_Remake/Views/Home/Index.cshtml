@@ -104,7 +104,7 @@
                             {
                                 <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-                                    <i class="bi bi-pencil-square"></i> Edit
+                                    <i class="bi bi-pencil-square"></i> 
                                 </a>
                             }
                                 <a class="btn btn-list shadow @(session.SessionStatus == SessionStatus.Incomplete ? "disabled pe-none opacity-50" : "")"
@@ -113,7 +113,7 @@
                                    data-bs-toggle="tooltip"
                                    data-bs-placement="bottom"
                                    title="See Session Details">
-                                    <i class="bi bi-layout-text-sidebar-reverse"></i> View
+                                    <i class="bi bi-layout-text-sidebar-reverse"></i> 
                                 </a>
                         </td>
                     </tr>
