@@ -18,14 +18,17 @@
 			</h3>
 		</div>
 
-		<div class="col-auto d-flex align-items-start justify-content-end">
+		<div class="col-auto d-flex align-items-start">
 			<form asp-action="InsertFromExcel" method="post" enctype="multipart/form-data">
 				<input type="hidden" name="clientID" value="@Model.ID" />
+
 				<div class="form-horizontal mb-3">
-					<button class="btn btn-primary justify-content-end" type="button" data-bs-toggle="collapse"
-							data-bs-target="#collapseImport" aria-expanded="false">
-						Import
-					</button>
+					<div class="d-flex justify-content-end">
+						<button class="btn btn-primary ms-auto" type="button" data-bs-toggle="collapse"
+								data-bs-target="#collapseImport" aria-expanded="false">
+							Import
+						</button>
+					</div>
 					<div class="collapse" id="collapseImport">
 						<div class="card card-body bg-light mt-2">
 							<div class="row">
