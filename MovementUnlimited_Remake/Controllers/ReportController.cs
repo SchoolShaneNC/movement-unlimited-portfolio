@@ -56,7 +56,7 @@ namespace MovementUnlimited_Remake.Controllers
                 SessionType = sessionType,
                 SearchClient = searchClient,
                 AllSessionTypes = allSessionTypes,
-               
+
                 TotalSessions = analytics.totalSessions,
                 SessionTypeCounts = analytics.typeCounts,
                 SessionTypePercentages = analytics.typePercentages,
@@ -126,10 +126,10 @@ namespace MovementUnlimited_Remake.Controllers
                         row.ConstantItem(80);
                     });
 
-                  
+
                     page.Content().PaddingVertical(10).Column(column =>
                     {
-                       //first page 
+                        //first page 
 
                         column.Item().Text("Report Summary").FontSize(18).Bold().FontColor("#624b78");
                         column.Item().PaddingVertical(10);
@@ -146,7 +146,7 @@ namespace MovementUnlimited_Remake.Controllers
 
                         column.Item().PaddingVertical(10);
 
-                      
+
                         column.Item().Row(row =>
                         {
                             // Session Types
@@ -288,19 +288,29 @@ namespace MovementUnlimited_Remake.Controllers
 
                                     if (session.SessionExercises != null && session.SessionExercises.Any())
                                     {
-                                        foreach (var ex in session.SessionExercises)
+                                        for (int i = 0; i < session.SessionExercises.Count; i++)
                                         {
-                                            table.Cell().Padding(4).Text(ex.Exercise);
-                                            table.Cell().Padding(4).Text(ex.Apparatus?.Name ?? "");
-                                            table.Cell().Padding(4).Text(ex.Prop?.Name ?? "");
-                                            table.Cell().Padding(4).Text(ex.Spring ?? "");
-                                            table.Cell().Padding(4).Text(ex.Comments ?? "");
+                                            var ex = session.SessionExercises[i];
+
+                                            table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Exercise));
+                                            table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Apparatus?.Name ?? ""));
+                                            table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Prop?.Name ?? ""));
+                                            table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Spring ?? ""));
+                                            table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Comments ?? ""));
+
+                                            //Green line between exercises, but not after the last one
+                                            if (i < session.SessionExercises.Count - 1)
+                                            {
+                                                table.Cell().ColumnSpan(5)
+                                                    .PaddingVertical(2)
+                                                    .LineHorizontal(1)
+                                                    .LineColor("#a2d45e");
+                                            }
                                         }
                                     }
                                     else
                                     {
                                         table.Cell().ColumnSpan(5)
-                                            .Background("#f5f5f5")
                                             .Padding(10)
                                             .AlignCenter()
                                             .Text("No entered exercise data")
@@ -330,6 +340,187 @@ namespace MovementUnlimited_Remake.Controllers
 
             return File(pdf, "application/pdf", $"SessionReport_{DateTime.Now:yyyyMMdd_HHmm}.pdf");
         }
+
+
+        public IActionResult ExportSessionPDF(int sessionId)
+        {
+            var session = _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.SessionSOAP)
+                .Include(s => s.SessionType)
+                .Include(s => s.Staff)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Apparatus)
+                .Include(s => s.SessionExercises)
+                    .ThenInclude(e => e.Prop)
+                .FirstOrDefault(s => s.ID == sessionId);
+
+
+            if (session == null) return NotFound("Session not found.");
+
+            byte[] pdf = Document.Create(container =>
+            {
+                container.Page(page =>
+                {
+                    page.Margin(25);
+
+                    page.Header().Row(row =>
+                    {
+                        row.ConstantItem(80).Height(40).Image("wwwroot/images/MU-logo.png");
+                        row.RelativeItem().AlignCenter().AlignMiddle()
+                            .Text("Session Report").FontSize(18).Bold().FontColor("#624b78");
+                        row.ConstantItem(80);
+                    });
+                    page.Content().PaddingVertical(10).Column(column =>
+                    {
+                        column.Item().Border(1).BorderColor("#CCC").Padding(10).Column(c =>
+                        {
+                            //Header
+                            c.Item().Background("#624b78").Padding(6)
+                                .Text($"{session.SessionDate:MMMM dd, yyyy} | {session.Client.SummaryName}")
+                                .FontColor("#FFFFFF").Bold();
+
+                            c.Item().PaddingTop(5)
+                                .Text($"Instructor: {session.Staff?.FormalName ?? "N/A"}");
+
+                            c.Item().Text($"Type: {session.SessionType?.Name ?? "N/A"}");
+                            c.Item().Text($"Status: {session.SessionStatus}");
+
+                            c.Item().PaddingTop(10);
+
+                            c.Item().Row(row =>
+                            {
+                                //Admin
+                                row.RelativeItem().Border(2).BorderColor("#624b78").Padding(10).Column(col =>
+                                {
+                                    col.Item().Text("Admin").Bold().FontColor("#624b78");
+                                    col.Item().Text($"Paid: {(session.IsPaid ? "Yes" : "No")}");
+                                    col.Item().Text($"Cancelled: {(session.IsCancelled ? "Yes" : "No")}");
+                                    col.Item().Text($"Ready: {(session.IsReadyToProgress ? "Yes" : "No")}");
+                                    col.Item().Text($"Course Correction: {(session.IsCourseCorrectionNeed ? "Yes" : "No")}");
+
+                                    if (!string.IsNullOrWhiteSpace(session.AdminNote))
+                                        col.Item().Text($"Note: {session.AdminNote}");
+                                });
+
+                                //Insurance
+                                row.RelativeItem().Border(2).BorderColor("#624b78").Padding(10).Column(col =>
+                                {
+                                    col.Item().Text("Insurance").Bold().FontColor("#624b78");
+
+                                    if (!string.IsNullOrWhiteSpace(session.InsuranceCompany))
+                                        col.Item().Text($"Company: {session.InsuranceCompany}");
+
+                                    col.Item().Text($"Coverage: ${session.CoverageAmountPerYear}");
+                                    col.Item().Text($"Used: ${session.OngoingAmountUsed}");
+                                    col.Item().Text($"Physio: {session.PhysioTherapist}");
+                                });
+                            });
+
+                            //SOAP Notes section
+
+                            if (session.SessionSOAP != null)
+                            {
+                                c.Item().PaddingTop(8).Text("SOAP Notes").Bold().FontColor("#624b78");
+
+                                void AddSoap(string label, string? value)
+                                {
+                                    if (!string.IsNullOrWhiteSpace(value))
+                                    {
+                                        c.Item().PaddingTop(5).Column(block =>
+                                        {
+                                            block.Item().Text(label).Bold().FontColor("#624b78");
+                                            block.Item().LineHorizontal(1).LineColor("#a2d45e");
+                                            block.Item().Text(value).FontSize(10);
+                                        });
+                                    }
+                                }
+
+                                AddSoap("Goals", session.SessionSOAP.Goals);
+                                AddSoap("Health History", session.SessionSOAP.HealthHistory);
+                                AddSoap("Subjective", session.SessionSOAP.SubjectiveReports);
+                                AddSoap("Objective", session.SessionSOAP.ObjectiveFindings);
+                                AddSoap("Plan", session.SessionSOAP.Plan);
+                            }
+
+                            //exercise table
+
+                            c.Item().PaddingTop(8).Text("Exercises").Bold().FontColor("#624b78");
+
+                            c.Item().Table(table =>
+                            {
+                                table.ColumnsDefinition(columns =>
+                                {
+                                    columns.RelativeColumn(2);
+                                    columns.RelativeColumn(2);
+                                    columns.RelativeColumn(2);
+                                    columns.RelativeColumn(1);
+                                    columns.RelativeColumn(3);
+                                });
+
+                                table.Header(header =>
+                                {
+                                    header.Cell().Background("#624b78").Padding(4).Text("Exercise").FontColor("#FFF").Bold();
+                                    header.Cell().Background("#624b78").Padding(4).Text("Apparatus").FontColor("#FFF").Bold();
+                                    header.Cell().Background("#624b78").Padding(4).Text("Prop").FontColor("#FFF").Bold();
+                                    header.Cell().Background("#624b78").Padding(4).Text("Spring").FontColor("#FFF").Bold();
+                                    header.Cell().Background("#624b78").Padding(4).Text("Comments").FontColor("#FFF").Bold();
+                                });
+
+                                if (session.SessionExercises != null && session.SessionExercises.Any())
+                                {
+                                    for (int i = 0; i < session.SessionExercises.Count; i++)
+                                    {
+                                        var ex = session.SessionExercises[i];
+
+                                        table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Exercise));
+                                        table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Apparatus?.Name ?? ""));
+                                        table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Prop?.Name ?? ""));
+                                        table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Spring ?? ""));
+                                        table.Cell().Element(x => x.ShowEntire().Padding(4).Text(ex.Comments ?? ""));
+
+                                        //Green line between exercises, but not after the last one
+                                        if (i < session.SessionExercises.Count - 1)
+                                        {
+                                            table.Cell().ColumnSpan(5)
+                                                .PaddingVertical(2)
+                                                .LineHorizontal(1)
+                                                .LineColor("#a2d45e");
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    table.Cell().ColumnSpan(5)
+                                        .Padding(10)
+                                        .AlignCenter()
+                                        .Text("No entered exercise data")
+                                        .Italic()
+                                        .FontColor("#808080");
+                                }
+                            });
+                        });
+                    });
+
+
+                    page.Footer().Row(row =>
+                    {
+                        row.RelativeItem().Text($"Created: {DateTime.Now:yyyy-MM-dd HH:mm}").FontSize(10).FontColor("#808080");
+                        row.RelativeItem().AlignRight().Text(text =>
+                        {
+                            text.Span("Page ").FontSize(10).FontColor("#808080");
+                            text.CurrentPageNumber().FontSize(10).FontColor("#808080");
+                            text.Span(" of ").FontSize(10).FontColor("#808080");
+                            text.TotalPages().FontSize(10).FontColor("#808080");
+                        });
+                    });
+                });
+
+            }).GeneratePdf();
+
+            return File(pdf, "application/pdf", $"Session_{session.Client.SummaryName}_{session.SessionDate:yyyyMMdd}.pdf");
+        }
+
 
 
         private SelectList ClientSelectList(int? id)
@@ -450,104 +641,104 @@ namespace MovementUnlimited_Remake.Controllers
             );
         }
 
-    //    private async Task<(int totalSessions, Dictionary<string, int> typeCounts, Dictionary<string, double> typePercentages,
-    //List<(string Day, int Count)> topDays, List<(string Day, int Count)> allDays,
-    //List<(string Month, int Count)> topMonths, List<(string Month, int Count)> allMonths,
-    //List<(string Equipment, int Count)> topEquipment, List<(string Equipment, int Count)> allEquipment,
-    //List<(string InstructorName, int Count)> topInstructors)> GetAnalytics(IQueryable<Session> sessions)
-    //    {
-    //        int totalSessions = await sessions.CountAsync();
+        //    private async Task<(int totalSessions, Dictionary<string, int> typeCounts, Dictionary<string, double> typePercentages,
+        //List<(string Day, int Count)> topDays, List<(string Day, int Count)> allDays,
+        //List<(string Month, int Count)> topMonths, List<(string Month, int Count)> allMonths,
+        //List<(string Equipment, int Count)> topEquipment, List<(string Equipment, int Count)> allEquipment,
+        //List<(string InstructorName, int Count)> topInstructors)> GetAnalytics(IQueryable<Session> sessions)
+        //    {
+        //        int totalSessions = await sessions.CountAsync();
 
-    //        // Session Types
-    //        var typeCountsList = await sessions
-    //            .GroupBy(s => s.SessionType.Name)
-    //            .Select(g => new { g.Key, Count = g.Count() })
-    //            .ToListAsync();
+        //        // Session Types
+        //        var typeCountsList = await sessions
+        //            .GroupBy(s => s.SessionType.Name)
+        //            .Select(g => new { g.Key, Count = g.Count() })
+        //            .ToListAsync();
 
-    //        var typeCounts = typeCountsList.ToDictionary(x => x.Key, x => x.Count);
+        //        var typeCounts = typeCountsList.ToDictionary(x => x.Key, x => x.Count);
 
-    //        var typePercentages = typeCounts.ToDictionary(
-    //            x => x.Key,
-    //            x => totalSessions == 0 ? 0 : (double)x.Value / totalSessions * 100
-    //        );
+        //        var typePercentages = typeCounts.ToDictionary(
+        //            x => x.Key,
+        //            x => totalSessions == 0 ? 0 : (double)x.Value / totalSessions * 100
+        //        );
 
-    //        // Days
-    //        var allDaysOfWeek = Enum.GetValues(typeof(DayOfWeek)).Cast<DayOfWeek>();
+        //        // Days
+        //        var allDaysOfWeek = Enum.GetValues(typeof(DayOfWeek)).Cast<DayOfWeek>();
 
-    //        var daysData = await sessions
-    //            .GroupBy(s => s.SessionDate.DayOfWeek)
-    //            .Select(g => new { g.Key, Count = g.Count() })
-    //            .ToListAsync();
+        //        var daysData = await sessions
+        //            .GroupBy(s => s.SessionDate.DayOfWeek)
+        //            .Select(g => new { g.Key, Count = g.Count() })
+        //            .ToListAsync();
 
-    //        var allDays = allDaysOfWeek
-    //            .Select(d => (
-    //                d.ToString(),
-    //                daysData.FirstOrDefault(x => x.Key == d)?.Count ?? 0
-    //            ))
-    //            .ToList();
+        //        var allDays = allDaysOfWeek
+        //            .Select(d => (
+        //                d.ToString(),
+        //                daysData.FirstOrDefault(x => x.Key == d)?.Count ?? 0
+        //            ))
+        //            .ToList();
 
-    //        var topDays = allDays.OrderByDescending(d => d.Item2).Take(3).ToList();
+        //        var topDays = allDays.OrderByDescending(d => d.Item2).Take(3).ToList();
 
-    //        // Months
-    //        var monthsData = await sessions
-    //            .GroupBy(s => s.SessionDate.Month)
-    //            .Select(g => new { g.Key, Count = g.Count() })
-    //            .ToListAsync();
+        //        // Months
+        //        var monthsData = await sessions
+        //            .GroupBy(s => s.SessionDate.Month)
+        //            .Select(g => new { g.Key, Count = g.Count() })
+        //            .ToListAsync();
 
-    //        var allMonths = Enumerable.Range(1, 12)
-    //            .Select(m => (
-    //                CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m),
-    //                monthsData.FirstOrDefault(x => x.Key == m)?.Count ?? 0
-    //            ))
-    //            .ToList();
+        //        var allMonths = Enumerable.Range(1, 12)
+        //            .Select(m => (
+        //                CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m),
+        //                monthsData.FirstOrDefault(x => x.Key == m)?.Count ?? 0
+        //            ))
+        //            .ToList();
 
-    //        var topMonths = allMonths.OrderByDescending(m => m.Item2).Take(3).ToList();
+        //        var topMonths = allMonths.OrderByDescending(m => m.Item2).Take(3).ToList();
 
-    //        // Equipment
-    //        var sessionIds = await sessions.Select(s => s.ID).ToListAsync();
+        //        // Equipment
+        //        var sessionIds = await sessions.Select(s => s.ID).ToListAsync();
 
-    //        var sessionExercises = await _context.SessionExercises
-    //            .Where(se => sessionIds.Contains(se.SessionID))
-    //            .Include(se => se.Apparatus)
-    //            .Include(se => se.Prop)
-    //            .ToListAsync();
+        //        var sessionExercises = await _context.SessionExercises
+        //            .Where(se => sessionIds.Contains(se.SessionID))
+        //            .Include(se => se.Apparatus)
+        //            .Include(se => se.Prop)
+        //            .ToListAsync();
 
-    //        var equipmentUsage = sessionExercises
-    //            .Select(se => se.Apparatus?.Name)
-    //            .Concat(sessionExercises.Select(se => se.Prop?.Name))
-    //            .Where(name => !string.IsNullOrEmpty(name))
-    //            .GroupBy(name => name)
-    //            .Select(g => (Equipment: g.Key!, Count: g.Count()))
-    //            .OrderByDescending(g => g.Count)
-    //            .ToList();
+        //        var equipmentUsage = sessionExercises
+        //            .Select(se => se.Apparatus?.Name)
+        //            .Concat(sessionExercises.Select(se => se.Prop?.Name))
+        //            .Where(name => !string.IsNullOrEmpty(name))
+        //            .GroupBy(name => name)
+        //            .Select(g => (Equipment: g.Key!, Count: g.Count()))
+        //            .OrderByDescending(g => g.Count)
+        //            .ToList();
 
-    //        var topEquipment = equipmentUsage.Take(3).ToList();
+        //        var topEquipment = equipmentUsage.Take(3).ToList();
 
-    //        // Top Instructors
-    //        var topInstructors = await sessions
-    //            .GroupBy(s => s.Staff.FormalName)
-    //            .Select(g => new { InstructorName = g.Key, Count = g.Count() })
-    //            .OrderByDescending(x => x.Count)
-    //            .Take(3)
-    //            .ToListAsync();
+        //        // Top Instructors
+        //        var topInstructors = await sessions
+        //            .GroupBy(s => s.Staff.FormalName)
+        //            .Select(g => new { InstructorName = g.Key, Count = g.Count() })
+        //            .OrderByDescending(x => x.Count)
+        //            .Take(3)
+        //            .ToListAsync();
 
-    //        var topInstructorsList = topInstructors.Select(x => (x.InstructorName, x.Count)).ToList();
+        //        var topInstructorsList = topInstructors.Select(x => (x.InstructorName, x.Count)).ToList();
 
-    //        return (
-    //            totalSessions,
-    //            typeCounts,
-    //            typePercentages,
-    //            topDays,
-    //            allDays,
-    //            topMonths,
-    //            allMonths,
-    //            topEquipment,
-    //            equipmentUsage,
-    //            topInstructorsList
-    //        );
-    //    }
+        //        return (
+        //            totalSessions,
+        //            typeCounts,
+        //            typePercentages,
+        //            topDays,
+        //            allDays,
+        //            topMonths,
+        //            allMonths,
+        //            topEquipment,
+        //            equipmentUsage,
+        //            topInstructorsList
+        //        );
+        //    }
 
-        private IQueryable<Session> GetFilteredSessions(int? StaffID, DateTime? startDate, DateTime? endDate,string? sessionType, string? searchClient)
+        private IQueryable<Session> GetFilteredSessions(int? StaffID, DateTime? startDate, DateTime? endDate, string? sessionType, string? searchClient)
         {
             var sessions = _context.Sessions
                 .Include(s => s.Client)
@@ -585,3 +776,4 @@ namespace MovementUnlimited_Remake.Controllers
 
     }
 }
+

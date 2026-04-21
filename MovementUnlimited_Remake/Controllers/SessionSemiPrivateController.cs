@@ -78,8 +78,10 @@ namespace MovementUnlimited_Remake.Controllers
 
         // GET: SessionSemiPrivate/Create
         [Authorize(Roles = "Admin, Supervisor")]
-        public IActionResult Create()
+        public IActionResult Create(string? returnURL = null)
         {
+            ViewData["returnURL"] = returnURL ?? Request.Headers["Referer"].ToString();
+
             var vm = new SemiPrivateVM
             {
                 Sessions = new List<SessionExerciseVM>
@@ -191,8 +193,10 @@ namespace MovementUnlimited_Remake.Controllers
 
         // GET: SessionSemiPrivate/Edit/5
         [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> Edit(int id)
+        public async Task<IActionResult> Edit(int id, string? returnURL = null)
         {
+            ViewData["returnURL"] = returnURL ?? Request.Headers["Referer"].ToString();
+
             var sessions = await _context.Sessions
                 .Where(s => s.GroupID == id)
                 .Include(s => s.Client)

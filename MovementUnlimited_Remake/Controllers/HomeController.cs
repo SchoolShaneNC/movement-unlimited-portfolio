@@ -6,7 +6,6 @@ using MovementUnlimited_Remake.Data;
 using MovementUnlimited_Remake.Models;
 using MovementUnlimited_Remake.ViewModels;
 using System.Diagnostics;
-using System.Threading.Tasks;
 
 namespace MovementUnlimited_Remake.Controllers
 {
@@ -16,7 +15,10 @@ namespace MovementUnlimited_Remake.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public HomeController(ILogger<HomeController> logger, MovementUnlimitedContext context, UserManager<IdentityUser> userManager)
+        public HomeController(
+            ILogger<HomeController> logger,
+            MovementUnlimitedContext context,
+            UserManager<IdentityUser> userManager)
         {
             _logger = logger;
             _context = context;
@@ -31,25 +33,46 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Client)
                 .Include(s => s.SessionType)
                 .Include(s => s.Staff)
-                .Where(s => s.SessionStatus == SessionStatus.Incomplete);
+                .AsQueryable();
 
-            // Filter for Supervisor (non-admin) users
+            // Apply role filter for non-admin users
             if (!User.IsInRole("Admin"))
             {
                 var currentUser = await _userManager.GetUserAsync(User);
+
                 if (currentUser != null)
                 {
-                    var staff = await _context.Staffs.FirstOrDefaultAsync(s => s.ID.ToString() == currentUser.UserName);
+                    var staff = await _context.Staffs
+                        .FirstOrDefaultAsync(s => s.ID.ToString() == currentUser.UserName);
+
                     if (staff != null)
                     {
                         sessionsQuery = sessionsQuery.Where(s => s.StaffID == staff.ID);
                     }
                     else
                     {
-                        // Safety: no staff linked = no sessions
                         sessionsQuery = sessionsQuery.Where(s => false);
                     }
                 }
+                else
+                {
+                    sessionsQuery = sessionsQuery.Where(s => false);
+                }
+            }
+
+            // Compute TotalClients FIRST
+            int totalClients;
+
+            if (!User.IsInRole("Admin"))
+            {
+                totalClients = await sessionsQuery
+                    .Select(s => s.ClientID)
+                    .Distinct()
+                    .CountAsync();
+            }
+            else
+            {
+                totalClients = await _context.Clients.CountAsync();
             }
 
             var model = new RecentSessionVM
@@ -59,11 +82,18 @@ namespace MovementUnlimited_Remake.Controllers
                     .Take(5)
                     .ToListAsync(),
 
-                TotalClients = await _context.Clients.CountAsync(),
-                TotalSessions = await _context.Sessions.CountAsync(),
-                CompletedSessions = await _context.Sessions.CountAsync(s => s.SessionStatus == SessionStatus.Completed),
-                IncompleteSessions = await _context.Sessions.CountAsync(s => s.SessionStatus == SessionStatus.Incomplete),
-                ArchivedSessions = await _context.Sessions.CountAsync(s => s.SessionStatus == SessionStatus.Archived)
+                TotalClients = totalClients,
+
+                TotalSessions = await sessionsQuery.CountAsync(),
+
+                CompletedSessions = await sessionsQuery
+                    .CountAsync(s => s.SessionStatus == SessionStatus.Completed),
+
+                IncompleteSessions = await sessionsQuery
+                    .CountAsync(s => s.SessionStatus == SessionStatus.Incomplete),
+
+                ArchivedSessions = await sessionsQuery
+                    .CountAsync(s => s.SessionStatus == SessionStatus.Archived)
             };
 
             return View(model);
@@ -77,7 +107,10 @@ namespace MovementUnlimited_Remake.Controllers
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
 
         public IActionResult Help()

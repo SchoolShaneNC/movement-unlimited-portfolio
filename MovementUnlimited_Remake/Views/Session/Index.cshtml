@@ -87,7 +87,8 @@
 					<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio">
 						@Template.Physio
 					</a>
-					<a class="dropdown-item" asp-controller="SessionSemiPrivate" asp-action="Create" asp-route-template="@Template.SemiPrivate">
+						<a class="dropdown-item" asp-controller="SessionSemiPrivate" asp-action="Create" asp-route-template="@Template.SemiPrivate" 
+						asp-route-returnURL="@($"{Context.Request.Path}{Context.Request.QueryString}")">
 						@Template.SemiPrivate
 					</a>
 				</div>
