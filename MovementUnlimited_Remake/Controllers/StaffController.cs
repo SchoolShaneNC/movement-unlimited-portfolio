@@ -222,6 +222,19 @@ namespace MovementUnlimited_Remake.Controllers
                 return View(vm);
             }
 
+            // Duplicate Name check
+            bool nameDuplicateExists = await _context.Staffs
+                .AnyAsync(s =>
+                    s.FirstName.ToLower() == vm.FirstName.ToLower() &&
+                    s.LastName.ToLower() == vm.LastName.ToLower()
+                );
+
+            if (nameDuplicateExists)
+            {
+                TempData["StaffDuplicateWarning"] =
+                    $"A staff member named exactly {vm.FirstName} {vm.LastName} already exists.";
+            }
+
             var staff = new Staff
             {
                 FirstName = vm.FirstName,

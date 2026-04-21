@@ -232,19 +232,21 @@ namespace MovementUnlimited_Remake.Controllers
             ViewData["ShowArchived"] = showArchived;
 
             //For incomplete/complete
-            if (!string.IsNullOrEmpty(status))
+            if (!showArchived && string.IsNullOrEmpty(status))
             {
-                if (status == "Complete")
-                {
-                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Completed);
-                    numberFilters++;
-                }
-                else if (status == "Incomplete")
-                {
-                    sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Incomplete);
-                    numberFilters++;
-                }
+                status = "Incomplete";
             }
+            if (status == "Complete")
+            {
+                sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Completed);
+                numberFilters++;
+            }
+            else if (status == "Incomplete")
+            {
+                sessions = sessions.Where(s => s.SessionStatus == SessionStatus.Incomplete);
+                numberFilters++;
+            }
+            
             ViewData["CurrentStatus"] = status;
 
             //Handle Paging

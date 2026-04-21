@@ -230,8 +230,23 @@ namespace MovementUnlimited_Remake.Controllers
         {
             if (ModelState.IsValid)
             {
+                //CHECK FOR DUPLICATE FIRST
+                bool duplicateExists = await _context.Clients
+                    .AnyAsync(c =>
+                        c.FirstName.ToLower() == client.FirstName.ToLower() &&
+                        c.LastName.ToLower() == client.LastName.ToLower()
+                    );
+
+                if (duplicateExists)
+                {
+                    TempData["ClientDuplicateWarning"] =
+                        $"Warning A client With the exact same name {client.FirstName} {client.LastName} already exists.";
+                }
+
+                //THEN SAVE
                 _context.Add(client);
                 await _context.SaveChangesAsync();
+
                 TempData["ClientCreated"] = true;
 
                 return RedirectToAction(nameof(Index));

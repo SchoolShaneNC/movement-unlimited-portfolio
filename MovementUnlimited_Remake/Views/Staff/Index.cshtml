@@ -55,7 +55,7 @@
             <a asp-action="Create"
                class="btn btn-top btn-success rounded px-3 py-2 me-2"
                title="Add a new staff member">
-                <strong>&#x271A; Create</strong>
+                &#x271A; Create
             </a>
 
             <button type="button"
@@ -144,7 +144,7 @@
                            title="Edit Staff">
                             <i class="bi bi-pencil-square"></i> Edit
                         </a>
-                         
+
                         <a class="btn btn-list shadow"
                            asp-action="Details"
                            asp-route-id="@item.ID"
@@ -163,8 +163,11 @@
     <div class="toast-container position-fixed end-0 p-3" style="top: 80px;">
         <div id="successToast"
              class="toast align-items-center border-0"
-             style="background-color:#d1e7dd; color:#0f5132;">
-            <div class="d-flex">
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true"
+             style="background-color:#d1e7dd; color:#0f5132; border:1px solid #badbcc; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
+            <div style="display: flex; align-items: center;">
                 <div class="toast-body"></div>
                 <button class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
             </div>
@@ -189,7 +192,7 @@
                         <li>
                             Click
                             <span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
-                                <strong>+ Create</strong>
+                                &#x271A; Create
                             </span>
                             to add a new staff member.
                         </li>
@@ -246,17 +249,26 @@
             const toastBody = toastEl.querySelector('.toast-body');
 
             @* Check if TempData has messages *@
-            @if (TempData["StaffCreated"] != null)
+            @if (TempData["StaffDuplicateWarning"] != null)
             {
-                        <text>
-                                toastBody.innerHTML = '&#10003; @TempData["StaffCreated"]';
-                        </text>
+                            <text>
+                                toastBody.innerHTML = '&#9888; @TempData["StaffDuplicateWarning"]';
+                                toastEl.style.backgroundColor = '#fff3cd';
+                                toastEl.style.color = '#664d03';
+                                toastEl.style.border = '1px solid #ffecb5';
+                            </text>
+             }
+            else if (TempData["StaffCreated"] != null)
+            {
+                            <text>
+                                    toastBody.innerHTML = '&#10003; @TempData["StaffCreated"]';
+                            </text>
             }
             else if (TempData["StaffUpdated"] != null)
             {
-                        <text>
-                            toastBody.innerHTML = '&#10003; @TempData["StaffUpdated"]';
-                        </text>
+                            <text>
+                                toastBody.innerHTML = '&#10003; @TempData["StaffUpdated"]';
+                            </text>
             }
 
             // Only show toast if there is a message

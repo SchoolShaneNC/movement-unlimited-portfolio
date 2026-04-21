@@ -57,8 +57,6 @@
 
 		<div class="col-auto d-flex align-items-start justify-content-end">
 
-
-
 			<!--Create Button-->
 			@if (User.IsInRole("Admin"))
 			{
@@ -66,7 +64,7 @@
 				<a asp-action="Create"
 				   class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
 				   data-bs-toggle="tooltip" data-bs-placement="top" title="Add a new client">
-					<strong>&#x271A; Create</strong>
+					&#x271A; Create
 				</a>
 			</div>
 			}	
@@ -136,7 +134,7 @@
 			 aria-atomic="true"
 			 style="background-color:#d1e7dd; color:#0f5132; border:1px solid #badbcc; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
 			<div style="display: flex; align-items: center;">
-				<div class="toast-body" style="font-weight:500;">
+				<div class="toast-body">
 				</div>
 				<button type="button" class="btn-close btn-close-dark me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
 			</div>
@@ -161,7 +159,7 @@
 						<li>
 							Click
 							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
-								<strong>+ Create</strong>
+								&#x271A; Create
 							</span>
 							to add a new client record.
 						</li>
@@ -215,22 +213,41 @@
 @section Scripts {
 	@* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> *@
 	<script>
-		@if (TempData["ClientCreated"] != null || TempData["ClientUpdated"] != null)
+				@if (TempData["ClientCreated"] != null
+									|| TempData["ClientUpdated"] != null
+									|| TempData["ClientDuplicateWarning"] != null)
 		{
-				<text>
-				window.addEventListener('DOMContentLoaded', () => {
-					const toastEl = document.getElementById('successToast');
-					const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+					<text>
+					window.addEventListener('DOMContentLoaded', () => {
+						const toastEl = document.getElementById('successToast');
+						const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
 
-					if ('@TempData["ClientCreated"]' === 'True') {
-						toastEl.querySelector('.toast-body').innerHTML = '&#10003; Client created successfully!';
-					} else if ('@TempData["ClientUpdated"]' === 'True') {
-						toastEl.querySelector('.toast-body').innerHTML = '&#10003; Client updated successfully!';
-					}
+						if ('@TempData["ClientDuplicateWarning"]' !== '') {
+							toastEl.style.backgroundColor = '#fff3cd';
+							toastEl.style.color = '#664d03';
+							toastEl.style.border = '1px solid #ffecb5';
 
-					toast.show();
-				});
-				</text>
+							toastEl.querySelector('.toast-body').innerHTML =
+								'@TempData["ClientDuplicateWarning"]';
+						}
+						else if ('@TempData["ClientCreated"]' === 'True') {
+							toastEl.style.backgroundColor = '#d1e7dd';
+							toastEl.style.color = '#0f5132';
+
+							toastEl.querySelector('.toast-body').innerHTML =
+								'&#10003; Client created successfully!';
+						}
+						else if ('@TempData["ClientUpdated"]' === 'True') {
+							toastEl.style.backgroundColor = '#cff4fc';
+							toastEl.style.color = '#055160';
+
+							toastEl.querySelector('.toast-body').innerHTML =
+								'&#10003; Client updated successfully!';
+						}
+
+						toast.show();
+					});
+					</text>
 		}
 
 		const tooltipTriggerList = document.querySelectorAll('[title]');

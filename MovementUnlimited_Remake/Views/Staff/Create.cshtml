@@ -2,138 +2,180 @@
 @model StaffCreateVM
 
 @{
-    ViewData["Title"] = "Create Staff";
+	ViewData["Title"] = "Create Staff";
 
-    ViewData["BreadcrumbParentText"] = "Staff List";
-    ViewData["BreadcrumbParentController"] = "Staff";
-    ViewData["BreadcrumbParentAction"] = "Index";
+	ViewData["BreadcrumbParentText"] = "Staff List";
+	ViewData["BreadcrumbParentController"] = "Staff";
+	ViewData["BreadcrumbParentAction"] = "Index";
 }
 
 <h3>Create Staff</h3>
 <hr />
 
 <div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<div class="col-md-4">
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <!-- First Name -->
-            <div class="form-group mb-3">
-                <label asp-for="FirstName" class="control-label required"
-                       data-bs-toggle="tooltip" title="This field is required"></label>
-                <input asp-for="FirstName" class="form-control" id="firstName" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
-            </div>
+			<!-- First Name -->
+			<div class="form-group mb-3">
+				<label asp-for="FirstName" class="control-label required"
+					   data-bs-toggle="tooltip" title="This field is required"></label>
+				<input asp-for="FirstName" class="form-control" id="firstName" />
+				<span asp-validation-for="FirstName" class="text-danger"></span>
+			</div>
 
-            <!-- Last Name -->
-            <div class="form-group mb-3">
-                <label asp-for="LastName" class="control-label required"
-                       data-bs-toggle="tooltip" title="This field is required"></label>
-                <input asp-for="LastName" class="form-control" id="lastName" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
+			<!-- Last Name -->
+			<div class="form-group mb-3">
+				<label asp-for="LastName" class="control-label required"
+					   data-bs-toggle="tooltip" title="This field is required"></label>
+				<input asp-for="LastName" class="form-control" id="lastName" />
+				<span asp-validation-for="LastName" class="text-danger"></span>
+			</div>
 
-            <!-- Department -->
-            <div class="form-group mb-3">
-                <label asp-for="DepartmentID" class="control-label required"
-                       data-bs-toggle="tooltip" title="This field is required"></label>
-                <select asp-for="DepartmentID"
-                        asp-items="ViewBag.DepartmentID"
-                        class="form-control"
-                        id="department">
-                    <option value="">Select a department</option>
-                </select>
-                <span asp-validation-for="DepartmentID" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-3">
-                <label asp-for="PIN" class="control-label required"></label>
-                <input asp-for="PIN" type="password" class="form-control" id="pin" />
-                <span asp-validation-for="PIN" class="text-danger"></span>
-            </div>
+			<!-- Department -->
+			<div class="form-group mb-3">
+				<label asp-for="DepartmentID" class="control-label required"
+					   data-bs-toggle="tooltip" title="This field is required"></label>
+				<select asp-for="DepartmentID"
+						asp-items="ViewBag.DepartmentID"
+						class="form-control"
+						id="department">
+					<option value="">Select a department</option>
+				</select>
+				<span asp-validation-for="DepartmentID" class="text-danger"></span>
+			</div>
+			<div class="form-group mb-3">
+				<label asp-for="PIN" class="control-label required"></label>
 
-            <div class="form-group mb-3">
-                <label asp-for="ConfirmPIN" class="control-label required"></label>
-                <input asp-for="ConfirmPIN" type="password" class="form-control" />
-                <span asp-validation-for="ConfirmPIN" class="text-danger"></span>
-            </div>
-            <!-- Buttons -->
-            <div class="d-flex justify-content-between align-items-center mt-4">
-                <a class="btn-back" asp-action="Index">Back to Staff List</a>
+				<div class="input-group">
+					<input asp-for="PIN"
+						   type="password"
+						   class="form-control"
+						   id="pin"
+						   placeholder="Enter 4 or 6 digit PIN" />
 
-                <button id="createBtn"
-                        type="button"
-                        class="btn-back ms-auto">
-                    Create
-                </button>
+					<button type="button"
+							class="btn btn-outline-secondary"
+							onclick="togglePin('pin','pinEyeIcon')">
+						<i id="pinEyeIcon" class="bi bi-eye"></i>
+					</button>
+				</div>
 
-                <!-- Confirm Modal -->
-                <div class="modal fade" id="confirmCreateModal" tabindex="-1">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
+				<span asp-validation-for="PIN" class="text-danger"></span>
+			</div>
 
-                            <div class="modal-header">
-                                <h5 class="modal-title">Confirm Create</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
+			<div class="form-group mb-3">
+				<label asp-for="ConfirmPIN" class="control-label required"></label>
+				<input asp-for="ConfirmPIN" placeholder="Re-enter your PIN" type="password" class="form-control" />
+				<span asp-validation-for="ConfirmPIN" class="text-danger"></span>
+			</div>
+			<!-- Buttons -->
+			<div class="d-flex justify-content-between align-items-center mt-4">
+				<a class="btn-back" asp-action="Index">Back</a>
+				<div class="d-flex gap-2">
+					<button type="button" id="autofillBtn" class="btn-back">Fill</button>
+					<button id="createBtn"
+							type="button"
+							class="btn-back ms-auto">
+						Create
+					</button>
+				</div>
 
-                            <div class="modal-body">
-                                Are you sure you want to create this staff member?
-                            </div>
+				<!-- Confirm Modal -->
+				<div class="modal fade" id="confirmCreateModal" tabindex="-1">
+					<div class="modal-dialog">
+						<div class="modal-content">
 
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                    Cancel
-                                </button>
+							<div class="modal-header">
+								<h5 class="modal-title">Confirm Create</h5>
+								<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+							</div>
 
-                                <button type="submit" id="confirmSubmit" class="btn btn-primary" >
-                                    Yes, Create
-                                </button>
-                            </div>
+							<div class="modal-body">
+								Are you sure you want to create this staff member?
+							</div>
 
-                        </div>
-                    </div>
-                </div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+									Cancel
+								</button>
 
-            </div>
-        </form>
-    </div>
+								<button type="submit" id="confirmSubmit" class="btn btn-primary">
+									Yes, Create
+								</button>
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</form>
+	</div>
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+	<partial name="_ValidationScriptsPartial" />
 
-    <script>
-        // document.getElementById("confirmSubmit").addEventListener("click", function () {
-        //     sessionStorage.setItem("toastMessage", "Staff created successfully!");
-        // });
-        const firstName = document.getElementById('firstName');
-        const lastName = document.getElementById('lastName');
-        const department = document.getElementById('department');
-        const createBtn = document.getElementById('createBtn');
+	<script>
+		// document.getElementById("confirmSubmit").addEventListener("click", function () {
+		//     sessionStorage.setItem("toastMessage", "Staff created successfully!");
+		// });
+		const firstName = document.getElementById('firstName');
+		const lastName = document.getElementById('lastName');
+		const department = document.getElementById('department');
+		const createBtn = document.getElementById('createBtn');
 
-        function validateForm() {
-            const firstValid = firstName.value.trim() !== '';
-            const lastValid = lastName.value.trim() !== '';
-            const deptValid = department.value !== '';
+		function validateForm() {
+			const firstValid = firstName.value.trim() !== '';
+			const lastValid = lastName.value.trim() !== '';
+			const deptValid = department.value !== '';
 
-            createBtn.disabled = !(firstValid && lastValid && deptValid);
-        }
+			createBtn.disabled = !(firstValid && lastValid && deptValid);
+		}
 
-        firstName.addEventListener('input', validateForm);
-        lastName.addEventListener('input', validateForm);
-        department.addEventListener('change', validateForm);
+		firstName.addEventListener('input', validateForm);
+		lastName.addEventListener('input', validateForm);
+		department.addEventListener('change', validateForm);
 
-        validateForm();
+		validateForm();
 
-        document.getElementById('createBtn').addEventListener('click', function () {
-            const form = this.closest('form');
+		document.getElementById('createBtn').addEventListener('click', function () {
+			const form = this.closest('form');
 
-            if ($(form).valid()) {
-                const modal = new bootstrap.Modal(
-                    document.getElementById('confirmCreateModal')
-                );
-                modal.show();
-            }
-        });
-    </script>
+			if ($(form).valid()) {
+				const modal = new bootstrap.Modal(
+					document.getElementById('confirmCreateModal')
+				);
+				modal.show();
+			}
+		});
+
+		function togglePin() {
+			const input = document.getElementById("pin");
+			const icon = document.getElementById("pinEyeIcon");
+
+			if (!input) return;
+
+			if (input.type === "password") {
+				input.type = "text";
+				icon.classList.remove("bi-eye");
+				icon.classList.add("bi-eye-slash");
+			} else {
+				input.type = "password";
+				icon.classList.remove("bi-eye-slash");
+				icon.classList.add("bi-eye");
+			}
+		}
+
+		//Autofill
+		const autofillBtn = document.getElementById('autofillBtn');
+				autofillBtn.addEventListener('click', function () {
+					firstName.value = 'Jake';
+					lastName.value = 'Peralta';
+					department.value = department.options[1].value;
+					validateForm();
+				});
+	</script>
 }

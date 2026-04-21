@@ -489,13 +489,16 @@
 		<a href="#"
 		   id="backBtn"
 		   class="btn-back"
-		   data-url="@Url.Action("Index", "Session")">
-			Back to Session List
+		   data-url="@Url.Action("Index", "Session")"
+		   data-bs-toggle="tooltip" data-bs-placement="bottom"
+		   title="Return to List">
+			Back
 		</a>
 		<div class="d-flex gap-2">
 			<button type="button" id="autofillSession" class="btn-back">Autofill</button>
-			<button id="editBtn" type="button" class="btn-back">
-				Save Changes
+			<button id="editBtn" type="button" class="btn-back" data-bs-toggle="tooltip" 
+			        data-bs-placement="bottom" title="Save changes">
+				Save
 			</button>
 		</div>
 		<div class="modal fade" id="confirmCreateModal" tabindex="-1">
@@ -725,7 +728,6 @@
 										type="button"
 										data-bs-toggle="collapse"
 										data-bs-target="#summaryClientNotes">
-
 									Client Notes
 								</button>
 							</h2>
@@ -835,8 +837,7 @@
 					<li>
 						Click the
 						<span class="btn btn-back rounded btn-sm px-2 py-1" style="pointer-events:none;">
-							<i class="bi bi-download text-white" style="background:transparent;"></i>
-							Save Changes
+							Save
 						</span>
 						to save your changes.
 					</li>

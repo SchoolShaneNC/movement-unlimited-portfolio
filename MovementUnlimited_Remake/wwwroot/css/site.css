@@ -126,6 +126,12 @@ img {
     color: white;
 }
 
+.navbar-collapse {
+    /* flex-basis: 100%; */
+    flex-grow: 1;
+    /* align-items: center; */
+}
+
 .container-fluid {
     gap: 2px;
     margin: 0px;
@@ -494,6 +500,10 @@ table tbody tr {
     max-height: 40px;
 }
 
+.modal-header .btn-close {
+    color: white !important;
+}
+
 .help-header {
     font-size: 1.1rem; 
     font-weight: 600;
@@ -527,6 +537,9 @@ table tbody tr {
     font-size: 0.95rem; 
 }*/
 
+.form-nav {
+    margin:0;
+}
 .custom-tabs-help {
     border-bottom: none;
     gap: 8px;
@@ -648,10 +661,31 @@ table tbody tr {
         max-height: 4rem;
     }
 
-/*    .btn-list {
+ /**for file upload excel*/
+
+    .file-container {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+
+    .file-header {
+        padding: 8px 12px;
+        cursor: pointer;
+        background-color: #f8f9fa;
+        font-weight: 500;
+    }
+
+        .file-header:hover {
+            background-color: #e9ecef;
+        }
+
+    .file-list {
+        max-height: 150px;
+        o
+        /*    .btn-list {
         width: 120px;
     }*/
-}
+    }
 
 
 

@@ -48,13 +48,17 @@
                 </form>
             </div>  *@
 
+			<!--BACK BUTTON-->
 			<div class="d-flex justify-content-between align-items-center mt-4">
 				<a href="#"
 				   class="btn-back"
-				   data-url="@Url.Action("Index", "Client")">
-					Back to Client List
+				   data-url="@Url.Action("Index", "Client")"
+				   data-bs-toggle="tooltip" data-bs-placement="bottom"
+				   title="Return to List">
+					Back
 				</a>
-				<input type="button" id="submitBtn" value="Save" class="btn-table ms-auto" />
+				<input type="button" id="submitBtn" value="Save" class="btn-table ms-auto" 
+					   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Save changes" />
 			</div>
 			<div class="modal fade" id="confirmEditModal" tabindex="-1">
 				<div class="modal-dialog">

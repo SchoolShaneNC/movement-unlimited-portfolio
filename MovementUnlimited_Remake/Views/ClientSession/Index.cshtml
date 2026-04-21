@@ -12,6 +12,14 @@
 	// ViewData["CurrentSessionType"] = sessionType;
 }
 
+
+@* @if (TempData["Feedback"] != null)
+{
+	<div class="alert alert-warning">
+		@Html.Raw(TempData["Feedback"])
+	</div>
+}
+ *@
 <form asp-action="Index" method="get">
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
@@ -67,7 +75,7 @@
 					<button class="btn btn-top btn-success rounded px-3 py-2 text-decoration-none me-2"
 							data-bs-toggle="dropdown" data-bs-placement="top"
 							title="Add a new session">
-						<strong>&#x271A; Create</strong>
+						&#x271A; Create
 					</button>
 					<div class="dropdown-menu">
 						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private">
@@ -144,20 +152,6 @@
 		<div class="col-auto d-flex align-items-start justify-content-end">
 			<!--For complete/incomplete filter-->
 			<div class="btn-group me-2" role="group">
-				<a id="btn-complete"
-				   asp-action="Index"
-				   asp-route-status="Complete"
-				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
-				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
-				   asp-route-startDate="@Context.Request.Query["startDate"]"
-				   asp-route-endDate="@Context.Request.Query["endDate"]"
-				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
-				   asp-route-status="@ViewData["CurrentStatus"]"
-				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
-				   asp-route-clientID="@client.ID"
-				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
-					Complete
-				</a>
 				<a id="btn-incomplete"
 				   asp-action="Index"
 				   asp-route-status="Incomplete"
@@ -172,6 +166,20 @@
 				   class="btn btn-outline-danger px-4 @(ViewData["CurrentStatus"]?.ToString() == "Incomplete" ? "active" : "")">
 					Incomplete
 				</a>
+				<a id="btn-complete"
+				   asp-action="Index"
+				   asp-route-status="Complete"
+				   asp-route-sessionType="@ViewData["CurrentSessionType"]"
+				   asp-route-StaffID="@Context.Request.Query["StaffID"]"
+				   asp-route-startDate="@Context.Request.Query["startDate"]"
+				   asp-route-endDate="@Context.Request.Query["endDate"]"
+				   asp-route-showArchived="@(ViewData["ShowArchived"] ?? false)"
+				   asp-route-status="@ViewData["CurrentStatus"]"
+				   asp-route-showSemiPrivate="@ViewData["SemiPrivateSolo"]"
+				   asp-route-clientID="@client.ID"
+				   class="btn btn-outline-success px-4 @(ViewData["CurrentStatus"]?.ToString() == "Complete" ? "active" : "")">
+					Complete
+				</a>
 			</div>
 			<input type="checkbox" class="btn-check" id="btn-check-archived" autocomplete="off"
 				   @(ViewData["ShowArchived"] != null && (bool)ViewData["ShowArchived"] ? "checked" : "")>
@@ -181,7 +189,7 @@
 		</div>
 		<div class="tab-content mt-3">
 			<div class="tab-pane show active">
-					@Html.Partial("_SessionTable", Model)
+				@Html.Partial("_SessionTable", Model)
 			</div>
 		</div>
 	</div>
@@ -198,7 +206,7 @@
 			 aria-atomic="true"
 			 style="background-color:#d1e7dd; color:#0f5132; border:1px solid #badbcc; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
 			<div style="display: flex; align-items: center;">
-				<div class="toast-body" id="toastMessage" style="font-weight:500;">
+				<div class="toast-body" id="toastMessage">
 				</div>
 				<button type="button" class="btn-close btn-close-dark me-2 m-auto"
 						data-bs-dismiss="toast"></button>
@@ -214,7 +222,7 @@
 			 aria-atomic="true"
 			 style="background-color:#f8d7da; color:#842029; border:1px solid #f5c2c7; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
 			<div style="display: flex; align-items: center;">
-				<div class="toast-body" style="font-weight:500;">
+				<div class="toast-body">
 				</div>
 				<button type="button" class="btn-close btn-close-dark me-2 m-auto"
 						data-bs-dismiss="toast"></button>
@@ -242,6 +250,13 @@
 					<ul>
 						<li>
 							Click
+							<span class="btn btn-success btn-sm px-2 py-1" style="pointer-events:none;">
+								&#x271A; Create
+							</span>
+							to add a new session.
+						</li>
+						<li>
+							Click
 							<span class="btn btn-list btn-sm px-2 py-1" style="pointer-events:none;">
 								<i class="bi bi-pencil-square"></i> Edit
 							</span>
@@ -255,7 +270,7 @@
 							</span>
 							to view all session information.
 						</li>
-@* 
+						@* 
 						<li>
 							Click
 							<span class="btn btn-filter btn-sm px-2 py-1" style="pointer-events:none;">
@@ -318,23 +333,18 @@
 
 										<div class="filter-item d-none" data-type="archives">
 											<strong>Show Archives</strong>
-											<p class="mb-0">Sessions are archived once they reach 10 years old.</p> 
+											<p class="mb-0">Sessions are archived once they reach 10 years old.</p>
 										</div>
+									</div>
+									<div class="btn-group mt-2" role="group">
+										<p class="mb-0"><i class="small">Note: All and Incomplete are the default filters for the tables.</i></p>
 									</div>
 								</div>
 							</div>
 						</li>
-						@* <li>
-							Click
-							<span class="btn btn-back btn-sm px-2 py-1" style="pointer-events:none;">
-								Back to Client List
-							</span>
-							to navigate back to the client list page.
-						</li>
- *@
 					</ul>
 					<p><strong>Importing Excel Data:</strong></p>
-					<ul>
+					<ol>
 						<li>
 							Click
 							<span class="btn btn-outline-dark btn-light btn-sm" style="pointer-events:none;">
@@ -349,7 +359,7 @@
 							</span>
 							to upload the data in the system.
 						</li>
-					</ul>
+					</ol>
 					<p><strong>Filtering/Searching:</strong></p>
 					<ul>
 						<li>
@@ -420,17 +430,26 @@
 			})
 			.catch(err => console.error(err));
 		});
+
 		document.addEventListener("DOMContentLoaded", function () {
-			var message = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
-			var feedback = @Html.Raw(Json.Serialize(TempData["Feedback"]));
+			var message = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ToastMessage"]?.ToString()));
+			var feedback = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Feedback"]?.ToString()));
 
-			const finalMessage = message || feedback;
+			if (message) {
+				document.getElementById("toastMessage").innerHTML = message;
 
-			if (finalMessage) {
-				document.getElementById("toastMessage").innerHTML = finalMessage;
+				const successToast = document.getElementById("successToast");
+				const toast = new bootstrap.Toast(successToast, { delay: 5000 });
+				toast.show();
+			}
 
-				const toastEl = document.getElementById("successToast");
-				const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+			if (feedback) {
+				const errorToast = document.getElementById("errorToast");
+				const errorToastBody = errorToast.querySelector(".toast-body");
+
+				errorToastBody.innerHTML = feedback;
+
+				const toast = new bootstrap.Toast(errorToast, { delay: 5000 });
 				toast.show();
 			}
 		});
