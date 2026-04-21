@@ -78,13 +78,13 @@
 						&#x271A; Create
 					</button>
 					<div class="dropdown-menu">
-						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private">
+						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Private" asp-route-returnURL="@Context.Request.Path@Context.Request.QueryString">
 							@Template.Private
 						</a>
-						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio">
+						<a class="dropdown-item" asp-controller="Session" asp-action="Create" asp-route-template="@Template.Physio" asp-route-returnURL="@Context.Request.Path@Context.Request.QueryString">
 							@Template.Physio
 						</a>
-						<a class="dropdown-item" asp-controller="SessionSemiPrivate" asp-action="Create" asp-route-template="@Template.SemiPrivate">
+						<a class="dropdown-item" asp-controller="SessionSemiPrivate" asp-action="Create" asp-route-template="@Template.SemiPrivate" asp-route-returnURL="@Context.Request.Path@Context.Request.QueryString">
 							@Template.SemiPrivate
 						</a>
 					</div>

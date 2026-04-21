@@ -86,17 +86,25 @@
 					<td>@s1.SessionType.Name</td>
 					
 					<td>@Html.DisplayFor(m => s1.SessionStatus)</td>
-					<td class="text-end pe-4">
+					<td class="text-end">
+						<a class="btn btn-list-cancel shadow"
+						   asp-action="CancelSemiPrivate"
+						   asp-route-id="@s1.GroupID"
+						   data-bs-toggle="tooltip"
+						   data-bs-placement="bottom"
+						   title="Cancel Session">
+							<i class="bi bi-ban text-danger"></i>
+						</a>
 						<a class="btn btn-list shadow @(s1.SessionStatus == SessionStatus.Archived ? "disabled" : "")"
 						   asp-controller="SessionSemiPrivate"
 						   asp-action="Edit"
 						   asp-route-id="@s1.GroupID">
-							<i class="bi bi-pencil-square"></i> 
+							<i class="bi bi-pencil-square text-success"></i> 
 						</a>
-						<button class="btn btn-list shadow" asp-controller="SessionSemiPrivate"
+						<button class="btn btn-list shadow pe-none opacity-50" asp-controller="SessionSemiPrivate"
 								asp-action="Details" asp-route-id="@sessionsInGroup[0].GroupID" disabled
 								data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-							<i class="bi bi-layout-text-sidebar-reverse"></i> 
+							<i class="bi bi-layout-text-sidebar-reverse  text-success"></i>
 						</button>
 					</td>
 				</tr>
@@ -115,28 +123,48 @@
 							<td>@s.SessionType.Name</td>
 							<td>@s.SessionStatus</td>
 							<td class="text-end">
-							<a class="btn btn-list-cancel shadow" asp-action="Cancel" asp-route-id="@s.ID"
-							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cancel Session">
-								<i class="bi bi-ban text-danger"></i>
-							</a>
-							<a class="btn btn-list-archive shadow" asp-action="Archive" asp-route-id="@s.ID"
-							   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Archive Session">
-								<i class="bi bi-archive-fill text-warning"></i> 
-							</a>
-						@if (s.SessionStatus != SessionStatus.Archived)
-						{
-								<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@s.ID"
-								   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
+							@if (s.SessionStatus != SessionStatus.Archived)
+							{
+								if (s.SessionStatus != SessionStatus.Completed)
+								{
+									<a class="btn btn-list-cancel shadow"
+									   asp-action="Cancel"
+									   asp-route-id="@s.ID"
+									   data-bs-toggle="tooltip"
+									   data-bs-placement="bottom"
+									   title="Cancel Session">
+										<i class="bi bi-ban text-danger"></i>
+									</a>
+								}
+
+								if (s.SessionStatus == SessionStatus.Completed)
+								{
+									<a class="btn btn-list-archive shadow"
+									   asp-action="Archive"
+									   asp-route-id="@s.ID"
+									   data-bs-toggle="tooltip"
+									   data-bs-placement="bottom"
+									   title="Archive Session">
+										<i class="bi bi-archive-fill text-warning"></i>
+									</a>
+								}
+
+								<a class="btn btn-list shadow"
+								   asp-action="Edit"
+								   asp-route-id="@s.ID"
+								   data-bs-toggle="tooltip"
+								   data-bs-placement="bottom"
+								   title="Edit Session Info">
 									<i class="bi bi-pencil-square text-success"></i>
 								</a>
-						}
+							}
 							<a class="btn btn-list shadow @(s.SessionStatus == SessionStatus.Incomplete ? "disabled pe-none opacity-50" : "")"
 							   asp-action="Details"
 							   asp-route-id="@s.ID"
 							   data-bs-toggle="tooltip"
 							   data-bs-placement="bottom"
 							   title="See Session Details">
-								<i class="bi bi-layout-text-sidebar-reverse"></i>
+								<i class="bi bi-layout-text-sidebar-reverse text-success"></i>
 							</a>
 							</td>
 						</tr>

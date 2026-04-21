@@ -111,11 +111,11 @@
 					<td class="text-end pe-4">
 						<a class="btn btn-list shadow" asp-action="Edit" asp-route-id="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Client Info">
-							<i class="bi bi-pencil-square"></i> 
-					    </a>
+							<i class="bi bi-pencil-square text-success"></i>
+						</a>
 						<a class="btn btn-list" asp-controller="ClientSession" asp-action="Index" asp-route-ClientID="@item.ID"
 						   data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Client Details">
-							<i class="bi bi-person-square"></i> 
+							<i class="bi bi-person-square text-success"></i> 
 					    </a>
 						@*<a class="text-decoration-none text-dark" asp-action="Delete" asp-route-id="@item.ID">Delete</a>*@
 					</td>

@@ -89,12 +89,23 @@
 			list.classList.toggle("d-none", !expanded);
 		});
 
+		function syncInputFiles() {
+			const dataTransfer = new DataTransfer();
+
+			allFiles.forEach(file => {
+				dataTransfer.items.add(file);
+			});
+
+			input.files = dataTransfer.files;
+		}
+
 		function renderList() {
 			list.innerHTML = "";
 
 			if (allFiles.length === 0) {
 				header.textContent = "No files selected";
 				list.classList.add("d-none");
+				syncInputFiles();
 				return;
 			}
 
@@ -111,6 +122,7 @@
 
 				li.querySelector("button").addEventListener("click", () => {
 					allFiles.splice(index, 1);
+					syncInputFiles();
 					renderList();
 				});
 

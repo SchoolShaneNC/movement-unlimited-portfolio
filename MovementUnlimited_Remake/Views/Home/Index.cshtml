@@ -104,7 +104,7 @@
                             {
                                 <a class="btn btn-list shadow" asp-controller="Session" asp-action="Edit" asp-route-id="@session.ID"
                                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-                                    <i class="bi bi-pencil-square"></i> 
+                                    <i class="bi bi-pencil-square text-success"></i> 
                                 </a>
                             }
                                 <a class="btn btn-list shadow @(session.SessionStatus == SessionStatus.Incomplete ? "disabled pe-none opacity-50" : "")"
@@ -113,7 +113,7 @@
                                    data-bs-toggle="tooltip"
                                    data-bs-placement="bottom"
                                    title="See Session Details">
-                                    <i class="bi bi-layout-text-sidebar-reverse"></i> 
+                                    <i class="bi bi-layout-text-sidebar-reverse text-success"></i> 
                                 </a>
                         </td>
                     </tr>
@@ -147,12 +147,12 @@
                             <a class="btn btn-list shadow" asp-controller="SessionSemiPrivate" 
                                asp-action="Edit" asp-route-id="@sessionsInGroup[0].GroupID"
                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session Info">
-                                <i class="bi bi-pencil-square"></i> Edit
+                                <i class="bi bi-pencil-square text-success"></i>
                             </a>
                             <button class="btn btn-list shadow" asp-controller="SessionSemiPrivate" 
                             asp-action="Details" asp-route-id="@sessionsInGroup[0].GroupID" disabled
 								data-bs-toggle="tooltip" data-bs-placement="bottom" title="See Session Details">
-								<i class="bi bi-layout-text-sidebar-reverse"></i> View
+								<i class="bi bi-layout-text-sidebar-reverse text-success"></i>
 							</button>
                         </td>
                     </tr>
