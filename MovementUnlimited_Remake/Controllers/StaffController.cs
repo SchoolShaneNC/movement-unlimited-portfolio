@@ -48,7 +48,7 @@ namespace MovementUnlimited_Remake.Controllers
         // GET: Staff
         [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Index(int? page, int? pageSizeID, int? DepartmentID,
-            string actionButton, string SearchFullName, string sortDirection = "desc", string sortField = "FirstName")
+        string actionButton, string SearchFullName, string sortDirection = "desc", string sortField = "FirstName")
         {
             string[] sortOptions = new[] { "FormalName", "Department", "SessionTotal" };
 
