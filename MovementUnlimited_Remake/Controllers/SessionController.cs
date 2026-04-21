@@ -377,7 +377,6 @@ namespace MovementUnlimited_Remake.Controllers
             }
 
 
-
             foreach (var error in ModelState)
             {
                 Console.WriteLine($"{error.Key}: {string.Join(", ", error.Value.Errors.Select(e => e.ErrorMessage))}");
@@ -394,114 +393,6 @@ namespace MovementUnlimited_Remake.Controllers
 
             return View(vm);
         }
-
-        //GET: Session/CreateSemiPrivate
-        [Authorize(Roles = "Admin, Supervisor")]
-        public IActionResult CreateSemiPrivate(Template template)
-        {
-            var vm = new SemiPrivateVM
-            {
-                Sessions = new List<SessionExerciseVM>
-                {
-                new SessionExerciseVM
-                    {
-                        Session = new Session
-                        {
-                            SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
-                            SessionStatus = SessionStatus.Completed,
-                            SessionDate = DateTime.Today
-                        },
-                        SessionSOAP = new SessionSOAP(),
-                        SessionExercises = new List<SessionExercise> { new SessionExercise() }
-                    },
-                new SessionExerciseVM
-                    {
-                        Session = new Session
-                        {
-                            SessionTypeID = (int)_context.SessionTypes.FirstOrDefault(st => st.Name == "Semi-Private")?.ID,
-                            SessionStatus = SessionStatus.Completed,
-                            SessionDate = DateTime.Today
-                        },
-                        SessionSOAP = new SessionSOAP(),
-                        SessionExercises = new List<SessionExercise> { new SessionExercise() }
-                    }
-                }
-            };
-
-            ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
-            ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
-            ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
-            ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
-            ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
-            ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
-            ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
-            ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
-            ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
-
-
-            return View(vm);
-        }
-
-        //POST: Session/CreateSemiPrivate
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin, Supervisor")]
-        public async Task<IActionResult> CreateSemiPrivate(SemiPrivateVM vm)
-        {
-            try
-            {
-                // Ensure Sessions list exists
-                if (vm.Sessions == null || vm.Sessions.Count != 2)
-                {
-                    ModelState.AddModelError("", "Both sessions must be provided.");
-                }
-
-                if (!ModelState.IsValid)
-                {
-                    // Repopulate dropdowns
-                    ViewData["ClientID"] = new SelectList(_context.Clients, "ID", "NameWithDOB");
-                    ViewData["SessionSOAPID"] = new SelectList(_context.SessionSOAPs);
-                    ViewData["SessionTypeID"] = new SelectList(_context.SessionTypes, "ID", "Name");
-                    ViewData["StaffID"] = new SelectList(_context.Staffs, "ID", "FormalName");
-                    ViewData["StrapHandle"] = new SelectList(Enum.GetValues(typeof(StrapHandle)));
-                    ViewData["ApparatusID"] = new SelectList(_context.Apparatuses, "ID", "Name");
-                    ViewData["PropID"] = new SelectList(_context.Props, "ID", "Name");
-                    ViewData["CommWithPhysio"] = new SelectList(Enum.GetValues(typeof(CommWithPhysio)));
-                    ViewData["SessionStatus"] = new SelectList(Enum.GetValues(typeof(SessionStatus)));
-
-                    return View(vm);
-                }
-
-                foreach (var sessionVM in vm.Sessions)
-                {
-                    _context.Sessions.Add(sessionVM.Session);
-                    await _context.SaveChangesAsync();
-
-                    sessionVM.SessionSOAP.SessionID = sessionVM.Session.ID;
-                    _context.SessionSOAPs.Add(sessionVM.SessionSOAP);
-                    await _context.SaveChangesAsync();
-
-                    foreach (var ex in sessionVM.SessionExercises)
-                    {
-                        ex.SessionID = sessionVM.Session.ID;
-                        _context.SessionExercises.Add(ex);
-                    }
-
-                    await _context.SaveChangesAsync();
-                }
-
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.GetBaseException().Message);
-                throw;
-            }
-        }
-
 
         // GET: Session/Edit/5
         [Authorize(Roles = "Admin, Supervisor")]

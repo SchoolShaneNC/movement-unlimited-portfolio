@@ -493,7 +493,7 @@ namespace MovementUnlimited_Remake.Controllers
             _context.Update(session);
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "Session archived successfully.";
+            TempData["ToastMessage"] = "&#10003; Session archived successfully.";
 
             return RedirectToAction("Index", new
             {
@@ -549,7 +549,7 @@ namespace MovementUnlimited_Remake.Controllers
             _context.Update(session);
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "Session cancelled successfully.";
+            TempData["ToastMessage"] = "&#10003; Session cancelled successfully.";
 
             return RedirectToAction("Index", new
             {
@@ -561,6 +561,62 @@ namespace MovementUnlimited_Remake.Controllers
                 StaffID,
                 showArchived
             });
+        }
+
+        [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> CancelSemiPrivate(int? id, string? returnURL = null)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var sessions = await _context.Sessions
+                .Include(s => s.Client)
+                .Include(s => s.Staff)
+                .Where(s => s.GroupID == id)
+                .ToListAsync();
+
+            if (!sessions.Any())
+            {
+                return NotFound();
+            }
+
+            ViewData["returnURL"] = returnURL ?? Request.Headers["Referer"].ToString();
+
+            return View(sessions);
+        }
+
+        [HttpPost, ActionName("CancelSemiPrivate")]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin, Supervisor")]
+        public async Task<IActionResult> CancelSemiPrivateConfirmed(int id, string? returnURL = null)
+        {
+            var sessions = await _context.Sessions
+                .Where(s => s.GroupID == id)
+                .ToListAsync();
+
+            if (!sessions.Any())
+            {
+                return NotFound();
+            }
+
+            foreach (var session in sessions)
+            {
+                session.IsCancelled = true;
+                session.SessionStatus = SessionStatus.Cancelled;
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["ToastMessage"] = "&#10003; Semi-private session cancelled successfully!";
+
+            if (!string.IsNullOrEmpty(returnURL))
+            {
+                return Redirect(returnURL);
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: ClientSession/Delete/5

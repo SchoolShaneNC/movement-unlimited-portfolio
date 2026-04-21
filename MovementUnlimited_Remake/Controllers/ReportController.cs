@@ -24,10 +24,16 @@ namespace MovementUnlimited_Remake.Controllers
         }
 
 
-        public async Task<IActionResult> Index(int? page, int? pageSizeID, int? StaffID, DateTime? startDate,
-                DateTime? endDate, string? sessionType, string? searchClient, string sortDirection = "desc", string sortField = "SessionDate")
+        public async Task<IActionResult> Index(int? page, int? pageSizeID, int? StaffID, int? ClientID, DateTime? startDate,
+                DateTime? endDate, string? sessionType, string sortDirection = "desc", string sortField = "SessionDate")
         {
-            var sessions = GetFilteredSessions(StaffID, startDate, endDate, sessionType, searchClient);
+            var sessions = GetFilteredSessions(
+                StaffID,
+                ClientID,
+                startDate,
+                endDate,
+                sessionType
+                );
 
             var allSessionTypes = await _context.SessionTypes
                 .Select(st => st.Name)
@@ -54,7 +60,7 @@ namespace MovementUnlimited_Remake.Controllers
                 StartDate = startDate,
                 EndDate = endDate,
                 SessionType = sessionType,
-                SearchClient = searchClient,
+                ClientID = ClientID,
                 AllSessionTypes = allSessionTypes,
 
                 TotalSessions = analytics.totalSessions,
@@ -74,23 +80,29 @@ namespace MovementUnlimited_Remake.Controllers
             };
 
             ViewData["StaffID"] = StaffID;
+            ViewData["ClientID"] = ClientID;
             ViewData["startDate"] = startDate;
             ViewData["endDate"] = endDate;
             ViewData["CurrentSessionType"] = sessionType;
-            ViewData["searchClient"] = searchClient;
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
-            PopulateDropDownLists(StaffID);
+            PopulateDropDownLists(StaffID, ClientID);
 
 
             return View(vm);
         }
-        public async Task<IActionResult> ExportReportPDF(int? StaffID, DateTime? startDate, DateTime? endDate,
-             string? sessionType, string? searchClient, string sortDirection = "desc")
+        public async Task<IActionResult> ExportReportPDF(int? StaffID, int? ClientID, DateTime? startDate, DateTime? endDate,
+             string? sessionType,  string sortDirection = "desc")
         {
             // Get filtered sessions
-            var sessions = GetFilteredSessions(StaffID, startDate, endDate, sessionType, searchClient)
+            var sessions = GetFilteredSessions(
+                StaffID,
+                ClientID,
+                startDate,
+                endDate,
+                sessionType
+            )
                 .Include(s => s.Client)
                 .Include(s => s.Staff)
                 .Include(s => s.SessionSOAP)
@@ -141,7 +153,7 @@ namespace MovementUnlimited_Remake.Controllers
                             f.Item().Text($"Instructor: {(StaffID.HasValue ? sessionList.FirstOrDefault()?.Staff?.FormalName ?? "All" : "All")}");
                             f.Item().Text($"Date: {startDate?.ToString("MMM dd, yyyy") ?? "All"} - {endDate?.ToString("MMM dd, yyyy") ?? "All"}");
                             f.Item().Text($"Type: {sessionType ?? "All"}");
-                            f.Item().Text($"Client: {searchClient ?? "All"}");
+                            f.Item().Text($"Client: {(ClientID.HasValue ? sessionList.FirstOrDefault()?.Client?.SummaryName ?? "All" : "All")}");
                         });
 
                         column.Item().PaddingVertical(10);
@@ -641,104 +653,7 @@ namespace MovementUnlimited_Remake.Controllers
             );
         }
 
-        //    private async Task<(int totalSessions, Dictionary<string, int> typeCounts, Dictionary<string, double> typePercentages,
-        //List<(string Day, int Count)> topDays, List<(string Day, int Count)> allDays,
-        //List<(string Month, int Count)> topMonths, List<(string Month, int Count)> allMonths,
-        //List<(string Equipment, int Count)> topEquipment, List<(string Equipment, int Count)> allEquipment,
-        //List<(string InstructorName, int Count)> topInstructors)> GetAnalytics(IQueryable<Session> sessions)
-        //    {
-        //        int totalSessions = await sessions.CountAsync();
-
-        //        // Session Types
-        //        var typeCountsList = await sessions
-        //            .GroupBy(s => s.SessionType.Name)
-        //            .Select(g => new { g.Key, Count = g.Count() })
-        //            .ToListAsync();
-
-        //        var typeCounts = typeCountsList.ToDictionary(x => x.Key, x => x.Count);
-
-        //        var typePercentages = typeCounts.ToDictionary(
-        //            x => x.Key,
-        //            x => totalSessions == 0 ? 0 : (double)x.Value / totalSessions * 100
-        //        );
-
-        //        // Days
-        //        var allDaysOfWeek = Enum.GetValues(typeof(DayOfWeek)).Cast<DayOfWeek>();
-
-        //        var daysData = await sessions
-        //            .GroupBy(s => s.SessionDate.DayOfWeek)
-        //            .Select(g => new { g.Key, Count = g.Count() })
-        //            .ToListAsync();
-
-        //        var allDays = allDaysOfWeek
-        //            .Select(d => (
-        //                d.ToString(),
-        //                daysData.FirstOrDefault(x => x.Key == d)?.Count ?? 0
-        //            ))
-        //            .ToList();
-
-        //        var topDays = allDays.OrderByDescending(d => d.Item2).Take(3).ToList();
-
-        //        // Months
-        //        var monthsData = await sessions
-        //            .GroupBy(s => s.SessionDate.Month)
-        //            .Select(g => new { g.Key, Count = g.Count() })
-        //            .ToListAsync();
-
-        //        var allMonths = Enumerable.Range(1, 12)
-        //            .Select(m => (
-        //                CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m),
-        //                monthsData.FirstOrDefault(x => x.Key == m)?.Count ?? 0
-        //            ))
-        //            .ToList();
-
-        //        var topMonths = allMonths.OrderByDescending(m => m.Item2).Take(3).ToList();
-
-        //        // Equipment
-        //        var sessionIds = await sessions.Select(s => s.ID).ToListAsync();
-
-        //        var sessionExercises = await _context.SessionExercises
-        //            .Where(se => sessionIds.Contains(se.SessionID))
-        //            .Include(se => se.Apparatus)
-        //            .Include(se => se.Prop)
-        //            .ToListAsync();
-
-        //        var equipmentUsage = sessionExercises
-        //            .Select(se => se.Apparatus?.Name)
-        //            .Concat(sessionExercises.Select(se => se.Prop?.Name))
-        //            .Where(name => !string.IsNullOrEmpty(name))
-        //            .GroupBy(name => name)
-        //            .Select(g => (Equipment: g.Key!, Count: g.Count()))
-        //            .OrderByDescending(g => g.Count)
-        //            .ToList();
-
-        //        var topEquipment = equipmentUsage.Take(3).ToList();
-
-        //        // Top Instructors
-        //        var topInstructors = await sessions
-        //            .GroupBy(s => s.Staff.FormalName)
-        //            .Select(g => new { InstructorName = g.Key, Count = g.Count() })
-        //            .OrderByDescending(x => x.Count)
-        //            .Take(3)
-        //            .ToListAsync();
-
-        //        var topInstructorsList = topInstructors.Select(x => (x.InstructorName, x.Count)).ToList();
-
-        //        return (
-        //            totalSessions,
-        //            typeCounts,
-        //            typePercentages,
-        //            topDays,
-        //            allDays,
-        //            topMonths,
-        //            allMonths,
-        //            topEquipment,
-        //            equipmentUsage,
-        //            topInstructorsList
-        //        );
-        //    }
-
-        private IQueryable<Session> GetFilteredSessions(int? StaffID, DateTime? startDate, DateTime? endDate, string? sessionType, string? searchClient)
+        private IQueryable<Session> GetFilteredSessions(int? StaffID, int? ClientID, DateTime? startDate, DateTime? endDate, string? sessionType)
         {
             var sessions = _context.Sessions
                 .Include(s => s.Client)
@@ -758,14 +673,17 @@ namespace MovementUnlimited_Remake.Controllers
                 var endOfDay = endDate.Value.Date.AddDays(1);
                 sessions = sessions.Where(s => s.SessionDate < endOfDay);
             }
+            if (ClientID.HasValue)
+                sessions = sessions.Where(s => s.ClientID == ClientID);
 
-            if (!string.IsNullOrEmpty(searchClient))
-            {
-                string term = searchClient.ToLower();
-                sessions = sessions.Where(s =>
-                    s.Client.FirstName.ToLower().Contains(term) ||
-                    s.Client.LastName.ToLower().Contains(term));
-            }
+
+            //if (!string.IsNullOrEmpty(searchClient))
+            //{
+            //    string term = searchClient.ToLower();
+            //    sessions = sessions.Where(s =>
+            //        s.Client.FirstName.ToLower().Contains(term) ||
+            //        s.Client.LastName.ToLower().Contains(term));
+            //}
 
             if (!string.IsNullOrEmpty(sessionType) && sessionType != "All")
                 sessions = sessions.Where(s => s.SessionType.Name == sessionType);

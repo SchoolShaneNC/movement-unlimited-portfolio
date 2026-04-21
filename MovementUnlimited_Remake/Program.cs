@@ -98,7 +98,7 @@ using (var scope = app.Services.CreateScope())
         if (!await roleManager.RoleExistsAsync(role))
             await roleManager.CreateAsync(new IdentityRole(role));
     }
-    MovementUnlimitedInitializer.Initialize(serviceProvider: services, DeleteDatabase: false,
+    MovementUnlimitedInitializer.Initialize(serviceProvider: services, DeleteDatabase: true,
             UseMigrations: true, SeedSampleData: true);
 
     ApplicationDbInitializer.Initialize(serviceProvider: services,

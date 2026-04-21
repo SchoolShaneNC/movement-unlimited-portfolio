@@ -22,9 +22,8 @@
 				<strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export</strong>
 			</a>
 			<!--Help Button-->
-			<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none"
-					style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
-					data-bs-target="#helpModal">
+			<button type="button" class="btn btn-top btn-secondary rounded px-3 py-2 text-decoration-none"
+					data-bs-toggle="modal" data-bs-target="#helpModal">
 				<i class="bi bi-question-circle-fill"></i> Help
 			</button>
 		</div>
@@ -341,8 +340,12 @@
 <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
 	<a class="btn-back" href='@ViewData["returnURL"]' data-bs-toggle="tooltip"
 	   data-bs-placement="bottom" title="Return to List">Back</a>
+
+	 @if (Model.SessionStatus != SessionStatus.Archived){
 	<a class="btn-back ms-auto" asp-action="Edit" asp-route-id="@Model?.ID"
 	   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Edit Session">Edit</a>
+	 }
+
 </div>
 <!--help modal-->
 <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
