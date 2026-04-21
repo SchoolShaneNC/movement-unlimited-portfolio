@@ -48,14 +48,18 @@ namespace MovementUnlimited_Remake.Controllers
         // GET: Staff
         [Authorize(Roles = "Admin, Supervisor")]
         public async Task<IActionResult> Index(int? page, int? pageSizeID, int? DepartmentID,
-        string actionButton, string SearchFullName, string sortDirection = "desc", string sortField = "FirstName")
+            string actionButton, string SearchFullName, string sortDirection = "desc", string sortField = "FirstName")
         {
             string[] sortOptions = new[] { "FormalName", "Department", "SessionTotal" };
 
             var employees = _context.Staffs
                 .Include(s => s.Department)
                 .Include(s => s.Sessions)
+                 .Include(s => s.Clients)
                 .AsNoTracking();
+
+
+
 
             PopulateDropDownLists();
             ViewData["Filtering"] = "btn-outline-secondary";
@@ -151,13 +155,26 @@ namespace MovementUnlimited_Remake.Controllers
                 .Include(s => s.Sessions)
                     .ThenInclude(s => s.SessionType)
                 .FirstOrDefaultAsync(s => s.ID == id);
-            
+
+            var totalClients = await _context.Clients
+               .Where(c => c.Sessions.Any(s => s.StaffID == staff.ID))
+               .CountAsync();
+
+
             if (staff == null) return NotFound();
 
             // Filter only today's sessions AND exclude archived
             var today = DateTime.Today;
+            //var todaysSessions = staff.Sessions
+            //    .Where(s => s.SessionDate.Date == today && s.SessionStatus != SessionStatus.Archived)
+            //    .AsQueryable();
+            var todayStart = DateTime.Today;
+            var todayEnd = todayStart.AddDays(1);
+
             var todaysSessions = staff.Sessions
-                .Where(s => s.SessionDate.Date == today && s.SessionStatus != SessionStatus.Archived)
+                .Where(s => s.SessionDate >= todayStart
+                         && s.SessionDate < todayEnd
+                         && s.SessionStatus != SessionStatus.Archived)
                 .AsQueryable();
 
             // Apply sorting
@@ -173,11 +190,12 @@ namespace MovementUnlimited_Remake.Controllers
             // Build the RecentSessionVM
             var recentSessionVM = new RecentSessionVM
             {
-                TotalClients = staff.Clients.Count,
+                TotalClients = totalClients,
                 TotalSessions = staff.Sessions.Count,
                 CompletedSessions = staff.Sessions.Count(s => s.SessionStatus == SessionStatus.Completed),
                 IncompleteSessions = staff.Sessions.Count(s => s.SessionStatus == SessionStatus.Incomplete),
                 ArchivedSessions = staff.Sessions.Count(s => s.SessionStatus == SessionStatus.Archived),
+                SessionsToday = todaysSessions.Count(),
                 RecentSessions = todaysSessions.ToList() // filtered sessions
             };
 
@@ -192,6 +210,7 @@ namespace MovementUnlimited_Remake.Controllers
 
             return View(viewModel);
         }
+
 
         // GET: Staff/Create
         [Authorize(Roles = "Admin, Supervisor")]
