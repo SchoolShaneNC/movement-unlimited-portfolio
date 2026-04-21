@@ -5,7 +5,6 @@ using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,9 +21,6 @@ builder.Services.AddDbContext<MovementUnlimitedContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-//To give access to IHttpContextAccessor for Audit Data with IAuditable
-builder.Services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
-
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
@@ -36,8 +32,6 @@ builder.Services.Configure<IdentityOptions>(options =>
     options.Password.RequireLowercase = false;
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequireUppercase = false;
-
-    // For 4-digit PIN
     options.Password.RequiredLength = 4;
 
     // Lockout settings.
@@ -98,7 +92,7 @@ using (var scope = app.Services.CreateScope())
         if (!await roleManager.RoleExistsAsync(role))
             await roleManager.CreateAsync(new IdentityRole(role));
     }
-    MovementUnlimitedInitializer.Initialize(serviceProvider: services, DeleteDatabase: true,
+    MovementUnlimitedInitializer.Initialize(serviceProvider: services, DeleteDatabase: false,
             UseMigrations: true, SeedSampleData: true);
 
     ApplicationDbInitializer.Initialize(serviceProvider: services,
