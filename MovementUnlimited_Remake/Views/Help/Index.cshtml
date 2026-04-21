@@ -91,28 +91,52 @@
                         <ul class="ps-3">
                             <li class="mb-2">
                                 <span class="btn btn-success btn-sm" style="pointer-events:none;">+ Create</span>
-                                – Add new client/session records.
+                                – Add new records.
                             </li>
                             <li class="mb-2">
                                 <span class="btn btn-list btn-sm" style="pointer-events:none;">
-                                    <i class="bi bi-pencil-square"></i>
+                                    <i class="bi bi-pencil-square text-success"></i>
                                 </span>
                                 – Edit existing information.
                             </li>
                             <li class="mb-2">
                                 <span class="btn btn-list btn-sm" style="pointer-events:none;">
-                                    <i class="bi bi-person-square"></i>
+                                    <i class="bi bi-person-square text-success"></i>
                                 </span>
                                 – View client information.
                             </li>
                             <li class="mb-2">
                                 <span class="btn btn-list btn-sm" style="pointer-events:none;">
-                                    <i class="bi bi-layout-text-sidebar-reverse"></i>
+                                    <i class="bi bi-layout-text-sidebar-reverse text-success"></i>
                                 </span>
                                 – View session information.
                             </li>
+                            <li class="mb-2">
+                                <span class="btn btn-list-cancel btn-sm px-2 py-1" style="pointer-events:none;">
+                                    <i class="bi bi-ban text-danger"></i>
+                                </span>
+                                – Cancel a session.
+                            </li>
+
+                            <li class="mb-2">
+                                <span class="btn btn-list-archive btn-sm px-2 py-1" style="pointer-events:none;">
+                                    <i class="bi bi-archive-fill  text-warning"></i>
+                                </span>
+                                – Archive a session.
+                            </li>
+                            <li class="mb-2">
+                                <span class="btn btn-list disabled btn-sm" style="pointer-events:none;">
+                                    <i class="bi bi-layout-text-sidebar-reverse"></i>
+                                </span>
+                                – Disabled buttons.
+                            </li>
                         </ul>
                     </div>
+                 @*    <div class="col-md-3">
+                        <ul>
+                           
+                        </ul>
+                    </div> *@
                     <div class="col-md-6">
                         <ul>
                             <li class="mb-2">
@@ -128,12 +152,37 @@
                                 </span>
                                 – Download or export data.
                             </li>
-
                             <li class="mb-2">
-                                <span class="btn btn-outline-dark btn-warning btn-sm" style="pointer-events:none;">
-                                    <i class="bi bi-archive-fill"></i> Show Archives
+                                <span class="btn btn-outline-secondary btn-sm" style="pointer-events:none;">
+                                    Filter/Search
                                 </span>
-                                – Show archives session records.
+                                - Filter and Search within records.
+                            </li>
+                            <li class="mb-2">
+                                <div class="btn-group mt-2" role="group">
+                                    <button type="button" class="btn btn-outline-primary btn-sm active" data-filter="all" style="pointer-events:none;">All</button>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-filter="physio" style="pointer-events:none;">Physio</button>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-filter="private" style="pointer-events:none;">Private</button>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-filter="semi" style="pointer-events:none;">Semi-Private</button>
+                                </div>
+                                <div>
+                                    – Filter and Search through session types.
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="btn-group mt-2" role="group">
+                                    <button type="button" class="btn btn-outline-success btn-sm" data-filter="complete" style="pointer-events:none;">Complete</button>
+                                    <button type="button" class="btn btn-outline-danger btn-sm" data-filter="incomplete" style="pointer-events:none;">Incomplete</button>
+                                </div>
+                                <div class="btn-group mt-2" role="group">
+                                    <button type="button" class="btn btn-archive btn-outline-dark btn-warning bi bi-archive-fill btn-sm"
+                                            id="archive-label" data-filter="archives" style="pointer-events:none;">
+                                        Show Archives
+                                    </button>
+                                </div>
+                                <div>
+                                    – Show complete, incomplete, and archived records.
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -159,12 +208,18 @@
                     <div class="col-md-6">
                         <p class="fw-bold">Importing Excel Files:</p>
                         <ul class="ps-3">
-                            <li class="mb-2">Go to <strong>Clients</strong> -> Click <strong>Details</strong> -> Click <strong>Choose File</strong></li>
-                            <li class="mb-2">Chooose file/s from your local computer.</li>
-                            <li class="mb-2">Click <strong>Import</strong> to upload the file in the system.</li>
+                            <li class="mb-2">
+                                Go to <strong>Clients</strong> -> Click <strong>Details</strong> -> Click <strong>
+                                    <span class="btn btn-primary btn-sm" style="pointer-events:none;">
+                                        Import
+                                    </span>
+                                </strong>
+                            </li>
+                            <li class="mb-2">Click on -> <strong>Choose file/s</strong> to manually add from your local computer.</li>
+                            <li class="mb-2">Use the session type dropdown to set the session type of the imported files.</li>
+                            <li class="mb-2">Click <strong>Import Excel</strong> to upload the file/s in the system.</li>
                         </ul>
-
-                        <p class="mt-2"><i>Note: You can upload one or more files in the system.</i></p>
+                        <small class="mt-2"><i>Note: You can upload one or more files in the system.</i></small>
                     </div>
                     <div class="col-md-6">
                         <p class="fw-bold">Exporting Excel Summary of All Sessions:</p>
