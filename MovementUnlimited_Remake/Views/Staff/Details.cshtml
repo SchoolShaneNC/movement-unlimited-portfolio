@@ -48,12 +48,12 @@
         <tbody>
             @if (Model.RecentSessionVM.RecentSessions.Any())
             {
-                var today = DateTime.Today;
+                var today1 = DateTime.Today;
 
                 // Regular sessions (non semi-private)
                 var regularSessions = Model.RecentSessionVM.RecentSessions
                     .Where(s => s.SessionType.Name != "Semi-Private"
-                                && s.SessionDate.Date == today);
+                                && s.SessionDate.Date == today1);
 
                 foreach (var session in regularSessions)
                 {
@@ -79,7 +79,7 @@
                 // Semi-private sessions grouped by GroupID
                 var semiPrivateGroups = Model.RecentSessionVM.RecentSessions
                     .Where(s => s.SessionType.Name == "Semi-Private"
-                                && s.SessionDate.Date == today)
+                                && s.SessionDate.Date == today1)
                     .GroupBy(s => s.GroupID);
 
                 foreach (var group in semiPrivateGroups)

@@ -133,8 +133,9 @@
 
                     <td tabindex="0">@item.Sessions.Count</td>
 
-                    <td tabindex="0">@item.Clients.Count</td>
-
+                    <td tabindex="0">
+                        @item.Sessions.Select(s => s.ClientID).Distinct().Count()
+                    </td>
 
                     <!-- Actions -->
                     <td class="text-end pe-4">
@@ -142,14 +143,14 @@
                            asp-action="Edit"
                            asp-route-id="@item.ID"
                            title="Edit Staff">
-                            <i class="bi bi-pencil-square"></i> 
+                            <i class="bi bi-pencil-square"></i> Edit
                         </a>
 
                         <a class="btn btn-list shadow"
                            asp-action="Details"
                            asp-route-id="@item.ID"
                            title="View Staff Details">
-                            <i class="bi bi-person-square"></i> 
+                            <i class="bi bi-person-square"></i> View
                         </a>
                     </td>
                 </tr>
@@ -249,16 +250,7 @@
             const toastBody = toastEl.querySelector('.toast-body');
 
             @* Check if TempData has messages *@
-            @if (TempData["StaffDuplicateWarning"] != null)
-            {
-                            <text>
-                                toastBody.innerHTML = '&#9888; @TempData["StaffDuplicateWarning"]';
-                                toastEl.style.backgroundColor = '#fff3cd';
-                                toastEl.style.color = '#664d03';
-                                toastEl.style.border = '1px solid #ffecb5';
-                            </text>
-             }
-            else if (TempData["StaffCreated"] != null)
+            @if (TempData["StaffCreated"] != null)
             {
                             <text>
                                     toastBody.innerHTML = '&#10003; @TempData["StaffCreated"]';
@@ -285,3 +277,6 @@
         });
     </script>
 }
+
+
+
