@@ -62,6 +62,7 @@ This project was developed as a functional prototype to demonstrate full-stack w
 - Error handling is still under development
 - Pagination needs work. When switching pages on the sessions table on the client profile, the rows display incorrectly.
 - Missing confirmation modals when cancelling and archiving a session.
+- Concurrency control has not been implemented, due to unresolved concurrency-related bugs.
 
 ---
 
