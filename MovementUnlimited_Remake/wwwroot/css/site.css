@@ -120,8 +120,6 @@ img {
 }
 
 .nav-item:hover {
-    /*background-color: hsl(85.42, 57.84%, 60%);*/
-    /*border-bottom: 3px solid #000000;*/
     text-decoration: 2px underline;
     color: white;
 }
@@ -311,23 +309,6 @@ table tbody tr {
     color: white;
 }
 
-/* William changes to fix drop down*/
-
-/*.select2-container--default .select2-selection--single {
-    border-width: 1px;
-    border-color: black;
-    border: 1px solid black;
-}
-
-.select2-container--default .select2-selection__rendered {
-    line-height: 36px;
-    color: #495057;
-}
-
-.select2-container--default .select2-selection__arrow {
-    height: 36px;
-}
-*/
 .select2-container {
     width: 100% !important;
 }
@@ -376,30 +357,30 @@ table tbody tr {
     color: black;
 }
 
-    .custom-tabs .nav-link-semi {
-        border: none;
-        background: #dee2e6;
-        color: black;
-        padding: 10px 20px;
-        border-radius: 8px 8px 0 0;
-        font-weight: 500;
-        transition: all 0.25s ease;
-    }
+.custom-tabs .nav-link-semi {
+    border: none;
+    background: #dee2e6;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
 
-        .custom-tabs .nav-link-semi:hover {
-            background: #b5dd7e;
-            color: black;
-            padding: 10px 20px;
-            border-radius: 8px 8px 0 0;
-        }
+.custom-tabs .nav-link-semi:hover {
+    background: #b5dd7e;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0;
+}
 
-        .custom-tabs .nav-link-semi.active {
-            background: #a2d45e;
-            color: black;
-            font-weight: 600;
-            border-bottom: 3px solid #624b78;
-            box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
-        }
+.custom-tabs .nav-link-semi.active {
+    background: #a2d45e;
+    color: black;
+    font-weight: 600;
+    border-bottom: 3px solid #624b78;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
 
 /* Optional: Make tabs look clickable */
 .custom-tabs .nav-link-semi {
@@ -488,8 +469,6 @@ table tbody tr {
     background: #f8f9fa;
     border-radius: 10px;
     border: 1px solid #624b78;
-    /*box-shadow: 0 2px 6px rgba(0,0,0,0.1);*//*
-    box-shadow: 0 2px 6px #624b78;*/
 }
 
 .summary-card h3 {
@@ -539,7 +518,6 @@ table tbody tr {
 
 .btn-archive {
     background-color: #ffc107;
-    /*outline: 1px solid black;*/
 }
 
 .btn-check:checked + .btn-archive {
@@ -547,10 +525,6 @@ table tbody tr {
     color: #fff;
     border-color: #28a745;
 }
-
-/*.nav-link-semi {
-    font-size: 0.95rem; 
-}*/
 
 .form-nav {
     margin:0;
@@ -563,30 +537,30 @@ table tbody tr {
     padding: 0;
 }
 
-    .custom-tabs-help .nav-link-semi {
-        border: none;
-        background: #dee2e6;
-        color: black;
+.custom-tabs-help .nav-link-semi {
+    border: none;
+    background: #dee2e6;
+    color: black;
 /*        padding: 10px 20px;*/
-        border-radius: 8px 8px 0 0;
-        font-weight: 500;
-        transition: all 0.25s ease;
-    }
+    border-radius: 8px 8px 0 0;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
 
-        .custom-tabs-help .nav-link-semi:hover {
-            background: #b5dd7e;
-            color: black;
-            padding: 10px 20px;
-            border-radius: 8px 8px 0 0;
-        }
+.custom-tabs-help .nav-link-semi:hover {
+    background: #b5dd7e;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0;
+}
 
-        .custom-tabs-help .nav-link-semi.active {
-            background: #a2d45e;
-            color: black;
-            font-weight: 600;
-            border-bottom: 3px solid #624b78;
-            box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
-        }
+.custom-tabs-help .nav-link-semi.active {
+    background: #a2d45e;
+    color: black;
+    font-weight: 600;
+    border-bottom: 3px solid #624b78;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
 
 #archive-label::before {
     margin-right: 0.5rem;
@@ -707,29 +681,25 @@ table tbody tr {
 }
  /**for file upload excel*/
 
-    .file-container {
-        border: 1px solid #ddd;
-        border-radius: 6px;
+.file-container {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.file-header {
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    font-weight: 500;
+}
+
+    .file-header:hover {
+        background-color: #e9ecef;
     }
 
-    .file-header {
-        padding: 8px 12px;
-        cursor: pointer;
-        background-color: #f8f9fa;
-        font-weight: 500;
-    }
-
-        .file-header:hover {
-            background-color: #e9ecef;
-        }
-
-    .file-list {
-        max-height: 150px;
-        o
-        /*    .btn-list {
-        width: 120px;
-    }*/
-    }
+.file-list {
+    max-height: 150px;
+}
 
 
 

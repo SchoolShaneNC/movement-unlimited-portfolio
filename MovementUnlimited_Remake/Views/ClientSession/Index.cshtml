@@ -8,18 +8,8 @@
 	ViewData["BreadcrumbParentText"] = "Client List";
 	ViewData["BreadcrumbParentController"] = "Client";
 	ViewData["BreadcrumbParentAction"] = "Index";
-
-	// ViewData["CurrentSessionType"] = sessionType;
 }
 
-
-@* @if (TempData["Feedback"] != null)
-{
-	<div class="alert alert-warning">
-		@Html.Raw(TempData["Feedback"])
-	</div>
-}
- *@
 <form asp-action="Index" method="get">
 	<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 	<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
