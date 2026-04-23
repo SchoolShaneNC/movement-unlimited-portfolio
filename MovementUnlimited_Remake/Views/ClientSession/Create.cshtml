@@ -486,9 +486,6 @@
 		<a href='@ViewData["returnURL"]' class="btn-back" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to Profile">Back</a>
 
 		<div class="ms-auto d-flex gap-2 align-items-center">
-			<button type="button" class="btn btn-back" id="autofillBtn">
-				Autofill
-			</button>
 			<button id="createBtn"
 					type="button"
 					class="btn btn-back"
@@ -892,28 +889,5 @@
 			sessionStorage.setItem("toastMessage", "Session created successfully!");
 		});
 
-				//Autofill
-				document.getElementById("autofillBtn").addEventListener("click", function () {
-
-			const adminNote = document.getElementById("Session_AdminNote");
-			if (adminNote) {
-				adminNote.value = "Client just came back from vacation.";
-			}
-
-			const adminInitial = document.getElementById("Session_AdminInitial");
-			if (adminInitial) {
-				adminInitial.value = "SP";
-			}
-
-			const isPaid = document.getElementById("Session_IsPaid");
-			if (isPaid) {
-				isPaid.checked = true;
-			}
-
-			const isCancelled = document.getElementById("Session_IsCancelled");
-			if (isCancelled) {
-				isCancelled.checked = false;
-			}
-		});
 	</script>
 }

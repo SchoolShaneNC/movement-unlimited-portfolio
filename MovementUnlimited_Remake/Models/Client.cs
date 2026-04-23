@@ -50,6 +50,7 @@ namespace MovementUnlimited_Remake.Models
         [StringLength(100, ErrorMessage = "Last name cannot be more than 100 characters long.")]
         public string LastName { get; set; } = "";
 
+        [Display(Name = "Date of Birth")]
         [DataType(DataType.Date)]
         [Required(ErrorMessage = "Date of Birth is required.")]
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]

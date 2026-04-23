@@ -28,7 +28,7 @@
 				<input asp-for="LastName" class="form-control" id="lastName" />
 				<span asp-validation-for="LastName" class="text-danger"></span>
 			</div>
-			<div class="form-group mb-3">
+			<div class="form-group mb-3" hidden>
 				<label asp-for="MedicalHistoryURL" class="control-label required"
 					   data-bs-toggle="tooltip" data-bs-placement="right" title="This field is required"></label>
 				<input asp-for="MedicalHistoryURL" class="form-control" id="medicalHistory" />

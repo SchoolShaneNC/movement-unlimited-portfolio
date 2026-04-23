@@ -14,21 +14,6 @@
 <div class="details">
 	<div class="d-flex justify-content-between align-items-center">
 		<h1>@Html.DisplayFor(model => model.Client.SummaryName) - @Html.DisplayFor(model => model.SessionType.Name)</h1>
-
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-		<div class="col-auto d-flex align-items-start justify-content-end">
-			<!--export pdf-->
-			<a asp-action="ExportSessionPDF" asp-route-sessionId="@Model?.ID"
-			   class="btn btn-top btn-success rounded px-3 py-2 me-2 text-decoration-none">
-				<strong><i class="bi bi-download text-white" style="background:transparent;"></i> Export</strong>
-			</a>
-			<!--Help Button-->
-			<button type="button" class="btn btn-secondary rounded px-3 py-2 text-decoration-none"
-					style="min-width: 100px; max-height: 40px;" data-bs-toggle="modal"
-					data-bs-target="#helpModal">
-				<i class="bi bi-question-circle-fill"></i> Help
-			</button>
-		</div>
 	</div>
 </div>
 <hr />

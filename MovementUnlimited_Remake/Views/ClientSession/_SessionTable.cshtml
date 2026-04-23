@@ -94,6 +94,8 @@
 					<td>@s1.SessionType.Name</td>
 					<td>@Html.DisplayFor(m => s1.SessionStatus)</td>
 					<td class="text-end pe-4">
+					@if (User.IsInRole("Admin"))
+					{
 						<a class="btn btn-list-cancel shadow"
 						   asp-action="CancelSemiPrivate"
 						   asp-route-id="@s1.GroupID"
@@ -102,6 +104,7 @@
 						   title="Cancel Session">
 							<i class="bi bi-ban text-danger"></i>
 						</a>
+					}
 						<a class="btn btn-list shadow @(s1.SessionStatus == SessionStatus.Archived ? "disabled" : "")"
 						   asp-controller="SessionSemiPrivate"
 						   asp-action="Edit"

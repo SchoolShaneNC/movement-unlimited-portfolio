@@ -533,8 +533,6 @@ namespace MovementUnlimited_Remake.Controllers
             return File(pdf, "application/pdf", $"Session_{session.Client.SummaryName}_{session.SessionDate:yyyyMMdd}.pdf");
         }
 
-
-
         private SelectList ClientSelectList(int? id)
         {
             var dQuery = from d in _context.Clients
