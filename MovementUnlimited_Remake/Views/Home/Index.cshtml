@@ -68,7 +68,7 @@
                asp-controller="Session"
                asp-action="Create"
                asp-route-template="@Template.Private">
-                @Template.Private Session
+                @Template.Private
             </a>
         </li>
         <li>
@@ -76,7 +76,7 @@
                asp-controller="Session"
                asp-action="Create"
                asp-route-template="@Template.Physio">
-                @Template.Physio Session
+                @Template.Physio
             </a>
         </li>
         <li>
@@ -85,7 +85,7 @@
                asp-action="Create"
                asp-route-template="@Template.SemiPrivate"
                asp-route-returnURL="@($"{Context.Request.Path}{Context.Request.QueryString}")">
-                @Template.SemiPrivate Session
+                @Template.SemiPrivate
             </a>
         </li>
     </ul>
