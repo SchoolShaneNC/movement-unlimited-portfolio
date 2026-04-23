@@ -60,6 +60,8 @@ This project was developed as a functional prototype to demonstrate full-stack w
 - UI responsiveness needs refinement
 - Security hardening is not production-ready
 - Error handling is still under development
+- Pagination needs work. When switching pages on the sessions table on the client profile, the rows display incorrectly.
+- Missing confirmation modals when cancelling and archiving a session.
 
 ---
 
