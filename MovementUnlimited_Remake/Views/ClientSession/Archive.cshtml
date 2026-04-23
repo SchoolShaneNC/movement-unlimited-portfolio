@@ -334,14 +334,16 @@
 	<div>
 		<form asp-action="Archive" method="post">
 			<input type="hidden" name="id" value="@Model.ID" />
-
-			<a asp-action="Index" asp-route-clientID="@Model.ClientID" class="btn btn-secondary ms-2">
-				Cancel
-			</a>
-
-			<button type="submit" class="btn btn-warning" asp-route-clientID="@Model.ClientID">
-				<i class="bi bi-archive-fill"></i> Confirm Archive
-			</button>
+			<div class="d-flex justify-content-between align-items-center mt-4">
+				<a asp-action="Index" asp-route-clientID="@Model.ClientID" class="btn btn-secondary ms-2">
+					Back
+				</a>
+				<div class="d-flex gap-2">
+					<button type="submit" class="btn btn-warning" asp-route-clientID="@Model.ClientID">
+						<i class="bi bi-archive-fill"></i> Confirm Archive
+					</button>
+				</div>
+			</div>
 		</form>
 	</div>
 </div>

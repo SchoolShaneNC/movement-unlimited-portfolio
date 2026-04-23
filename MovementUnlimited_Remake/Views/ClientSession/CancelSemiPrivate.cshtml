@@ -65,13 +65,17 @@
 	<form asp-action="CancelSemiPrivate" method="post">
 		<input type="hidden" name="id" value="@firstSession.GroupID" />
 		<input type="hidden" name="returnURL" value="@ViewData["returnURL"]" />
+		<div class="d-flex justify-content-between align-items-center mt-4">
 
-		<a href='@ViewData["returnURL"]' class="btn btn-secondary ms-2">
-			Cancel
-		</a>
-
-		<button type="submit" class="btn btn-danger">
-			<i class="bi bi-trash"></i> Confirm Cancel
-		</button>
+			<a href='@ViewData["returnURL"]' class="btn btn-secondary ms-2">
+				Back
+			</a>
+			<div class="d-flex gap-2">
+				<button type="submit" class="btn btn-danger">
+					<i class="bi bi-trash"></i> Confirm Cancel
+				</button>
+			</div>
+		</div>
 	</form>
+
 }
